@@ -152,8 +152,8 @@ jobs:
           if [ "$REST" -gt 60 ]; then ESP=60; else ESP=$REST; fi
           ESP_DUR=$(awk -v e=$ESP 'BEGIN{printf "%.2f", e/30}')
           NFRAMES=$(ls frames | wc -l)
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
-          VFRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 chunk-${{ matrix.chunk }}.mp4)
+          VFRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 chunk-${{ matrix.chunk }}.mp4)
           FFMPEG_V=$(ffmpeg -version | head -1)
           mkdir -p chunk_out
           cp chunk-${{ matrix.chunk }}.mp4 chunk_out/
@@ -220,14 +220,14 @@ jobs:
           if [ -z "$ESPERADOS_SUMA" ] || [ "$ESPERADOS_SUMA" = "0" ]; then ESPERADOS_SUMA="$TOTAL_FRAMES"; echo "::warning::No se pudo sumar los informes de trozo; usando prepare ($TOTAL_FRAMES)."; fi
           echo "fotogramas capturados en total (suma de trozos): $ESPERADOS_SUMA; esperados (prepare): $TOTAL_FRAMES"
           ffmpeg -y -f concat -safe 0 -i lista.txt -c copy video_sin_audio.mp4
-          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 video_sin_audio.mp4)
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_sin_audio.mp4)
+          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 video_sin_audio.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 video_sin_audio.mp4)
           echo "fotogramas unidos: $FRAMES (suma de trozos: $ESPERADOS_SUMA; prepare: $TOTAL_FRAMES), duración: $DUR s"
           if [ "$FRAMES" != "$ESPERADOS_SUMA" ]; then
             echo "::warning::El concat sin recodificar dio $FRAMES fotogramas (suma de trozos: $ESPERADOS_SUMA); reintentando con filtro concat (recodifica)."
             ffmpeg -y -f concat -safe 0 -i lista.txt -c:v libx264 -pix_fmt yuv420p video_sin_audio.mp4
-            FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 video_sin_audio.mp4)
-            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_sin_audio.mp4)
+            FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 video_sin_audio.mp4)
+            DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 video_sin_audio.mp4)
             echo "fotogramas tras reintento: $FRAMES (suma de trozos: $ESPERADOS_SUMA), duración: $DUR s"
           fi
           # Tolerancia de 2 fotogramas: el conteo de ffprobe sobre un MP4 concatenado puede variar en 1-2.
