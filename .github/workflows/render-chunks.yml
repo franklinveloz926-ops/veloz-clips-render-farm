@@ -1,0 +1,73 @@
+# Render en paralelo de la muestra de 10 s (300 fotogramas) en GitHub Actions.
+# 5 trabajos en paralelo, 60 fotogramas cada uno. Solo minutos gratis (plan Free).
+# Cada trabajo: instala Playwright + Chromium, captura su trozo, lo codifica a
+# un MP4 pequeño y lo sube como artefacto. La unión y la comparación con el
+# render local se hacen aquí, en la máquina de Muse, no en GitHub.
+# Cada trabajo además escribe un informe con sus tiempos y lo sube a su propia
+# rama resultados-chunk-N, para poder leer el resultado sin descargar artefactos.
+name: render-muestra-10s
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Capturar trozo
+        run: |
+          START=$(( ${{ matrix.chunk }} * 60 ))
+          END=$(( START + 60 ))
+          T0=$(date +%s)
+          python captura_chunk.py --start $START --end $END --outdir frames
+          T1=$(date +%s)
+          echo $(( T1 - T0 )) > tiempo_captura_s.txt
+          ls frames | wc -l
+      - name: Codificar trozo a MP4
+        run: |
+          ffmpeg -y -framerate 30 -i frames/f_%04d.jpg -c:v libx264 -pix_fmt yuv420p chunk-${{ matrix.chunk }}.mp4
+      - name: Subir trozo
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+      - name: Informe del trozo
+        run: |
+          NFRAMES=$(ls frames | wc -l)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
+          VFRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
+          FFMPEG_V=$(ffmpeg -version | head -1)
+          cat > resultados-chunk-${{ matrix.chunk }}.md <<EOF
+          # Resultados chunk ${{ matrix.chunk }} (fotogramas $(( ${{ matrix.chunk }} * 60 ))..$(( ${{ matrix.chunk }} * 60 + 59 )))
+          - Fotogramas capturados: $NFRAMES (esperados: 60)
+          - Tiempo de captura: $(cat tiempo_captura_s.txt) s
+          - Duración del MP4 del trozo: $DUR s (esperada: 2.00 s)
+          - Fotogramas en el MP4: $VFRAMES (esperados: 60)
+          - $FFMPEG_V
+          - Runner: ubuntu-latest, $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          EOF
+          cat resultados-chunk-${{ matrix.chunk }}.md
+      - name: Subir informe a su rama
+        run: |
+          git config user.name "veloz-render-bot"
+          git config user.email "bot@veloz.local"
+          git checkout -b resultados-chunk-${{ matrix.chunk }}
+          git add resultados-chunk-${{ matrix.chunk }}.md
+          git commit -m "Resultados chunk ${{ matrix.chunk }} [skip ci]"
+          git push origin resultados-chunk-${{ matrix.chunk }}
