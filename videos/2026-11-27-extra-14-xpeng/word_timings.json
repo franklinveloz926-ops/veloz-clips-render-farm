@@ -1,0 +1,2581 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Un",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": "robot",
+      "start": 0.14,
+      "end": 0.34
+    },
+    {
+      "word": "humanoide",
+      "start": 0.34,
+      "end": 0.88
+    },
+    {
+      "word": "va",
+      "start": 0.88,
+      "end": 1.28
+    },
+    {
+      "word": "a",
+      "start": 1.28,
+      "end": 1.38
+    },
+    {
+      "word": "trabajar",
+      "start": 1.38,
+      "end": 1.76
+    },
+    {
+      "word": "en",
+      "start": 1.76,
+      "end": 2.06
+    },
+    {
+      "word": "una",
+      "start": 2.06,
+      "end": 2.2
+    },
+    {
+      "word": "tienda.",
+      "start": 2.2,
+      "end": 2.52
+    },
+    {
+      "word": "Y",
+      "start": 2.94,
+      "end": 3.14
+    },
+    {
+      "word": "no",
+      "start": 3.14,
+      "end": 3.26
+    },
+    {
+      "word": "es",
+      "start": 3.26,
+      "end": 3.38
+    },
+    {
+      "word": "ciencia",
+      "start": 3.38,
+      "end": 3.62
+    },
+    {
+      "word": "ficción.",
+      "start": 3.62,
+      "end": 3.96
+    },
+    {
+      "word": "XPENG",
+      "start": 4.5,
+      "end": 5.44
+    },
+    {
+      "word": "lo",
+      "start": 5.44,
+      "end": 5.86
+    },
+    {
+      "word": "pone",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "word": "en",
+      "start": 6.12,
+      "end": 6.3
+    },
+    {
+      "word": "producción",
+      "start": 6.3,
+      "end": 6.54
+    },
+    {
+      "word": "en",
+      "start": 6.54,
+      "end": 6.84
+    },
+    {
+      "word": "masa",
+      "start": 6.84,
+      "end": 7.06
+    },
+    {
+      "word": "en",
+      "start": 7.06,
+      "end": 7.4
+    },
+    {
+      "word": "enero.",
+      "start": 7.4,
+      "end": 7.7
+    },
+    {
+      "word": "XPENG",
+      "start": 8.1,
+      "end": 8.74
+    },
+    {
+      "word": "presentó",
+      "start": 8.74,
+      "end": 9.34
+    },
+    {
+      "word": "a",
+      "start": 9.34,
+      "end": 9.52
+    },
+    {
+      "word": "IRON,",
+      "start": 9.52,
+      "end": 9.82
+    },
+    {
+      "word": "su",
+      "start": 10.18,
+      "end": 10.36
+    },
+    {
+      "word": "robot",
+      "start": 10.36,
+      "end": 10.58
+    },
+    {
+      "word": "humanoide",
+      "start": 10.58,
+      "end": 11.06
+    },
+    {
+      "word": "de",
+      "start": 11.06,
+      "end": 11.18
+    },
+    {
+      "word": "propósito",
+      "start": 11.18,
+      "end": 11.62
+    },
+    {
+      "word": "general,",
+      "start": 11.62,
+      "end": 11.94
+    },
+    {
+      "word": "en",
+      "start": 12.44,
+      "end": 12.64
+    },
+    {
+      "word": "su",
+      "start": 12.64,
+      "end": 12.78
+    },
+    {
+      "word": "día",
+      "start": 12.78,
+      "end": 12.98
+    },
+    {
+      "word": "de",
+      "start": 12.98,
+      "end": 13.1
+    },
+    {
+      "word": "la",
+      "start": 13.1,
+      "end": 13.18
+    },
+    {
+      "word": "Inteligencia",
+      "start": 13.18,
+      "end": 13.66
+    },
+    {
+      "word": "Artificial",
+      "start": 13.66,
+      "end": 14.1
+    },
+    {
+      "word": "del",
+      "start": 14.1,
+      "end": 14.28
+    },
+    {
+      "word": "veinticinco",
+      "start": 14.28,
+      "end": 14.64
+    },
+    {
+      "word": "de",
+      "start": 14.64,
+      "end": 14.92
+    },
+    {
+      "word": "noviembre,",
+      "start": 14.92,
+      "end": 15.32
+    },
+    {
+      "word": "y",
+      "start": 15.7,
+      "end": 15.86
+    },
+    {
+      "word": "anunció",
+      "start": 15.86,
+      "end": 16.28
+    },
+    {
+      "word": "la",
+      "start": 16.28,
+      "end": 16.36
+    },
+    {
+      "word": "producción",
+      "start": 16.36,
+      "end": 16.6
+    },
+    {
+      "word": "en",
+      "start": 16.6,
+      "end": 16.88
+    },
+    {
+      "word": "masa",
+      "start": 16.88,
+      "end": 17.14
+    },
+    {
+      "word": "para",
+      "start": 17.14,
+      "end": 17.66
+    },
+    {
+      "word": "enero",
+      "start": 17.66,
+      "end": 18.0
+    },
+    {
+      "word": "de",
+      "start": 18.0,
+      "end": 18.1
+    },
+    {
+      "word": "dos",
+      "start": 18.1,
+      "end": 18.347
+    },
+    {
+      "word": "mil",
+      "start": 18.347,
+      "end": 18.593
+    },
+    {
+      "word": "veintisiete.",
+      "start": 18.593,
+      "end": 18.84
+    },
+    {
+      "word": "IRON",
+      "start": 19.64,
+      "end": 19.9
+    },
+    {
+      "word": "mide",
+      "start": 19.9,
+      "end": 20.42
+    },
+    {
+      "word": "un",
+      "start": 20.42,
+      "end": 20.564
+    },
+    {
+      "word": "metro",
+      "start": 20.564,
+      "end": 20.708
+    },
+    {
+      "word": "setenta",
+      "start": 20.708,
+      "end": 20.852
+    },
+    {
+      "word": "y",
+      "start": 20.852,
+      "end": 20.996
+    },
+    {
+      "word": "tres.",
+      "start": 20.996,
+      "end": 21.14
+    },
+    {
+      "word": "Tiene",
+      "start": 21.96,
+      "end": 22.18
+    },
+    {
+      "word": "setenta",
+      "start": 22.18,
+      "end": 22.367
+    },
+    {
+      "word": "y",
+      "start": 22.367,
+      "end": 22.553
+    },
+    {
+      "word": "seis",
+      "start": 22.553,
+      "end": 22.74
+    },
+    {
+      "word": "grados",
+      "start": 22.74,
+      "end": 23.14
+    },
+    {
+      "word": "de",
+      "start": 23.14,
+      "end": 23.24
+    },
+    {
+      "word": "libertad",
+      "start": 23.24,
+      "end": 23.7
+    },
+    {
+      "word": "y",
+      "start": 23.7,
+      "end": 24.1
+    },
+    {
+      "word": "una",
+      "start": 24.1,
+      "end": 24.3
+    },
+    {
+      "word": "mano",
+      "start": 24.3,
+      "end": 24.48
+    },
+    {
+      "word": "diestra",
+      "start": 24.48,
+      "end": 24.86
+    },
+    {
+      "word": "de",
+      "start": 24.86,
+      "end": 25.02
+    },
+    {
+      "word": "veintiuno,",
+      "start": 25.02,
+      "end": 25.42
+    },
+    {
+      "word": "más",
+      "start": 25.92,
+      "end": 26.18
+    },
+    {
+      "word": "de",
+      "start": 26.18,
+      "end": 26.34
+    },
+    {
+      "word": "mil",
+      "start": 26.34,
+      "end": 26.53
+    },
+    {
+      "word": "quinientos",
+      "start": 26.53,
+      "end": 26.72
+    },
+    {
+      "word": "puntos",
+      "start": 26.72,
+      "end": 27.12
+    },
+    {
+      "word": "táctiles,",
+      "start": 27.12,
+      "end": 27.64
+    },
+    {
+      "word": "visión",
+      "start": 27.64,
+      "end": 28.48
+    },
+    {
+      "word": "en",
+      "start": 28.48,
+      "end": 28.58
+    },
+    {
+      "word": "tres",
+      "start": 28.58,
+      "end": 28.72
+    },
+    {
+      "word": "dimensiones",
+      "start": 28.72,
+      "end": 29.36
+    },
+    {
+      "word": "y",
+      "start": 29.36,
+      "end": 29.7
+    },
+    {
+      "word": "percepción",
+      "start": 29.7,
+      "end": 30.22
+    },
+    {
+      "word": "de",
+      "start": 30.22,
+      "end": 30.34
+    },
+    {
+      "word": "trescientos",
+      "start": 30.34,
+      "end": 30.59
+    },
+    {
+      "word": "sesenta",
+      "start": 30.59,
+      "end": 30.84
+    },
+    {
+      "word": "grados.",
+      "start": 30.84,
+      "end": 31.7
+    },
+    {
+      "word": "Su",
+      "start": 32.04,
+      "end": 32.26
+    },
+    {
+      "word": "sistema",
+      "start": 32.26,
+      "end": 32.58
+    },
+    {
+      "word": "operativo,",
+      "start": 32.58,
+      "end": 33.08
+    },
+    {
+      "word": "IRON",
+      "start": 33.52,
+      "end": 33.7
+    },
+    {
+      "word": "OS,",
+      "start": 33.7,
+      "end": 34.24
+    },
+    {
+      "word": "corre",
+      "start": 34.68,
+      "end": 34.94
+    },
+    {
+      "word": "en",
+      "start": 34.94,
+      "end": 35.16
+    },
+    {
+      "word": "tres",
+      "start": 35.16,
+      "end": 35.32
+    },
+    {
+      "word": "chips",
+      "start": 35.32,
+      "end": 35.56
+    },
+    {
+      "word": "Turing",
+      "start": 35.56,
+      "end": 35.92
+    },
+    {
+      "word": "propios,",
+      "start": 35.92,
+      "end": 36.42
+    },
+    {
+      "word": "con",
+      "start": 36.74,
+      "end": 36.94
+    },
+    {
+      "word": "dos",
+      "start": 36.94,
+      "end": 37.13
+    },
+    {
+      "word": "mil",
+      "start": 37.13,
+      "end": 37.32
+    },
+    {
+      "word": "doscientos",
+      "start": 37.32,
+      "end": 37.51
+    },
+    {
+      "word": "cincuenta",
+      "start": 37.51,
+      "end": 37.7
+    },
+    {
+      "word": "TOPS",
+      "start": 37.7,
+      "end": 38.32
+    },
+    {
+      "word": "de",
+      "start": 38.32,
+      "end": 38.48
+    },
+    {
+      "word": "potencia",
+      "start": 38.48,
+      "end": 38.96
+    },
+    {
+      "word": "y",
+      "start": 38.96,
+      "end": 39.48
+    },
+    {
+      "word": "su",
+      "start": 39.48,
+      "end": 39.6
+    },
+    {
+      "word": "arquitectura,",
+      "start": 39.6,
+      "end": 40.16
+    },
+    {
+      "word": "une",
+      "start": 40.46,
+      "end": 40.68
+    },
+    {
+      "word": "cognición,",
+      "start": 40.68,
+      "end": 41.2
+    },
+    {
+      "word": "decisión",
+      "start": 41.66,
+      "end": 42.06
+    },
+    {
+      "word": "en",
+      "start": 42.06,
+      "end": 42.2
+    },
+    {
+      "word": "tiempo",
+      "start": 42.2,
+      "end": 42.34
+    },
+    {
+      "word": "real",
+      "start": 42.34,
+      "end": 42.64
+    },
+    {
+      "word": "y",
+      "start": 42.64,
+      "end": 43.14
+    },
+    {
+      "word": "ejecución",
+      "start": 43.14,
+      "end": 43.66
+    },
+    {
+      "word": "física.",
+      "start": 43.66,
+      "end": 44.02
+    },
+    {
+      "word": "Su",
+      "start": 44.62,
+      "end": 44.82
+    },
+    {
+      "word": "sistema",
+      "start": 44.82,
+      "end": 45.12
+    },
+    {
+      "word": "multimodal",
+      "start": 45.12,
+      "end": 45.68
+    },
+    {
+      "word": "entiende",
+      "start": 45.68,
+      "end": 46.14
+    },
+    {
+      "word": "lo",
+      "start": 46.14,
+      "end": 46.32
+    },
+    {
+      "word": "que",
+      "start": 46.32,
+      "end": 46.44
+    },
+    {
+      "word": "ve",
+      "start": 46.44,
+      "end": 46.58
+    },
+    {
+      "word": "y",
+      "start": 46.58,
+      "end": 46.86
+    },
+    {
+      "word": "oye,",
+      "start": 46.86,
+      "end": 47.14
+    },
+    {
+      "word": "reconoce",
+      "start": 47.54,
+      "end": 47.9
+    },
+    {
+      "word": "personas",
+      "start": 47.9,
+      "end": 48.26
+    },
+    {
+      "word": "y",
+      "start": 48.26,
+      "end": 48.54
+    },
+    {
+      "word": "recuerda",
+      "start": 48.54,
+      "end": 48.92
+    },
+    {
+      "word": "el",
+      "start": 48.92,
+      "end": 49.0
+    },
+    {
+      "word": "contexto",
+      "start": 49.0,
+      "end": 49.34
+    },
+    {
+      "word": "de",
+      "start": 49.34,
+      "end": 49.56
+    },
+    {
+      "word": "la",
+      "start": 49.56,
+      "end": 49.64
+    },
+    {
+      "word": "conversación,",
+      "start": 49.64,
+      "end": 50.18
+    },
+    {
+      "word": "y",
+      "start": 50.52,
+      "end": 50.82
+    },
+    {
+      "word": "su",
+      "start": 50.82,
+      "end": 50.94
+    },
+    {
+      "word": "seguridad",
+      "start": 50.94,
+      "end": 51.3
+    },
+    {
+      "word": "tiene",
+      "start": 51.3,
+      "end": 51.78
+    },
+    {
+      "word": "cinco",
+      "start": 51.78,
+      "end": 52.1
+    },
+    {
+      "word": "capas",
+      "start": 52.1,
+      "end": 52.46
+    },
+    {
+      "word": "de",
+      "start": 52.46,
+      "end": 52.58
+    },
+    {
+      "word": "protección.",
+      "start": 52.58,
+      "end": 52.98
+    },
+    {
+      "word": "IRON",
+      "start": 53.48,
+      "end": 53.82
+    },
+    {
+      "word": "navegará",
+      "start": 53.82,
+      "end": 54.28
+    },
+    {
+      "word": "solo,",
+      "start": 54.28,
+      "end": 54.52
+    },
+    {
+      "word": "creará",
+      "start": 54.98,
+      "end": 55.36
+    },
+    {
+      "word": "tareas",
+      "start": 55.36,
+      "end": 55.6
+    },
+    {
+      "word": "por",
+      "start": 55.6,
+      "end": 55.78
+    },
+    {
+      "word": "voz",
+      "start": 55.78,
+      "end": 55.94
+    },
+    {
+      "word": "o",
+      "start": 55.94,
+      "end": 56.18
+    },
+    {
+      "word": "aplicación,",
+      "start": 56.18,
+      "end": 56.7
+    },
+    {
+      "word": "se",
+      "start": 56.7,
+      "end": 57.28
+    },
+    {
+      "word": "cargará",
+      "start": 57.28,
+      "end": 57.66
+    },
+    {
+      "word": "solo",
+      "start": 57.66,
+      "end": 57.9
+    },
+    {
+      "word": "y",
+      "start": 57.9,
+      "end": 58.16
+    },
+    {
+      "word": "trabajará",
+      "start": 58.16,
+      "end": 58.6
+    },
+    {
+      "word": "veinticuatro",
+      "start": 58.6,
+      "end": 59.08
+    },
+    {
+      "word": "horas.",
+      "start": 59.08,
+      "end": 59.62
+    },
+    {
+      "word": "Su",
+      "start": 60.22,
+      "end": 60.46
+    },
+    {
+      "word": "primer",
+      "start": 60.46,
+      "end": 60.7
+    },
+    {
+      "word": "empleo,",
+      "start": 60.7,
+      "end": 61.08
+    },
+    {
+      "word": "asistente",
+      "start": 61.5,
+      "end": 62.06
+    },
+    {
+      "word": "en",
+      "start": 62.06,
+      "end": 62.2
+    },
+    {
+      "word": "las",
+      "start": 62.2,
+      "end": 62.34
+    },
+    {
+      "word": "tiendas",
+      "start": 62.34,
+      "end": 62.66
+    },
+    {
+      "word": "XPENG,",
+      "start": 62.66,
+      "end": 63.2
+    },
+    {
+      "word": "en",
+      "start": 63.52,
+      "end": 63.78
+    },
+    {
+      "word": "el",
+      "start": 63.78,
+      "end": 63.9
+    },
+    {
+      "word": "primer",
+      "start": 63.9,
+      "end": 64.14
+    },
+    {
+      "word": "trimestre",
+      "start": 64.14,
+      "end": 64.64
+    },
+    {
+      "word": "de",
+      "start": 64.64,
+      "end": 64.94
+    },
+    {
+      "word": "dos",
+      "start": 64.94,
+      "end": 65.193
+    },
+    {
+      "word": "mil",
+      "start": 65.193,
+      "end": 65.447
+    },
+    {
+      "word": "veintisiete.",
+      "start": 65.447,
+      "end": 65.7
+    },
+    {
+      "word": "Detrás",
+      "start": 66.3,
+      "end": 66.72
+    },
+    {
+      "word": "hay",
+      "start": 66.72,
+      "end": 66.98
+    },
+    {
+      "word": "una",
+      "start": 66.98,
+      "end": 67.1
+    },
+    {
+      "word": "fábrica",
+      "start": 67.1,
+      "end": 67.46
+    },
+    {
+      "word": "de",
+      "start": 67.46,
+      "end": 67.58
+    },
+    {
+      "word": "datos",
+      "start": 67.58,
+      "end": 67.8
+    },
+    {
+      "word": "de",
+      "start": 67.8,
+      "end": 68.12
+    },
+    {
+      "word": "cincuenta",
+      "start": 68.12,
+      "end": 68.42
+    },
+    {
+      "word": "mil",
+      "start": 68.42,
+      "end": 68.72
+    },
+    {
+      "word": "metros",
+      "start": 68.72,
+      "end": 69.02
+    },
+    {
+      "word": "cuadrados,",
+      "start": 69.02,
+      "end": 69.32
+    },
+    {
+      "word": "con",
+      "start": 69.9,
+      "end": 70.18
+    },
+    {
+      "word": "más",
+      "start": 70.18,
+      "end": 70.34
+    },
+    {
+      "word": "de",
+      "start": 70.34,
+      "end": 70.48
+    },
+    {
+      "word": "doscientos",
+      "start": 70.48,
+      "end": 70.68
+    },
+    {
+      "word": "cincuenta",
+      "start": 70.68,
+      "end": 70.88
+    },
+    {
+      "word": "escenarios,",
+      "start": 70.88,
+      "end": 71.68
+    },
+    {
+      "word": "y",
+      "start": 72.06,
+      "end": 72.28
+    },
+    {
+      "word": "una",
+      "start": 72.28,
+      "end": 72.42
+    },
+    {
+      "word": "línea",
+      "start": 72.42,
+      "end": 72.66
+    },
+    {
+      "word": "que",
+      "start": 72.66,
+      "end": 72.82
+    },
+    {
+      "word": "termina",
+      "start": 72.82,
+      "end": 73.18
+    },
+    {
+      "word": "un",
+      "start": 73.18,
+      "end": 73.34
+    },
+    {
+      "word": "robot",
+      "start": 73.34,
+      "end": 73.56
+    },
+    {
+      "word": "cada",
+      "start": 73.56,
+      "end": 73.84
+    },
+    {
+      "word": "dos",
+      "start": 73.84,
+      "end": 74.06
+    },
+    {
+      "word": "minutos",
+      "start": 74.06,
+      "end": 74.3
+    },
+    {
+      "word": "y",
+      "start": 74.3,
+      "end": 74.54
+    },
+    {
+      "word": "medio,",
+      "start": 74.54,
+      "end": 74.74
+    },
+    {
+      "word": "con",
+      "start": 75.08,
+      "end": 75.36
+    },
+    {
+      "word": "más",
+      "start": 75.36,
+      "end": 75.52
+    },
+    {
+      "word": "de",
+      "start": 75.52,
+      "end": 75.68
+    },
+    {
+      "word": "seiscientas",
+      "start": 75.68,
+      "end": 75.98
+    },
+    {
+      "word": "inspecciones",
+      "start": 75.98,
+      "end": 76.62
+    },
+    {
+      "word": "de",
+      "start": 76.62,
+      "end": 76.82
+    },
+    {
+      "word": "calidad.",
+      "start": 76.82,
+      "end": 77.1
+    },
+    {
+      "word": "Ojo,",
+      "start": 77.72,
+      "end": 78.0
+    },
+    {
+      "word": "es",
+      "start": 78.28,
+      "end": 78.38
+    },
+    {
+      "word": "un",
+      "start": 78.38,
+      "end": 78.5
+    },
+    {
+      "word": "anuncio,",
+      "start": 78.5,
+      "end": 78.8
+    },
+    {
+      "word": "el",
+      "start": 79.22,
+      "end": 79.38
+    },
+    {
+      "word": "robot",
+      "start": 79.38,
+      "end": 79.6
+    },
+    {
+      "word": "aún",
+      "start": 79.6,
+      "end": 79.88
+    },
+    {
+      "word": "no",
+      "start": 79.88,
+      "end": 80.02
+    },
+    {
+      "word": "está",
+      "start": 80.02,
+      "end": 80.18
+    },
+    {
+      "word": "a",
+      "start": 80.18,
+      "end": 80.28
+    },
+    {
+      "word": "la",
+      "start": 80.28,
+      "end": 80.3
+    },
+    {
+      "word": "venta.",
+      "start": 80.3,
+      "end": 80.58
+    },
+    {
+      "word": "Su",
+      "start": 81.02,
+      "end": 81.18
+    },
+    {
+      "word": "director,",
+      "start": 81.18,
+      "end": 81.44
+    },
+    {
+      "word": "He",
+      "start": 81.92,
+      "end": 82.06
+    },
+    {
+      "word": "Xiaopeng,",
+      "start": 82.06,
+      "end": 82.4
+    },
+    {
+      "word": "dice",
+      "start": 82.82,
+      "end": 83.06
+    },
+    {
+      "word": "que",
+      "start": 83.06,
+      "end": 83.22
+    },
+    {
+      "word": "debe",
+      "start": 83.22,
+      "end": 83.34
+    },
+    {
+      "word": "demostrar",
+      "start": 83.34,
+      "end": 83.76
+    },
+    {
+      "word": "que",
+      "start": 83.76,
+      "end": 83.92
+    },
+    {
+      "word": "crea",
+      "start": 83.92,
+      "end": 84.2
+    },
+    {
+      "word": "valor",
+      "start": 84.2,
+      "end": 84.4
+    },
+    {
+      "word": "real.",
+      "start": 84.4,
+      "end": 84.68
+    },
+    {
+      "word": "¿Te",
+      "start": 84.68,
+      "end": 85.3
+    },
+    {
+      "word": "atendería",
+      "start": 85.3,
+      "end": 85.76
+    },
+    {
+      "word": "un",
+      "start": 85.8,
+      "end": 85.84
+    },
+    {
+      "word": "robot",
+      "start": 85.84,
+      "end": 86.04
+    },
+    {
+      "word": "en",
+      "start": 86.04,
+      "end": 86.2
+    },
+    {
+      "word": "tu",
+      "start": 86.2,
+      "end": 86.28
+    },
+    {
+      "word": "tienda?",
+      "start": 86.28,
+      "end": 86.56
+    },
+    {
+      "word": "¿Tú",
+      "start": 86.94,
+      "end": 87.12
+    },
+    {
+      "word": "qué",
+      "start": 87.12,
+      "end": 87.22
+    },
+    {
+      "word": "dices?",
+      "start": 87.22,
+      "end": 87.46
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Un robot humanoide va a trabajar en una tienda, y no es ciencia ficción: XPENG lo pone en producción en masa en enero.",
+      "start": 0.0,
+      "end": 7.7,
+      "words": [
+        {
+          "word": "Un",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": "robot",
+          "start": 0.14,
+          "end": 0.34
+        },
+        {
+          "word": "humanoide",
+          "start": 0.34,
+          "end": 0.88
+        },
+        {
+          "word": "va",
+          "start": 0.88,
+          "end": 1.28
+        },
+        {
+          "word": "a",
+          "start": 1.28,
+          "end": 1.38
+        },
+        {
+          "word": "trabajar",
+          "start": 1.38,
+          "end": 1.76
+        },
+        {
+          "word": "en",
+          "start": 1.76,
+          "end": 2.06
+        },
+        {
+          "word": "una",
+          "start": 2.06,
+          "end": 2.2
+        },
+        {
+          "word": "tienda.",
+          "start": 2.2,
+          "end": 2.52
+        },
+        {
+          "word": "Y",
+          "start": 2.94,
+          "end": 3.14
+        },
+        {
+          "word": "no",
+          "start": 3.14,
+          "end": 3.26
+        },
+        {
+          "word": "es",
+          "start": 3.26,
+          "end": 3.38
+        },
+        {
+          "word": "ciencia",
+          "start": 3.38,
+          "end": 3.62
+        },
+        {
+          "word": "ficción.",
+          "start": 3.62,
+          "end": 3.96
+        },
+        {
+          "word": "XPENG",
+          "start": 4.5,
+          "end": 5.44
+        },
+        {
+          "word": "lo",
+          "start": 5.44,
+          "end": 5.86
+        },
+        {
+          "word": "pone",
+          "start": 5.86,
+          "end": 6.12
+        },
+        {
+          "word": "en",
+          "start": 6.12,
+          "end": 6.3
+        },
+        {
+          "word": "producción",
+          "start": 6.3,
+          "end": 6.54
+        },
+        {
+          "word": "en",
+          "start": 6.54,
+          "end": 6.84
+        },
+        {
+          "word": "masa",
+          "start": 6.84,
+          "end": 7.06
+        },
+        {
+          "word": "en",
+          "start": 7.06,
+          "end": 7.4
+        },
+        {
+          "word": "enero.",
+          "start": 7.4,
+          "end": 7.7
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "XPENG presentó a IRON, su robot humanoide de propósito general, en su Día de la Inteligencia Artificial del veinticinco de noviembre, y anunció la producción en masa para enero de dos mil veintisiete.",
+      "start": 8.1,
+      "end": 18.84,
+      "words": [
+        {
+          "word": "XPENG",
+          "start": 8.1,
+          "end": 8.74
+        },
+        {
+          "word": "presentó",
+          "start": 8.74,
+          "end": 9.34
+        },
+        {
+          "word": "a",
+          "start": 9.34,
+          "end": 9.52
+        },
+        {
+          "word": "IRON,",
+          "start": 9.52,
+          "end": 9.82
+        },
+        {
+          "word": "su",
+          "start": 10.18,
+          "end": 10.36
+        },
+        {
+          "word": "robot",
+          "start": 10.36,
+          "end": 10.58
+        },
+        {
+          "word": "humanoide",
+          "start": 10.58,
+          "end": 11.06
+        },
+        {
+          "word": "de",
+          "start": 11.06,
+          "end": 11.18
+        },
+        {
+          "word": "propósito",
+          "start": 11.18,
+          "end": 11.62
+        },
+        {
+          "word": "general,",
+          "start": 11.62,
+          "end": 11.94
+        },
+        {
+          "word": "en",
+          "start": 12.44,
+          "end": 12.64
+        },
+        {
+          "word": "su",
+          "start": 12.64,
+          "end": 12.78
+        },
+        {
+          "word": "día",
+          "start": 12.78,
+          "end": 12.98
+        },
+        {
+          "word": "de",
+          "start": 12.98,
+          "end": 13.1
+        },
+        {
+          "word": "la",
+          "start": 13.1,
+          "end": 13.18
+        },
+        {
+          "word": "Inteligencia",
+          "start": 13.18,
+          "end": 13.66
+        },
+        {
+          "word": "Artificial",
+          "start": 13.66,
+          "end": 14.1
+        },
+        {
+          "word": "del",
+          "start": 14.1,
+          "end": 14.28
+        },
+        {
+          "word": "veinticinco",
+          "start": 14.28,
+          "end": 14.64
+        },
+        {
+          "word": "de",
+          "start": 14.64,
+          "end": 14.92
+        },
+        {
+          "word": "noviembre,",
+          "start": 14.92,
+          "end": 15.32
+        },
+        {
+          "word": "y",
+          "start": 15.7,
+          "end": 15.86
+        },
+        {
+          "word": "anunció",
+          "start": 15.86,
+          "end": 16.28
+        },
+        {
+          "word": "la",
+          "start": 16.28,
+          "end": 16.36
+        },
+        {
+          "word": "producción",
+          "start": 16.36,
+          "end": 16.6
+        },
+        {
+          "word": "en",
+          "start": 16.6,
+          "end": 16.88
+        },
+        {
+          "word": "masa",
+          "start": 16.88,
+          "end": 17.14
+        },
+        {
+          "word": "para",
+          "start": 17.14,
+          "end": 17.66
+        },
+        {
+          "word": "enero",
+          "start": 17.66,
+          "end": 18.0
+        },
+        {
+          "word": "de",
+          "start": 18.0,
+          "end": 18.1
+        },
+        {
+          "word": "dos",
+          "start": 18.1,
+          "end": 18.347
+        },
+        {
+          "word": "mil",
+          "start": 18.347,
+          "end": 18.593
+        },
+        {
+          "word": "veintisiete.",
+          "start": 18.593,
+          "end": 18.84
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "IRON mide un metro setenta y tres, tiene setenta y seis grados de libertad y una mano diestra de veintiuno: más de mil quinientos puntos táctiles, visión en tres dimensiones y percepción de trescientos sesenta grados.",
+      "start": 19.64,
+      "end": 31.7,
+      "words": [
+        {
+          "word": "IRON",
+          "start": 19.64,
+          "end": 19.9
+        },
+        {
+          "word": "mide",
+          "start": 19.9,
+          "end": 20.42
+        },
+        {
+          "word": "un",
+          "start": 20.42,
+          "end": 20.564
+        },
+        {
+          "word": "metro",
+          "start": 20.564,
+          "end": 20.708
+        },
+        {
+          "word": "setenta",
+          "start": 20.708,
+          "end": 20.852
+        },
+        {
+          "word": "y",
+          "start": 20.852,
+          "end": 20.996
+        },
+        {
+          "word": "tres.",
+          "start": 20.996,
+          "end": 21.14
+        },
+        {
+          "word": "Tiene",
+          "start": 21.96,
+          "end": 22.18
+        },
+        {
+          "word": "setenta",
+          "start": 22.18,
+          "end": 22.367
+        },
+        {
+          "word": "y",
+          "start": 22.367,
+          "end": 22.553
+        },
+        {
+          "word": "seis",
+          "start": 22.553,
+          "end": 22.74
+        },
+        {
+          "word": "grados",
+          "start": 22.74,
+          "end": 23.14
+        },
+        {
+          "word": "de",
+          "start": 23.14,
+          "end": 23.24
+        },
+        {
+          "word": "libertad",
+          "start": 23.24,
+          "end": 23.7
+        },
+        {
+          "word": "y",
+          "start": 23.7,
+          "end": 24.1
+        },
+        {
+          "word": "una",
+          "start": 24.1,
+          "end": 24.3
+        },
+        {
+          "word": "mano",
+          "start": 24.3,
+          "end": 24.48
+        },
+        {
+          "word": "diestra",
+          "start": 24.48,
+          "end": 24.86
+        },
+        {
+          "word": "de",
+          "start": 24.86,
+          "end": 25.02
+        },
+        {
+          "word": "veintiuno,",
+          "start": 25.02,
+          "end": 25.42
+        },
+        {
+          "word": "más",
+          "start": 25.92,
+          "end": 26.18
+        },
+        {
+          "word": "de",
+          "start": 26.18,
+          "end": 26.34
+        },
+        {
+          "word": "mil",
+          "start": 26.34,
+          "end": 26.53
+        },
+        {
+          "word": "quinientos",
+          "start": 26.53,
+          "end": 26.72
+        },
+        {
+          "word": "puntos",
+          "start": 26.72,
+          "end": 27.12
+        },
+        {
+          "word": "táctiles,",
+          "start": 27.12,
+          "end": 27.64
+        },
+        {
+          "word": "visión",
+          "start": 27.64,
+          "end": 28.48
+        },
+        {
+          "word": "en",
+          "start": 28.48,
+          "end": 28.58
+        },
+        {
+          "word": "tres",
+          "start": 28.58,
+          "end": 28.72
+        },
+        {
+          "word": "dimensiones",
+          "start": 28.72,
+          "end": 29.36
+        },
+        {
+          "word": "y",
+          "start": 29.36,
+          "end": 29.7
+        },
+        {
+          "word": "percepción",
+          "start": 29.7,
+          "end": 30.22
+        },
+        {
+          "word": "de",
+          "start": 30.22,
+          "end": 30.34
+        },
+        {
+          "word": "trescientos",
+          "start": 30.34,
+          "end": 30.59
+        },
+        {
+          "word": "sesenta",
+          "start": 30.59,
+          "end": 30.84
+        },
+        {
+          "word": "grados.",
+          "start": 30.84,
+          "end": 31.7
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Su sistema operativo, IRON OS, corre en tres chips Turing propios, con dos mil doscientos cincuenta TOPS de potencia, y su arquitectura une cognición, decisión en tiempo real y ejecución física.",
+      "start": 32.04,
+      "end": 44.02,
+      "words": [
+        {
+          "word": "Su",
+          "start": 32.04,
+          "end": 32.26
+        },
+        {
+          "word": "sistema",
+          "start": 32.26,
+          "end": 32.58
+        },
+        {
+          "word": "operativo,",
+          "start": 32.58,
+          "end": 33.08
+        },
+        {
+          "word": "IRON",
+          "start": 33.52,
+          "end": 33.7
+        },
+        {
+          "word": "OS,",
+          "start": 33.7,
+          "end": 34.24
+        },
+        {
+          "word": "corre",
+          "start": 34.68,
+          "end": 34.94
+        },
+        {
+          "word": "en",
+          "start": 34.94,
+          "end": 35.16
+        },
+        {
+          "word": "tres",
+          "start": 35.16,
+          "end": 35.32
+        },
+        {
+          "word": "chips",
+          "start": 35.32,
+          "end": 35.56
+        },
+        {
+          "word": "Turing",
+          "start": 35.56,
+          "end": 35.92
+        },
+        {
+          "word": "propios,",
+          "start": 35.92,
+          "end": 36.42
+        },
+        {
+          "word": "con",
+          "start": 36.74,
+          "end": 36.94
+        },
+        {
+          "word": "dos",
+          "start": 36.94,
+          "end": 37.13
+        },
+        {
+          "word": "mil",
+          "start": 37.13,
+          "end": 37.32
+        },
+        {
+          "word": "doscientos",
+          "start": 37.32,
+          "end": 37.51
+        },
+        {
+          "word": "cincuenta",
+          "start": 37.51,
+          "end": 37.7
+        },
+        {
+          "word": "TOPS",
+          "start": 37.7,
+          "end": 38.32
+        },
+        {
+          "word": "de",
+          "start": 38.32,
+          "end": 38.48
+        },
+        {
+          "word": "potencia",
+          "start": 38.48,
+          "end": 38.96
+        },
+        {
+          "word": "y",
+          "start": 38.96,
+          "end": 39.48
+        },
+        {
+          "word": "su",
+          "start": 39.48,
+          "end": 39.6
+        },
+        {
+          "word": "arquitectura,",
+          "start": 39.6,
+          "end": 40.16
+        },
+        {
+          "word": "une",
+          "start": 40.46,
+          "end": 40.68
+        },
+        {
+          "word": "cognición,",
+          "start": 40.68,
+          "end": 41.2
+        },
+        {
+          "word": "decisión",
+          "start": 41.66,
+          "end": 42.06
+        },
+        {
+          "word": "en",
+          "start": 42.06,
+          "end": 42.2
+        },
+        {
+          "word": "tiempo",
+          "start": 42.2,
+          "end": 42.34
+        },
+        {
+          "word": "real",
+          "start": 42.34,
+          "end": 42.64
+        },
+        {
+          "word": "y",
+          "start": 42.64,
+          "end": 43.14
+        },
+        {
+          "word": "ejecución",
+          "start": 43.14,
+          "end": 43.66
+        },
+        {
+          "word": "física.",
+          "start": 43.66,
+          "end": 44.02
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Su sistema multimodal entiende lo que ve y oye, reconoce personas y recuerda el contexto de la conversación, y su seguridad tiene cinco capas de protección.",
+      "start": 44.62,
+      "end": 52.98,
+      "words": [
+        {
+          "word": "Su",
+          "start": 44.62,
+          "end": 44.82
+        },
+        {
+          "word": "sistema",
+          "start": 44.82,
+          "end": 45.12
+        },
+        {
+          "word": "multimodal",
+          "start": 45.12,
+          "end": 45.68
+        },
+        {
+          "word": "entiende",
+          "start": 45.68,
+          "end": 46.14
+        },
+        {
+          "word": "lo",
+          "start": 46.14,
+          "end": 46.32
+        },
+        {
+          "word": "que",
+          "start": 46.32,
+          "end": 46.44
+        },
+        {
+          "word": "ve",
+          "start": 46.44,
+          "end": 46.58
+        },
+        {
+          "word": "y",
+          "start": 46.58,
+          "end": 46.86
+        },
+        {
+          "word": "oye,",
+          "start": 46.86,
+          "end": 47.14
+        },
+        {
+          "word": "reconoce",
+          "start": 47.54,
+          "end": 47.9
+        },
+        {
+          "word": "personas",
+          "start": 47.9,
+          "end": 48.26
+        },
+        {
+          "word": "y",
+          "start": 48.26,
+          "end": 48.54
+        },
+        {
+          "word": "recuerda",
+          "start": 48.54,
+          "end": 48.92
+        },
+        {
+          "word": "el",
+          "start": 48.92,
+          "end": 49.0
+        },
+        {
+          "word": "contexto",
+          "start": 49.0,
+          "end": 49.34
+        },
+        {
+          "word": "de",
+          "start": 49.34,
+          "end": 49.56
+        },
+        {
+          "word": "la",
+          "start": 49.56,
+          "end": 49.64
+        },
+        {
+          "word": "conversación,",
+          "start": 49.64,
+          "end": 50.18
+        },
+        {
+          "word": "y",
+          "start": 50.52,
+          "end": 50.82
+        },
+        {
+          "word": "su",
+          "start": 50.82,
+          "end": 50.94
+        },
+        {
+          "word": "seguridad",
+          "start": 50.94,
+          "end": 51.3
+        },
+        {
+          "word": "tiene",
+          "start": 51.3,
+          "end": 51.78
+        },
+        {
+          "word": "cinco",
+          "start": 51.78,
+          "end": 52.1
+        },
+        {
+          "word": "capas",
+          "start": 52.1,
+          "end": 52.46
+        },
+        {
+          "word": "de",
+          "start": 52.46,
+          "end": 52.58
+        },
+        {
+          "word": "protección.",
+          "start": 52.58,
+          "end": 52.98
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "IRON navegará solo, creará tareas por voz o aplicación, se cargará solo y trabajará veinticuatro horas: su primer empleo, asistente en las tiendas XPENG, en el primer trimestre de dos mil veintisiete.",
+      "start": 53.48,
+      "end": 65.7,
+      "words": [
+        {
+          "word": "IRON",
+          "start": 53.48,
+          "end": 53.82
+        },
+        {
+          "word": "navegará",
+          "start": 53.82,
+          "end": 54.28
+        },
+        {
+          "word": "solo,",
+          "start": 54.28,
+          "end": 54.52
+        },
+        {
+          "word": "creará",
+          "start": 54.98,
+          "end": 55.36
+        },
+        {
+          "word": "tareas",
+          "start": 55.36,
+          "end": 55.6
+        },
+        {
+          "word": "por",
+          "start": 55.6,
+          "end": 55.78
+        },
+        {
+          "word": "voz",
+          "start": 55.78,
+          "end": 55.94
+        },
+        {
+          "word": "o",
+          "start": 55.94,
+          "end": 56.18
+        },
+        {
+          "word": "aplicación,",
+          "start": 56.18,
+          "end": 56.7
+        },
+        {
+          "word": "se",
+          "start": 56.7,
+          "end": 57.28
+        },
+        {
+          "word": "cargará",
+          "start": 57.28,
+          "end": 57.66
+        },
+        {
+          "word": "solo",
+          "start": 57.66,
+          "end": 57.9
+        },
+        {
+          "word": "y",
+          "start": 57.9,
+          "end": 58.16
+        },
+        {
+          "word": "trabajará",
+          "start": 58.16,
+          "end": 58.6
+        },
+        {
+          "word": "veinticuatro",
+          "start": 58.6,
+          "end": 59.08
+        },
+        {
+          "word": "horas.",
+          "start": 59.08,
+          "end": 59.62
+        },
+        {
+          "word": "Su",
+          "start": 60.22,
+          "end": 60.46
+        },
+        {
+          "word": "primer",
+          "start": 60.46,
+          "end": 60.7
+        },
+        {
+          "word": "empleo,",
+          "start": 60.7,
+          "end": 61.08
+        },
+        {
+          "word": "asistente",
+          "start": 61.5,
+          "end": 62.06
+        },
+        {
+          "word": "en",
+          "start": 62.06,
+          "end": 62.2
+        },
+        {
+          "word": "las",
+          "start": 62.2,
+          "end": 62.34
+        },
+        {
+          "word": "tiendas",
+          "start": 62.34,
+          "end": 62.66
+        },
+        {
+          "word": "XPENG,",
+          "start": 62.66,
+          "end": 63.2
+        },
+        {
+          "word": "en",
+          "start": 63.52,
+          "end": 63.78
+        },
+        {
+          "word": "el",
+          "start": 63.78,
+          "end": 63.9
+        },
+        {
+          "word": "primer",
+          "start": 63.9,
+          "end": 64.14
+        },
+        {
+          "word": "trimestre",
+          "start": 64.14,
+          "end": 64.64
+        },
+        {
+          "word": "de",
+          "start": 64.64,
+          "end": 64.94
+        },
+        {
+          "word": "dos",
+          "start": 64.94,
+          "end": 65.193
+        },
+        {
+          "word": "mil",
+          "start": 65.193,
+          "end": 65.447
+        },
+        {
+          "word": "veintisiete.",
+          "start": 65.447,
+          "end": 65.7
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Detrás hay una fábrica de datos de cincuenta mil metros cuadrados, con más de doscientos cincuenta escenarios, y una línea que termina un robot cada dos minutos y medio, con más de seiscientas inspecciones de calidad.",
+      "start": 66.3,
+      "end": 77.1,
+      "words": [
+        {
+          "word": "Detrás",
+          "start": 66.3,
+          "end": 66.72
+        },
+        {
+          "word": "hay",
+          "start": 66.72,
+          "end": 66.98
+        },
+        {
+          "word": "una",
+          "start": 66.98,
+          "end": 67.1
+        },
+        {
+          "word": "fábrica",
+          "start": 67.1,
+          "end": 67.46
+        },
+        {
+          "word": "de",
+          "start": 67.46,
+          "end": 67.58
+        },
+        {
+          "word": "datos",
+          "start": 67.58,
+          "end": 67.8
+        },
+        {
+          "word": "de",
+          "start": 67.8,
+          "end": 68.12
+        },
+        {
+          "word": "cincuenta",
+          "start": 68.12,
+          "end": 68.42
+        },
+        {
+          "word": "mil",
+          "start": 68.42,
+          "end": 68.72
+        },
+        {
+          "word": "metros",
+          "start": 68.72,
+          "end": 69.02
+        },
+        {
+          "word": "cuadrados,",
+          "start": 69.02,
+          "end": 69.32
+        },
+        {
+          "word": "con",
+          "start": 69.9,
+          "end": 70.18
+        },
+        {
+          "word": "más",
+          "start": 70.18,
+          "end": 70.34
+        },
+        {
+          "word": "de",
+          "start": 70.34,
+          "end": 70.48
+        },
+        {
+          "word": "doscientos",
+          "start": 70.48,
+          "end": 70.68
+        },
+        {
+          "word": "cincuenta",
+          "start": 70.68,
+          "end": 70.88
+        },
+        {
+          "word": "escenarios,",
+          "start": 70.88,
+          "end": 71.68
+        },
+        {
+          "word": "y",
+          "start": 72.06,
+          "end": 72.28
+        },
+        {
+          "word": "una",
+          "start": 72.28,
+          "end": 72.42
+        },
+        {
+          "word": "línea",
+          "start": 72.42,
+          "end": 72.66
+        },
+        {
+          "word": "que",
+          "start": 72.66,
+          "end": 72.82
+        },
+        {
+          "word": "termina",
+          "start": 72.82,
+          "end": 73.18
+        },
+        {
+          "word": "un",
+          "start": 73.18,
+          "end": 73.34
+        },
+        {
+          "word": "robot",
+          "start": 73.34,
+          "end": 73.56
+        },
+        {
+          "word": "cada",
+          "start": 73.56,
+          "end": 73.84
+        },
+        {
+          "word": "dos",
+          "start": 73.84,
+          "end": 74.06
+        },
+        {
+          "word": "minutos",
+          "start": 74.06,
+          "end": 74.3
+        },
+        {
+          "word": "y",
+          "start": 74.3,
+          "end": 74.54
+        },
+        {
+          "word": "medio,",
+          "start": 74.54,
+          "end": 74.74
+        },
+        {
+          "word": "con",
+          "start": 75.08,
+          "end": 75.36
+        },
+        {
+          "word": "más",
+          "start": 75.36,
+          "end": 75.52
+        },
+        {
+          "word": "de",
+          "start": 75.52,
+          "end": 75.68
+        },
+        {
+          "word": "seiscientas",
+          "start": 75.68,
+          "end": 75.98
+        },
+        {
+          "word": "inspecciones",
+          "start": 75.98,
+          "end": 76.62
+        },
+        {
+          "word": "de",
+          "start": 76.62,
+          "end": 76.82
+        },
+        {
+          "word": "calidad.",
+          "start": 76.82,
+          "end": 77.1
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Ojo: es un anuncio, el robot aún no está a la venta. Su director, He Xiaopeng, dice que debe demostrar que crea valor real. ¿Te atendería un robot en tu tienda? ¿Tú qué dices?",
+      "start": 77.72,
+      "end": 87.46,
+      "words": [
+        {
+          "word": "Ojo,",
+          "start": 77.72,
+          "end": 78.0
+        },
+        {
+          "word": "es",
+          "start": 78.28,
+          "end": 78.38
+        },
+        {
+          "word": "un",
+          "start": 78.38,
+          "end": 78.5
+        },
+        {
+          "word": "anuncio,",
+          "start": 78.5,
+          "end": 78.8
+        },
+        {
+          "word": "el",
+          "start": 79.22,
+          "end": 79.38
+        },
+        {
+          "word": "robot",
+          "start": 79.38,
+          "end": 79.6
+        },
+        {
+          "word": "aún",
+          "start": 79.6,
+          "end": 79.88
+        },
+        {
+          "word": "no",
+          "start": 79.88,
+          "end": 80.02
+        },
+        {
+          "word": "está",
+          "start": 80.02,
+          "end": 80.18
+        },
+        {
+          "word": "a",
+          "start": 80.18,
+          "end": 80.28
+        },
+        {
+          "word": "la",
+          "start": 80.28,
+          "end": 80.3
+        },
+        {
+          "word": "venta.",
+          "start": 80.3,
+          "end": 80.58
+        },
+        {
+          "word": "Su",
+          "start": 81.02,
+          "end": 81.18
+        },
+        {
+          "word": "director,",
+          "start": 81.18,
+          "end": 81.44
+        },
+        {
+          "word": "He",
+          "start": 81.92,
+          "end": 82.06
+        },
+        {
+          "word": "Xiaopeng,",
+          "start": 82.06,
+          "end": 82.4
+        },
+        {
+          "word": "dice",
+          "start": 82.82,
+          "end": 83.06
+        },
+        {
+          "word": "que",
+          "start": 83.06,
+          "end": 83.22
+        },
+        {
+          "word": "debe",
+          "start": 83.22,
+          "end": 83.34
+        },
+        {
+          "word": "demostrar",
+          "start": 83.34,
+          "end": 83.76
+        },
+        {
+          "word": "que",
+          "start": 83.76,
+          "end": 83.92
+        },
+        {
+          "word": "crea",
+          "start": 83.92,
+          "end": 84.2
+        },
+        {
+          "word": "valor",
+          "start": 84.2,
+          "end": 84.4
+        },
+        {
+          "word": "real.",
+          "start": 84.4,
+          "end": 84.68
+        },
+        {
+          "word": "¿Te",
+          "start": 84.68,
+          "end": 85.3
+        },
+        {
+          "word": "atendería",
+          "start": 85.3,
+          "end": 85.76
+        },
+        {
+          "word": "un",
+          "start": 85.8,
+          "end": 85.84
+        },
+        {
+          "word": "robot",
+          "start": 85.84,
+          "end": 86.04
+        },
+        {
+          "word": "en",
+          "start": 86.04,
+          "end": 86.2
+        },
+        {
+          "word": "tu",
+          "start": 86.2,
+          "end": 86.28
+        },
+        {
+          "word": "tienda?",
+          "start": 86.28,
+          "end": 86.56
+        },
+        {
+          "word": "¿Tú",
+          "start": 86.94,
+          "end": 87.12
+        },
+        {
+          "word": "qué",
+          "start": 87.12,
+          "end": 87.22
+        },
+        {
+          "word": "dices?",
+          "start": 87.22,
+          "end": 87.46
+        }
+      ]
+    }
+  ]
+}

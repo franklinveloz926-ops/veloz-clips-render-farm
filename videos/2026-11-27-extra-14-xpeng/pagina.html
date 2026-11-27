@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+ background:#F2EAD8;font-family:'Arial Black',Arial,'DejaVu Sans',sans-serif;color:#111}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+#burst{position:absolute;left:50%;top:560px;width:1200px;height:1200px;
+ margin-left:-600px;z-index:0;opacity:.10;pointer-events:none}
+#dots{position:absolute;inset:0;z-index:0;opacity:.55;
+ background-image:radial-gradient(rgba(17,17,17,.10) 1.8px, transparent 1.8px);
+ background-size:26px 26px}
+#prog{position:absolute;top:0;left:0;height:12px;width:100%;background:#111111;z-index:5}
+#pfill{height:100%;width:0%;background:#E53935}
+#label{position:absolute;top:178px;left:60px;font-family:'Courier New',monospace;
+ font-size:34px;font-weight:700;color:#666;letter-spacing:1px;z-index:5}
+#karaoke{position:absolute;top:238px;left:60px;width:960px;min-height:120px;
+ text-align:center;font-size:56px;line-height:1.25;font-weight:900;z-index:5;
+ --up:#cfc8b8;--said:#111;--on:#E53935}
+#karaoke .w{display:inline-block;margin:0 16px;color:var(--up)}
+#karaoke .w.said{color:var(--said)}
+#karaoke .w.on{color:var(--on)}
+/* Tarjeta cómic: 4 franjas, borde negro grueso, sombra dura.
+   Más compacta que la versión de 8 escenas para dejar sitio al karaoke. */
+.card{position:absolute;left:70px;top:400px;width:940px;height:700px;
+ background:#FFFDF5;border:6px solid #111111;border-radius:28px;
+ box-shadow:14px 14px 0 rgba(17,17,17,.9);overflow:hidden;z-index:2}
+.band{position:relative;border-bottom:5px solid #111111}
+.band.hl{box-shadow:inset 0 0 0 6px #FFD600}
+.band1{height:150px}
+.band2{height:220px;background:#FFF8E1}
+.band3{height:180px;background:#FFFFFF}
+.band4{height:150px;background:#E53935;border-bottom:none;
+ display:flex;align-items:center}
+/* Franja 1: cabecera de color */
+.star{position:absolute;left:18px;top:18px;width:100px;height:100px}
+.cTitle{position:absolute;left:130px;top:14px;width:800px;
+ font-size:44px;font-style:italic;font-weight:900;line-height:1.02;letter-spacing:-1px}
+.cMeta{position:absolute;left:130px;bottom:12px;display:flex;gap:10px;align-items:center}
+.pill{background:#111111;color:#FFFFFF;font-size:18px;font-weight:900;
+ padding:6px 12px;border-radius:20px;letter-spacing:1px;white-space:nowrap}
+.pill.lic{background:#FFD600;color:#111111;border:3px solid #111111}
+.cStars{font-size:19px;font-weight:900;white-space:nowrap}
+/* Franja 2: panel cómic con mascotas enfrentadas */
+.bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);
+ background:#FFFFFF;border:4px solid #111111;border-radius:22px;
+ padding:8px 20px;font-size:26px;font-style:italic;font-weight:900;z-index:2;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-16px;margin-left:-12px;
+ border:12px solid transparent;border-top:16px solid #111111}
+.mascotL{position:absolute;left:60px;top:72px;width:130px;height:115px}
+.mascotR{position:absolute;right:60px;top:72px;width:130px;height:115px}
+.vsburst{position:absolute;left:415px;top:78px;width:110px;height:110px}
+/* Franja 3: mini-interfaz */
+.b3label{position:absolute;top:-16px;left:20px;z-index:2;
+ background:#FFD600;border:4px solid #111111;border-radius:8px;
+ padding:5px 14px;font-size:20px;font-weight:900;letter-spacing:1px}
+.b3grid{position:absolute;top:26px;left:20px;width:900px;
+ display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b3item{display:flex;align-items:center;gap:10px;
+ background:#FFFDF5;border:3px solid #111111;border-radius:14px;
+ padding:10px 12px;font-size:20px;font-weight:900;line-height:1.1}
+/* Contenido de cada ítem (✓ + texto): es lo que aparece con la voz;
+   la caja (.b3item) está visible desde el inicio de la escena. */
+.b3content{display:flex;align-items:center;gap:10px;width:100%}
+.chk{flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+ background:#22C55E;color:#FFFFFF;text-align:center;line-height:30px;font-size:19px}
+.calRow{position:absolute;top:30px;left:20px;width:900px;display:flex;gap:10px}
+.calCell{flex:1;background:#FFFDF5;border:3px solid #111111;border-radius:14px;
+ height:120px;text-align:center;padding-top:12px}
+.calDay{font-size:20px;font-weight:900;letter-spacing:1px}
+.calCheck{font-size:44px;font-weight:900;color:#22C55E;margin-top:8px}
+/* Franja 4: banda roja con alcancía */
+.piggy{margin-left:24px;width:130px;height:100px;flex:0 0 130px}
+.b4text{margin-left:22px}
+.b4big{font-size:46px;font-style:italic;font-weight:900;line-height:1.0;color:#FFFFFF;
+ text-shadow:3px 3px 0 #111111}
+.b4lab{font-size:20px;font-weight:900;color:#FFFFFF;margin-top:6px;letter-spacing:1px}
+/* Sello del cierre: golpea con sacudida + estallido de estrellas.
+   SINCRONÍA (corrección 2): ya NO va en el centro de la tarjeta (la
+   tapaba) — va DEBAJO de la tarjeta (top:1120px, la tarjeta termina en
+   y=1100), en el lado libre (por defecto a la derecha; JS lo mueve a la
+   izquierda si el narrador está a la derecha en el cierre). */
+#stamp{position:absolute;right:60px;top:1120px;
+ background:#E53935;color:#fff;font-size:80px;font-weight:900;padding:8px 32px;
+ border:5px solid #111111;border-radius:16px;
+ box-shadow:12px 12px 0 rgba(17,17,17,.85);white-space:nowrap;
+ transform-origin:50% 50%;z-index:30}
+/* SÍGUEME al cierre */
+#follow{position:absolute;left:60px;bottom:420px;width:330px;background:#1D7CFF;color:#fff;
+ text-align:center;font-size:44px;font-weight:900;padding:18px 0;border-radius:24px;
+ box-shadow:0 14px 34px rgba(29,124,255,.45);z-index:5}
+/* Narrador v3, abajo a la derecha, MÁS GRANDE (400 px, energía v2) */
+#narrGlow{position:absolute;right:40px;bottom:330px;width:400px;height:492px;z-index:5;
+ background:radial-gradient(ellipse at 50% 62%, rgba(255,255,255,.55), transparent 70%)}
+#narrWrap{position:absolute;right:40px;bottom:330px;width:400px;height:492px;z-index:6}
+#narrWrap svg{width:100%;height:100%}
+#wipe{position:absolute;top:0;left:-300px;width:280px;height:1920px;z-index:40;
+ background:linear-gradient(90deg,transparent,#E53935 50%,transparent);display:none}
+#foot{position:absolute;bottom:352px;left:60px;font-size:24px;font-weight:700;
+ color:#999;font-family:Arial,'DejaVu Sans',sans-serif;z-index:5}
+</style></head><body>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="burst"><svg viewBox="0 0 150 150" width="1200" height="1200">
+<polygon id="burstPoly" points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#E53935" stroke="none" stroke-linejoin="round"/>
+</svg></div>
+<div id="dots"></div>
+<div id="prog"><div id="pfill"></div></div>
+<div id="label"></div>
+<div id="karaoke"></div>
+<div class='card' id='card-1' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#1.1</text>
+</svg></div><div class='cTitle pop' data-t0='0.00' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>UN ROBOT<br>EN LA TIENDA</div><div class='cMeta'><span class='pill pop' data-t0='0.00' data-idx='0'>XPENG · IRON</span><span class='cStars pop' data-t0='7.40' data-idx='1' style='color:#FFFFFF'>☆ ENERO 2027</span><span class='pill lic pop' data-t0='0.00' data-idx='0'>NOV 2026</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='7.40' data-idx='0'>¡EN ENERO!</div><div class='mascotL pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='0.00' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='0.00' data-idx='0'>EL GANCHO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='0.34' data-idx='0'><span class='chk'>✓</span><span>ROBOT HUMANOIDE</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='2.20' data-idx='1'><span class='chk'>✓</span><span>EN UNA TIENDA</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='6.30' data-idx='2'><span class='chk'>✓</span><span>PRODUCCIÓN EN MASA</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='7.40' data-idx='3'><span class='chk'>✓</span><span>ENERO 2027</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="7.40">ENERO 2027</div><div class='b4lab pop' data-t0='6.30' data-idx='1'>PRODUCCIÓN EN MASA</div></div></div></div><div class='card' id='card-2' style='display:none'><div class='band band1' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#1.2</text>
+</svg></div><div class='cTitle pop' data-t0='0.00' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>UN ROBOT<br>EN LA TIENDA</div><div class='cMeta'><span class='pill pop' data-t0='0.00' data-idx='0'>XPENG · IRON</span><span class='cStars pop' data-t0='7.40' data-idx='1' style='color:#FFFFFF'>☆ ENERO 2027</span><span class='pill lic pop' data-t0='0.00' data-idx='0'>NOV 2026</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='7.40' data-idx='0'>¡EN ENERO!</div><div class='mascotL pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='0.00' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='0.00' data-idx='0'>EL GANCHO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='0.34' data-idx='0'><span class='chk'>✓</span><span>ROBOT HUMANOIDE</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='2.20' data-idx='1'><span class='chk'>✓</span><span>EN UNA TIENDA</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='6.30' data-idx='2'><span class='chk'>✓</span><span>PRODUCCIÓN EN MASA</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='7.40' data-idx='3'><span class='chk'>✓</span><span>ENERO 2027</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='0.00' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="7.40">ENERO 2027</div><div class='b4lab pop' data-t0='6.30' data-idx='1'>PRODUCCIÓN EN MASA</div></div></div></div><div class='card' id='card-3' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#2.1</text>
+</svg></div><div class='cTitle pop' data-t0='8.10' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>IRON<br>DE XPENG</div><div class='cMeta'><span class='pill pop' data-t0='8.10' data-idx='0'>AI DAY 2026</span><span class='cStars pop' data-t0='14.28' data-idx='1' style='color:#FFFFFF'>☆ 25 NOV 2026</span><span class='pill lic pop' data-t0='8.10' data-idx='0'>25 NOV</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='8.74' data-idx='0'>¡LO PRESENTÓ!</div><div class='mascotL pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='8.10' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='8.10' data-idx='0'>QUIÉN</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='8.10' data-idx='0'><span class='chk'>✓</span><span>XPENG</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='9.52' data-idx='1'><span class='chk'>✓</span><span>IRON</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='13.18' data-idx='2'><span class='chk'>✓</span><span>AI DAY 2026</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='14.28' data-idx='3'><span class='chk'>✓</span><span>25 NOVIEMBRE</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="25" data-suffix=" NOV" data-num-t="14.28" data-num-end="14.94" data-suffix-t="14.94">25 NOV</div><div class='b4lab pop' data-t0='13.18' data-idx='1'>DÍA DE LA IA</div></div></div></div><div class='card' id='card-4' style='display:none'><div class='band band1' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#2.2</text>
+</svg></div><div class='cTitle pop' data-t0='8.10' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>IRON<br>DE XPENG</div><div class='cMeta'><span class='pill pop' data-t0='8.10' data-idx='0'>AI DAY 2026</span><span class='cStars pop' data-t0='14.28' data-idx='1' style='color:#FFFFFF'>☆ 25 NOV 2026</span><span class='pill lic pop' data-t0='8.10' data-idx='0'>25 NOV</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='8.74' data-idx='0'>¡LO PRESENTÓ!</div><div class='mascotL pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='8.10' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='8.10' data-idx='0'>QUIÉN</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='8.10' data-idx='0'><span class='chk'>✓</span><span>XPENG</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='9.52' data-idx='1'><span class='chk'>✓</span><span>IRON</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='13.18' data-idx='2'><span class='chk'>✓</span><span>AI DAY 2026</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='14.28' data-idx='3'><span class='chk'>✓</span><span>25 NOVIEMBRE</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="25" data-suffix=" NOV" data-num-t="14.28" data-num-end="14.94" data-suffix-t="14.94">25 NOV</div><div class='b4lab pop' data-t0='13.18' data-idx='1'>DÍA DE LA IA</div></div></div></div><div class='card' id='card-5' style='display:none'><div class='band band1' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#2.3</text>
+</svg></div><div class='cTitle pop' data-t0='8.10' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>IRON<br>DE XPENG</div><div class='cMeta'><span class='pill pop' data-t0='8.10' data-idx='0'>AI DAY 2026</span><span class='cStars pop' data-t0='14.28' data-idx='1' style='color:#FFFFFF'>☆ 25 NOV 2026</span><span class='pill lic pop' data-t0='8.10' data-idx='0'>25 NOV</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='8.74' data-idx='0'>¡LO PRESENTÓ!</div><div class='mascotL pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='8.10' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='8.10' data-idx='0'>QUIÉN</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='8.10' data-idx='0'><span class='chk'>✓</span><span>XPENG</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='9.52' data-idx='1'><span class='chk'>✓</span><span>IRON</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='13.18' data-idx='2'><span class='chk'>✓</span><span>AI DAY 2026</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='14.28' data-idx='3'><span class='chk'>✓</span><span>25 NOVIEMBRE</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='8.10' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="25" data-suffix=" NOV" data-num-t="14.28" data-num-end="14.94" data-suffix-t="14.94">25 NOV</div><div class='b4lab pop' data-t0='13.18' data-idx='1'>DÍA DE LA IA</div></div></div></div><div class='card' id='card-6' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#3.1</text>
+</svg></div><div class='cTitle pop' data-t0='19.64' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>76 GRADOS<br>DE LIBERTAD</div><div class='cMeta'><span class='pill pop' data-t0='19.64' data-idx='0'>EL CUERPO</span><span class='cStars pop' data-t0='22.55' data-idx='1' style='color:#111111'>☆ 76 GRADOS</span><span class='pill lic pop' data-t0='19.64' data-idx='0'>1,73 M</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='22.55' data-idx='0'>¡76 GRADOS!</div><div class='mascotL pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='19.64' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='19.64' data-idx='0'>EL CUERPO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='20.56' data-idx='0'><span class='chk'>✓</span><span>1,73 M</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='22.55' data-idx='1'><span class='chk'>✓</span><span>76 GRADOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='25.02' data-idx='2'><span class='chk'>✓</span><span>MANO DE 21</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='26.53' data-idx='3'><span class='chk'>✓</span><span>1.500 PUNTOS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="1500" data-suffix=" PUNTOS" data-num-t="26.34" data-num-end="27.12" data-suffix-t="26.72">1500 PUNTOS</div><div class='b4lab pop' data-t0='27.12' data-idx='1'>DE DETECCIÓN TÁCTIL</div></div></div></div><div class='card' id='card-7' style='display:none'><div class='band band1' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#3.2</text>
+</svg></div><div class='cTitle pop' data-t0='19.64' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>76 GRADOS<br>DE LIBERTAD</div><div class='cMeta'><span class='pill pop' data-t0='19.64' data-idx='0'>EL CUERPO</span><span class='cStars pop' data-t0='22.55' data-idx='1' style='color:#111111'>☆ 76 GRADOS</span><span class='pill lic pop' data-t0='19.64' data-idx='0'>1,73 M</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='22.55' data-idx='0'>¡76 GRADOS!</div><div class='mascotL pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='19.64' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='19.64' data-idx='0'>EL CUERPO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='20.56' data-idx='0'><span class='chk'>✓</span><span>1,73 M</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='22.55' data-idx='1'><span class='chk'>✓</span><span>76 GRADOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='25.02' data-idx='2'><span class='chk'>✓</span><span>MANO DE 21</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='26.53' data-idx='3'><span class='chk'>✓</span><span>1.500 PUNTOS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="1500" data-suffix=" PUNTOS" data-num-t="26.34" data-num-end="27.12" data-suffix-t="26.72">1500 PUNTOS</div><div class='b4lab pop' data-t0='27.12' data-idx='1'>DE DETECCIÓN TÁCTIL</div></div></div></div><div class='card' id='card-8' style='display:none'><div class='band band1' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#3.3</text>
+</svg></div><div class='cTitle pop' data-t0='19.64' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>76 GRADOS<br>DE LIBERTAD</div><div class='cMeta'><span class='pill pop' data-t0='19.64' data-idx='0'>EL CUERPO</span><span class='cStars pop' data-t0='22.55' data-idx='1' style='color:#111111'>☆ 76 GRADOS</span><span class='pill lic pop' data-t0='19.64' data-idx='0'>1,73 M</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='22.55' data-idx='0'>¡76 GRADOS!</div><div class='mascotL pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='19.64' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='19.64' data-idx='0'>EL CUERPO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='20.56' data-idx='0'><span class='chk'>✓</span><span>1,73 M</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='22.55' data-idx='1'><span class='chk'>✓</span><span>76 GRADOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='25.02' data-idx='2'><span class='chk'>✓</span><span>MANO DE 21</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='26.53' data-idx='3'><span class='chk'>✓</span><span>1.500 PUNTOS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='19.64' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="1500" data-suffix=" PUNTOS" data-num-t="26.34" data-num-end="27.12" data-suffix-t="26.72">1500 PUNTOS</div><div class='b4lab pop' data-t0='27.12' data-idx='1'>DE DETECCIÓN TÁCTIL</div></div></div></div><div class='card' id='card-9' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#4.1</text>
+</svg></div><div class='cTitle pop' data-t0='32.04' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>2.250 TOPS<br>DE POTENCIA</div><div class='cMeta'><span class='pill pop' data-t0='32.04' data-idx='0'>IRON OS</span><span class='cStars pop' data-t0='35.16' data-idx='1' style='color:#FFFFFF'>☆ 3 CHIPS TURING</span><span class='pill lic pop' data-t0='32.04' data-idx='0'>TURING</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='36.94' data-idx='0'>¡2.250 TOPS!</div><div class='mascotL pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='32.04' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='32.04' data-idx='0'>EL CEREBRO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='33.52' data-idx='0'><span class='chk'>✓</span><span>IRON OS</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='35.16' data-idx='1'><span class='chk'>✓</span><span>3 CHIPS TURING</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='37.32' data-idx='2'><span class='chk'>✓</span><span>2.250 TOPS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='39.60' data-idx='3'><span class='chk'>✓</span><span>3 SISTEMAS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="2250" data-suffix=" TOPS" data-num-t="36.94" data-num-end="38.32" data-suffix-t="37.70">2250 TOPS</div><div class='b4lab pop' data-t0='38.48' data-idx='1'>POTENCIA DE CÓMPUTO</div></div></div></div><div class='card' id='card-10' style='display:none'><div class='band band1' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#4.2</text>
+</svg></div><div class='cTitle pop' data-t0='32.04' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>2.250 TOPS<br>DE POTENCIA</div><div class='cMeta'><span class='pill pop' data-t0='32.04' data-idx='0'>IRON OS</span><span class='cStars pop' data-t0='35.16' data-idx='1' style='color:#FFFFFF'>☆ 3 CHIPS TURING</span><span class='pill lic pop' data-t0='32.04' data-idx='0'>TURING</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='36.94' data-idx='0'>¡2.250 TOPS!</div><div class='mascotL pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='32.04' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='32.04' data-idx='0'>EL CEREBRO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='33.52' data-idx='0'><span class='chk'>✓</span><span>IRON OS</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='35.16' data-idx='1'><span class='chk'>✓</span><span>3 CHIPS TURING</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='37.32' data-idx='2'><span class='chk'>✓</span><span>2.250 TOPS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='39.60' data-idx='3'><span class='chk'>✓</span><span>3 SISTEMAS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="2250" data-suffix=" TOPS" data-num-t="36.94" data-num-end="38.32" data-suffix-t="37.70">2250 TOPS</div><div class='b4lab pop' data-t0='38.48' data-idx='1'>POTENCIA DE CÓMPUTO</div></div></div></div><div class='card' id='card-11' style='display:none'><div class='band band1' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#4.3</text>
+</svg></div><div class='cTitle pop' data-t0='32.04' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>2.250 TOPS<br>DE POTENCIA</div><div class='cMeta'><span class='pill pop' data-t0='32.04' data-idx='0'>IRON OS</span><span class='cStars pop' data-t0='35.16' data-idx='1' style='color:#FFFFFF'>☆ 3 CHIPS TURING</span><span class='pill lic pop' data-t0='32.04' data-idx='0'>TURING</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='36.94' data-idx='0'>¡2.250 TOPS!</div><div class='mascotL pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='32.04' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='32.04' data-idx='0'>EL CEREBRO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='33.52' data-idx='0'><span class='chk'>✓</span><span>IRON OS</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='35.16' data-idx='1'><span class='chk'>✓</span><span>3 CHIPS TURING</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='37.32' data-idx='2'><span class='chk'>✓</span><span>2.250 TOPS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='39.60' data-idx='3'><span class='chk'>✓</span><span>3 SISTEMAS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='32.04' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="2250" data-suffix=" TOPS" data-num-t="36.94" data-num-end="38.32" data-suffix-t="37.70">2250 TOPS</div><div class='b4lab pop' data-t0='38.48' data-idx='1'>POTENCIA DE CÓMPUTO</div></div></div></div><div class='card' id='card-12' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#5.1</text>
+</svg></div><div class='cTitle pop' data-t0='44.62' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>VE, OYE<br>Y RECUERDA</div><div class='cMeta'><span class='pill pop' data-t0='44.62' data-idx='0'>IRON VLM</span><span class='cStars pop' data-t0='51.78' data-idx='1' style='color:#FFFFFF'>☆ 5 CAPAS</span><span class='pill lic pop' data-t0='44.62' data-idx='0'>VLM</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='47.54' data-idx='0'>¡TE RECONOCE!</div><div class='mascotL pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='44.62' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='44.62' data-idx='0'>ENTIENDE</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='46.86' data-idx='0'><span class='chk'>✓</span><span>VE Y OYE</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='47.54' data-idx='1'><span class='chk'>✓</span><span>RECONOCE PERSONAS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='48.54' data-idx='2'><span class='chk'>✓</span><span>RECUERDA CONTEXTO</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='51.78' data-idx='3'><span class='chk'>✓</span><span>5 CAPAS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="5" data-suffix=" CAPAS" data-num-t="51.78" data-num-end="52.46" data-suffix-t="52.10">5 CAPAS</div><div class='b4lab pop' data-t0='52.58' data-idx='1'>DE PROTECCIÓN</div></div></div></div><div class='card' id='card-13' style='display:none'><div class='band band1' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#5.2</text>
+</svg></div><div class='cTitle pop' data-t0='44.62' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>VE, OYE<br>Y RECUERDA</div><div class='cMeta'><span class='pill pop' data-t0='44.62' data-idx='0'>IRON VLM</span><span class='cStars pop' data-t0='51.78' data-idx='1' style='color:#FFFFFF'>☆ 5 CAPAS</span><span class='pill lic pop' data-t0='44.62' data-idx='0'>VLM</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='47.54' data-idx='0'>¡TE RECONOCE!</div><div class='mascotL pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='44.62' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='44.62' data-idx='0'>ENTIENDE</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='46.86' data-idx='0'><span class='chk'>✓</span><span>VE Y OYE</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='47.54' data-idx='1'><span class='chk'>✓</span><span>RECONOCE PERSONAS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='48.54' data-idx='2'><span class='chk'>✓</span><span>RECUERDA CONTEXTO</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='51.78' data-idx='3'><span class='chk'>✓</span><span>5 CAPAS</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='44.62' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="5" data-suffix=" CAPAS" data-num-t="51.78" data-num-end="52.46" data-suffix-t="52.10">5 CAPAS</div><div class='b4lab pop' data-t0='52.58' data-idx='1'>DE PROTECCIÓN</div></div></div></div><div class='card' id='card-14' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#6.1</text>
+</svg></div><div class='cTitle pop' data-t0='53.48' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>TRABAJA<br>24 HORAS</div><div class='cMeta'><span class='pill pop' data-t0='53.48' data-idx='0'>PRIMER EMPLEO</span><span class='cStars pop' data-t0='62.34' data-idx='1' style='color:#111111'>☆ TIENDAS XPENG</span><span class='pill lic pop' data-t0='53.48' data-idx='0'>Q1 2027</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='58.60' data-idx='0'>¡24 HORAS!</div><div class='mascotL pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='53.48' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='53.48' data-idx='0'>EL TRABAJO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='53.82' data-idx='0'><span class='chk'>✓</span><span>NAVEGA SOLO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='57.28' data-idx='1'><span class='chk'>✓</span><span>SE CARGA SOLO</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='58.60' data-idx='2'><span class='chk'>✓</span><span>24 HORAS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='62.34' data-idx='3'><span class='chk'>✓</span><span>TIENDAS XPENG</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="24" data-suffix=" HORAS" data-num-t="58.60" data-num-end="59.62" data-suffix-t="59.08">24 HORAS</div><div class='b4lab pop' data-t0='60.46' data-idx='1'>PRIMER EMPLEO</div></div></div></div><div class='card' id='card-15' style='display:none'><div class='band band1' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#6.2</text>
+</svg></div><div class='cTitle pop' data-t0='53.48' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>TRABAJA<br>24 HORAS</div><div class='cMeta'><span class='pill pop' data-t0='53.48' data-idx='0'>PRIMER EMPLEO</span><span class='cStars pop' data-t0='62.34' data-idx='1' style='color:#111111'>☆ TIENDAS XPENG</span><span class='pill lic pop' data-t0='53.48' data-idx='0'>Q1 2027</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='58.60' data-idx='0'>¡24 HORAS!</div><div class='mascotL pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='53.48' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='53.48' data-idx='0'>EL TRABAJO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='53.82' data-idx='0'><span class='chk'>✓</span><span>NAVEGA SOLO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='57.28' data-idx='1'><span class='chk'>✓</span><span>SE CARGA SOLO</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='58.60' data-idx='2'><span class='chk'>✓</span><span>24 HORAS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='62.34' data-idx='3'><span class='chk'>✓</span><span>TIENDAS XPENG</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="24" data-suffix=" HORAS" data-num-t="58.60" data-num-end="59.62" data-suffix-t="59.08">24 HORAS</div><div class='b4lab pop' data-t0='60.46' data-idx='1'>PRIMER EMPLEO</div></div></div></div><div class='card' id='card-16' style='display:none'><div class='band band1' data-idx='0' style='background:#FFD600'><div class='star pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#6.3</text>
+</svg></div><div class='cTitle pop' data-t0='53.48' data-idx='0' style='color:#111111;text-shadow:3px 3px 0 rgba(255,255,255,.55)'>TRABAJA<br>24 HORAS</div><div class='cMeta'><span class='pill pop' data-t0='53.48' data-idx='0'>PRIMER EMPLEO</span><span class='cStars pop' data-t0='62.34' data-idx='1' style='color:#111111'>☆ TIENDAS XPENG</span><span class='pill lic pop' data-t0='53.48' data-idx='0'>Q1 2027</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='58.60' data-idx='0'>¡24 HORAS!</div><div class='mascotL pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='53.48' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='53.48' data-idx='0'>EL TRABAJO</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='53.82' data-idx='0'><span class='chk'>✓</span><span>NAVEGA SOLO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='57.28' data-idx='1'><span class='chk'>✓</span><span>SE CARGA SOLO</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='58.60' data-idx='2'><span class='chk'>✓</span><span>24 HORAS</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='62.34' data-idx='3'><span class='chk'>✓</span><span>TIENDAS XPENG</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='53.48' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-count="24" data-suffix=" HORAS" data-num-t="58.60" data-num-end="59.62" data-suffix-t="59.08">24 HORAS</div><div class='b4lab pop' data-t0='60.46' data-idx='1'>PRIMER EMPLEO</div></div></div></div><div class='card' id='card-17' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#7.1</text>
+</svg></div><div class='cTitle pop' data-t0='66.30' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>UN ROBOT<br>CADA 2,5 MIN</div><div class='cMeta'><span class='pill pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</span><span class='cStars pop' data-t0='68.12' data-idx='1' style='color:#FFFFFF'>☆ 50.000 M²</span><span class='pill lic pop' data-t0='66.30' data-idx='0'>2,5 MIN</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='73.84' data-idx='0'>¡CADA 2,5 MIN!</div><div class='mascotL pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='66.30' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='68.12' data-idx='0'><span class='chk'>✓</span><span>50.000 M²</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='70.48' data-idx='1'><span class='chk'>✓</span><span>250 ESCENARIOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='75.68' data-idx='2'><span class='chk'>✓</span><span>600 INSPECCIONES</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='73.84' data-idx='3'><span class='chk'>✓</span><span>1 CADA 2,5 MIN</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="73.84">2,5 MIN</div><div class='b4lab pop' data-t0='73.34' data-idx='1'>POR ROBOT</div></div></div></div><div class='card' id='card-18' style='display:none'><div class='band band1' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#7.2</text>
+</svg></div><div class='cTitle pop' data-t0='66.30' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>UN ROBOT<br>CADA 2,5 MIN</div><div class='cMeta'><span class='pill pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</span><span class='cStars pop' data-t0='68.12' data-idx='1' style='color:#FFFFFF'>☆ 50.000 M²</span><span class='pill lic pop' data-t0='66.30' data-idx='0'>2,5 MIN</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='73.84' data-idx='0'>¡CADA 2,5 MIN!</div><div class='mascotL pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='66.30' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='68.12' data-idx='0'><span class='chk'>✓</span><span>50.000 M²</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='70.48' data-idx='1'><span class='chk'>✓</span><span>250 ESCENARIOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='75.68' data-idx='2'><span class='chk'>✓</span><span>600 INSPECCIONES</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='73.84' data-idx='3'><span class='chk'>✓</span><span>1 CADA 2,5 MIN</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="73.84">2,5 MIN</div><div class='b4lab pop' data-t0='73.34' data-idx='1'>POR ROBOT</div></div></div></div><div class='card' id='card-19' style='display:none'><div class='band band1' data-idx='0' style='background:#E53935'><div class='star pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#7.3</text>
+</svg></div><div class='cTitle pop' data-t0='66.30' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>UN ROBOT<br>CADA 2,5 MIN</div><div class='cMeta'><span class='pill pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</span><span class='cStars pop' data-t0='68.12' data-idx='1' style='color:#FFFFFF'>☆ 50.000 M²</span><span class='pill lic pop' data-t0='66.30' data-idx='0'>2,5 MIN</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='73.84' data-idx='0'>¡CADA 2,5 MIN!</div><div class='mascotL pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='66.30' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='66.30' data-idx='0'>LA FÁBRICA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='68.12' data-idx='0'><span class='chk'>✓</span><span>50.000 M²</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='70.48' data-idx='1'><span class='chk'>✓</span><span>250 ESCENARIOS</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='75.68' data-idx='2'><span class='chk'>✓</span><span>600 INSPECCIONES</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='73.84' data-idx='3'><span class='chk'>✓</span><span>1 CADA 2,5 MIN</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='66.30' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="73.84">2,5 MIN</div><div class='b4lab pop' data-t0='73.34' data-idx='1'>POR ROBOT</div></div></div></div><div class='card' id='card-20' style='display:none'><div class='band band1 hl' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#8.1</text>
+</svg></div><div class='cTitle pop' data-t0='77.72' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>¿TE ATENDERÍA<br>UN ROBOT?</div><div class='cMeta'><span class='pill pop' data-t0='77.72' data-idx='0'>EL MATIZ</span><span class='cStars pop' data-t0='79.60' data-idx='1' style='color:#FFFFFF'>☆ AÚN NO</span><span class='pill lic pop' data-t0='77.72' data-idx='0'>ANUNCIO</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='87.22' data-idx='0'>¿TÚ QUÉ DICES?</div><div class='mascotL pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='77.72' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='77.72' data-idx='0'>LA PREGUNTA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='78.50' data-idx='0'><span class='chk'>✓</span><span>ES UN ANUNCIO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='80.30' data-idx='1'><span class='chk'>✓</span><span>AÚN NO ESTÁ</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='82.06' data-idx='2'><span class='chk'>✓</span><span>HE XIAOPENG</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='87.22' data-idx='3'><span class='chk'>✓</span><span>¿TÚ QUÉ DICES?</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="87.22">SÍGUEME</div><div class='b4lab pop' data-t0='87.22' data-idx='1'>PARA MÁS NOTICIAS DE IA</div></div></div></div><div class='card' id='card-21' style='display:none'><div class='band band1' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#8.2</text>
+</svg></div><div class='cTitle pop' data-t0='77.72' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>¿TE ATENDERÍA<br>UN ROBOT?</div><div class='cMeta'><span class='pill pop' data-t0='77.72' data-idx='0'>EL MATIZ</span><span class='cStars pop' data-t0='79.60' data-idx='1' style='color:#FFFFFF'>☆ AÚN NO</span><span class='pill lic pop' data-t0='77.72' data-idx='0'>ANUNCIO</span></div></div><div class='band band2 hl' data-idx='1'><div class='bubble pop' data-t0='87.22' data-idx='0'>¿TÚ QUÉ DICES?</div><div class='mascotL pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='77.72' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='77.72' data-idx='0'>LA PREGUNTA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='78.50' data-idx='0'><span class='chk'>✓</span><span>ES UN ANUNCIO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='80.30' data-idx='1'><span class='chk'>✓</span><span>AÚN NO ESTÁ</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='82.06' data-idx='2'><span class='chk'>✓</span><span>HE XIAOPENG</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='87.22' data-idx='3'><span class='chk'>✓</span><span>¿TÚ QUÉ DICES?</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="87.22">SÍGUEME</div><div class='b4lab pop' data-t0='87.22' data-idx='1'>PARA MÁS NOTICIAS DE IA</div></div></div></div><div class='card' id='card-22' style='display:none'><div class='band band1' data-idx='0' style='background:#1565C0'><div class='star pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 120 120" width="100" height="100">
+<polygon points="60,4 74,42 114,42 82,66 94,106 60,82 26,106 38,66 6,42 46,42"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="60" y="72" font-size="28" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">#8.3</text>
+</svg></div><div class='cTitle pop' data-t0='77.72' data-idx='0' style='color:#FFFFFF;text-shadow:3px 3px 0 #111111'>¿TE ATENDERÍA<br>UN ROBOT?</div><div class='cMeta'><span class='pill pop' data-t0='77.72' data-idx='0'>EL MATIZ</span><span class='cStars pop' data-t0='79.60' data-idx='1' style='color:#FFFFFF'>☆ AÚN NO</span><span class='pill lic pop' data-t0='77.72' data-idx='0'>ANUNCIO</span></div></div><div class='band band2' data-idx='1'><div class='bubble pop' data-t0='87.22' data-idx='0'>¿TÚ QUÉ DICES?</div><div class='mascotL pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<line x1="85" y1="18" x2="85" y2="38" stroke="#111111" stroke-width="6"/>
+<circle cx="85" cy="14" r="9" fill="#E53935" stroke="#111111" stroke-width="4"/>
+<rect x="25" y="38" width="120" height="96" rx="22" fill="#B0BEC5" stroke="#111111" stroke-width="5"/>
+<rect x="13" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<rect x="141" y="66" width="16" height="34" rx="6" fill="#FF7A1A" stroke="#111111" stroke-width="4"/>
+<circle cx="63" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="107" cy="76" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+<circle cx="65" cy="78" r="6" fill="#111111"/>
+<circle cx="109" cy="78" r="6" fill="#111111"/>
+<rect x="58" y="104" width="54" height="14" rx="7" fill="#111111"/>
+<line x1="64" y1="111" x2="106" y2="111" stroke="#B0BEC5" stroke-width="3"/>
+</svg></div><div class='vsburst pop' data-t0='77.72' data-idx='1'><svg viewBox="0 0 150 150" width="110" height="110">
+<polygon points="75,2 88,26 114,12 112,40 140,38 128,62 150,75 128,88 140,112 112,110 114,138 88,124 75,148 62,124 36,138 38,110 10,112 22,88 0,75 22,62 10,38 38,40 36,12 62,26"
+ fill="#FFD600" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="75" y="94" font-size="44" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">VS</text>
+</svg></div><div class='mascotR pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 150" width="130" height="115">
+<path d="M85,8 L148,30 L148,76 Q148,122 85,142 Q22,122 22,76 L22,30 Z"
+ fill="#1565C0" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+<text x="85" y="100" font-size="72" font-weight="900" fill="#FFFFFF"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">!</text>
+</svg></div></div><div class='band band3'><div class='b3label pop' data-t0='77.72' data-idx='0'>LA PREGUNTA</div><div class='b3grid'><div class='b3item' data-idx='0'><span class='pop b3content' data-t0='78.50' data-idx='0'><span class='chk'>✓</span><span>ES UN ANUNCIO</span></span></div><div class='b3item' data-idx='1'><span class='pop b3content' data-t0='80.30' data-idx='1'><span class='chk'>✓</span><span>AÚN NO ESTÁ</span></span></div><div class='b3item' data-idx='2'><span class='pop b3content' data-t0='82.06' data-idx='2'><span class='chk'>✓</span><span>HE XIAOPENG</span></span></div><div class='b3item' data-idx='3'><span class='pop b3content' data-t0='87.22' data-idx='3'><span class='chk'>✓</span><span>¿TÚ QUÉ DICES?</span></span></div></div></div><div class='band band4' data-idx='3'><div class='piggy pop' data-t0='77.72' data-idx='0'><svg viewBox="0 0 170 130" width="130" height="100">
+<circle cx="118" cy="18" r="16" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+<text x="118" y="25" font-size="20" font-weight="900" fill="#111111"
+ text-anchor="middle" font-family="Arial Black,Arial,sans-serif">$</text>
+<ellipse cx="85" cy="76" rx="62" ry="44" fill="#F48FB1" stroke="#111111" stroke-width="5"/>
+<polygon points="48,38 40,14 66,30" fill="#F48FB1" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="13" fill="#F06292" stroke="#111111" stroke-width="4"/>
+<circle cx="32" cy="76" r="2.5" fill="#111111"/><circle cx="41" cy="76" r="2.5" fill="#111111"/>
+<circle cx="66" cy="58" r="6" fill="#111111"/>
+<line x1="82" y1="34" x2="100" y2="34" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<rect x="108" y="112" width="12" height="14" fill="#F48FB1" stroke="#111111" stroke-width="3"/>
+<path d="M146,70 q14,-2 10,12 q-4,10 -14,8" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class='b4text'><div class='b4big' data-b4-t="87.22">SÍGUEME</div><div class='b4lab pop' data-t0='87.22' data-idx='1'>PARA MÁS NOTICIAS DE IA</div></div></div></div>
+<div id="narrGlow"></div>
+<div id="narrWrap"><svg id="narr" viewBox="0 0 520 640" width="480" height="591">
+ <defs>
+  <clipPath id="faceClip"><ellipse cx="330" cy="290" rx="100" ry="118"/></clipPath>
+ </defs>
+ <g id="narrAll">
+  <rect x="310" y="382" width="40" height="68" fill="#8f8f8f"/>
+  <polygon points="310,382 326,382 322,450 310,450" fill="#767676"/>
+  <path d="M150 640 L150 545 Q200 482 330 482 Q460 482 510 545 L510 640 Z" fill="#111111"/>
+  <path d="M282 492 Q330 524 378 492" fill="none" stroke="#333333" stroke-width="6"/>
+  <path d="M210 560 Q240 600 226 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M450 560 Q420 600 434 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 520 Q330 580 330 640" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <g id="armPoint" class="gest">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="26" ry="24" fill="#b8b8b8"/>
+    <rect x="48" y="398" width="48" height="15" rx="7" fill="#b8b8b8" transform="rotate(-38 72 405)"/>
+    <rect x="66" y="440" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="70" y="454" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="armOpen" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="28" ry="26" fill="#b8b8b8"/>
+    <rect x="52" y="392" width="13" height="44" rx="6" fill="#b8b8b8" transform="rotate(-22 58 414)"/>
+    <rect x="68" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(-8 74 410)"/>
+    <rect x="84" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(6 90 410)"/>
+    <rect x="98" y="392" width="13" height="42" rx="6" fill="#b8b8b8" transform="rotate(20 104 413)"/>
+  </g>
+  <g id="armThumb" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="27" ry="25" fill="#b8b8b8"/>
+    <rect x="76" y="382" width="16" height="46" rx="8" fill="#b8b8b8" transform="rotate(-14 84 405)"/>
+    <rect x="62" y="420" width="34" height="14" rx="7" fill="#a8a8a8"/>
+    <rect x="64" y="436" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="66" y="451" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="narrHead">
+    <ellipse cx="232" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <ellipse cx="428" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <g id="hairG" fill="#111111">
+      <circle cx="330" cy="118" r="42"/><circle cx="272" cy="132" r="38"/><circle cx="388" cy="132" r="38"/>
+      <circle cx="228" cy="168" r="36"/><circle cx="432" cy="168" r="36"/><circle cx="330" cy="88" r="36"/>
+      <circle cx="282" cy="92" r="32"/><circle cx="378" cy="92" r="32"/><circle cx="240" cy="118" r="30"/>
+      <circle cx="420" cy="118" r="30"/><circle cx="212" cy="212" r="30"/><circle cx="448" cy="212" r="30"/>
+      <circle cx="252" cy="205" r="26"/><circle cx="408" cy="205" r="26"/><circle cx="330" cy="148" r="40"/>
+      <circle cx="300" cy="180" r="28"/><circle cx="360" cy="180" r="28"/>
+      <circle cx="222" cy="258" r="22"/><circle cx="438" cy="258" r="22"/>
+    </g>
+    <g fill="#333333">
+      <circle cx="318" cy="86" r="14"/><circle cx="262" cy="104" r="12"/><circle cx="392" cy="104" r="12"/>
+      <circle cx="224" cy="150" r="11"/><circle cx="436" cy="150" r="11"/><circle cx="330" cy="62" r="12"/>
+    </g>
+    <g fill="#4a4a4a">
+      <circle cx="306" cy="74" r="6"/><circle cx="356" cy="78" r="6"/><circle cx="246" cy="128" r="5"/>
+      <circle cx="414" cy="128" r="5"/><circle cx="210" cy="196" r="5"/><circle cx="450" cy="196" r="5"/>
+    </g>
+    <ellipse cx="330" cy="290" rx="100" ry="118" fill="#d9d9d9"/>
+    <g clip-path="url(#faceClip)">
+      <polygon points="232,170 302,170 288,410 228,410" fill="#b0b0b0"/>
+      <polygon points="372,170 430,190 424,410 380,410" fill="#f4f4f4"/>
+      <polygon points="318,300 340,300 334,354 324,354" fill="#b0b0b0"/>
+      <ellipse cx="296" cy="252" rx="30" ry="16" fill="#ececec" opacity="0.6"/>
+    </g>
+    <path d="M262 266 Q290 254 316 262" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M344 262 Q370 254 398 266" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g id="eyeL"><ellipse cx="290" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupL"><circle cx="290" cy="296" r="7.5" fill="#111111"/><circle cx="293" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <g id="eyeR"><ellipse cx="370" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupR"><circle cx="370" cy="296" r="7.5" fill="#111111"/><circle cx="373" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <path d="M322 296 Q330 291 338 296" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M258 296 L234 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M402 296 L426 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="272" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 272 286)"/>
+    <ellipse cx="352" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 352 286)"/>
+    <path d="M330 306 Q342 336 330 350" stroke="#a8a8a8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g id="mouthG">
+      <path d="M298 384 Q312 374 330 378 Q348 374 362 384 Q348 390 330 390 Q312 390 298 384 Z" fill="#111111"/>
+      <path d="M298 398 Q330 410 362 398 Q350 406 330 406 Q310 406 298 398 Z" fill="#555555"/>
+      <ellipse id="mouth" cx="330" cy="388" rx="30" ry="2.5" fill="#1a1a1a"/>
+      <ellipse id="tongue" cx="330" cy="393" rx="14" ry="3" fill="#7a2a2a" opacity="0"/>
+      <rect id="teeth" x="302" y="381" width="56" height="5" rx="2" fill="#ffffff" opacity="0"/>
+    </g>
+    <path d="M306 414 Q330 408 354 414 Q352 442 330 448 Q308 442 306 414 Z" fill="#111111"/>
+  </g>
+ </g>
+</svg></div>
+<div id="follow" style="opacity:0">SÍGUEME</div>
+<div id="stamp" style="opacity:0">¡TU TURNO!</div>
+<div id="foot">Fuentes: Robotics Business News, QUE.com · 27 nov 2026</div>
+<div id="wipe"></div>
+</div>
+<script>
+const P = {"total": 89.3, "cuts": [4.5, 8.1, 12.44, 15.7, 19.64, 23.7, 27.64, 32.04, 36.74, 40.46, 44.62, 48.92, 53.48, 56.7, 61.5, 66.3, 69.9, 73.56, 77.72, 81.02, 84.68], "scenes": [{"scene": 1, "parent": 1, "sub": 1, "start": 0.0, "end": 3.96, "label": "// 1.1 · el gancho", "words": [{"word": "Un", "start": 0.0, "end": 0.14}, {"word": "robot", "start": 0.14, "end": 0.34}, {"word": "humanoide", "start": 0.34, "end": 0.88}, {"word": "va", "start": 0.88, "end": 1.28}, {"word": "a", "start": 1.28, "end": 1.38}, {"word": "trabajar", "start": 1.38, "end": 1.76}, {"word": "en", "start": 1.76, "end": 2.06}, {"word": "una", "start": 2.06, "end": 2.2}, {"word": "tienda.", "start": 2.2, "end": 2.52}, {"word": "Y", "start": 2.94, "end": 3.14}, {"word": "no", "start": 3.14, "end": 3.26}, {"word": "es", "start": 3.26, "end": 3.38}, {"word": "ciencia", "start": 3.38, "end": 3.62}, {"word": "ficción.", "start": 3.62, "end": 3.96}]}, {"scene": 2, "parent": 1, "sub": 2, "start": 4.5, "end": 7.7, "label": "// 1.2 · el gancho", "words": [{"word": "XPENG", "start": 4.5, "end": 5.44}, {"word": "lo", "start": 5.44, "end": 5.86}, {"word": "pone", "start": 5.86, "end": 6.12}, {"word": "en", "start": 6.12, "end": 6.3}, {"word": "producción", "start": 6.3, "end": 6.54}, {"word": "en", "start": 6.54, "end": 6.84}, {"word": "masa", "start": 6.84, "end": 7.06}, {"word": "en", "start": 7.06, "end": 7.4}, {"word": "enero.", "start": 7.4, "end": 7.7}]}, {"scene": 3, "parent": 2, "sub": 1, "start": 8.1, "end": 11.94, "label": "// 2.1 · quién y cuándo", "words": [{"word": "XPENG", "start": 8.1, "end": 8.74}, {"word": "presentó", "start": 8.74, "end": 9.34}, {"word": "a", "start": 9.34, "end": 9.52}, {"word": "IRON,", "start": 9.52, "end": 9.82}, {"word": "su", "start": 10.18, "end": 10.36}, {"word": "robot", "start": 10.36, "end": 10.58}, {"word": "humanoide", "start": 10.58, "end": 11.06}, {"word": "de", "start": 11.06, "end": 11.18}, {"word": "propósito", "start": 11.18, "end": 11.62}, {"word": "general,", "start": 11.62, "end": 11.94}]}, {"scene": 4, "parent": 2, "sub": 2, "start": 12.44, "end": 15.32, "label": "// 2.2 · quién y cuándo", "words": [{"word": "en", "start": 12.44, "end": 12.64}, {"word": "su", "start": 12.64, "end": 12.78}, {"word": "día", "start": 12.78, "end": 12.98}, {"word": "de", "start": 12.98, "end": 13.1}, {"word": "la", "start": 13.1, "end": 13.18}, {"word": "Inteligencia", "start": 13.18, "end": 13.66}, {"word": "Artificial", "start": 13.66, "end": 14.1}, {"word": "del", "start": 14.1, "end": 14.28}, {"word": "veinticinco", "start": 14.28, "end": 14.64}, {"word": "de", "start": 14.64, "end": 14.92}, {"word": "noviembre,", "start": 14.92, "end": 15.32}]}, {"scene": 5, "parent": 2, "sub": 3, "start": 15.7, "end": 18.84, "label": "// 2.3 · quién y cuándo", "words": [{"word": "y", "start": 15.7, "end": 15.86}, {"word": "anunció", "start": 15.86, "end": 16.28}, {"word": "la", "start": 16.28, "end": 16.36}, {"word": "producción", "start": 16.36, "end": 16.6}, {"word": "en", "start": 16.6, "end": 16.88}, {"word": "masa", "start": 16.88, "end": 17.14}, {"word": "para", "start": 17.14, "end": 17.66}, {"word": "enero", "start": 17.66, "end": 18.0}, {"word": "de", "start": 18.0, "end": 18.1}, {"word": "dos", "start": 18.1, "end": 18.347}, {"word": "mil", "start": 18.347, "end": 18.593}, {"word": "veintisiete.", "start": 18.593, "end": 18.84}]}, {"scene": 6, "parent": 3, "sub": 1, "start": 19.64, "end": 23.7, "label": "// 3.1 · el cuerpo", "words": [{"word": "IRON", "start": 19.64, "end": 19.9}, {"word": "mide", "start": 19.9, "end": 20.42}, {"word": "un", "start": 20.42, "end": 20.564}, {"word": "metro", "start": 20.564, "end": 20.708}, {"word": "setenta", "start": 20.708, "end": 20.852}, {"word": "y", "start": 20.852, "end": 20.996}, {"word": "tres.", "start": 20.996, "end": 21.14}, {"word": "Tiene", "start": 21.96, "end": 22.18}, {"word": "setenta", "start": 22.18, "end": 22.367}, {"word": "y", "start": 22.367, "end": 22.553}, {"word": "seis", "start": 22.553, "end": 22.74}, {"word": "grados", "start": 22.74, "end": 23.14}, {"word": "de", "start": 23.14, "end": 23.24}, {"word": "libertad", "start": 23.24, "end": 23.7}]}, {"scene": 7, "parent": 3, "sub": 2, "start": 23.7, "end": 27.64, "label": "// 3.2 · el cuerpo", "words": [{"word": "y", "start": 23.7, "end": 24.1}, {"word": "una", "start": 24.1, "end": 24.3}, {"word": "mano", "start": 24.3, "end": 24.48}, {"word": "diestra", "start": 24.48, "end": 24.86}, {"word": "de", "start": 24.86, "end": 25.02}, {"word": "veintiuno,", "start": 25.02, "end": 25.42}, {"word": "más", "start": 25.92, "end": 26.18}, {"word": "de", "start": 26.18, "end": 26.34}, {"word": "mil", "start": 26.34, "end": 26.53}, {"word": "quinientos", "start": 26.53, "end": 26.72}, {"word": "puntos", "start": 26.72, "end": 27.12}, {"word": "táctiles,", "start": 27.12, "end": 27.64}]}, {"scene": 8, "parent": 3, "sub": 3, "start": 27.64, "end": 31.7, "label": "// 3.3 · el cuerpo", "words": [{"word": "visión", "start": 27.64, "end": 28.48}, {"word": "en", "start": 28.48, "end": 28.58}, {"word": "tres", "start": 28.58, "end": 28.72}, {"word": "dimensiones", "start": 28.72, "end": 29.36}, {"word": "y", "start": 29.36, "end": 29.7}, {"word": "percepción", "start": 29.7, "end": 30.22}, {"word": "de", "start": 30.22, "end": 30.34}, {"word": "trescientos", "start": 30.34, "end": 30.59}, {"word": "sesenta", "start": 30.59, "end": 30.84}, {"word": "grados.", "start": 30.84, "end": 31.7}]}, {"scene": 9, "parent": 4, "sub": 1, "start": 32.04, "end": 36.42, "label": "// 4.1 · el cerebro", "words": [{"word": "Su", "start": 32.04, "end": 32.26}, {"word": "sistema", "start": 32.26, "end": 32.58}, {"word": "operativo,", "start": 32.58, "end": 33.08}, {"word": "IRON", "start": 33.52, "end": 33.7}, {"word": "OS,", "start": 33.7, "end": 34.24}, {"word": "corre", "start": 34.68, "end": 34.94}, {"word": "en", "start": 34.94, "end": 35.16}, {"word": "tres", "start": 35.16, "end": 35.32}, {"word": "chips", "start": 35.32, "end": 35.56}, {"word": "Turing", "start": 35.56, "end": 35.92}, {"word": "propios,", "start": 35.92, "end": 36.42}]}, {"scene": 10, "parent": 4, "sub": 2, "start": 36.74, "end": 40.16, "label": "// 4.2 · el cerebro", "words": [{"word": "con", "start": 36.74, "end": 36.94}, {"word": "dos", "start": 36.94, "end": 37.13}, {"word": "mil", "start": 37.13, "end": 37.32}, {"word": "doscientos", "start": 37.32, "end": 37.51}, {"word": "cincuenta", "start": 37.51, "end": 37.7}, {"word": "TOPS", "start": 37.7, "end": 38.32}, {"word": "de", "start": 38.32, "end": 38.48}, {"word": "potencia", "start": 38.48, "end": 38.96}, {"word": "y", "start": 38.96, "end": 39.48}, {"word": "su", "start": 39.48, "end": 39.6}, {"word": "arquitectura,", "start": 39.6, "end": 40.16}]}, {"scene": 11, "parent": 4, "sub": 3, "start": 40.46, "end": 44.02, "label": "// 4.3 · el cerebro", "words": [{"word": "une", "start": 40.46, "end": 40.68}, {"word": "cognición,", "start": 40.68, "end": 41.2}, {"word": "decisión", "start": 41.66, "end": 42.06}, {"word": "en", "start": 42.06, "end": 42.2}, {"word": "tiempo", "start": 42.2, "end": 42.34}, {"word": "real", "start": 42.34, "end": 42.64}, {"word": "y", "start": 42.64, "end": 43.14}, {"word": "ejecución", "start": 43.14, "end": 43.66}, {"word": "física.", "start": 43.66, "end": 44.02}]}, {"scene": 12, "parent": 5, "sub": 1, "start": 44.62, "end": 48.92, "label": "// 5.1 · entiende y habla", "words": [{"word": "Su", "start": 44.62, "end": 44.82}, {"word": "sistema", "start": 44.82, "end": 45.12}, {"word": "multimodal", "start": 45.12, "end": 45.68}, {"word": "entiende", "start": 45.68, "end": 46.14}, {"word": "lo", "start": 46.14, "end": 46.32}, {"word": "que", "start": 46.32, "end": 46.44}, {"word": "ve", "start": 46.44, "end": 46.58}, {"word": "y", "start": 46.58, "end": 46.86}, {"word": "oye,", "start": 46.86, "end": 47.14}, {"word": "reconoce", "start": 47.54, "end": 47.9}, {"word": "personas", "start": 47.9, "end": 48.26}, {"word": "y", "start": 48.26, "end": 48.54}, {"word": "recuerda", "start": 48.54, "end": 48.92}]}, {"scene": 13, "parent": 5, "sub": 2, "start": 48.92, "end": 52.98, "label": "// 5.2 · entiende y habla", "words": [{"word": "el", "start": 48.92, "end": 49.0}, {"word": "contexto", "start": 49.0, "end": 49.34}, {"word": "de", "start": 49.34, "end": 49.56}, {"word": "la", "start": 49.56, "end": 49.64}, {"word": "conversación,", "start": 49.64, "end": 50.18}, {"word": "y", "start": 50.52, "end": 50.82}, {"word": "su", "start": 50.82, "end": 50.94}, {"word": "seguridad", "start": 50.94, "end": 51.3}, {"word": "tiene", "start": 51.3, "end": 51.78}, {"word": "cinco", "start": 51.78, "end": 52.1}, {"word": "capas", "start": 52.1, "end": 52.46}, {"word": "de", "start": 52.46, "end": 52.58}, {"word": "protección.", "start": 52.58, "end": 52.98}]}, {"scene": 14, "parent": 6, "sub": 1, "start": 53.48, "end": 56.7, "label": "// 6.1 · el trabajo", "words": [{"word": "IRON", "start": 53.48, "end": 53.82}, {"word": "navegará", "start": 53.82, "end": 54.28}, {"word": "solo,", "start": 54.28, "end": 54.52}, {"word": "creará", "start": 54.98, "end": 55.36}, {"word": "tareas", "start": 55.36, "end": 55.6}, {"word": "por", "start": 55.6, "end": 55.78}, {"word": "voz", "start": 55.78, "end": 55.94}, {"word": "o", "start": 55.94, "end": 56.18}, {"word": "aplicación,", "start": 56.18, "end": 56.7}]}, {"scene": 15, "parent": 6, "sub": 2, "start": 56.7, "end": 61.08, "label": "// 6.2 · el trabajo", "words": [{"word": "se", "start": 56.7, "end": 57.28}, {"word": "cargará", "start": 57.28, "end": 57.66}, {"word": "solo", "start": 57.66, "end": 57.9}, {"word": "y", "start": 57.9, "end": 58.16}, {"word": "trabajará", "start": 58.16, "end": 58.6}, {"word": "veinticuatro", "start": 58.6, "end": 59.08}, {"word": "horas.", "start": 59.08, "end": 59.62}, {"word": "Su", "start": 60.22, "end": 60.46}, {"word": "primer", "start": 60.46, "end": 60.7}, {"word": "empleo,", "start": 60.7, "end": 61.08}]}, {"scene": 16, "parent": 6, "sub": 3, "start": 61.5, "end": 65.7, "label": "// 6.3 · el trabajo", "words": [{"word": "asistente", "start": 61.5, "end": 62.06}, {"word": "en", "start": 62.06, "end": 62.2}, {"word": "las", "start": 62.2, "end": 62.34}, {"word": "tiendas", "start": 62.34, "end": 62.66}, {"word": "XPENG,", "start": 62.66, "end": 63.2}, {"word": "en", "start": 63.52, "end": 63.78}, {"word": "el", "start": 63.78, "end": 63.9}, {"word": "primer", "start": 63.9, "end": 64.14}, {"word": "trimestre", "start": 64.14, "end": 64.64}, {"word": "de", "start": 64.64, "end": 64.94}, {"word": "dos", "start": 64.94, "end": 65.193}, {"word": "mil", "start": 65.193, "end": 65.447}, {"word": "veintisiete.", "start": 65.447, "end": 65.7}]}, {"scene": 17, "parent": 7, "sub": 1, "start": 66.3, "end": 69.32, "label": "// 7.1 · la fábrica", "words": [{"word": "Detrás", "start": 66.3, "end": 66.72}, {"word": "hay", "start": 66.72, "end": 66.98}, {"word": "una", "start": 66.98, "end": 67.1}, {"word": "fábrica", "start": 67.1, "end": 67.46}, {"word": "de", "start": 67.46, "end": 67.58}, {"word": "datos", "start": 67.58, "end": 67.8}, {"word": "de", "start": 67.8, "end": 68.12}, {"word": "cincuenta", "start": 68.12, "end": 68.42}, {"word": "mil", "start": 68.42, "end": 68.72}, {"word": "metros", "start": 68.72, "end": 69.02}, {"word": "cuadrados,", "start": 69.02, "end": 69.32}]}, {"scene": 18, "parent": 7, "sub": 2, "start": 69.9, "end": 73.56, "label": "// 7.2 · la fábrica", "words": [{"word": "con", "start": 69.9, "end": 70.18}, {"word": "más", "start": 70.18, "end": 70.34}, {"word": "de", "start": 70.34, "end": 70.48}, {"word": "doscientos", "start": 70.48, "end": 70.68}, {"word": "cincuenta", "start": 70.68, "end": 70.88}, {"word": "escenarios,", "start": 70.88, "end": 71.68}, {"word": "y", "start": 72.06, "end": 72.28}, {"word": "una", "start": 72.28, "end": 72.42}, {"word": "línea", "start": 72.42, "end": 72.66}, {"word": "que", "start": 72.66, "end": 72.82}, {"word": "termina", "start": 72.82, "end": 73.18}, {"word": "un", "start": 73.18, "end": 73.34}, {"word": "robot", "start": 73.34, "end": 73.56}]}, {"scene": 19, "parent": 7, "sub": 3, "start": 73.56, "end": 77.1, "label": "// 7.3 · la fábrica", "words": [{"word": "cada", "start": 73.56, "end": 73.84}, {"word": "dos", "start": 73.84, "end": 74.06}, {"word": "minutos", "start": 74.06, "end": 74.3}, {"word": "y", "start": 74.3, "end": 74.54}, {"word": "medio,", "start": 74.54, "end": 74.74}, {"word": "con", "start": 75.08, "end": 75.36}, {"word": "más", "start": 75.36, "end": 75.52}, {"word": "de", "start": 75.52, "end": 75.68}, {"word": "seiscientas", "start": 75.68, "end": 75.98}, {"word": "inspecciones", "start": 75.98, "end": 76.62}, {"word": "de", "start": 76.62, "end": 76.82}, {"word": "calidad.", "start": 76.82, "end": 77.1}]}, {"scene": 20, "parent": 8, "sub": 1, "start": 77.72, "end": 80.58, "label": "// 8.1 · el matiz", "words": [{"word": "Ojo,", "start": 77.72, "end": 78.0}, {"word": "es", "start": 78.28, "end": 78.38}, {"word": "un", "start": 78.38, "end": 78.5}, {"word": "anuncio,", "start": 78.5, "end": 78.8}, {"word": "el", "start": 79.22, "end": 79.38}, {"word": "robot", "start": 79.38, "end": 79.6}, {"word": "aún", "start": 79.6, "end": 79.88}, {"word": "no", "start": 79.88, "end": 80.02}, {"word": "está", "start": 80.02, "end": 80.18}, {"word": "a", "start": 80.18, "end": 80.28}, {"word": "la", "start": 80.28, "end": 80.3}, {"word": "venta.", "start": 80.3, "end": 80.58}]}, {"scene": 21, "parent": 8, "sub": 2, "start": 81.02, "end": 84.68, "label": "// 8.2 · el matiz", "words": [{"word": "Su", "start": 81.02, "end": 81.18}, {"word": "director,", "start": 81.18, "end": 81.44}, {"word": "He", "start": 81.92, "end": 82.06}, {"word": "Xiaopeng,", "start": 82.06, "end": 82.4}, {"word": "dice", "start": 82.82, "end": 83.06}, {"word": "que", "start": 83.06, "end": 83.22}, {"word": "debe", "start": 83.22, "end": 83.34}, {"word": "demostrar", "start": 83.34, "end": 83.76}, {"word": "que", "start": 83.76, "end": 83.92}, {"word": "crea", "start": 83.92, "end": 84.2}, {"word": "valor", "start": 84.2, "end": 84.4}, {"word": "real.", "start": 84.4, "end": 84.68}]}, {"scene": 22, "parent": 8, "sub": 3, "start": 84.68, "end": 87.46, "label": "// 8.3 · el matiz", "words": [{"word": "¿Te", "start": 84.68, "end": 85.3}, {"word": "atendería", "start": 85.3, "end": 85.76}, {"word": "un", "start": 85.8, "end": 85.84}, {"word": "robot", "start": 85.84, "end": 86.04}, {"word": "en", "start": 86.04, "end": 86.2}, {"word": "tu", "start": 86.2, "end": 86.28}, {"word": "tienda?", "start": 86.28, "end": 86.56}, {"word": "¿Tú", "start": 86.94, "end": 87.12}, {"word": "qué", "start": 87.12, "end": 87.22}, {"word": "dices?", "start": 87.22, "end": 87.46}]}], "chunks": [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13], [14, 15, 16, 17], [18, 19, 20], [21, 22], [23, 24, 25, 26], [27, 28, 29, 30], [31, 32], [33, 34, 35, 36], [37, 38, 39, 40], [41, 42, 43], [44, 45, 46, 47], [48, 49, 50, 51], [52, 53, 54, 55], [56, 57, 58, 59], [60, 61, 62, 63], [64, 65, 66, 67], [68, 69], [70, 71, 72, 73], [74, 75, 76, 77], [78, 79, 80, 81], [82, 83, 84, 85], [86, 87, 88, 89], [90, 91], [92, 93, 94, 95], [96, 97, 98, 99], [100, 101, 102], [103, 104, 105, 106], [107, 108, 109, 110], [111, 112, 113], [114, 115, 116, 117], [118, 119, 120], [121, 122], [123, 124, 125, 126], [127, 128, 129, 130], [131, 132, 133], [134, 135], [136, 137, 138, 139], [140, 141, 142, 143], [144, 145, 146], [147, 148], [149, 150, 151, 152], [153, 154, 155], [156, 157], [158, 159, 160, 161], [162, 163, 164, 165], [166, 167], [168, 169, 170, 171], [172, 173, 174, 175], [176, 177, 178], [179, 180], [181, 182, 183, 184], [185, 186, 187, 188], [189, 190, 191], [192, 193, 194, 195], [196, 197, 198, 199], [200, 201, 202], [203, 204], [205, 206, 207, 208], [209, 210, 211, 212], [213, 214, 215, 216], [217, 218, 219, 220], [221, 222, 223, 224], [225, 226, 227, 228], [229, 230, 231, 232], [233, 234, 235, 236], [237, 238, 239, 240], [241, 242, 243, 244], [245, 246, 247, 248], [249, 250]], "keywords": [["humanoide", "enero"], ["iron", "noviembre"], ["grados", "táctiles"], ["tops", "cognición"], ["reconoce", "protección"], ["veinticuatro", "tiendas"], ["escenarios", "calidad"], ["anuncio", "dices"]], "narr_switch": 44.62, "stamp": {"t": 87.22, "text": "¡TU TURNO!", "side": "right"}, "sync": [{"parent": 1, "start": 0.0, "bubble_t": 7.4, "stars_t": 7.4, "b3_t": [0.34, 2.2, 6.3, 7.4], "b4_t": 7.4, "b4_label_t": 6.3, "num": null}, {"parent": 2, "start": 8.1, "bubble_t": 8.74, "stars_t": 14.28, "b3_t": [8.1, 9.52, 13.18, 14.28], "b4_t": 14.28, "b4_label_t": 13.18, "num": {"t0": 14.28, "t1": 14.940000000000001, "suffix_t": 14.940000000000001}}, {"parent": 3, "start": 19.64, "bubble_t": 22.553, "stars_t": 22.553, "b3_t": [20.564, 22.553, 25.02, 26.53], "b4_t": 26.34, "b4_label_t": 27.12, "num": {"t0": 26.34, "t1": 27.12, "suffix_t": 26.72}}, {"parent": 4, "start": 32.04, "bubble_t": 36.94, "stars_t": 35.16, "b3_t": [33.52, 35.16, 37.32, 39.6], "b4_t": 36.94, "b4_label_t": 38.48, "num": {"t0": 36.94, "t1": 38.32, "suffix_t": 37.7}}, {"parent": 5, "start": 44.62, "bubble_t": 47.54, "stars_t": 51.78, "b3_t": [46.86, 47.54, 48.54, 51.78], "b4_t": 51.78, "b4_label_t": 52.58, "num": {"t0": 51.78, "t1": 52.46, "suffix_t": 52.1}}, {"parent": 6, "start": 53.48, "bubble_t": 58.6, "stars_t": 62.34, "b3_t": [53.82, 57.28, 58.6, 62.34], "b4_t": 58.6, "b4_label_t": 60.46, "num": {"t0": 58.6, "t1": 59.62, "suffix_t": 59.08}}, {"parent": 7, "start": 66.3, "bubble_t": 73.84, "stars_t": 68.12, "b3_t": [68.12, 70.48, 75.68, 73.84], "b4_t": 73.84, "b4_label_t": 73.34, "num": null}, {"parent": 8, "start": 77.72, "bubble_t": 87.22, "stars_t": 79.6, "b3_t": [78.5, 80.3, 82.06, 87.22], "b4_t": 87.22, "b4_label_t": 87.22, "num": null}]};
+const TOTAL = P.total;
+const CUTS = P.cuts;
+const SCENE_START = P.scenes.map(s => s.start);
+const ALLW = P.scenes.flatMap(s => s.words);
+const STAMP_T = P.stamp.t;
+function clamp(u){return u<0?0:u>1?1:u;}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+const stage = document.getElementById('stage');
+const pfill = document.getElementById('pfill');
+const labelEl = document.getElementById('label');
+const karaoke = document.getElementById('karaoke');
+const dotsEl = document.getElementById('dots');
+const burstEl = document.getElementById('burst');
+const burstPoly = document.getElementById('burstPoly');
+const stamp = document.getElementById('stamp');
+const follow = document.getElementById('follow');
+const wipe = document.getElementById('wipe');
+const footEl = document.getElementById('foot');
+// Sello debajo de la tarjeta, en el lado libre (corrección 2): el lado
+// viene en P.stamp.side (el narrador está al otro lado en el cierre).
+if(P.stamp.side === 'left'){ stamp.style.left='60px'; stamp.style.right='auto'; }
+else { stamp.style.left='auto'; stamp.style.right='60px'; }
+const STAMP_BX = P.stamp.side === 'left' ? 340 : 740, STAMP_BY = 1175;
+const CARDS = P.scenes.map(s => document.getElementById('card-'+s.scene));
+const mouth = document.getElementById('mouth');
+const teeth = document.getElementById('teeth');
+const tongue = document.getElementById('tongue');
+const eyeL = document.getElementById('eyeL'), eyeR = document.getElementById('eyeR');
+const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
+const narrAll = document.getElementById('narrAll');
+const narrWrap = document.getElementById('narrWrap');
+const narrGlow = document.getElementById('narrGlow');
+const narrSvg = document.getElementById('narr');
+const narrHead = document.getElementById('narrHead');
+const hairG = document.getElementById('hairG');
+const armPoint = document.getElementById('armPoint');
+const armOpen = document.getElementById('armOpen');
+const armThumb = document.getElementById('armThumb');
+// Puntos del fondo vivo (posiciones fijas, deriva con t)
+const DOTS = [];
+for(let i=0;i<48;i++){
+  const s = (i*2654435761)%1000/1000;
+  DOTS.push({x: 40+s*1000, y: 200+((i*40503)%1600), r: 3+(i%3)*1.6,
+             ph: s*6.28, ph2: ((i*7919)%1000)/1000*6.28, sp: 0.10+((i%5)*0.03)});
+}
+const bg = document.getElementById('bg').getContext('2d');
+// Tintes de fondo crema por sub-escena (paleta cómic, claramente distintos)
+const BG = [
+  {c:'rgb(242,234,216)', dots:'radial-gradient(rgba(17,17,17,.10) 1.8px, transparent 1.8px)',
+   size:'26px 26px', dot:'rgba(17,17,17,0.20)', burst:'#E53935'},
+  {c:'rgb(247,239,217)', dots:'radial-gradient(rgba(17,17,17,.08) 1.8px, transparent 1.8px)',
+   size:'34px 34px', dot:'rgba(17,17,17,0.16)', burst:'#1565C0'},
+  {c:'rgb(239,224,188)', dots:'radial-gradient(rgba(17,17,17,.12) 2.2px, transparent 2.2px)',
+   size:'20px 20px', dot:'rgba(17,17,17,0.22)', burst:'#FFD600'},
+  {c:'rgb(245,227,206)', dots:'radial-gradient(rgba(120,60,20,.10) 1.8px, transparent 1.8px)',
+   size:'30px 30px', dot:'rgba(120,60,20,0.25)', burst:'#FFFFFF'}
+];
+const MOUTH = {
+  wide:   {s:[30,6],  m:[34,10], l:[36,15]},
+  round:  {s:[18,8],  m:[20,12], l:[22,18]},
+  narrow: {s:[36,4],  m:[38,6],  l:[40,8]}
+};
+function vowelShape(w){
+  const s = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c = {a:0,e:0,i:0,o:0,u:0};
+  for(const ch of s){ if(ch in c) c[ch]++; }
+  const order = ['a','o','e','u','i'];
+  let best='a', n=-1;
+  for(const v of order){ if(c[v]>n){ n=c[v]; best=v; } }
+  if(n<=0) return 'wide';
+  return (best==='a'||best==='e') ? 'wide' : (best==='o'||best==='u') ? 'round' : 'narrow';
+}
+const STRONG = [];
+ALLW.forEach(w => { if(w.end - w.start > 0.35) STRONG.push([w.start, w.end]); });
+// Gestos v3: señalar (0) por defecto, manos abiertas en las palabras clave
+// de cada escena padre (1), pulgar arriba en la última escena (2).
+const GEST_TRANS = [];
+P.scenes.forEach((sc) => {
+  const isLast = sc.parent === P.scenes[P.scenes.length-1].parent;
+  const kws = P.keywords[sc.parent-1] || [];
+  let lastG = isLast ? 2 : 0;
+  GEST_TRANS.push({t: sc.start, g: lastG});
+  sc.words.forEach(w => {
+    const bare = w.word.toLowerCase().replace(/[^a-záéíóúñü]/g,'');
+    const g = isLast ? 2 : (kws.indexOf(bare) >= 0 ? 1 : 0);
+    if(g !== lastG){ GEST_TRANS.push({t: w.start, g: g}); lastG = g; }
+  });
+});
+let curScene = -1, curBg = -1;
+function setTime(t){
+  // --- CÁMARA FIJA: sin zoom. Solo la sacudida del golpe del sello ---
+  let shx = 0, shy = 0;
+  if(t>=STAMP_T && t<STAMP_T+0.32){
+    const q = t-STAMP_T;
+    shx = 7*Math.sin(q*55)*Math.exp(-q*10);
+    shy = 5*Math.sin(q*47+1)*Math.exp(-q*10);
+  }
+  stage.style.transform = 'translate('+shx.toFixed(1)+'px,'+shy.toFixed(1)+'px)';
+  // --- SUB-ESCENA ACTUAL ---
+  let si = 0;
+  for(let i=0;i<SCENE_START.length;i++){ if(SCENE_START[i] <= t) si = i; else break; }
+  const sc = P.scenes[si];
+  // --- FONDO por sub-escena (tinte + semitono + estallido de color) ---
+  const bi = si % 4;
+  if(bi !== curBg){
+    document.body.style.backgroundColor = BG[bi].c;
+    dotsEl.style.backgroundImage = BG[bi].dots;
+    dotsEl.style.backgroundSize = BG[bi].size;
+    burstPoly.setAttribute('fill', BG[bi].burst);
+    curBg = bi;
+  }
+  // --- FONDO VIVO: semitono a la deriva + estallido que rota + puntos ---
+  const go = (t*4)%26;
+  dotsEl.style.backgroundPosition = go.toFixed(1)+'px '+(go*0.6).toFixed(1)+'px';
+  burstEl.style.transform = 'rotate('+(t*5).toFixed(1)+'deg)';
+  bg.clearRect(0,0,1080,1920);
+  for(const d of DOTS){
+    const x = d.x + 20*Math.sin(t*d.sp + d.ph);
+    const y = d.y + 14*Math.cos(t*d.sp*0.8 + d.ph2);
+    bg.beginPath();
+    bg.arc(x, y, d.r, 0, 6.2832);
+    bg.fillStyle = BG[bi].dot;
+    bg.fill();
+  }
+  // Estallido de estrellas doradas desde el sello (STAMP_T .. +1.2 s)
+  if(t>=STAMP_T && t<STAMP_T+1.2){
+    const bt = t-STAMP_T;
+    const alpha = Math.max(0, 1-bt/1.2);
+    for(let k=0;k<12;k++){
+      const ang = k/12*6.2832+0.3;
+      const r = bt*420;
+      const x = STAMP_BX+Math.cos(ang)*r, y = STAMP_BY+Math.sin(ang)*r*0.7;
+      bg.beginPath();
+      bg.arc(x, y, 5+3*Math.sin(bt*8+k), 0, 6.2832);
+      bg.fillStyle = 'rgba(255,200,60,'+alpha.toFixed(2)+')';
+      bg.fill();
+    }
+  }
+  pfill.style.width = (100*clamp(t/TOTAL))+'%';
+  // --- TRANSICIONES: barrido rojo en cada corte, tarjeta vieja sale ---
+  let wipeCut = -1;
+  for(const c of CUTS){ if(t>=c && t<c+0.3) wipeCut = c; }
+  if(wipeCut >= 0){
+    const u = (t-wipeCut)/0.3;
+    wipe.style.display = 'block';
+    wipe.style.left = (-300 + u*1680).toFixed(0)+'px';
+    const oldCard = CARDS[si-1];
+    if(oldCard){
+      oldCard.style.display = 'block';
+      oldCard.style.transform = 'translateX('+(-1080*easeOutCubic(u)).toFixed(0)+'px)';
+    }
+    const u2 = clamp((t-wipeCut)/0.45);
+    CARDS[si].style.display = 'block';
+    CARDS[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u2)).toFixed(3)+') rotate('+(-2+2*u2).toFixed(2)+'deg)';
+  } else {
+    wipe.style.display = 'none';
+    CARDS.forEach((c,i)=>{
+      c.style.display = i===si ? 'block' : 'none';
+      if(i!==si) c.style.transform = 'none';
+    });
+    if(si>0){
+      const u = clamp((t-CUTS[si-1])/0.45);
+      CARDS[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u)).toFixed(3)+') rotate('+(-2+2*u).toFixed(2)+'deg)';
+    } else {
+      const u = clamp(t/0.45);
+      CARDS[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u)).toFixed(3)+') rotate('+(-2+2*u).toFixed(2)+'deg)';
+    }
+  }
+  // Flotación suave de la tarjeta una vez entrada
+  const since = t - sc.start;
+  if(since > 0.45){
+    CARDS[si].style.transform = 'translateY('+(Math.sin(since*1.2)*4).toFixed(1)+'px)';
+  }
+  labelEl.textContent = sc.label;
+  // --- SINCRONÍA: cada contenido entra en su data-t0 (instante exacto
+  // en que la voz dice ese dato). Los marcos ya están visibles; aquí solo
+  // aparecen los valores. t0 es absoluto: en sub-escenas posteriores de
+  // la misma escena padre el dato ya se dijo y aparece de inmediato.
+  let activeWord = null;
+  for(const w of sc.words){
+    if(t >= w.start && t < w.end){ activeWord = w; break; }
+  }
+  const cardEl = CARDS[si];
+  cardEl.querySelectorAll('.pop').forEach(el=>{
+    const t0 = parseFloat(el.dataset.t0 || 0);
+    const idx = parseInt(el.dataset.idx||0);
+    const lt = t - t0;
+    if(lt <= 0){ el.style.opacity='0'; el.style.transform='scale(0.55)'; return; }
+    const p = Math.min(1, lt/0.25);
+    const bb = easeOutBack(p);
+    const side = (idx % 2 === 0) ? -1 : 1;
+    const tx = side*70*(1-bb);
+    const fl = Math.sin(t*1.6 + idx*1.3)*6;
+    const s = 0.55 + 0.45*bb;
+    el.style.opacity = String(Math.min(1, lt/0.12));
+    el.style.transform = 'translate('+tx.toFixed(1)+'px,'+fl.toFixed(1)+'px) scale('+s.toFixed(3)+')';
+  });
+  // --- CONTADOR SINCRONIZADO: el dato gigante de la franja 4 ---
+  // Con número: muestra 0 antes de la primera palabra del número, cuenta
+  // de 0 a N durante [num-t, num-end] (las palabras del número) y el
+  // sufijo (la unidad) aparece solo con su palabra (suffix-t) — nunca
+  // filtra el valor antes de que la voz lo diga. Sin número: el texto
+  // aparece con su palabra (b4-t) con un pop.
+  const b4 = cardEl.querySelector('.b4big');
+  if(b4){
+    if(b4.dataset.count){
+      const N = parseInt(b4.dataset.count, 10);
+      const t0 = parseFloat(b4.dataset.numT), t1 = parseFloat(b4.dataset.numEnd);
+      const sufT = parseFloat(b4.dataset.suffixT);
+      const pfx = b4.dataset.prefix || '';
+      const suf = b4.dataset.suffix || '';
+      let v;
+      if(t < t0) v = 0;
+      else if(t < t1) v = Math.round(N * easeOutCubic(clamp((t-t0)/(t1-t0))));
+      else v = N;
+      b4.textContent = pfx + v + (t >= sufT ? suf : '');
+    } else {
+      const b4t = parseFloat(b4.dataset.b4T || 0);
+      const lt = t - b4t;
+      if(lt <= 0){ b4.style.opacity='0'; }
+      else {
+        const p = Math.min(1, lt/0.25);
+        b4.style.opacity = String(Math.min(1, lt/0.12));
+        b4.style.transform = 'scale('+(0.55+0.45*easeOutBack(p)).toFixed(3)+')';
+      }
+    }
+  }
+  // --- SELLO del cierre con golpe en STAMP_T: se queda 1,8 s y se va ---
+  // Va DEBAJO de la tarjeta, en el lado libre (corrección 2): nunca tapa
+  // el centro de la tarjeta ni al narrador.
+  if(t < STAMP_T){
+    stamp.style.opacity = '0';
+  } else {
+    const lt = t-STAMP_T;
+    const p = Math.min(1, lt/0.15);
+    const s = 2.4 + (1-2.4)*p;
+    let rot = -8*(1-p);
+    if(lt > 0.15){
+      const q = lt-0.15;
+      rot += 4*Math.sin(q*30)*Math.exp(-q*8);
+    }
+    let op = 1;
+    if(lt > 1.8) op = Math.max(0, 1-(lt-1.8)/0.5);
+    stamp.style.opacity = op.toFixed(2);
+    stamp.style.transform = 'scale('+s.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+    const glow = 0.45+0.25*Math.sin(lt*6);
+    stamp.style.boxShadow = '12px 12px 0 rgba(17,17,17,'+glow.toFixed(2)+')';
+  }
+  // --- SÍGUEME al cierre (últimos 1,6 s) ---
+  if(t < TOTAL-1.6){
+    follow.style.opacity = '0';
+  } else {
+    const p = Math.min(1, (t-(TOTAL-1.6))/0.3);
+    follow.style.opacity = String(Math.min(1, (t-(TOTAL-1.6))/0.15));
+    follow.style.transform = 'scale('+(0.6+0.4*easeOutBack(p)).toFixed(3)+')';
+  }
+  // --- KARAOKE: solo el chunk de 3-4 palabras, activa en rojo y más grande ---
+  let ci = 0;
+  P.chunks.forEach((ch, i)=>{
+    if(t >= ALLW[ch[0]].start) ci = i;
+  });
+  const chunk = P.chunks[ci];
+  const cstart = ALLW[chunk[0]].start;
+  const cp = Math.min(1, (t-cstart)/0.25);
+  let html = '';
+  for(const wi of chunk){
+    const w = ALLW[wi];
+    let cls = 'w';
+    if(t >= w.start && t < w.end){ cls += ' on'; }
+    else if(t >= w.end){ cls += ' said'; }
+    const sc2 = cls.indexOf(' on')>=0 ? 1.2 : 1;
+    html += '<span class="'+cls+'" style="transform:scale('+sc2+')">'+w.word+'</span>';
+  }
+  karaoke.innerHTML = html;
+  karaoke.style.transform = 'scale('+(0.85+0.15*easeOutBack(cp)).toFixed(3)+')';
+  karaoke.style.opacity = String(Math.min(1, (t-cstart)/0.1 + 0.0) || 1);
+  // --- NARRADOR v3: respiración + cabeceo en palabras fuertes ---
+  narrAll.setAttribute('transform','translate(0,'+(Math.sin(t*1.5)*4).toFixed(1)+')');
+  let rot = Math.sin(t*1.1)*1.2;
+  for(const s of STRONG){
+    if(t>=s[0] && t<s[0]+0.22){
+      const u = (t-s[0])/0.22;
+      rot += -2.5*Math.sin(Math.PI*u);
+    }
+  }
+  narrHead.setAttribute('transform','rotate('+rot.toFixed(2)+' 330 460)');
+  hairG.setAttribute('transform','translate('+(-Math.sin(t*1.1)*3).toFixed(1)+','+(Math.sin(t*1.5)*2).toFixed(1)+')');
+  const blink = (((t - 2.5) % 3.3) + 3.3) % 3.3 < 0.12 ? 0.15 : 1;
+  eyeL.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  eyeR.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  // --- GESTOS con crossfade de 0.3 s ---
+  let gi = 0;
+  for(let i=0;i<GEST_TRANS.length;i++){ if(GEST_TRANS[i].t <= t) gi = i; else break; }
+  const curG = GEST_TRANS[gi];
+  const prevG = gi > 0 ? GEST_TRANS[gi-1] : null;
+  const op = [0,0,0];
+  if(prevG){
+    const f = clamp((t - curG.t)/0.3);
+    if(curG.g === prevG.g){ op[curG.g] = 1; }
+    else { op[curG.g] = f; op[prevG.g] = 1 - f; }
+  } else {
+    op[curG.g] = 1;
+  }
+  armPoint.style.opacity = op[0].toFixed(2);
+  armOpen.style.opacity = op[1].toFixed(2);
+  armThumb.style.opacity = op[2].toFixed(2);
+  const gaze = curG.g===0 ? [-4,-3] : curG.g===1 ? [0,0] : [0,-3];
+  pupL.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  pupR.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  // --- NARRADOR: cambia de lado a mitad del video (Franklin, 2026-11-27) ---
+  // Primera mitad abajo a la DERECHA (left:640px); segunda mitad abajo a
+  // la IZQUIERDA (left:40px). El cambio cae en P.narr_switch (frontera
+  // entre palabras más cercana a TOTAL/2), con deslizamiento suave de
+  // 0,4 s (easeInOutCubic). A la izquierda va ESPEJADO (scaleX(-1)) para
+  // que el brazo que señala apunte hacia el contenido; el espejo se
+  // activa a mitad del deslizamiento, cuando el narrador ya cruzó el
+  // centro, así el brazo apunta al contenido durante todo el trayecto.
+  // SÍGUEME y el pie de fuentes cambian de lado con él para no quedar
+  // tapados (el narrador a la izquierda ocupa x 40-440; el SÍGUEME está
+  // en bottom:420px y el pie en bottom:352px, ambos a la izquierda).
+  const NSW = P.narr_switch;
+  const SLIDE = 0.4;
+  const su = clamp((t - NSW) / SLIDE);
+  const se = su < 0.5 ? 4*su*su*su : 1 - Math.pow(-2*su + 2, 3) / 2;
+  narrWrap.style.right = 'auto';
+  narrWrap.style.left = (640 - 600*se).toFixed(1) + 'px';
+  narrGlow.style.right = 'auto';
+  narrGlow.style.left = (640 - 600*se).toFixed(1) + 'px';
+  const flipped = t >= NSW + SLIDE / 2;
+  narrSvg.style.transform = flipped ? 'scaleX(-1)' : 'none';
+  if(flipped){
+    follow.style.left = 'auto'; follow.style.right = '60px';
+    footEl.style.left = 'auto'; footEl.style.right = '60px';
+    footEl.style.textAlign = 'right';
+  } else {
+    follow.style.left = '60px'; follow.style.right = 'auto';
+    footEl.style.left = '60px'; footEl.style.right = 'auto';
+    footEl.style.textAlign = 'left';
+  }
+  // --- BOCA v3 por vocal + tamaño por duración; cerrada en pausas ---
+  let rx = 30, ry = 2.5, showTeeth = 0, showTongue = 0;
+  if(activeWord){
+    const dur = activeWord.end - activeWord.start;
+    const size = dur < 0.15 ? 's' : dur <= 0.35 ? 'm' : 'l';
+    const shape = vowelShape(activeWord.word);
+    const base = MOUTH[shape][size];
+    const osc = 0.85 + 0.15*Math.abs(Math.sin(t*28));
+    rx = base[0];
+    ry = base[1]*osc;
+    showTeeth = ry >= 9 ? 1 : 0;
+    showTongue = ry >= 12 ? 1 : 0;
+  }
+  mouth.setAttribute('rx', rx.toFixed(1));
+  mouth.setAttribute('ry', ry.toFixed(1));
+  teeth.setAttribute('opacity', showTeeth ? '1':'0');
+  teeth.setAttribute('x', (330-rx*0.7).toFixed(1));
+  teeth.setAttribute('width', (rx*1.4).toFixed(1));
+  teeth.setAttribute('y', (388-ry).toFixed(1));
+  teeth.setAttribute('height', (ry*0.55).toFixed(1));
+  tongue.setAttribute('opacity', showTongue ? '1':'0');
+  tongue.setAttribute('rx', (rx*0.55).toFixed(1));
+  tongue.setAttribute('ry', (ry*0.4).toFixed(1));
+  tongue.setAttribute('cy', (388+ry*0.45).toFixed(1));
+}
+window.setTime = setTime;
+setTime(0);
+</script></body></html>
