@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+ background:#000000;
+ font-family:'Arial Black',Arial,'DejaVu Sans',sans-serif;color:#fff}
+/* Rejilla en perspectiva (suelo 3D) en la mitad inferior */
+#grid{position:absolute;left:-260px;top:1020px;width:1600px;height:900px;
+ transform:perspective(650px) rotateX(62deg);transform-origin:50% 0;
+ background-image:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 2px, transparent 2px 72px),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 2px, transparent 2px 72px);
+ -webkit-mask-image:linear-gradient(to bottom, transparent, #000 25%, #000 85%, transparent);
+ mask-image:linear-gradient(to bottom, transparent, #000 25%, #000 85%, transparent);
+ opacity:.8}
+.dia{position:absolute;transform:rotate(45deg);opacity:.3}
+#prog{position:absolute;top:0;left:0;height:12px;width:100%;background:#161B22}
+#pfill{height:100%;width:0%;background:#00D4FF}
+/* Barra de pasos arriba: Study / Build / Check / Ready */
+#steps{position:absolute;top:185px;left:90px;width:900px;display:flex;gap:14px}
+.step{flex:1;text-align:center;padding:12px 0;border-radius:14px;border:2px solid #30363D;
+ background:#0D1117;color:#6E7681;font-size:20px;font-weight:900;letter-spacing:2px}
+.step.cur{border-color:#00D4FF;color:#00D4FF;box-shadow:0 0 24px rgba(0,212,255,.35)}
+.step.done{border-color:#22C55E;color:#22C55E}
+/* Tarjeta oscura centrada estilo GitHub Dark */
+#cardWrap{position:absolute;left:90px;top:360px;width:900px;height:700px;transform-origin:50% 50%}
+#card{position:absolute;inset:0;border-radius:28px;
+ background:linear-gradient(180deg,#161B22 0%,#0D1117 100%);
+ border:2px solid #30363D;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.cardHead{position:absolute;top:0;left:0;width:100%;height:64px;display:flex;
+ align-items:center;padding:0 24px;gap:10px;border-bottom:2px solid #21262D}
+.dot{width:16px;height:16px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.cardTitle{flex:1;text-align:center;font-size:24px;font-weight:900;letter-spacing:2px;color:#FFFFFF}
+.cardTag{font-size:18px;font-weight:900;letter-spacing:1px;color:#00D4FF;
+ border:2px solid #00D4FF;border-radius:10px;padding:4px 10px}
+.cardBody{position:absolute;top:64px;left:0;width:100%;height:596px;display:flex;
+ flex-direction:column;justify-content:center;padding:0 28px}
+.cardFoot{position:absolute;bottom:14px;left:0;width:100%;text-align:center;
+ font-size:18px;font-weight:700;color:#6E7681;font-family:Arial,'DejaVu Sans',sans-serif}
+.screen{position:absolute;inset:0}
+/* Terminal */
+.term{font-family:'Menlo','Consolas','Courier New',monospace;text-align:left}
+.tline{font-size:34px;line-height:2.0;font-weight:700;color:#FFFFFF}
+.t-prompt{color:#22C55E}
+.t-out{color:#8B949E}
+.t-ok{color:#22C55E;font-weight:900}
+.cur{color:#00D4FF}
+/* Lista de repos */
+.rrow{display:flex;align-items:center;gap:16px;background:#0D1117;
+ border:2px solid #30363D;border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.ricon{width:64px;height:64px;border-radius:14px;background:#161B22;
+ border:2px solid #30363D;text-align:center;line-height:60px;font-size:30px;
+ font-weight:900;color:#F97316;flex:none}
+.rname{font-size:34px;font-weight:900;color:#FFFFFF}
+.rtag{font-size:20px;font-weight:700;color:#8B949E;margin-top:4px}
+.rstar{margin-left:auto;font-size:26px;font-weight:900;color:#E3B341}
+/* Dos paneles */
+.duo{display:flex;gap:20px}
+.duo .pop{flex:1;display:flex}
+.panel{flex:1;border:3px solid;border-radius:20px;padding:44px 16px;text-align:center;background:#0D1117}
+.panel.orange{border-color:#F97316}
+.panel.gold{border-color:#E3B341}
+.p-tri{font-size:90px;font-weight:900;color:#F97316;line-height:1}
+.p-bolt{font-size:90px;font-weight:900;color:#E3B341;line-height:1}
+.p-big{font-size:36px;font-weight:900;color:#FFFFFF;margin-top:14px}
+.p-sub{font-size:20px;font-weight:900;color:#8B949E;margin-top:8px;letter-spacing:1px}
+/* Reloj */
+.clock{text-align:center}
+.clock-num{font-family:'Menlo','Consolas','Courier New',monospace;
+ font-size:120px;font-weight:900;color:#FFFFFF;letter-spacing:4px}
+.clock-lab{display:block;font-size:26px;font-weight:900;color:#8B949E;letter-spacing:6px;margin-top:6px}
+.tl{position:relative;height:16px;background:#21262D;border-radius:8px;margin-top:36px}
+.clockfill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#EF4444;border-radius:8px}
+.tldot{position:absolute;right:-12px;top:-8px;width:32px;height:32px;border-radius:50%;
+ background:#EF4444;box-shadow:0 0 20px rgba(239,68,68,.6)}
+.tl-lab{text-align:center;font-size:22px;font-weight:900;color:#8B949E;margin-top:24px;letter-spacing:1px}
+/* Checklists */
+.crow{display:flex;align-items:center;gap:18px;background:#0D1117;
+ border:2px solid #30363D;border-radius:16px;padding:14px 20px;margin-bottom:14px}
+.csym{width:56px;height:56px;border-radius:50%;text-align:center;line-height:52px;
+ font-size:30px;font-weight:900;flex:none}
+.csym.red{background:#3D1116;color:#FF6B6B;border:2px solid #EF4444}
+.csym.green{background:#0E2A18;color:#22C55E;border:2px solid #22C55E}
+.csym.orange{background:#3A1E08;color:#F97316;border:2px solid #F97316}
+.c-big{font-size:32px;font-weight:900;color:#FFFFFF}
+.c-lab{font-size:20px;font-weight:700;color:#8B949E;margin-top:4px}
+/* Anónimo A·B·C·D */
+.chips{display:flex;gap:18px;justify-content:center;margin-bottom:28px}
+.chip{width:110px;height:110px;border-radius:18px;background:#0D1117;border:3px solid #30363D;
+ text-align:center;line-height:104px;font-size:56px;font-weight:900;color:#FFFFFF}
+.anon-big{text-align:center;font-size:64px;font-weight:900;color:#FFFFFF}
+.anon-sub{text-align:center;font-size:24px;font-weight:900;color:#8B949E;margin-top:10px;letter-spacing:2px}
+.anon-ok{text-align:center;font-size:28px;font-weight:900;color:#22C55E;margin-top:26px}
+/* CTA */
+.cta-pill{margin:0 auto;width:640px;background:#00D4FF;color:#000;text-align:center;
+ font-size:64px;font-weight:900;padding:26px 0;border-radius:30px;
+ box-shadow:0 0 50px rgba(0,212,255,.4)}
+.cta-follow{text-align:center;font-size:44px;font-weight:900;color:#FFFFFF;margin-top:28px}
+.cta-sub{text-align:center;font-size:22px;font-weight:900;color:#8B949E;margin-top:12px;letter-spacing:2px}
+/* Dato corto debajo de la tarjeta (2-4 palabras, NO es subtítulo).
+   Zona izquierda para no tapar al narrador (abajo a la derecha). */
+#promise{position:absolute;top:1075px;left:60px;width:560px;text-align:center}
+#promiseBig{font-size:44px;font-weight:900;line-height:1.05;color:#FFFFFF}
+#promiseSub{font-size:20px;font-weight:900;color:#8B949E;margin-top:8px;letter-spacing:2px}
+/* Karaoke SOLO: chunks de 3-4 palabras, centrado a ancho completo arriba,
+   palabra activa en cian con pop. Nunca un texto enorme en pantalla. */
+#karaoke{position:absolute;top:250px;left:60px;width:960px;text-align:center;
+ font-size:48px;line-height:1.2;font-weight:900;white-space:nowrap}
+#karaoke .w{display:inline-block;margin:0 16px;color:#4D5A6B}
+#karaoke .w.said{color:#FFFFFF}
+#karaoke .w.on{color:#00D4FF;transform:scale(1.06,1.22)}
+/* Narrador v3 abajo a la derecha, más grande (360 px). El halo cian y el
+   aro claro lo separan del fondo negro SIN cambiar su dibujo.
+   CAMBIO DE LADO a mitad del video: primera mitad a la derecha
+   (left:660px), segunda mitad a la izquierda (left:60px); el JS desliza
+   los tres elementos (halo, aro y narrador) juntos en 0,4 s. */
+#narrGlow{position:absolute;left:660px;bottom:320px;width:360px;height:443px;
+ background:radial-gradient(ellipse at 50% 62%, rgba(0,212,255,.20), transparent 70%)}
+#narrRim{position:absolute;left:652px;bottom:312px;width:376px;height:459px;
+ border:3px solid rgba(255,255,255,.28);border-radius:50% 50% 46% 46% / 55% 55% 40% 40%;
+ background:radial-gradient(ellipse at 50% 55%, rgba(0,212,255,.16), rgba(0,212,255,.04) 60%, transparent 75%)}
+#narrWrap{position:absolute;left:660px;bottom:320px;width:360px;height:443px}
+#narrWrap svg{width:100%;height:100%}
+/* Brillo superior con el tinte de la sub-escena (el fondo sigue negro) */
+#glow{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+/* Barrido de color en cada corte de sub-escena */
+#wipe{position:absolute;top:0;left:-300px;width:280px;height:1920px;z-index:40;
+ background:linear-gradient(90deg,transparent,#00D4FF 50%,transparent);display:none}
+/* Sello con golpe */
+#stamp{position:absolute;left:50%;top:860px;transform:translateX(-50%);
+ background:#E11D2E;color:#fff;font-size:64px;font-weight:900;padding:10px 40px;
+ border-radius:18px;box-shadow:0 16px 40px rgba(225,29,46,.45);white-space:nowrap;
+ transform-origin:50% 50%;z-index:30;opacity:0}
+#stars{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:29}
+#stars .star{position:absolute;width:12px;height:12px;border-radius:50%;
+ background:#FFC93C;box-shadow:0 0 12px rgba(255,201,60,.9);opacity:0}
+/* SÍGUEME al cierre */
+#follow{position:absolute;left:60px;bottom:420px;width:330px;background:#1D7CFF;color:#fff;
+ text-align:center;font-size:44px;font-weight:900;padding:18px 0;border-radius:24px;
+ box-shadow:0 14px 34px rgba(29,124,255,.45);z-index:25;opacity:0}
+/* Contador gigante + barras (reemplaza el mockup durante su ventana) */
+#counterBox{position:absolute;top:64px;left:0;width:100%;height:596px;display:none;
+ background:#0D1117;text-align:center;padding-top:70px}
+#counterBox .counter{font-size:150px;font-weight:900;line-height:1;color:#fff}
+#counterBox .counter .cur{color:#FFC93C}
+#counterBox .countsub{font-size:30px;font-weight:900;color:#8B949E;margin-top:14px;letter-spacing:2px}
+#bars{display:flex;gap:24px;align-items:flex-end;height:240px;margin:50px 60px 0}
+/* CORRECCIÓN (Franklin, 2026-11-27): los slots vacíos entran con el
+   contador — el marco espera el número, nunca una banda vacía. */
+.slot{flex:1;height:240px;background:rgba(255,210,63,0.05);
+ border:2px solid rgba(255,210,63,0.30);border-radius:14px;
+ display:flex;align-items:flex-end;overflow:hidden}
+.bar{width:100%;height:0;background:linear-gradient(180deg,#FFD23F,#C9A227);
+ border-radius:12px 12px 0 0;box-shadow:0 0 24px rgba(255,210,63,.35)}
+/* Elemento del mockup que toca en esta sub-escena */
+.pop.focus{outline:3px solid #00D4FF;outline-offset:6px;border-radius:16px;
+ filter:drop-shadow(0 0 14px rgba(0,212,255,.7))}
+.pop.focus-soft{filter:drop-shadow(0 0 18px rgba(0,212,255,.9))}
+</style></head><body>
+<div id="grid"></div>
+<div id="glow"></div>
+<div class='dia' data-x='734' data-y='1403' data-s='16' data-c='#FFFFFF' data-ph='0.41' data-sp='0.89'></div><div class='dia' data-x='411' data-y='1501' data-s='15' data-c='#FFFFFF' data-ph='5.71' data-sp='0.69'></div><div class='dia' data-x='143' data-y='133' data-s='23' data-c='#E3B341' data-ph='4.65' data-sp='0.79'></div><div class='dia' data-x='428' data-y='1778' data-s='18' data-c='#FFFFFF' data-ph='3.85' data-sp='0.6'></div><div class='dia' data-x='735' data-y='69' data-s='13' data-c='#E3B341' data-ph='4.72' data-sp='0.95'></div><div class='dia' data-x='884' data-y='44' data-s='15' data-c='#E3B341' data-ph='4.44' data-sp='0.56'></div><div class='dia' data-x='122' data-y='62' data-s='24' data-c='#FFFFFF' data-ph='2.18' data-sp='0.74'></div><div class='dia' data-x='495' data-y='1435' data-s='24' data-c='#E3B341' data-ph='0.08' data-sp='0.49'></div><div class='dia' data-x='341' data-y='1614' data-s='26' data-c='#FFFFFF' data-ph='3.25' data-sp='0.5'></div><div class='dia' data-x='852' data-y='134' data-s='20' data-c='#E3B341' data-ph='4.8' data-sp='0.64'></div><div class='dia' data-x='721' data-y='1429' data-s='12' data-c='#E3B341' data-ph='2.87' data-sp='0.57'></div><div class='dia' data-x='190' data-y='1143' data-s='16' data-c='#E3B341' data-ph='3.48' data-sp='0.94'></div><div class='dia' data-x='771' data-y='55' data-s='21' data-c='#FFFFFF' data-ph='1.86' data-sp='0.77'></div><div class='dia' data-x='169' data-y='1695' data-s='23' data-c='#EF4444' data-ph='2.89' data-sp='0.4'></div>
+<div id="prog"><div id="pfill"></div></div>
+<div id="steps">
+  <div class="step" id="step-0">STUDY</div>
+  <div class="step" id="step-1">BUILD</div>
+  <div class="step" id="step-2">CHECK</div>
+  <div class="step" id="step-3">READY</div>
+</div>
+<div id="cardWrap"><div id="card"><div class='screen' id='scr-1' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL GANCHO · 1/2</span><span class='cardTag'>TERMINAL</span></div><div class='cardBody'><div class='term'><div class='pop' data-delay='0.0' data-idx='0' data-t='0.12'><div class='tline t-cmd'><span class='t-prompt'>$</span> pentagono --prestamo</div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='1.71'><div class='tline t-line'><span class='t-out'>&gt; 15.000 millones de dólares</span></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='4.10'><div class='tline t-line'><span class='t-out'>&gt; una empresa que vale 8.000</span></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='6.78'><div class='tline t-line'><span class='t-out'>&gt; casi el doble de su valor</span></div></div><div class='pop' data-delay='0.0' data-idx='4' data-t='0.69'><div class='tline t-line'><span class='t-ok'>✓ lo está considerando</span><span class='cur'>▊</span></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-2' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL GANCHO · 2/2</span><span class='cardTag'>TERMINAL</span></div><div class='cardBody'><div class='term'><div class='pop' data-delay='0.0' data-idx='0' data-t='0.12'><div class='tline t-cmd'><span class='t-prompt'>$</span> pentagono --prestamo</div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='1.71'><div class='tline t-line'><span class='t-out'>&gt; 15.000 millones de dólares</span></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='4.10'><div class='tline t-line'><span class='t-out'>&gt; una empresa que vale 8.000</span></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='6.78'><div class='tline t-line'><span class='t-out'>&gt; casi el doble de su valor</span></div></div><div class='pop' data-delay='0.0' data-idx='4' data-t='0.69'><div class='tline t-line'><span class='t-ok'>✓ lo está considerando</span><span class='cur'>▊</span></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-3' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>HADRIAN AUTOMATION · 1/3</span><span class='cardTag'>FÁBRICAS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='16.92'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUNICIONES</div><div class='c-lab'>PARA EL EJÉRCITO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='17.63'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>DRONES</div><div class='c-lab'>FABRICACIÓN ROBÓTICA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='18.88'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>SUBMARINOS</div><div class='c-lab'>COMPONENTES</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='14.59'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>IA + ROBOTS</div><div class='c-lab'>FÁBRICAS AUTOMATIZADAS</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-4' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>HADRIAN AUTOMATION · 2/3</span><span class='cardTag'>FÁBRICAS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='16.92'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUNICIONES</div><div class='c-lab'>PARA EL EJÉRCITO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='17.63'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>DRONES</div><div class='c-lab'>FABRICACIÓN ROBÓTICA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='18.88'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>SUBMARINOS</div><div class='c-lab'>COMPONENTES</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='14.59'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>IA + ROBOTS</div><div class='c-lab'>FÁBRICAS AUTOMATIZADAS</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-5' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>HADRIAN AUTOMATION · 3/3</span><span class='cardTag'>FÁBRICAS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='16.92'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUNICIONES</div><div class='c-lab'>PARA EL EJÉRCITO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='17.63'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>DRONES</div><div class='c-lab'>FABRICACIÓN ROBÓTICA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='18.88'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>SUBMARINOS</div><div class='c-lab'>COMPONENTES</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='14.59'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>IA + ROBOTS</div><div class='c-lab'>FÁBRICAS AUTOMATIZADAS</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-6' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DOCE FÁBRICAS NUEVAS · 1/3</span><span class='cardTag'>DÚO</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='21.10'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>12 FÁBRICAS</div><div class='p-sub'>NUEVAS EN EE. UU.</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='26.18'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>MUNICIONES</div><div class='p-sub'>Y SUBMARINOS</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-7' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DOCE FÁBRICAS NUEVAS · 2/3</span><span class='cardTag'>DÚO</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='21.10'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>12 FÁBRICAS</div><div class='p-sub'>NUEVAS EN EE. UU.</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='26.18'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>MUNICIONES</div><div class='p-sub'>Y SUBMARINOS</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-8' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DOCE FÁBRICAS NUEVAS · 3/3</span><span class='cardTag'>DÚO</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='21.10'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>12 FÁBRICAS</div><div class='p-sub'>NUEVAS EN EE. UU.</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='26.18'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>MUNICIONES</div><div class='p-sub'>Y SUBMARINOS</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-9' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>LO REVELÓ PROPUBLICA · 1/3</span><span class='cardTag'>ESTADO</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='29.45'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>PROPUBLICA</div><div class='c-lab'>24 NOV 2026</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='35.90'><div class='crow'><div class='csym orange'>!</div><div><div class='c-big'>PRELIMINAR</div><div class='c-lab'>NADA APROBADO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='38.78'><div class='crow'><div class='csym red'>?</div><div><div class='c-big'>CIFRA EN DISPUTA</div><div class='c-lab'>DICE EL PENTÁGONO</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-10' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>LO REVELÓ PROPUBLICA · 2/3</span><span class='cardTag'>ESTADO</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='29.45'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>PROPUBLICA</div><div class='c-lab'>24 NOV 2026</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='35.90'><div class='crow'><div class='csym orange'>!</div><div><div class='c-big'>PRELIMINAR</div><div class='c-lab'>NADA APROBADO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='38.78'><div class='crow'><div class='csym red'>?</div><div><div class='c-big'>CIFRA EN DISPUTA</div><div class='c-lab'>DICE EL PENTÁGONO</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-11' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>LO REVELÓ PROPUBLICA · 3/3</span><span class='cardTag'>ESTADO</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='29.45'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>PROPUBLICA</div><div class='c-lab'>24 NOV 2026</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='35.90'><div class='crow'><div class='csym orange'>!</div><div><div class='c-big'>PRELIMINAR</div><div class='c-lab'>NADA APROBADO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='38.78'><div class='crow'><div class='csym red'>?</div><div><div class='c-big'>CIFRA EN DISPUTA</div><div class='c-lab'>DICE EL PENTÁGONO</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-12' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL VÍNCULO POLÉMICO · 1/4</span><span class='cardTag'>INVERSOR</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='43.45'><div class='crow'><div class='csym orange'>$</div><div><div class='c-big'>1789 CAPITAL</div><div class='c-lab'>FONDO INVERSOR</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='46.35'><div class='crow'><div class='csym red'>★</div><div><div class='c-big'>TRUMP HIJO</div><div class='c-lab'>SOCIO DEL FONDO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='50.29'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>JUL 2025</div><div class='c-lab'>PRIMERA INVERSIÓN</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='53.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>AGO 2026</div><div class='c-lab'>REPITIÓ FUERTE</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-13' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL VÍNCULO POLÉMICO · 2/4</span><span class='cardTag'>INVERSOR</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='43.45'><div class='crow'><div class='csym orange'>$</div><div><div class='c-big'>1789 CAPITAL</div><div class='c-lab'>FONDO INVERSOR</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='46.35'><div class='crow'><div class='csym red'>★</div><div><div class='c-big'>TRUMP HIJO</div><div class='c-lab'>SOCIO DEL FONDO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='50.29'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>JUL 2025</div><div class='c-lab'>PRIMERA INVERSIÓN</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='53.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>AGO 2026</div><div class='c-lab'>REPITIÓ FUERTE</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-14' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL VÍNCULO POLÉMICO · 3/4</span><span class='cardTag'>INVERSOR</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='43.45'><div class='crow'><div class='csym orange'>$</div><div><div class='c-big'>1789 CAPITAL</div><div class='c-lab'>FONDO INVERSOR</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='46.35'><div class='crow'><div class='csym red'>★</div><div><div class='c-big'>TRUMP HIJO</div><div class='c-lab'>SOCIO DEL FONDO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='50.29'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>JUL 2025</div><div class='c-lab'>PRIMERA INVERSIÓN</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='53.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>AGO 2026</div><div class='c-lab'>REPITIÓ FUERTE</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-15' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>EL VÍNCULO POLÉMICO · 4/4</span><span class='cardTag'>INVERSOR</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='43.45'><div class='crow'><div class='csym orange'>$</div><div><div class='c-big'>1789 CAPITAL</div><div class='c-lab'>FONDO INVERSOR</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='46.35'><div class='crow'><div class='csym red'>★</div><div><div class='c-big'>TRUMP HIJO</div><div class='c-lab'>SOCIO DEL FONDO</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='50.29'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>JUL 2025</div><div class='c-lab'>PRIMERA INVERSIÓN</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='53.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>AGO 2026</div><div class='c-lab'>REPITIÓ FUERTE</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-16' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>YA TIENE CONTRATOS · 1/3</span><span class='cardTag'>CONTRATOS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='56.43'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MARZO 2026</div><div class='c-lab'>CONTRATO MARINA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='59.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>$900 MILLONES</div><div class='c-lab'>PIEZAS DE SUBMARINOS</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='63.04'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUSCLE SHOALS</div><div class='c-lab'>ALABAMA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='65.37'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>4 PLANTAS</div><div class='c-lab'>HOY EN EE. UU.</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-17' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>YA TIENE CONTRATOS · 2/3</span><span class='cardTag'>CONTRATOS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='56.43'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MARZO 2026</div><div class='c-lab'>CONTRATO MARINA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='59.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>$900 MILLONES</div><div class='c-lab'>PIEZAS DE SUBMARINOS</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='63.04'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUSCLE SHOALS</div><div class='c-lab'>ALABAMA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='65.37'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>4 PLANTAS</div><div class='c-lab'>HOY EN EE. UU.</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-18' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>YA TIENE CONTRATOS · 3/3</span><span class='cardTag'>CONTRATOS</span></div><div class='cardBody'><div class='checks'><div class='pop' data-delay='0.0' data-idx='0' data-t='56.43'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MARZO 2026</div><div class='c-lab'>CONTRATO MARINA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='59.14'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>$900 MILLONES</div><div class='c-lab'>PIEZAS DE SUBMARINOS</div></div></div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='63.04'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>MUSCLE SHOALS</div><div class='c-lab'>ALABAMA</div></div></div></div><div class='pop' data-delay='0.0' data-idx='3' data-t='65.37'><div class='crow'><div class='csym green'>✓</div><div><div class='c-big'>4 PLANTAS</div><div class='c-lab'>HOY EN EE. UU.</div></div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-19' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DIEZ VECES MÁS · 1/3</span><span class='cardTag'>COMPARACIÓN</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='67.75'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>10 VECES</div><div class='p-sub'>MÁS QUE WOLFSPEED</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='73.69'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>EN VIGILANCIA</div><div class='p-sub'>AUDITORÍA + RASKIN</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-20' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DIEZ VECES MÁS · 2/3</span><span class='cardTag'>COMPARACIÓN</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='67.75'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>10 VECES</div><div class='p-sub'>MÁS QUE WOLFSPEED</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='73.69'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>EN VIGILANCIA</div><div class='p-sub'>AUDITORÍA + RASKIN</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-21' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>DIEZ VECES MÁS · 3/3</span><span class='cardTag'>COMPARACIÓN</span></div><div class='cardBody'><div class='duo'><div class='pop' data-delay='0.0' data-idx='0' data-t='67.75'><div class='panel orange'><div class='p-tri'>!</div><div class='p-big'>10 VECES</div><div class='p-sub'>MÁS QUE WOLFSPEED</div></div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='73.69'><div class='panel gold'><div class='p-bolt'>⚡</div><div class='p-big'>EN VIGILANCIA</div><div class='p-sub'>AUDITORÍA + RASKIN</div></div></div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-22' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>¿INVERSIÓN O FAVOR? · 1/3</span><span class='cardTag'>CTA</span></div><div class='cardBody'><div class='pop' data-delay='0.0' data-idx='0' data-t='78.35'><div class='cta-pill'>COMENTA IA</div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='78.35'><div class='cta-follow'>SÍGUEME</div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='85.18'><div class='cta-sub'>¿INVERSIÓN O FAVOR? · ¿TÚ QUÉ DICES?</div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-23' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>¿INVERSIÓN O FAVOR? · 2/3</span><span class='cardTag'>CTA</span></div><div class='cardBody'><div class='pop' data-delay='0.0' data-idx='0' data-t='78.35'><div class='cta-pill'>COMENTA IA</div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='78.35'><div class='cta-follow'>SÍGUEME</div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='85.18'><div class='cta-sub'>¿INVERSIÓN O FAVOR? · ¿TÚ QUÉ DICES?</div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div class='screen' id='scr-24' style='display:none'><div class='cardHead'><span class='dot r'></span><span class='dot y'></span><span class='dot g'></span><span class='cardTitle'>¿INVERSIÓN O FAVOR? · 3/3</span><span class='cardTag'>CTA</span></div><div class='cardBody'><div class='pop' data-delay='0.0' data-idx='0' data-t='78.35'><div class='cta-pill'>COMENTA IA</div></div><div class='pop' data-delay='0.0' data-idx='1' data-t='78.35'><div class='cta-follow'>SÍGUEME</div></div><div class='pop' data-delay='0.0' data-idx='2' data-t='85.18'><div class='cta-sub'>¿INVERSIÓN O FAVOR? · ¿TÚ QUÉ DICES?</div></div></div><div class='cardFoot'>Fuentes: ProPublica, Maritime Executive · 24-25 nov 2026</div></div><div id="counterBox"><div class="counter"><span class="cur" id="cntCur"></span><span id="cntNum">0</span></div><div class="countsub" id="cntLab"></div><div id="bars"><div class="slot"><div class="bar"></div></div><div class="slot"><div class="bar"></div></div><div class="slot"><div class="bar"></div></div><div class="slot"><div class="bar"></div></div><div class="slot"><div class="bar"></div></div></div></div></div></div>
+<div id="promise"><div id="promiseBig"></div><div id="promiseSub"></div></div>
+<div id="karaoke"></div>
+<div id="stamp"></div>
+<div id="stars"></div>
+<div id="follow">SÍGUEME</div>
+<div id="narrGlow"></div>
+<div id="narrRim"></div>
+<div id="narrWrap"><svg id="narr" viewBox="0 0 520 640" width="480" height="591">
+ <defs>
+  <clipPath id="faceClip"><ellipse cx="330" cy="290" rx="100" ry="118"/></clipPath>
+ </defs>
+ <g id="narrAll">
+  <rect x="310" y="382" width="40" height="68" fill="#8f8f8f"/>
+  <polygon points="310,382 326,382 322,450 310,450" fill="#767676"/>
+  <path d="M150 640 L150 545 Q200 482 330 482 Q460 482 510 545 L510 640 Z" fill="#111111"/>
+  <path d="M282 492 Q330 524 378 492" fill="none" stroke="#333333" stroke-width="6"/>
+  <path d="M210 560 Q240 600 226 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M450 560 Q420 600 434 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 520 Q330 580 330 640" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <g id="armPoint" class="gest">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="26" ry="24" fill="#b8b8b8"/>
+    <rect x="48" y="398" width="48" height="15" rx="7" fill="#b8b8b8" transform="rotate(-38 72 405)"/>
+    <rect x="66" y="440" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="70" y="454" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="armOpen" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="28" ry="26" fill="#b8b8b8"/>
+    <rect x="52" y="392" width="13" height="44" rx="6" fill="#b8b8b8" transform="rotate(-22 58 414)"/>
+    <rect x="68" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(-8 74 410)"/>
+    <rect x="84" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(6 90 410)"/>
+    <rect x="98" y="392" width="13" height="42" rx="6" fill="#b8b8b8" transform="rotate(20 104 413)"/>
+  </g>
+  <g id="armThumb" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="27" ry="25" fill="#b8b8b8"/>
+    <rect x="76" y="382" width="16" height="46" rx="8" fill="#b8b8b8" transform="rotate(-14 84 405)"/>
+    <rect x="62" y="420" width="34" height="14" rx="7" fill="#a8a8a8"/>
+    <rect x="64" y="436" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="66" y="451" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="narrHead">
+    <ellipse cx="232" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <ellipse cx="428" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <g id="hairG" fill="#111111">
+      <circle cx="330" cy="118" r="42"/><circle cx="272" cy="132" r="38"/><circle cx="388" cy="132" r="38"/>
+      <circle cx="228" cy="168" r="36"/><circle cx="432" cy="168" r="36"/><circle cx="330" cy="88" r="36"/>
+      <circle cx="282" cy="92" r="32"/><circle cx="378" cy="92" r="32"/><circle cx="240" cy="118" r="30"/>
+      <circle cx="420" cy="118" r="30"/><circle cx="212" cy="212" r="30"/><circle cx="448" cy="212" r="30"/>
+      <circle cx="252" cy="205" r="26"/><circle cx="408" cy="205" r="26"/><circle cx="330" cy="148" r="40"/>
+      <circle cx="300" cy="180" r="28"/><circle cx="360" cy="180" r="28"/>
+      <circle cx="222" cy="258" r="22"/><circle cx="438" cy="258" r="22"/>
+    </g>
+    <g fill="#333333">
+      <circle cx="318" cy="86" r="14"/><circle cx="262" cy="104" r="12"/><circle cx="392" cy="104" r="12"/>
+      <circle cx="224" cy="150" r="11"/><circle cx="436" cy="150" r="11"/><circle cx="330" cy="62" r="12"/>
+    </g>
+    <g fill="#4a4a4a">
+      <circle cx="306" cy="74" r="6"/><circle cx="356" cy="78" r="6"/><circle cx="246" cy="128" r="5"/>
+      <circle cx="414" cy="128" r="5"/><circle cx="210" cy="196" r="5"/><circle cx="450" cy="196" r="5"/>
+    </g>
+    <ellipse cx="330" cy="290" rx="100" ry="118" fill="#d9d9d9"/>
+    <g clip-path="url(#faceClip)">
+      <polygon points="232,170 302,170 288,410 228,410" fill="#b0b0b0"/>
+      <polygon points="372,170 430,190 424,410 380,410" fill="#f4f4f4"/>
+      <polygon points="318,300 340,300 334,354 324,354" fill="#b0b0b0"/>
+      <ellipse cx="296" cy="252" rx="30" ry="16" fill="#ececec" opacity="0.6"/>
+    </g>
+    <path d="M262 266 Q290 254 316 262" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M344 262 Q370 254 398 266" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g id="eyeL"><ellipse cx="290" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupL"><circle cx="290" cy="296" r="7.5" fill="#111111"/><circle cx="293" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <g id="eyeR"><ellipse cx="370" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupR"><circle cx="370" cy="296" r="7.5" fill="#111111"/><circle cx="373" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <path d="M322 296 Q330 291 338 296" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M258 296 L234 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M402 296 L426 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="272" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 272 286)"/>
+    <ellipse cx="352" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 352 286)"/>
+    <path d="M330 306 Q342 336 330 350" stroke="#a8a8a8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g id="mouthG">
+      <path d="M298 384 Q312 374 330 378 Q348 374 362 384 Q348 390 330 390 Q312 390 298 384 Z" fill="#111111"/>
+      <path d="M298 398 Q330 410 362 398 Q350 406 330 406 Q310 406 298 398 Z" fill="#555555"/>
+      <ellipse id="mouth" cx="330" cy="388" rx="30" ry="2.5" fill="#1a1a1a"/>
+      <ellipse id="tongue" cx="330" cy="393" rx="14" ry="3" fill="#7a2a2a" opacity="0"/>
+      <rect id="teeth" x="302" y="381" width="56" height="5" rx="2" fill="#ffffff" opacity="0"/>
+    </g>
+    <path d="M306 414 Q330 408 354 414 Q352 442 330 448 Q308 442 306 414 Z" fill="#111111"/>
+  </g>
+ </g>
+</svg></div>
+<div id="wipe"></div>
+<script>
+const P = {"total": 89.7, "parents": [{"scene": 1, "text": "El Pentágono está considerando prestarle quince mil millones de dólares a una empresa que vale ocho mil millones: el préstamo sería casi el doble de lo que vale la empresa.", "start": 0.0, "end": 7.922, "words": [{"word": "El", "start": 0.0, "end": 0.118}, {"word": "Pentágono", "start": 0.118, "end": 0.51}, {"word": "está", "start": 0.51, "end": 0.686}, {"word": "considerando", "start": 0.686, "end": 1.216}, {"word": "prestarle", "start": 1.216, "end": 1.706}, {"word": "quince", "start": 1.706, "end": 1.961}, {"word": "mil", "start": 1.961, "end": 2.255}, {"word": "millones", "start": 2.255, "end": 2.647}, {"word": "de", "start": 2.647, "end": 2.745}, {"word": "dólares", "start": 2.745, "end": 3.02}, {"word": "a", "start": 3.02, "end": 3.314}, {"word": "una", "start": 3.314, "end": 3.412}, {"word": "empresa", "start": 3.412, "end": 3.686}, {"word": "que", "start": 3.686, "end": 3.922}, {"word": "vale", "start": 3.922, "end": 4.098}, {"word": "ocho", "start": 4.098, "end": 4.431}, {"word": "mil", "start": 4.431, "end": 4.647}, {"word": "millones.", "start": 4.647, "end": 5.039}, {"word": "El", "start": 5.451, "end": 5.706}, {"word": "préstamo", "start": 5.706, "end": 6.039}, {"word": "sería", "start": 6.039, "end": 6.275}, {"word": "casi", "start": 6.275, "end": 6.569}, {"word": "el", "start": 6.569, "end": 6.784}, {"word": "doble", "start": 6.784, "end": 7.02}, {"word": "de", "start": 7.02, "end": 7.137}, {"word": "lo", "start": 7.137, "end": 7.255}, {"word": "que", "start": 7.255, "end": 7.353}, {"word": "vale", "start": 7.353, "end": 7.51}, {"word": "la", "start": 7.51, "end": 7.647}, {"word": "empresa.", "start": 7.647, "end": 7.922}]}, {"scene": 2, "text": "La empresa es Hadrian Automation, de California: construye fábricas automatizadas con inteligencia artificial y robots que fabrican piezas para el ejército, municiones, drones y componentes de submarinos.", "start": 8.529, "end": 19.333, "words": [{"word": "La", "start": 8.529, "end": 8.647}, {"word": "empresa", "start": 8.647, "end": 8.922}, {"word": "es", "start": 8.922, "end": 9.196}, {"word": "Hadrian", "start": 9.196, "end": 9.608}, {"word": "Automation,", "start": 9.608, "end": 10.196}, {"word": "de", "start": 10.49, "end": 10.569}, {"word": "California.", "start": 10.569, "end": 10.98}, {"word": "Construye", "start": 11.49, "end": 11.922}, {"word": "fábricas", "start": 11.922, "end": 12.333}, {"word": "automatizadas", "start": 12.333, "end": 12.961}, {"word": "con", "start": 12.961, "end": 13.157}, {"word": "inteligencia", "start": 13.157, "end": 13.686}, {"word": "artificial", "start": 13.686, "end": 14.059}, {"word": "y", "start": 14.059, "end": 14.588}, {"word": "robots", "start": 14.588, "end": 14.843}, {"word": "que", "start": 14.843, "end": 15.059}, {"word": "fabrican", "start": 15.059, "end": 15.451}, {"word": "piezas", "start": 15.451, "end": 15.745}, {"word": "para", "start": 15.745, "end": 15.961}, {"word": "el", "start": 15.961, "end": 16.059}, {"word": "ejército,", "start": 16.059, "end": 16.451}, {"word": "municiones,", "start": 16.922, "end": 17.196}, {"word": "drones", "start": 17.627, "end": 17.922}, {"word": "y", "start": 17.922, "end": 18.235}, {"word": "componentes", "start": 18.235, "end": 18.784}, {"word": "de", "start": 18.784, "end": 18.882}, {"word": "submarinos.", "start": 18.882, "end": 19.333}]}, {"scene": 3, "text": "El dinero sería para construir doce fábricas nuevas en todo Estados Unidos, para producir más rápido lo que hoy tarda años: municiones y piezas de submarinos para la Marina.", "start": 19.863, "end": 28.549, "words": [{"word": "El", "start": 19.863, "end": 19.98}, {"word": "dinero", "start": 19.98, "end": 20.216}, {"word": "sería", "start": 20.216, "end": 20.49}, {"word": "para", "start": 20.49, "end": 20.686}, {"word": "construir", "start": 20.686, "end": 21.098}, {"word": "doce", "start": 21.098, "end": 21.373}, {"word": "fábricas", "start": 21.373, "end": 21.882}, {"word": "nuevas", "start": 21.882, "end": 22.078}, {"word": "en", "start": 22.078, "end": 22.451}, {"word": "todo", "start": 22.451, "end": 22.608}, {"word": "Estados", "start": 22.608, "end": 22.824}, {"word": "Unidos,", "start": 22.824, "end": 23.235}, {"word": "para", "start": 23.804, "end": 23.843}, {"word": "producir", "start": 23.843, "end": 24.255}, {"word": "más", "start": 24.255, "end": 24.451}, {"word": "rápido", "start": 24.451, "end": 24.725}, {"word": "lo", "start": 24.725, "end": 24.902}, {"word": "que", "start": 24.902, "end": 25.059}, {"word": "hoy", "start": 25.059, "end": 25.176}, {"word": "tarda", "start": 25.176, "end": 25.431}, {"word": "años,", "start": 25.431, "end": 25.765}, {"word": "municiones", "start": 26.176, "end": 26.647}, {"word": "y", "start": 26.647, "end": 27.0}, {"word": "piezas", "start": 27.0, "end": 27.275}, {"word": "de", "start": 27.275, "end": 27.412}, {"word": "submarinos", "start": 27.412, "end": 27.843}, {"word": "para", "start": 27.843, "end": 28.059}, {"word": "la", "start": 28.059, "end": 28.176}, {"word": "marina.", "start": 28.176, "end": 28.549}]}, {"scene": 4, "text": "Lo reveló ProPublica el veinticuatro de noviembre, con entrevistas y documentos internos del Pentágono. Pero ojo: son conversaciones preliminares, nada está aprobado, y el Pentágono discute la cifra.", "start": 28.549, "end": 39.647, "words": [{"word": "Lo", "start": 28.549, "end": 29.098}, {"word": "reveló", "start": 29.098, "end": 29.451}, {"word": "ProPublica", "start": 29.451, "end": 30.02}, {"word": "el", "start": 30.02, "end": 30.275}, {"word": "veinticuatro", "start": 30.275, "end": 30.686}, {"word": "de", "start": 30.686, "end": 30.922}, {"word": "noviembre,", "start": 30.922, "end": 31.314}, {"word": "con", "start": 31.588, "end": 31.765}, {"word": "entrevistas", "start": 31.765, "end": 32.235}, {"word": "y", "start": 32.235, "end": 32.471}, {"word": "documentos", "start": 32.471, "end": 32.922}, {"word": "internos", "start": 32.922, "end": 33.353}, {"word": "del", "start": 33.353, "end": 33.471}, {"word": "Pentágono,", "start": 33.471, "end": 33.961}, {"word": "pero", "start": 34.333, "end": 34.51}, {"word": "ojo,", "start": 34.51, "end": 34.824}, {"word": "son", "start": 35.196, "end": 35.314}, {"word": "conversaciones", "start": 35.314, "end": 35.902}, {"word": "preliminares,", "start": 35.902, "end": 36.667}, {"word": "nada", "start": 36.941, "end": 37.176}, {"word": "está", "start": 37.176, "end": 37.392}, {"word": "aprobado,", "start": 37.392, "end": 37.824}, {"word": "y", "start": 38.137, "end": 38.255}, {"word": "el", "start": 38.255, "end": 38.353}, {"word": "Pentágono", "start": 38.353, "end": 38.784}, {"word": "discute", "start": 38.784, "end": 39.216}, {"word": "la", "start": 39.216, "end": 39.353}, {"word": "cifra.", "start": 39.353, "end": 39.647}]}, {"scene": 5, "text": "El préstamo llama la atención por un inversionista: 1789 Capital, donde Donald Trump hijo es socio. El fondo invirtió en Hadrian en julio de dos mil veinticinco y repitió fuerte en agosto.", "start": 40.137, "end": 53.471, "words": [{"word": "El", "start": 40.137, "end": 40.333}, {"word": "préstamo", "start": 40.333, "end": 40.725}, {"word": "llama", "start": 40.725, "end": 41.137}, {"word": "la", "start": 41.137, "end": 41.294}, {"word": "atención", "start": 41.294, "end": 41.588}, {"word": "por", "start": 41.588, "end": 41.922}, {"word": "un", "start": 41.922, "end": 42.02}, {"word": "inversionista.", "start": 42.02, "end": 42.627}, {"word": "1789", "start": 43.451, "end": 44.647}, {"word": "capital,", "start": 44.647, "end": 45.137}, {"word": "donde", "start": 45.686, "end": 46.0}, {"word": "Donald", "start": 46.0, "end": 46.353}, {"word": "Trump,", "start": 46.353, "end": 46.745}, {"word": "hijo,", "start": 46.882, "end": 47.118}, {"word": "es", "start": 47.49, "end": 47.608}, {"word": "socio.", "start": 47.608, "end": 47.843}, {"word": "El", "start": 48.549, "end": 48.765}, {"word": "fondo", "start": 48.765, "end": 49.02}, {"word": "invirtió", "start": 49.02, "end": 49.451}, {"word": "en", "start": 49.451, "end": 49.569}, {"word": "Hadrian", "start": 49.569, "end": 49.961}, {"word": "en", "start": 49.961, "end": 50.294}, {"word": "julio", "start": 50.294, "end": 50.608}, {"word": "de", "start": 50.608, "end": 50.706}, {"word": "dos", "start": 50.706, "end": 50.915}, {"word": "mil", "start": 50.915, "end": 51.125}, {"word": "veinticinco", "start": 51.125, "end": 51.333}, {"word": "y", "start": 51.333, "end": 52.118}, {"word": "repitió", "start": 52.118, "end": 52.588}, {"word": "fuerte", "start": 52.588, "end": 52.961}, {"word": "en", "start": 52.961, "end": 53.137}, {"word": "agosto.", "start": 53.137, "end": 53.471}]}, {"scene": 6, "text": "Hadrian no es nueva en el Pentágono: en marzo de dos mil veintiséis la Marina le dio un contrato de novecientos millones para piezas de submarinos, con una planta gigante en Muscle Shoals, Alabama. Hoy tiene cuatro plantas.", "start": 54.098, "end": 66.098, "words": [{"word": "Hadrian", "start": 54.098, "end": 54.451}, {"word": "no", "start": 54.451, "end": 54.784}, {"word": "es", "start": 54.784, "end": 54.863}, {"word": "nueva", "start": 54.863, "end": 55.078}, {"word": "en", "start": 55.078, "end": 55.216}, {"word": "el", "start": 55.216, "end": 55.314}, {"word": "Pentágono.", "start": 55.314, "end": 55.765}, {"word": "En", "start": 56.216, "end": 56.431}, {"word": "marzo", "start": 56.431, "end": 56.745}, {"word": "de", "start": 56.745, "end": 56.843}, {"word": "dos", "start": 56.843, "end": 57.072}, {"word": "mil", "start": 57.072, "end": 57.301}, {"word": "veintiséis,", "start": 57.301, "end": 57.529}, {"word": "la", "start": 57.863, "end": 57.941}, {"word": "marina", "start": 57.941, "end": 58.255}, {"word": "le", "start": 58.255, "end": 58.392}, {"word": "dio", "start": 58.392, "end": 58.51}, {"word": "un", "start": 58.51, "end": 58.588}, {"word": "contrato", "start": 58.588, "end": 59.0}, {"word": "de", "start": 59.0, "end": 59.137}, {"word": "novecientos", "start": 59.137, "end": 59.451}, {"word": "millones", "start": 59.451, "end": 60.0}, {"word": "para", "start": 60.0, "end": 60.333}, {"word": "piezas", "start": 60.333, "end": 60.706}, {"word": "de", "start": 60.706, "end": 60.824}, {"word": "submarinos,", "start": 60.824, "end": 61.314}, {"word": "con", "start": 61.725, "end": 62.0}, {"word": "una", "start": 62.0, "end": 62.176}, {"word": "planta", "start": 62.176, "end": 62.49}, {"word": "gigante", "start": 62.49, "end": 62.863}, {"word": "en", "start": 62.863, "end": 63.039}, {"word": "Muscle", "start": 63.039, "end": 63.353}, {"word": "Shoals,", "start": 63.353, "end": 63.706}, {"word": "Alabama.", "start": 63.863, "end": 64.059}, {"word": "Hoy", "start": 64.882, "end": 65.118}, {"word": "tiene", "start": 65.118, "end": 65.373}, {"word": "cuatro", "start": 65.373, "end": 65.588}, {"word": "plantas.", "start": 65.588, "end": 66.098}]}, {"scene": 7, "text": "Para comparar: sería diez veces mayor que el préstamo más grande del Pentágono, mil quinientos millones a Wolfspeed. Y ya hay una auditoría del Inspector General y una investigación del congresista Jamie Raskin.", "start": 66.529, "end": 77.725, "words": [{"word": "Para", "start": 66.529, "end": 66.706}, {"word": "comparar,", "start": 66.706, "end": 67.196}, {"word": "sería", "start": 67.471, "end": 67.745}, {"word": "diez", "start": 67.745, "end": 68.039}, {"word": "veces", "start": 68.039, "end": 68.333}, {"word": "mayor", "start": 68.333, "end": 68.608}, {"word": "que", "start": 68.608, "end": 68.765}, {"word": "el", "start": 68.765, "end": 68.882}, {"word": "préstamo", "start": 68.882, "end": 69.176}, {"word": "más", "start": 69.176, "end": 69.431}, {"word": "grande", "start": 69.431, "end": 69.667}, {"word": "del", "start": 69.667, "end": 69.824}, {"word": "Pentágono,", "start": 69.824, "end": 70.314}, {"word": "mil", "start": 70.706, "end": 70.931}, {"word": "quinientos", "start": 70.931, "end": 71.157}, {"word": "millones", "start": 71.157, "end": 71.706}, {"word": "a", "start": 71.706, "end": 72.0}, {"word": "Wolfspeed.", "start": 72.0, "end": 72.588}, {"word": "Y", "start": 73.02, "end": 73.275}, {"word": "ya", "start": 73.275, "end": 73.451}, {"word": "hay", "start": 73.451, "end": 73.569}, {"word": "una", "start": 73.569, "end": 73.686}, {"word": "auditoría", "start": 73.686, "end": 74.098}, {"word": "del", "start": 74.098, "end": 74.255}, {"word": "inspector", "start": 74.255, "end": 74.549}, {"word": "general", "start": 74.549, "end": 74.961}, {"word": "y", "start": 74.961, "end": 75.314}, {"word": "una", "start": 75.314, "end": 75.451}, {"word": "investigación", "start": 75.451, "end": 75.824}, {"word": "del", "start": 75.824, "end": 76.137}, {"word": "congresista,", "start": 76.137, "end": 76.725}, {"word": "Jamie", "start": 77.0, "end": 77.216}, {"word": "Raskin.", "start": 77.216, "end": 77.725}]}, {"scene": 8, "text": "Hadrian dice que no es solo ella: sería un consorcio de fabricantes para resolver la escasez de municiones. ¿Un préstamo así es inversión en defensa o un favor? ¿Tú qué dices?", "start": 78.353, "end": 87.941, "words": [{"word": "Hadrian", "start": 78.353, "end": 78.725}, {"word": "dice", "start": 78.725, "end": 78.961}, {"word": "que", "start": 78.961, "end": 79.137}, {"word": "no", "start": 79.137, "end": 79.255}, {"word": "es", "start": 79.255, "end": 79.373}, {"word": "solo", "start": 79.373, "end": 79.49}, {"word": "ella.", "start": 79.49, "end": 79.745}, {"word": "Sería", "start": 80.216, "end": 80.51}, {"word": "un", "start": 80.51, "end": 80.608}, {"word": "consorcio", "start": 80.608, "end": 81.098}, {"word": "de", "start": 81.098, "end": 81.196}, {"word": "fabricantes", "start": 81.196, "end": 81.706}, {"word": "para", "start": 81.706, "end": 81.941}, {"word": "resolver", "start": 81.941, "end": 82.275}, {"word": "la", "start": 82.275, "end": 82.49}, {"word": "escasez", "start": 82.49, "end": 82.882}, {"word": "de", "start": 82.882, "end": 82.941}, {"word": "municiones.", "start": 82.941, "end": 83.373}, {"word": "Un", "start": 83.98, "end": 84.255}, {"word": "préstamo", "start": 84.255, "end": 84.647}, {"word": "así", "start": 84.647, "end": 84.882}, {"word": "es", "start": 84.882, "end": 85.176}, {"word": "inversión", "start": 85.176, "end": 85.627}, {"word": "en", "start": 85.627, "end": 85.725}, {"word": "defensa", "start": 85.725, "end": 86.157}, {"word": "o", "start": 86.157, "end": 86.49}, {"word": "un", "start": 86.49, "end": 86.608}, {"word": "favor.", "start": 86.608, "end": 86.843}, {"word": "¿Tú", "start": 87.471, "end": 87.608}, {"word": "qué", "start": 87.608, "end": 87.706}, {"word": "dices?", "start": 87.706, "end": 87.941}]}], "subscenes": [{"parent": 0, "start": 0.0, "end": 3.314, "words": [{"word": "El", "start": 0.0, "end": 0.118}, {"word": "Pentágono", "start": 0.118, "end": 0.51}, {"word": "está", "start": 0.51, "end": 0.686}, {"word": "considerando", "start": 0.686, "end": 1.216}, {"word": "prestarle", "start": 1.216, "end": 1.706}, {"word": "quince", "start": 1.706, "end": 1.961}, {"word": "mil", "start": 1.961, "end": 2.255}, {"word": "millones", "start": 2.255, "end": 2.647}, {"word": "de", "start": 2.647, "end": 2.745}, {"word": "dólares", "start": 2.745, "end": 3.02}, {"word": "a", "start": 3.02, "end": 3.314}]}, {"parent": 0, "start": 3.314, "end": 7.922, "words": [{"word": "una", "start": 3.314, "end": 3.412}, {"word": "empresa", "start": 3.412, "end": 3.686}, {"word": "que", "start": 3.686, "end": 3.922}, {"word": "vale", "start": 3.922, "end": 4.098}, {"word": "ocho", "start": 4.098, "end": 4.431}, {"word": "mil", "start": 4.431, "end": 4.647}, {"word": "millones.", "start": 4.647, "end": 5.039}, {"word": "El", "start": 5.451, "end": 5.706}, {"word": "préstamo", "start": 5.706, "end": 6.039}, {"word": "sería", "start": 6.039, "end": 6.275}, {"word": "casi", "start": 6.275, "end": 6.569}, {"word": "el", "start": 6.569, "end": 6.784}, {"word": "doble", "start": 6.784, "end": 7.02}, {"word": "de", "start": 7.02, "end": 7.137}, {"word": "lo", "start": 7.137, "end": 7.255}, {"word": "que", "start": 7.255, "end": 7.353}, {"word": "vale", "start": 7.353, "end": 7.51}, {"word": "la", "start": 7.51, "end": 7.647}, {"word": "empresa.", "start": 7.647, "end": 7.922}]}, {"parent": 1, "start": 8.529, "end": 11.922, "words": [{"word": "La", "start": 8.529, "end": 8.647}, {"word": "empresa", "start": 8.647, "end": 8.922}, {"word": "es", "start": 8.922, "end": 9.196}, {"word": "Hadrian", "start": 9.196, "end": 9.608}, {"word": "Automation,", "start": 9.608, "end": 10.196}, {"word": "de", "start": 10.49, "end": 10.569}, {"word": "California.", "start": 10.569, "end": 10.98}, {"word": "Construye", "start": 11.49, "end": 11.922}]}, {"parent": 1, "start": 11.922, "end": 15.451, "words": [{"word": "fábricas", "start": 11.922, "end": 12.333}, {"word": "automatizadas", "start": 12.333, "end": 12.961}, {"word": "con", "start": 12.961, "end": 13.157}, {"word": "inteligencia", "start": 13.157, "end": 13.686}, {"word": "artificial", "start": 13.686, "end": 14.059}, {"word": "y", "start": 14.059, "end": 14.588}, {"word": "robots", "start": 14.588, "end": 14.843}, {"word": "que", "start": 14.843, "end": 15.059}, {"word": "fabrican", "start": 15.059, "end": 15.451}]}, {"parent": 1, "start": 15.451, "end": 19.333, "words": [{"word": "piezas", "start": 15.451, "end": 15.745}, {"word": "para", "start": 15.745, "end": 15.961}, {"word": "el", "start": 15.961, "end": 16.059}, {"word": "ejército,", "start": 16.059, "end": 16.451}, {"word": "municiones,", "start": 16.922, "end": 17.196}, {"word": "drones", "start": 17.627, "end": 17.922}, {"word": "y", "start": 17.922, "end": 18.235}, {"word": "componentes", "start": 18.235, "end": 18.784}, {"word": "de", "start": 18.784, "end": 18.882}, {"word": "submarinos.", "start": 18.882, "end": 19.333}]}, {"parent": 2, "start": 19.863, "end": 23.235, "words": [{"word": "El", "start": 19.863, "end": 19.98}, {"word": "dinero", "start": 19.98, "end": 20.216}, {"word": "sería", "start": 20.216, "end": 20.49}, {"word": "para", "start": 20.49, "end": 20.686}, {"word": "construir", "start": 20.686, "end": 21.098}, {"word": "doce", "start": 21.098, "end": 21.373}, {"word": "fábricas", "start": 21.373, "end": 21.882}, {"word": "nuevas", "start": 21.882, "end": 22.078}, {"word": "en", "start": 22.078, "end": 22.451}, {"word": "todo", "start": 22.451, "end": 22.608}, {"word": "Estados", "start": 22.608, "end": 22.824}, {"word": "Unidos,", "start": 22.824, "end": 23.235}]}, {"parent": 2, "start": 23.804, "end": 27.275, "words": [{"word": "para", "start": 23.804, "end": 23.843}, {"word": "producir", "start": 23.843, "end": 24.255}, {"word": "más", "start": 24.255, "end": 24.451}, {"word": "rápido", "start": 24.451, "end": 24.725}, {"word": "lo", "start": 24.725, "end": 24.902}, {"word": "que", "start": 24.902, "end": 25.059}, {"word": "hoy", "start": 25.059, "end": 25.176}, {"word": "tarda", "start": 25.176, "end": 25.431}, {"word": "años,", "start": 25.431, "end": 25.765}, {"word": "municiones", "start": 26.176, "end": 26.647}, {"word": "y", "start": 26.647, "end": 27.0}, {"word": "piezas", "start": 27.0, "end": 27.275}]}, {"parent": 2, "start": 27.275, "end": 28.549, "words": [{"word": "de", "start": 27.275, "end": 27.412}, {"word": "submarinos", "start": 27.412, "end": 27.843}, {"word": "para", "start": 27.843, "end": 28.059}, {"word": "la", "start": 28.059, "end": 28.176}, {"word": "marina.", "start": 28.176, "end": 28.549}]}, {"parent": 3, "start": 28.549, "end": 32.235, "words": [{"word": "Lo", "start": 28.549, "end": 29.098}, {"word": "reveló", "start": 29.098, "end": 29.451}, {"word": "ProPublica", "start": 29.451, "end": 30.02}, {"word": "el", "start": 30.02, "end": 30.275}, {"word": "veinticuatro", "start": 30.275, "end": 30.686}, {"word": "de", "start": 30.686, "end": 30.922}, {"word": "noviembre,", "start": 30.922, "end": 31.314}, {"word": "con", "start": 31.588, "end": 31.765}, {"word": "entrevistas", "start": 31.765, "end": 32.235}]}, {"parent": 3, "start": 32.235, "end": 35.902, "words": [{"word": "y", "start": 32.235, "end": 32.471}, {"word": "documentos", "start": 32.471, "end": 32.922}, {"word": "internos", "start": 32.922, "end": 33.353}, {"word": "del", "start": 33.353, "end": 33.471}, {"word": "Pentágono,", "start": 33.471, "end": 33.961}, {"word": "pero", "start": 34.333, "end": 34.51}, {"word": "ojo,", "start": 34.51, "end": 34.824}, {"word": "son", "start": 35.196, "end": 35.314}, {"word": "conversaciones", "start": 35.314, "end": 35.902}]}, {"parent": 3, "start": 35.902, "end": 39.647, "words": [{"word": "preliminares,", "start": 35.902, "end": 36.667}, {"word": "nada", "start": 36.941, "end": 37.176}, {"word": "está", "start": 37.176, "end": 37.392}, {"word": "aprobado,", "start": 37.392, "end": 37.824}, {"word": "y", "start": 38.137, "end": 38.255}, {"word": "el", "start": 38.255, "end": 38.353}, {"word": "Pentágono", "start": 38.353, "end": 38.784}, {"word": "discute", "start": 38.784, "end": 39.216}, {"word": "la", "start": 39.216, "end": 39.353}, {"word": "cifra.", "start": 39.353, "end": 39.647}]}, {"parent": 4, "start": 40.137, "end": 44.647, "words": [{"word": "El", "start": 40.137, "end": 40.333}, {"word": "préstamo", "start": 40.333, "end": 40.725}, {"word": "llama", "start": 40.725, "end": 41.137}, {"word": "la", "start": 41.137, "end": 41.294}, {"word": "atención", "start": 41.294, "end": 41.588}, {"word": "por", "start": 41.588, "end": 41.922}, {"word": "un", "start": 41.922, "end": 42.02}, {"word": "inversionista.", "start": 42.02, "end": 42.627}, {"word": "1789", "start": 43.451, "end": 44.647}]}, {"parent": 4, "start": 44.647, "end": 48.765, "words": [{"word": "capital,", "start": 44.647, "end": 45.137}, {"word": "donde", "start": 45.686, "end": 46.0}, {"word": "Donald", "start": 46.0, "end": 46.353}, {"word": "Trump,", "start": 46.353, "end": 46.745}, {"word": "hijo,", "start": 46.882, "end": 47.118}, {"word": "es", "start": 47.49, "end": 47.608}, {"word": "socio.", "start": 47.608, "end": 47.843}, {"word": "El", "start": 48.549, "end": 48.765}]}, {"parent": 4, "start": 48.765, "end": 52.118, "words": [{"word": "fondo", "start": 48.765, "end": 49.02}, {"word": "invirtió", "start": 49.02, "end": 49.451}, {"word": "en", "start": 49.451, "end": 49.569}, {"word": "Hadrian", "start": 49.569, "end": 49.961}, {"word": "en", "start": 49.961, "end": 50.294}, {"word": "julio", "start": 50.294, "end": 50.608}, {"word": "de", "start": 50.608, "end": 50.706}, {"word": "dos", "start": 50.706, "end": 50.915}, {"word": "mil", "start": 50.915, "end": 51.125}, {"word": "veinticinco", "start": 51.125, "end": 51.333}, {"word": "y", "start": 51.333, "end": 52.118}]}, {"parent": 4, "start": 52.118, "end": 53.471, "words": [{"word": "repitió", "start": 52.118, "end": 52.588}, {"word": "fuerte", "start": 52.588, "end": 52.961}, {"word": "en", "start": 52.961, "end": 53.137}, {"word": "agosto.", "start": 53.137, "end": 53.471}]}, {"parent": 5, "start": 54.098, "end": 57.529, "words": [{"word": "Hadrian", "start": 54.098, "end": 54.451}, {"word": "no", "start": 54.451, "end": 54.784}, {"word": "es", "start": 54.784, "end": 54.863}, {"word": "nueva", "start": 54.863, "end": 55.078}, {"word": "en", "start": 55.078, "end": 55.216}, {"word": "el", "start": 55.216, "end": 55.314}, {"word": "Pentágono.", "start": 55.314, "end": 55.765}, {"word": "En", "start": 56.216, "end": 56.431}, {"word": "marzo", "start": 56.431, "end": 56.745}, {"word": "de", "start": 56.745, "end": 56.843}, {"word": "dos", "start": 56.843, "end": 57.072}, {"word": "mil", "start": 57.072, "end": 57.301}, {"word": "veintiséis,", "start": 57.301, "end": 57.529}]}, {"parent": 5, "start": 57.863, "end": 61.314, "words": [{"word": "la", "start": 57.863, "end": 57.941}, {"word": "marina", "start": 57.941, "end": 58.255}, {"word": "le", "start": 58.255, "end": 58.392}, {"word": "dio", "start": 58.392, "end": 58.51}, {"word": "un", "start": 58.51, "end": 58.588}, {"word": "contrato", "start": 58.588, "end": 59.0}, {"word": "de", "start": 59.0, "end": 59.137}, {"word": "novecientos", "start": 59.137, "end": 59.451}, {"word": "millones", "start": 59.451, "end": 60.0}, {"word": "para", "start": 60.0, "end": 60.333}, {"word": "piezas", "start": 60.333, "end": 60.706}, {"word": "de", "start": 60.706, "end": 60.824}, {"word": "submarinos,", "start": 60.824, "end": 61.314}]}, {"parent": 5, "start": 61.725, "end": 66.098, "words": [{"word": "con", "start": 61.725, "end": 62.0}, {"word": "una", "start": 62.0, "end": 62.176}, {"word": "planta", "start": 62.176, "end": 62.49}, {"word": "gigante", "start": 62.49, "end": 62.863}, {"word": "en", "start": 62.863, "end": 63.039}, {"word": "Muscle", "start": 63.039, "end": 63.353}, {"word": "Shoals,", "start": 63.353, "end": 63.706}, {"word": "Alabama.", "start": 63.863, "end": 64.059}, {"word": "Hoy", "start": 64.882, "end": 65.118}, {"word": "tiene", "start": 65.118, "end": 65.373}, {"word": "cuatro", "start": 65.373, "end": 65.588}, {"word": "plantas.", "start": 65.588, "end": 66.098}]}, {"parent": 6, "start": 66.529, "end": 70.314, "words": [{"word": "Para", "start": 66.529, "end": 66.706}, {"word": "comparar,", "start": 66.706, "end": 67.196}, {"word": "sería", "start": 67.471, "end": 67.745}, {"word": "diez", "start": 67.745, "end": 68.039}, {"word": "veces", "start": 68.039, "end": 68.333}, {"word": "mayor", "start": 68.333, "end": 68.608}, {"word": "que", "start": 68.608, "end": 68.765}, {"word": "el", "start": 68.765, "end": 68.882}, {"word": "préstamo", "start": 68.882, "end": 69.176}, {"word": "más", "start": 69.176, "end": 69.431}, {"word": "grande", "start": 69.431, "end": 69.667}, {"word": "del", "start": 69.667, "end": 69.824}, {"word": "Pentágono,", "start": 69.824, "end": 70.314}]}, {"parent": 6, "start": 70.706, "end": 74.098, "words": [{"word": "mil", "start": 70.706, "end": 70.931}, {"word": "quinientos", "start": 70.931, "end": 71.157}, {"word": "millones", "start": 71.157, "end": 71.706}, {"word": "a", "start": 71.706, "end": 72.0}, {"word": "Wolfspeed.", "start": 72.0, "end": 72.588}, {"word": "Y", "start": 73.02, "end": 73.275}, {"word": "ya", "start": 73.275, "end": 73.451}, {"word": "hay", "start": 73.451, "end": 73.569}, {"word": "una", "start": 73.569, "end": 73.686}, {"word": "auditoría", "start": 73.686, "end": 74.098}]}, {"parent": 6, "start": 74.098, "end": 77.725, "words": [{"word": "del", "start": 74.098, "end": 74.255}, {"word": "inspector", "start": 74.255, "end": 74.549}, {"word": "general", "start": 74.549, "end": 74.961}, {"word": "y", "start": 74.961, "end": 75.314}, {"word": "una", "start": 75.314, "end": 75.451}, {"word": "investigación", "start": 75.451, "end": 75.824}, {"word": "del", "start": 75.824, "end": 76.137}, {"word": "congresista,", "start": 76.137, "end": 76.725}, {"word": "Jamie", "start": 77.0, "end": 77.216}, {"word": "Raskin.", "start": 77.216, "end": 77.725}]}, {"parent": 7, "start": 78.353, "end": 81.706, "words": [{"word": "Hadrian", "start": 78.353, "end": 78.725}, {"word": "dice", "start": 78.725, "end": 78.961}, {"word": "que", "start": 78.961, "end": 79.137}, {"word": "no", "start": 79.137, "end": 79.255}, {"word": "es", "start": 79.255, "end": 79.373}, {"word": "solo", "start": 79.373, "end": 79.49}, {"word": "ella.", "start": 79.49, "end": 79.745}, {"word": "Sería", "start": 80.216, "end": 80.51}, {"word": "un", "start": 80.51, "end": 80.608}, {"word": "consorcio", "start": 80.608, "end": 81.098}, {"word": "de", "start": 81.098, "end": 81.196}, {"word": "fabricantes", "start": 81.196, "end": 81.706}]}, {"parent": 7, "start": 81.706, "end": 85.176, "words": [{"word": "para", "start": 81.706, "end": 81.941}, {"word": "resolver", "start": 81.941, "end": 82.275}, {"word": "la", "start": 82.275, "end": 82.49}, {"word": "escasez", "start": 82.49, "end": 82.882}, {"word": "de", "start": 82.882, "end": 82.941}, {"word": "municiones.", "start": 82.941, "end": 83.373}, {"word": "Un", "start": 83.98, "end": 84.255}, {"word": "préstamo", "start": 84.255, "end": 84.647}, {"word": "así", "start": 84.647, "end": 84.882}, {"word": "es", "start": 84.882, "end": 85.176}]}, {"parent": 7, "start": 85.176, "end": 87.941, "words": [{"word": "inversión", "start": 85.176, "end": 85.627}, {"word": "en", "start": 85.627, "end": 85.725}, {"word": "defensa", "start": 85.725, "end": 86.157}, {"word": "o", "start": 86.157, "end": 86.49}, {"word": "un", "start": 86.49, "end": 86.608}, {"word": "favor.", "start": 86.608, "end": 86.843}, {"word": "¿Tú", "start": 87.471, "end": 87.608}, {"word": "qué", "start": 87.608, "end": 87.706}, {"word": "dices?", "start": 87.706, "end": 87.941}]}], "chunks": [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13, 14], [15, 16, 17, 18], [19, 20, 21, 22], [23, 24, 25, 26], [27, 28, 29], [30, 31, 32, 33], [34, 35, 36, 37], [38, 39, 40], [41, 42, 43], [44, 45, 46], [47, 48, 49, 50], [51, 52, 53], [54, 55, 56], [57, 58, 59, 60], [61, 62, 63, 64], [65, 66, 67, 68], [69, 70, 71, 72], [73, 74, 75, 76], [77, 78, 79, 80], [81, 82, 83], [84, 85], [86, 87, 88], [89, 90, 91], [92, 93, 94], [95, 96, 97], [98, 99, 100], [101, 102, 103], [104, 105, 106, 107], [108, 109, 110], [111, 112, 113], [114, 115, 116], [117, 118, 119], [120, 121, 122], [123, 124, 125, 126], [127, 128, 129, 130], [131, 132, 133, 134], [135, 136, 137, 138], [139, 140, 141], [142, 143, 144, 145], [146, 147, 148, 149], [150, 151, 152], [153, 154, 155], [156, 157, 158], [159, 160, 161, 162], [163, 164, 165], [166, 167, 168], [169, 170, 171], [172, 173, 174, 175], [176, 177, 178, 179], [180, 181, 182, 183], [184, 185, 186, 187], [188, 189, 190], [191, 192, 193], [194, 195, 196], [197, 198, 199, 200], [201, 202, 203], [204, 205, 206], [207, 208, 209, 210], [211, 212, 213], [214, 215, 216], [217, 218, 219, 220], [221, 222, 223, 224], [225, 226, 227, 228], [229, 230, 231, 232], [233, 234, 235], [236, 237, 238], [239, 240, 241], [242, 243, 244], [245, 246, 247]], "keywords": [["doble", "préstamo"], ["robots", "Hadrian"], ["doce", "fábricas"], ["preliminares", "ProPublica"], ["Trump", "1789"], ["novecientos", "Muscle"], ["diez", "Wolfspeed"], ["inversión", "dices"]], "steps": ["STUDY", "BUILD", "CHECK", "READY"], "step_of_parent": [0, 0, 1, 1, 2, 2, 3, 3], "sub_datums": [[["$15.000 M", "PRÉSTAMO EN ESTUDIO", "quince"], ["$8.000 M", "VALE LA EMPRESA", "ocho"], ["CASI EL DOBLE", "PRÉSTAMO VS VALOR", "doble"]], [["HADRIAN", "AUTOMATION · CALIFORNIA", "Hadrian"], ["IA + ROBOTS", "FÁBRICAS AUTOMATIZADAS", "robots"], ["MUNICIONES", "DRONES · SUBMARINOS", "municiones"]], [["12 FÁBRICAS", "NUEVAS EN EE. UU.", "doce"], ["MUNICIONES", "PARA LA MARINA", "municiones"], ["MÁS RÁPIDO", "LO QUE HOY TARDA AÑOS", "rápido"]], [["PROPUBLICA", "24 NOV 2026", "ProPublica"], ["PRELIMINAR", "NADA APROBADO", "preliminares"], ["CIFRA EN DISPUTA", "DICE EL PENTÁGONO", "discute"]], [["1789 CAPITAL", "FONDO INVERSOR", "1789"], ["TRUMP HIJO", "SOCIO DEL FONDO", "Trump"], ["JUL 2025", "PRIMERA INVERSIÓN", "julio"]], [["$900 MILLONES", "CONTRATO DE LA MARINA", "novecientos"], ["MUSCLE SHOALS", "ALABAMA", "Muscle"], ["4 PLANTAS", "HOY EN EE. UU.", "cuatro"]], [["10 VECES", "MÁS QUE WOLFSPEED", "diez"], ["$1.500 M", "A WOLFSPEED, EL RÉCORD", "Wolfspeed"], ["EN VIGILANCIA", "AUDITORÍA + RASKIN", "auditoría"]], [["CONSORCIO", "FABRICANTES DE EE. UU.", "consorcio"], ["¿INVERSIÓN?", "O UN FAVOR", "inversión"], ["¿TÚ QUÉ DICES?", "COMENTA", "dices"]]], "datum_t": [1.706, 4.098, 9.196, 14.588, 16.922, 21.098, 26.176, 24.451, 29.451, 35.902, 38.784, 43.451, 46.353, 50.294, 43.451, 59.137, 63.039, 65.373, 67.745, 72.0, 73.686, 80.608, 85.176, 87.706], "clock_t": 35.902, "card_titles": ["EL GANCHO", "HADRIAN AUTOMATION", "DOCE FÁBRICAS NUEVAS", "LO REVELÓ PROPUBLICA", "EL VÍNCULO POLÉMICO", "YA TIENE CONTRATOS", "DIEZ VECES MÁS", "¿INVERSIÓN O FAVOR?"], "accents": ["#00D4FF", "#E3B341", "#22C55E", "#F97316", "#EF4444", "#B388FF", "#FF2E88", "#4D9FFF"], "counter": {"word": "doce", "parent": 2, "to": 12, "prefix": "", "suffix": "", "label": "FÁBRICAS NUEVAS"}, "counter_t": 21.098, "counter_end": 22.798, "stamp_text": "¡CASI EL DOBLE!", "stamp_t": 6.784, "stamp_end": 7.922, "narr_switch": 44.647};
+const TOTAL = P.total;
+const SUBS = P.subscenes;
+const PARENTS = P.parents;
+const ALLW = [];
+SUBS.forEach(s => s.words.forEach(w => ALLW.push(w)));
+const SUBS_OF_PARENT = {};
+SUBS.forEach((s, i) => { (SUBS_OF_PARENT[s.parent] = SUBS_OF_PARENT[s.parent] || []).push(i); });
+function clamp(u){return u<0?0:u>1?1:u;}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+function fmtNum(v){
+  return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function hexRgb(h){const n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+let curSub = -1, curAccent = '';
+const karaoke = document.getElementById('karaoke');
+const pfill = document.getElementById('pfill');
+const cardWrap = document.getElementById('cardWrap');
+const card = document.getElementById('card');
+const grid = document.getElementById('grid');
+const glow = document.getElementById('glow');
+const promiseEl = document.getElementById('promise');
+const promiseBig = document.getElementById('promiseBig');
+const promiseSub = document.getElementById('promiseSub');
+const stepEls = [0,1,2,3].map(i => document.getElementById('step-'+i));
+const dias = document.querySelectorAll('.dia');
+dias.forEach(d => {
+  d.style.width = d.dataset.s+'px';
+  d.style.height = d.dataset.s+'px';
+  d.style.background = d.dataset.c;
+});
+const wipe = document.getElementById('wipe');
+const stamp = document.getElementById('stamp');
+const follow = document.getElementById('follow');
+const narrWrap = document.getElementById('narrWrap');
+const narrGlow = document.getElementById('narrGlow');
+const narrRim = document.getElementById('narrRim');
+const narrSvg = narrWrap.querySelector('svg');
+const starsBox = document.getElementById('stars');
+const cntBox = document.getElementById('counterBox');
+const cntNum = document.getElementById('cntNum');
+const cntLab = document.getElementById('cntLab');
+const cntCur = document.getElementById('cntCur');
+stamp.textContent = P.stamp_text || '';
+cntCur.textContent = P.counter.prefix || '';
+// Estrellas doradas del golpe del sello
+const STARS = [];
+for(let k=0;k<12;k++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  starsBox.appendChild(s);
+  STARS.push(s);
+}
+const mouth = document.getElementById('mouth');
+const teeth = document.getElementById('teeth');
+const tongue = document.getElementById('tongue');
+const eyeL = document.getElementById('eyeL'), eyeR = document.getElementById('eyeR');
+const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
+const narrAll = document.getElementById('narrAll');
+const narrHead = document.getElementById('narrHead');
+const hairG = document.getElementById('hairG');
+const armPoint = document.getElementById('armPoint');
+const armOpen = document.getElementById('armOpen');
+const armThumb = document.getElementById('armThumb');
+// Forma de boca v3 por vocal dominante: ancha (a/e), redonda (o/u), estrecha (i).
+// Tamaño por duración: s<0.15, m 0.15-0.35, l>0.35
+const MOUTH = {
+  wide:   {s:[30,6],  m:[34,10], l:[36,15]},
+  round:  {s:[18,8],  m:[20,12], l:[22,18]},
+  narrow: {s:[36,4],  m:[38,6],  l:[40,8]}
+};
+function vowelShape(w){
+  const s = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c = {a:0,e:0,i:0,o:0,u:0};
+  for(const ch of s){ if(ch in c) c[ch]++; }
+  const order = ['a','o','e','u','i'];
+  let best='a', n=-1;
+  for(const v of order){ if(c[v]>n){ n=c[v]; best=v; } }
+  if(n<=0) return 'wide';
+  return (best==='a'||best==='e') ? 'wide' : (best==='o'||best==='u') ? 'round' : 'narrow';
+}
+// Palabras fuertes (cabeceo del narrador v3) en todo el video
+const STRONG = [];
+ALLW.forEach(w => { if(w.end - w.start > 0.35) STRONG.push([w.start, w.end]); });
+const CNT_T = P.counter_t, CNT_END = P.counter_end;
+const STAMP_T = P.stamp_t, STAMP_END = P.stamp_end;
+// Transiciones de gesto v3: señalar por defecto, manos abiertas en las
+// palabras clave de cada escena padre y en la palabra del sello (sorpresa),
+// pulgar arriba en los últimos 1,4 s (cierre).
+const GEST_TRANS = [];
+PARENTS.forEach((sc, si) => {
+  const kws = P.keywords[si] || [];
+  let lastG = 0;
+  GEST_TRANS.push({t: sc.start, g: 0});
+  sc.words.forEach(w => {
+    const bare = w.word.toLowerCase().replace(/[^a-záéíóúñü]/g,'');
+    let g = kws.indexOf(bare) >= 0 ? 1 : 0;
+    if(STAMP_T !== null && Math.abs(w.start - STAMP_T) < 0.001) g = 1;
+    if(g !== lastG){ GEST_TRANS.push({t: w.start, g: g}); lastG = g; }
+  });
+});
+GEST_TRANS.push({t: TOTAL-1.4, g: 2});
+function setTime(t){
+  pfill.style.width = (100*clamp(t/TOTAL))+'%';
+  // --- SUB-ESCENA ACTUAL (cortes solo entre palabras) ---
+  let si = SUBS.length-1;
+  for(let i=0;i<SUBS.length;i++){
+    if(t < SUBS[i].start){ si = i-1; break; }
+    si = i;
+  }
+  if(si < 0) si = 0;
+  const sub = SUBS[si];
+  const pi = sub.parent;
+  const di = SUBS_OF_PARENT[pi].indexOf(si);
+  const since = t - sub.start;
+  // --- ACENTO Y FONDO por sub-escena (negro siempre, tinte distinto) ---
+  const acc = P.accents[si % P.accents.length];
+  if(acc !== curAccent){
+    curAccent = acc;
+    const rgb = hexRgb(acc).join(',');
+    glow.style.background = 'radial-gradient(ellipse 90% 45% at 50% 0%, rgba('+rgb+',0.14), transparent 70%)';
+    grid.style.backgroundImage =
+      'repeating-linear-gradient(90deg, rgba('+rgb+',0.10) 0 2px, transparent 2px 72px),'+
+      'repeating-linear-gradient(0deg, rgba('+rgb+',0.10) 0 2px, transparent 2px 72px)';
+    pfill.style.background = acc;
+    card.style.borderColor = acc;
+    document.querySelectorAll('.cardTag').forEach(e => { e.style.color = acc; e.style.borderColor = acc; });
+    dias.forEach((d, i) => { if(i % 3 === 0) d.style.background = acc; });
+    wipe.style.background = 'linear-gradient(90deg,transparent,'+acc+' 50%,transparent)';
+  }
+  // --- CAMBIO DE SUB-ESCENA: barrido de color + tarjeta que entra con rebote ---
+  if(si !== curSub){
+    for(let i=0;i<SUBS.length;i++)
+      document.getElementById('scr-'+(i+1)).style.display = (i===si)?'block':'none';
+    curSub = si;
+  }
+  if(since < 0.3 && si > 0){
+    wipe.style.display = 'block';
+    wipe.style.left = (-300 + (since/0.3)*1680).toFixed(0)+'px';
+  } else {
+    wipe.style.display = 'none';
+  }
+  // Tarjeta: rebote de entrada 0-0.45 s, luego FIJA (sin scale: cámara fija)
+  const zp = clamp(since/0.45);
+  if(zp < 1){
+    cardWrap.style.transform = 'scale('+(0.92+0.08*easeOutBack(zp)).toFixed(3)+')';
+    cardWrap.style.opacity = String(Math.min(1, since/0.15));
+  } else {
+    cardWrap.style.transform = 'none';
+    cardWrap.style.opacity = '1';
+  }
+  // Rejilla viva: deriva lenta (solo background-position, nunca scale)
+  const go = (t*6)%72;
+  grid.style.backgroundPosition = go.toFixed(1)+'px '+(go*0.5).toFixed(1)+'px';
+  // --- Barra de pasos: Study / Build / Check / Ready ---
+  const st = P.step_of_parent[pi];
+  stepEls.forEach((el, i) => {
+    el.className = 'step' + (i < st ? ' done' : i === st ? ' cur' : '');
+    el.textContent = (i < st ? '✓ ' : '') + P.steps[i];
+  });
+  // --- Dato corto de la sub-escena (2-4 palabras, no es subtítulo) ---
+  // SINCRONÍA: el dato grande aparece solo cuando la voz dice su palabra
+  // (P.datum_t[si]); antes, la zona muestra solo la etiqueta de contexto
+  // (título de la escena), sin filtrar el número.
+  const datums = P.sub_datums[pi];
+  const datum = datums[di % datums.length];
+  const datumT = P.datum_t[si];
+  promiseBig.textContent = datum[0];
+  if(t < datumT){
+    promiseBig.style.opacity = '0';
+    promiseBig.style.transform = 'scale(0.85)';
+    promiseSub.textContent = P.card_titles[pi] + ' · ' + (di+1) + '/' + SUBS_OF_PARENT[pi].length;
+    promiseEl.style.opacity = '1';
+  } else {
+    const pp = clamp((t-datumT)/0.35);
+    promiseBig.style.opacity = '1';
+    promiseBig.style.transform = 'scale('+(0.85+0.15*easeOutBack(pp)).toFixed(3)+')';
+    promiseSub.textContent = datum[1];
+    promiseEl.style.opacity = '1';
+  }
+  // --- Foco: resalta el elemento del mockup que toca en esta sub-escena ---
+  const scrEl = document.getElementById('scr-'+(si+1));
+  const pops = scrEl.querySelectorAll('.pop');
+  pops.forEach((el, idx) => {
+    const on = idx === (di % Math.max(1, pops.length));
+    const isCta = !!el.querySelector('.cta-follow, .cta-pill');
+    el.classList.toggle('focus', on && !isCta);
+    el.classList.toggle('focus-soft', on && isCta);
+  });
+  // --- Elementos del mockup: pop + deslizamiento lateral alternado, luego flotación ---
+  // SINCRONÍA: si el elemento tiene data-t (instante absoluto en que la voz
+  // dice su dato), entra ENTONCES; si no, con delay desde el inicio de la
+  // sub-escena (solo cromo: prompt de terminal, CTA).
+  scrEl.querySelectorAll('.pop').forEach(el=>{
+    const d = parseFloat(el.dataset.delay||0);
+    const idx = parseInt(el.dataset.idx||0);
+    const t0 = el.dataset.t ? parseFloat(el.dataset.t) : sub.start + d;
+    const lt = t - t0;
+    if(lt <= 0){ el.style.opacity='0'; el.style.transform='scale(0.55)'; return; }
+    const p = Math.min(1, lt/0.35);
+    const b = easeOutBack(p);
+    const side = (idx % 2 === 0) ? -1 : 1;
+    const tx = side*70*(1-b);
+    const fl = Math.sin(since*1.6 + idx*1.3)*6;
+    const s = 0.55 + 0.45*b;
+    el.style.opacity = String(Math.min(1, lt/0.15));
+    el.style.transform = 'translate('+tx.toFixed(1)+'px,'+fl.toFixed(1)+'px) scale('+s.toFixed(3)+')';
+  });
+  // Reloj (escena 4): la barra se llena 0 -> 2 s desde "doce" (sincronía),
+  // no desde el inicio del padre.
+  const cf = scrEl.querySelector('.clockfill');
+  if(cf) cf.style.width = (100*clamp((t - P.clock_t)/2)).toFixed(1)+'%';
+  // Cursor de la terminal (escena 1): parpadeo determinista
+  const cur = scrEl.querySelector('.cur');
+  if(cur) cur.style.opacity = (Math.floor(t*2)%2===0)?'1':'0.15';
+  // Partículas diamante: flotación suave
+  dias.forEach(d => {
+    const x = +d.dataset.x, y = +d.dataset.y, ph = +d.dataset.ph, sp = +d.dataset.sp;
+    d.style.left = (x + Math.sin(t*sp+ph)*16).toFixed(1)+'px';
+    d.style.top = (y + Math.cos(t*sp*0.8+ph)*12).toFixed(1)+'px';
+    d.style.opacity = (0.25+0.2*Math.sin(t*sp+ph*2)).toFixed(2);
+  });
+  // --- CONTADOR gigante que cuenta + barras que crecen ---
+  const inCnt = CNT_T !== null && t >= CNT_T && t < CNT_END;
+  cntBox.style.display = inCnt ? 'block' : 'none';
+  if(inCnt){
+    const p = clamp((t-CNT_T)/1.7);
+    const val = P.counter.to * easeOutCubic(p);
+    cntNum.textContent = fmtNum(val) + P.counter.suffix;
+    cntLab.textContent = P.counter.label;
+    const bars = document.querySelectorAll('#bars .bar');
+    const pe = easeOutCubic(p);
+    bars.forEach((b,i)=>{
+      const h = clamp(pe*5-i, 0, 1)*240;
+      b.style.height = h.toFixed(0)+'px';
+    });
+  }
+  // --- SELLO con golpe + sacudida + estallido de estrellas ---
+  if(STAMP_T === null || t < STAMP_T || t > STAMP_END){
+    stamp.style.opacity = '0';
+    STARS.forEach(s => s.style.opacity = '0');
+  } else {
+    const lt = t-STAMP_T;
+    const p = Math.min(1, lt/0.15);
+    const s = 2.4 + (1-2.4)*p;
+    let rot = -8*(1-p);
+    if(lt > 0.15){
+      const q = lt-0.15;
+      rot += 4*Math.sin(q*30)*Math.exp(-q*8);
+    }
+    stamp.style.opacity = '1';
+    stamp.style.transform = 'translateX(-50%) scale('+s.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+    stamp.style.boxShadow = '0 16px 40px rgba(225,29,46,'+(0.45+0.25*Math.sin(lt*6)).toFixed(2)+')';
+    const alpha = lt < 1.2 ? Math.max(0, 1-lt/1.2) : 0;
+    STARS.forEach((el,k)=>{
+      const ang = k/12*6.2832+0.3;
+      const r = lt*420;
+      el.style.left = (540+Math.cos(ang)*r).toFixed(0)+'px';
+      // CORRECCIÓN (Franklin, 2026-11-27): el estallido no baja de y=1130,
+      // nunca detrás de la cabeza del narrador (empieza en y=1157).
+      el.style.top = (900+Math.sin(ang)*r*0.45).toFixed(0)+'px';
+      el.style.opacity = alpha.toFixed(2);
+    });
+    if(lt < 0.32 && zp >= 1){
+      const q = lt;
+      cardWrap.style.transform = 'translate('+(6*Math.sin(q*55)*Math.exp(-q*10)).toFixed(1)+'px,'+(4*Math.sin(q*47+1)*Math.exp(-q*10)).toFixed(1)+'px)';
+    }
+  }
+  // --- SÍGUEME al cierre (últimos 1,6 s) ---
+  if(t < TOTAL-1.6){
+    follow.style.opacity = '0';
+  } else {
+    const p = Math.min(1, (t-(TOTAL-1.6))/0.3);
+    follow.style.opacity = String(Math.min(1, (t-(TOTAL-1.6))/0.15));
+    follow.style.transform = 'scale('+(0.6+0.4*easeOutBack(p)).toFixed(3)+')';
+  }
+  // --- KARAOKE: solo el chunk de 3-4 palabras, activa en cian y más grande ---
+  let ci = 0;
+  P.chunks.forEach((ch, i)=>{
+    if(t >= ALLW[ch[0]].start) ci = i;
+  });
+  const chunk = P.chunks[ci];
+  const cstart = ALLW[chunk[0]].start;
+  const cp = Math.min(1, (t-cstart)/0.25);
+  let html = '';
+  let activeWord = null;
+  for(const wi of chunk){
+    const w = ALLW[wi];
+    let cls = 'w';
+    if(t >= w.start && t < w.end){ cls += ' on'; activeWord = w; }
+    else if(t >= w.end){ cls += ' said'; }
+    const sc = cls.indexOf(' on')>=0 ? 'scale(1.06,1.22)' : 'scale(1,1)';
+    html += '<span class="'+cls+'" style="transform:'+sc+'">'+w.word+'</span>';
+  }
+  karaoke.innerHTML = html;
+  karaoke.style.transform = 'scale('+(0.85+0.15*easeOutBack(cp)).toFixed(3)+')';
+  // --- NARRADOR v3: respiración + balanceo suave + cabeceo en palabras fuertes ---
+  narrAll.setAttribute('transform','translate(0,'+(Math.sin(t*1.5)*4).toFixed(1)+')');
+  let rot = Math.sin(t*1.1)*1.2;
+  for(const s of STRONG){
+    if(t>=s[0] && t<s[0]+0.22){
+      const u = (t-s[0])/0.22;
+      rot += -2.5*Math.sin(Math.PI*u);
+    }
+  }
+  narrHead.setAttribute('transform','rotate('+rot.toFixed(2)+' 330 460)');
+  // Movimiento secundario: pelo con retraso respecto a la cabeza
+  hairG.setAttribute('transform','translate('+(-Math.sin(t*1.1)*3).toFixed(1)+','+(Math.sin(t*1.5)*2).toFixed(1)+')');
+  // Parpadeo natural cada ~3.3 s (primeros a 2.5, 5.8, 9.1 s), 0.12 s
+  const blink = (((t - 2.5) % 3.3) + 3.3) % 3.3 < 0.12 ? 0.15 : 1;
+  eyeL.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  eyeR.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  // --- GESTOS v3 con crossfade de 0.3 s (señalar / manos abiertas / pulgar arriba) ---
+  let gi = 0;
+  for(let i=0;i<GEST_TRANS.length;i++){ if(GEST_TRANS[i].t <= t) gi = i; else break; }
+  const curG = GEST_TRANS[gi];
+  const prevG = gi > 0 ? GEST_TRANS[gi-1] : null;
+  const op = [0,0,0];
+  if(prevG){
+    const f = clamp((t - curG.t)/0.3);
+    if(curG.g === prevG.g){ op[curG.g] = 1; }
+    else { op[curG.g] = f; op[prevG.g] = 1 - f; }
+  } else {
+    op[curG.g] = 1;
+  }
+  armPoint.style.opacity = op[0].toFixed(2);
+  armOpen.style.opacity = op[1].toFixed(2);
+  armThumb.style.opacity = op[2].toFixed(2);
+  const gaze = curG.g===0 ? [-4,-3] : curG.g===1 ? [0,0] : [0,-3];
+  pupL.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  pupR.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  // --- NARRADOR: cambia de lado a mitad del video ---
+  // Primera mitad abajo a la DERECHA (left:660px); segunda mitad abajo a
+  // la IZQUIERDA (left:60px). El cambio cae en P.narr_switch (frontera
+  // entre palabras más cercana a TOTAL/2), con deslizamiento suave de
+  // 0,4 s (easeInOutCubic). Halo, aro y narrador se deslizan juntos, así
+  // el halo cian + aro claro siguen separándolo del fondo negro en ambos
+  // lados. A la izquierda va ESPEJADO (scaleX(-1)) para que el brazo que
+  // señala apunte hacia el contenido; el espejo se activa a mitad del
+  // deslizamiento, cuando el narrador ya cruzó el centro.
+  // SÍGUEME y el dato corto (#promise) cambian de lado con él para no
+  // quedar tapados (el narrador a la izquierda ocupa x 60-420, y 1157-1600;
+  // la tarjeta centrada termina en y=1060, así que no la tapa en ningún lado).
+  const NSW = P.narr_switch;
+  const SLIDE = 0.4;
+  const su = clamp((t - NSW) / SLIDE);
+  const se = su < 0.5 ? 4*su*su*su : 1 - Math.pow(-2*su + 2, 3) / 2;
+  narrWrap.style.left = (660 - 600*se).toFixed(1) + 'px';
+  narrGlow.style.left = (660 - 600*se).toFixed(1) + 'px';
+  narrRim.style.left = (652 - 600*se).toFixed(1) + 'px';
+  const flipped = t >= NSW + SLIDE / 2;
+  narrSvg.style.transform = flipped ? 'scaleX(-1)' : 'none';
+  if(flipped){
+    follow.style.left = 'auto'; follow.style.right = '60px';
+    promiseEl.style.left = 'auto'; promiseEl.style.right = '60px';
+  } else {
+    follow.style.left = '60px'; follow.style.right = 'auto';
+    promiseEl.style.left = '60px'; promiseEl.style.right = 'auto';
+  }
+  // --- BOCA v3: forma por vocal + tamaño por duración; cerrada en pausas ---
+  let rx = 30, ry = 2.5, showTeeth = 0, showTongue = 0;
+  if(activeWord){
+    const dur = activeWord.end - activeWord.start;
+    const size = dur < 0.15 ? 's' : dur <= 0.35 ? 'm' : 'l';
+    const shape = vowelShape(activeWord.word);
+    const base = MOUTH[shape][size];
+    const osc = 0.85 + 0.15*Math.abs(Math.sin(t*28));
+    rx = base[0];
+    ry = base[1]*osc;
+    showTeeth = ry >= 9 ? 1 : 0;
+    showTongue = ry >= 12 ? 1 : 0;
+  }
+  mouth.setAttribute('rx', rx.toFixed(1));
+  mouth.setAttribute('ry', ry.toFixed(1));
+  teeth.setAttribute('opacity', showTeeth ? '1':'0');
+  teeth.setAttribute('x', (330-rx*0.7).toFixed(1));
+  teeth.setAttribute('width', (rx*1.4).toFixed(1));
+  teeth.setAttribute('y', (388-ry).toFixed(1));
+  teeth.setAttribute('height', (ry*0.55).toFixed(1));
+  tongue.setAttribute('opacity', showTongue ? '1':'0');
+  tongue.setAttribute('rx', (rx*0.55).toFixed(1));
+  tongue.setAttribute('ry', (ry*0.4).toFixed(1));
+  tongue.setAttribute('cy', (388+ry*0.45).toFixed(1));
+}
+window.setTime = setTime;
+setTime(0);
+</script></body></html>

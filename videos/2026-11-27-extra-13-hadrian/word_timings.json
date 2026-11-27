@@ -1,0 +1,2551 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "El",
+      "start": 0.0,
+      "end": 0.118
+    },
+    {
+      "word": "Pentágono",
+      "start": 0.118,
+      "end": 0.51
+    },
+    {
+      "word": "está",
+      "start": 0.51,
+      "end": 0.686
+    },
+    {
+      "word": "considerando",
+      "start": 0.686,
+      "end": 1.216
+    },
+    {
+      "word": "prestarle",
+      "start": 1.216,
+      "end": 1.706
+    },
+    {
+      "word": "quince",
+      "start": 1.706,
+      "end": 1.961
+    },
+    {
+      "word": "mil",
+      "start": 1.961,
+      "end": 2.255
+    },
+    {
+      "word": "millones",
+      "start": 2.255,
+      "end": 2.647
+    },
+    {
+      "word": "de",
+      "start": 2.647,
+      "end": 2.745
+    },
+    {
+      "word": "dólares",
+      "start": 2.745,
+      "end": 3.02
+    },
+    {
+      "word": "a",
+      "start": 3.02,
+      "end": 3.314
+    },
+    {
+      "word": "una",
+      "start": 3.314,
+      "end": 3.412
+    },
+    {
+      "word": "empresa",
+      "start": 3.412,
+      "end": 3.686
+    },
+    {
+      "word": "que",
+      "start": 3.686,
+      "end": 3.922
+    },
+    {
+      "word": "vale",
+      "start": 3.922,
+      "end": 4.098
+    },
+    {
+      "word": "ocho",
+      "start": 4.098,
+      "end": 4.431
+    },
+    {
+      "word": "mil",
+      "start": 4.431,
+      "end": 4.647
+    },
+    {
+      "word": "millones.",
+      "start": 4.647,
+      "end": 5.039
+    },
+    {
+      "word": "El",
+      "start": 5.451,
+      "end": 5.706
+    },
+    {
+      "word": "préstamo",
+      "start": 5.706,
+      "end": 6.039
+    },
+    {
+      "word": "sería",
+      "start": 6.039,
+      "end": 6.275
+    },
+    {
+      "word": "casi",
+      "start": 6.275,
+      "end": 6.569
+    },
+    {
+      "word": "el",
+      "start": 6.569,
+      "end": 6.784
+    },
+    {
+      "word": "doble",
+      "start": 6.784,
+      "end": 7.02
+    },
+    {
+      "word": "de",
+      "start": 7.02,
+      "end": 7.137
+    },
+    {
+      "word": "lo",
+      "start": 7.137,
+      "end": 7.255
+    },
+    {
+      "word": "que",
+      "start": 7.255,
+      "end": 7.353
+    },
+    {
+      "word": "vale",
+      "start": 7.353,
+      "end": 7.51
+    },
+    {
+      "word": "la",
+      "start": 7.51,
+      "end": 7.647
+    },
+    {
+      "word": "empresa.",
+      "start": 7.647,
+      "end": 7.922
+    },
+    {
+      "word": "La",
+      "start": 8.529,
+      "end": 8.647
+    },
+    {
+      "word": "empresa",
+      "start": 8.647,
+      "end": 8.922
+    },
+    {
+      "word": "es",
+      "start": 8.922,
+      "end": 9.196
+    },
+    {
+      "word": "Hadrian",
+      "start": 9.196,
+      "end": 9.608
+    },
+    {
+      "word": "Automation,",
+      "start": 9.608,
+      "end": 10.196
+    },
+    {
+      "word": "de",
+      "start": 10.49,
+      "end": 10.569
+    },
+    {
+      "word": "California.",
+      "start": 10.569,
+      "end": 10.98
+    },
+    {
+      "word": "Construye",
+      "start": 11.49,
+      "end": 11.922
+    },
+    {
+      "word": "fábricas",
+      "start": 11.922,
+      "end": 12.333
+    },
+    {
+      "word": "automatizadas",
+      "start": 12.333,
+      "end": 12.961
+    },
+    {
+      "word": "con",
+      "start": 12.961,
+      "end": 13.157
+    },
+    {
+      "word": "inteligencia",
+      "start": 13.157,
+      "end": 13.686
+    },
+    {
+      "word": "artificial",
+      "start": 13.686,
+      "end": 14.059
+    },
+    {
+      "word": "y",
+      "start": 14.059,
+      "end": 14.588
+    },
+    {
+      "word": "robots",
+      "start": 14.588,
+      "end": 14.843
+    },
+    {
+      "word": "que",
+      "start": 14.843,
+      "end": 15.059
+    },
+    {
+      "word": "fabrican",
+      "start": 15.059,
+      "end": 15.451
+    },
+    {
+      "word": "piezas",
+      "start": 15.451,
+      "end": 15.745
+    },
+    {
+      "word": "para",
+      "start": 15.745,
+      "end": 15.961
+    },
+    {
+      "word": "el",
+      "start": 15.961,
+      "end": 16.059
+    },
+    {
+      "word": "ejército,",
+      "start": 16.059,
+      "end": 16.451
+    },
+    {
+      "word": "municiones,",
+      "start": 16.922,
+      "end": 17.196
+    },
+    {
+      "word": "drones",
+      "start": 17.627,
+      "end": 17.922
+    },
+    {
+      "word": "y",
+      "start": 17.922,
+      "end": 18.235
+    },
+    {
+      "word": "componentes",
+      "start": 18.235,
+      "end": 18.784
+    },
+    {
+      "word": "de",
+      "start": 18.784,
+      "end": 18.882
+    },
+    {
+      "word": "submarinos.",
+      "start": 18.882,
+      "end": 19.333
+    },
+    {
+      "word": "El",
+      "start": 19.863,
+      "end": 19.98
+    },
+    {
+      "word": "dinero",
+      "start": 19.98,
+      "end": 20.216
+    },
+    {
+      "word": "sería",
+      "start": 20.216,
+      "end": 20.49
+    },
+    {
+      "word": "para",
+      "start": 20.49,
+      "end": 20.686
+    },
+    {
+      "word": "construir",
+      "start": 20.686,
+      "end": 21.098
+    },
+    {
+      "word": "doce",
+      "start": 21.098,
+      "end": 21.373
+    },
+    {
+      "word": "fábricas",
+      "start": 21.373,
+      "end": 21.882
+    },
+    {
+      "word": "nuevas",
+      "start": 21.882,
+      "end": 22.078
+    },
+    {
+      "word": "en",
+      "start": 22.078,
+      "end": 22.451
+    },
+    {
+      "word": "todo",
+      "start": 22.451,
+      "end": 22.608
+    },
+    {
+      "word": "Estados",
+      "start": 22.608,
+      "end": 22.824
+    },
+    {
+      "word": "Unidos,",
+      "start": 22.824,
+      "end": 23.235
+    },
+    {
+      "word": "para",
+      "start": 23.804,
+      "end": 23.843
+    },
+    {
+      "word": "producir",
+      "start": 23.843,
+      "end": 24.255
+    },
+    {
+      "word": "más",
+      "start": 24.255,
+      "end": 24.451
+    },
+    {
+      "word": "rápido",
+      "start": 24.451,
+      "end": 24.725
+    },
+    {
+      "word": "lo",
+      "start": 24.725,
+      "end": 24.902
+    },
+    {
+      "word": "que",
+      "start": 24.902,
+      "end": 25.059
+    },
+    {
+      "word": "hoy",
+      "start": 25.059,
+      "end": 25.176
+    },
+    {
+      "word": "tarda",
+      "start": 25.176,
+      "end": 25.431
+    },
+    {
+      "word": "años,",
+      "start": 25.431,
+      "end": 25.765
+    },
+    {
+      "word": "municiones",
+      "start": 26.176,
+      "end": 26.647
+    },
+    {
+      "word": "y",
+      "start": 26.647,
+      "end": 27.0
+    },
+    {
+      "word": "piezas",
+      "start": 27.0,
+      "end": 27.275
+    },
+    {
+      "word": "de",
+      "start": 27.275,
+      "end": 27.412
+    },
+    {
+      "word": "submarinos",
+      "start": 27.412,
+      "end": 27.843
+    },
+    {
+      "word": "para",
+      "start": 27.843,
+      "end": 28.059
+    },
+    {
+      "word": "la",
+      "start": 28.059,
+      "end": 28.176
+    },
+    {
+      "word": "marina.",
+      "start": 28.176,
+      "end": 28.549
+    },
+    {
+      "word": "Lo",
+      "start": 28.549,
+      "end": 29.098
+    },
+    {
+      "word": "reveló",
+      "start": 29.098,
+      "end": 29.451
+    },
+    {
+      "word": "ProPublica",
+      "start": 29.451,
+      "end": 30.02
+    },
+    {
+      "word": "el",
+      "start": 30.02,
+      "end": 30.275
+    },
+    {
+      "word": "veinticuatro",
+      "start": 30.275,
+      "end": 30.686
+    },
+    {
+      "word": "de",
+      "start": 30.686,
+      "end": 30.922
+    },
+    {
+      "word": "noviembre,",
+      "start": 30.922,
+      "end": 31.314
+    },
+    {
+      "word": "con",
+      "start": 31.588,
+      "end": 31.765
+    },
+    {
+      "word": "entrevistas",
+      "start": 31.765,
+      "end": 32.235
+    },
+    {
+      "word": "y",
+      "start": 32.235,
+      "end": 32.471
+    },
+    {
+      "word": "documentos",
+      "start": 32.471,
+      "end": 32.922
+    },
+    {
+      "word": "internos",
+      "start": 32.922,
+      "end": 33.353
+    },
+    {
+      "word": "del",
+      "start": 33.353,
+      "end": 33.471
+    },
+    {
+      "word": "Pentágono,",
+      "start": 33.471,
+      "end": 33.961
+    },
+    {
+      "word": "pero",
+      "start": 34.333,
+      "end": 34.51
+    },
+    {
+      "word": "ojo,",
+      "start": 34.51,
+      "end": 34.824
+    },
+    {
+      "word": "son",
+      "start": 35.196,
+      "end": 35.314
+    },
+    {
+      "word": "conversaciones",
+      "start": 35.314,
+      "end": 35.902
+    },
+    {
+      "word": "preliminares,",
+      "start": 35.902,
+      "end": 36.667
+    },
+    {
+      "word": "nada",
+      "start": 36.941,
+      "end": 37.176
+    },
+    {
+      "word": "está",
+      "start": 37.176,
+      "end": 37.392
+    },
+    {
+      "word": "aprobado,",
+      "start": 37.392,
+      "end": 37.824
+    },
+    {
+      "word": "y",
+      "start": 38.137,
+      "end": 38.255
+    },
+    {
+      "word": "el",
+      "start": 38.255,
+      "end": 38.353
+    },
+    {
+      "word": "Pentágono",
+      "start": 38.353,
+      "end": 38.784
+    },
+    {
+      "word": "discute",
+      "start": 38.784,
+      "end": 39.216
+    },
+    {
+      "word": "la",
+      "start": 39.216,
+      "end": 39.353
+    },
+    {
+      "word": "cifra.",
+      "start": 39.353,
+      "end": 39.647
+    },
+    {
+      "word": "El",
+      "start": 40.137,
+      "end": 40.333
+    },
+    {
+      "word": "préstamo",
+      "start": 40.333,
+      "end": 40.725
+    },
+    {
+      "word": "llama",
+      "start": 40.725,
+      "end": 41.137
+    },
+    {
+      "word": "la",
+      "start": 41.137,
+      "end": 41.294
+    },
+    {
+      "word": "atención",
+      "start": 41.294,
+      "end": 41.588
+    },
+    {
+      "word": "por",
+      "start": 41.588,
+      "end": 41.922
+    },
+    {
+      "word": "un",
+      "start": 41.922,
+      "end": 42.02
+    },
+    {
+      "word": "inversionista.",
+      "start": 42.02,
+      "end": 42.627
+    },
+    {
+      "word": "1789",
+      "start": 43.451,
+      "end": 44.647
+    },
+    {
+      "word": "capital,",
+      "start": 44.647,
+      "end": 45.137
+    },
+    {
+      "word": "donde",
+      "start": 45.686,
+      "end": 46.0
+    },
+    {
+      "word": "Donald",
+      "start": 46.0,
+      "end": 46.353
+    },
+    {
+      "word": "Trump,",
+      "start": 46.353,
+      "end": 46.745
+    },
+    {
+      "word": "hijo,",
+      "start": 46.882,
+      "end": 47.118
+    },
+    {
+      "word": "es",
+      "start": 47.49,
+      "end": 47.608
+    },
+    {
+      "word": "socio.",
+      "start": 47.608,
+      "end": 47.843
+    },
+    {
+      "word": "El",
+      "start": 48.549,
+      "end": 48.765
+    },
+    {
+      "word": "fondo",
+      "start": 48.765,
+      "end": 49.02
+    },
+    {
+      "word": "invirtió",
+      "start": 49.02,
+      "end": 49.451
+    },
+    {
+      "word": "en",
+      "start": 49.451,
+      "end": 49.569
+    },
+    {
+      "word": "Hadrian",
+      "start": 49.569,
+      "end": 49.961
+    },
+    {
+      "word": "en",
+      "start": 49.961,
+      "end": 50.294
+    },
+    {
+      "word": "julio",
+      "start": 50.294,
+      "end": 50.608
+    },
+    {
+      "word": "de",
+      "start": 50.608,
+      "end": 50.706
+    },
+    {
+      "word": "dos",
+      "start": 50.706,
+      "end": 50.915
+    },
+    {
+      "word": "mil",
+      "start": 50.915,
+      "end": 51.125
+    },
+    {
+      "word": "veinticinco",
+      "start": 51.125,
+      "end": 51.333
+    },
+    {
+      "word": "y",
+      "start": 51.333,
+      "end": 52.118
+    },
+    {
+      "word": "repitió",
+      "start": 52.118,
+      "end": 52.588
+    },
+    {
+      "word": "fuerte",
+      "start": 52.588,
+      "end": 52.961
+    },
+    {
+      "word": "en",
+      "start": 52.961,
+      "end": 53.137
+    },
+    {
+      "word": "agosto.",
+      "start": 53.137,
+      "end": 53.471
+    },
+    {
+      "word": "Hadrian",
+      "start": 54.098,
+      "end": 54.451
+    },
+    {
+      "word": "no",
+      "start": 54.451,
+      "end": 54.784
+    },
+    {
+      "word": "es",
+      "start": 54.784,
+      "end": 54.863
+    },
+    {
+      "word": "nueva",
+      "start": 54.863,
+      "end": 55.078
+    },
+    {
+      "word": "en",
+      "start": 55.078,
+      "end": 55.216
+    },
+    {
+      "word": "el",
+      "start": 55.216,
+      "end": 55.314
+    },
+    {
+      "word": "Pentágono.",
+      "start": 55.314,
+      "end": 55.765
+    },
+    {
+      "word": "En",
+      "start": 56.216,
+      "end": 56.431
+    },
+    {
+      "word": "marzo",
+      "start": 56.431,
+      "end": 56.745
+    },
+    {
+      "word": "de",
+      "start": 56.745,
+      "end": 56.843
+    },
+    {
+      "word": "dos",
+      "start": 56.843,
+      "end": 57.072
+    },
+    {
+      "word": "mil",
+      "start": 57.072,
+      "end": 57.301
+    },
+    {
+      "word": "veintiséis,",
+      "start": 57.301,
+      "end": 57.529
+    },
+    {
+      "word": "la",
+      "start": 57.863,
+      "end": 57.941
+    },
+    {
+      "word": "marina",
+      "start": 57.941,
+      "end": 58.255
+    },
+    {
+      "word": "le",
+      "start": 58.255,
+      "end": 58.392
+    },
+    {
+      "word": "dio",
+      "start": 58.392,
+      "end": 58.51
+    },
+    {
+      "word": "un",
+      "start": 58.51,
+      "end": 58.588
+    },
+    {
+      "word": "contrato",
+      "start": 58.588,
+      "end": 59.0
+    },
+    {
+      "word": "de",
+      "start": 59.0,
+      "end": 59.137
+    },
+    {
+      "word": "novecientos",
+      "start": 59.137,
+      "end": 59.451
+    },
+    {
+      "word": "millones",
+      "start": 59.451,
+      "end": 60.0
+    },
+    {
+      "word": "para",
+      "start": 60.0,
+      "end": 60.333
+    },
+    {
+      "word": "piezas",
+      "start": 60.333,
+      "end": 60.706
+    },
+    {
+      "word": "de",
+      "start": 60.706,
+      "end": 60.824
+    },
+    {
+      "word": "submarinos,",
+      "start": 60.824,
+      "end": 61.314
+    },
+    {
+      "word": "con",
+      "start": 61.725,
+      "end": 62.0
+    },
+    {
+      "word": "una",
+      "start": 62.0,
+      "end": 62.176
+    },
+    {
+      "word": "planta",
+      "start": 62.176,
+      "end": 62.49
+    },
+    {
+      "word": "gigante",
+      "start": 62.49,
+      "end": 62.863
+    },
+    {
+      "word": "en",
+      "start": 62.863,
+      "end": 63.039
+    },
+    {
+      "word": "Muscle",
+      "start": 63.039,
+      "end": 63.353
+    },
+    {
+      "word": "Shoals,",
+      "start": 63.353,
+      "end": 63.706
+    },
+    {
+      "word": "Alabama.",
+      "start": 63.863,
+      "end": 64.059
+    },
+    {
+      "word": "Hoy",
+      "start": 64.882,
+      "end": 65.118
+    },
+    {
+      "word": "tiene",
+      "start": 65.118,
+      "end": 65.373
+    },
+    {
+      "word": "cuatro",
+      "start": 65.373,
+      "end": 65.588
+    },
+    {
+      "word": "plantas.",
+      "start": 65.588,
+      "end": 66.098
+    },
+    {
+      "word": "Para",
+      "start": 66.529,
+      "end": 66.706
+    },
+    {
+      "word": "comparar,",
+      "start": 66.706,
+      "end": 67.196
+    },
+    {
+      "word": "sería",
+      "start": 67.471,
+      "end": 67.745
+    },
+    {
+      "word": "diez",
+      "start": 67.745,
+      "end": 68.039
+    },
+    {
+      "word": "veces",
+      "start": 68.039,
+      "end": 68.333
+    },
+    {
+      "word": "mayor",
+      "start": 68.333,
+      "end": 68.608
+    },
+    {
+      "word": "que",
+      "start": 68.608,
+      "end": 68.765
+    },
+    {
+      "word": "el",
+      "start": 68.765,
+      "end": 68.882
+    },
+    {
+      "word": "préstamo",
+      "start": 68.882,
+      "end": 69.176
+    },
+    {
+      "word": "más",
+      "start": 69.176,
+      "end": 69.431
+    },
+    {
+      "word": "grande",
+      "start": 69.431,
+      "end": 69.667
+    },
+    {
+      "word": "del",
+      "start": 69.667,
+      "end": 69.824
+    },
+    {
+      "word": "Pentágono,",
+      "start": 69.824,
+      "end": 70.314
+    },
+    {
+      "word": "mil",
+      "start": 70.706,
+      "end": 70.931
+    },
+    {
+      "word": "quinientos",
+      "start": 70.931,
+      "end": 71.157
+    },
+    {
+      "word": "millones",
+      "start": 71.157,
+      "end": 71.706
+    },
+    {
+      "word": "a",
+      "start": 71.706,
+      "end": 72.0
+    },
+    {
+      "word": "Wolfspeed.",
+      "start": 72.0,
+      "end": 72.588
+    },
+    {
+      "word": "Y",
+      "start": 73.02,
+      "end": 73.275
+    },
+    {
+      "word": "ya",
+      "start": 73.275,
+      "end": 73.451
+    },
+    {
+      "word": "hay",
+      "start": 73.451,
+      "end": 73.569
+    },
+    {
+      "word": "una",
+      "start": 73.569,
+      "end": 73.686
+    },
+    {
+      "word": "auditoría",
+      "start": 73.686,
+      "end": 74.098
+    },
+    {
+      "word": "del",
+      "start": 74.098,
+      "end": 74.255
+    },
+    {
+      "word": "inspector",
+      "start": 74.255,
+      "end": 74.549
+    },
+    {
+      "word": "general",
+      "start": 74.549,
+      "end": 74.961
+    },
+    {
+      "word": "y",
+      "start": 74.961,
+      "end": 75.314
+    },
+    {
+      "word": "una",
+      "start": 75.314,
+      "end": 75.451
+    },
+    {
+      "word": "investigación",
+      "start": 75.451,
+      "end": 75.824
+    },
+    {
+      "word": "del",
+      "start": 75.824,
+      "end": 76.137
+    },
+    {
+      "word": "congresista,",
+      "start": 76.137,
+      "end": 76.725
+    },
+    {
+      "word": "Jamie",
+      "start": 77.0,
+      "end": 77.216
+    },
+    {
+      "word": "Raskin.",
+      "start": 77.216,
+      "end": 77.725
+    },
+    {
+      "word": "Hadrian",
+      "start": 78.353,
+      "end": 78.725
+    },
+    {
+      "word": "dice",
+      "start": 78.725,
+      "end": 78.961
+    },
+    {
+      "word": "que",
+      "start": 78.961,
+      "end": 79.137
+    },
+    {
+      "word": "no",
+      "start": 79.137,
+      "end": 79.255
+    },
+    {
+      "word": "es",
+      "start": 79.255,
+      "end": 79.373
+    },
+    {
+      "word": "solo",
+      "start": 79.373,
+      "end": 79.49
+    },
+    {
+      "word": "ella.",
+      "start": 79.49,
+      "end": 79.745
+    },
+    {
+      "word": "Sería",
+      "start": 80.216,
+      "end": 80.51
+    },
+    {
+      "word": "un",
+      "start": 80.51,
+      "end": 80.608
+    },
+    {
+      "word": "consorcio",
+      "start": 80.608,
+      "end": 81.098
+    },
+    {
+      "word": "de",
+      "start": 81.098,
+      "end": 81.196
+    },
+    {
+      "word": "fabricantes",
+      "start": 81.196,
+      "end": 81.706
+    },
+    {
+      "word": "para",
+      "start": 81.706,
+      "end": 81.941
+    },
+    {
+      "word": "resolver",
+      "start": 81.941,
+      "end": 82.275
+    },
+    {
+      "word": "la",
+      "start": 82.275,
+      "end": 82.49
+    },
+    {
+      "word": "escasez",
+      "start": 82.49,
+      "end": 82.882
+    },
+    {
+      "word": "de",
+      "start": 82.882,
+      "end": 82.941
+    },
+    {
+      "word": "municiones.",
+      "start": 82.941,
+      "end": 83.373
+    },
+    {
+      "word": "Un",
+      "start": 83.98,
+      "end": 84.255
+    },
+    {
+      "word": "préstamo",
+      "start": 84.255,
+      "end": 84.647
+    },
+    {
+      "word": "así",
+      "start": 84.647,
+      "end": 84.882
+    },
+    {
+      "word": "es",
+      "start": 84.882,
+      "end": 85.176
+    },
+    {
+      "word": "inversión",
+      "start": 85.176,
+      "end": 85.627
+    },
+    {
+      "word": "en",
+      "start": 85.627,
+      "end": 85.725
+    },
+    {
+      "word": "defensa",
+      "start": 85.725,
+      "end": 86.157
+    },
+    {
+      "word": "o",
+      "start": 86.157,
+      "end": 86.49
+    },
+    {
+      "word": "un",
+      "start": 86.49,
+      "end": 86.608
+    },
+    {
+      "word": "favor.",
+      "start": 86.608,
+      "end": 86.843
+    },
+    {
+      "word": "¿Tú",
+      "start": 87.471,
+      "end": 87.608
+    },
+    {
+      "word": "qué",
+      "start": 87.608,
+      "end": 87.706
+    },
+    {
+      "word": "dices?",
+      "start": 87.706,
+      "end": 87.941
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "El Pentágono está considerando prestarle quince mil millones de dólares a una empresa que vale ocho mil millones: el préstamo sería casi el doble de lo que vale la empresa.",
+      "start": 0.0,
+      "end": 7.922,
+      "words": [
+        {
+          "word": "El",
+          "start": 0.0,
+          "end": 0.118
+        },
+        {
+          "word": "Pentágono",
+          "start": 0.118,
+          "end": 0.51
+        },
+        {
+          "word": "está",
+          "start": 0.51,
+          "end": 0.686
+        },
+        {
+          "word": "considerando",
+          "start": 0.686,
+          "end": 1.216
+        },
+        {
+          "word": "prestarle",
+          "start": 1.216,
+          "end": 1.706
+        },
+        {
+          "word": "quince",
+          "start": 1.706,
+          "end": 1.961
+        },
+        {
+          "word": "mil",
+          "start": 1.961,
+          "end": 2.255
+        },
+        {
+          "word": "millones",
+          "start": 2.255,
+          "end": 2.647
+        },
+        {
+          "word": "de",
+          "start": 2.647,
+          "end": 2.745
+        },
+        {
+          "word": "dólares",
+          "start": 2.745,
+          "end": 3.02
+        },
+        {
+          "word": "a",
+          "start": 3.02,
+          "end": 3.314
+        },
+        {
+          "word": "una",
+          "start": 3.314,
+          "end": 3.412
+        },
+        {
+          "word": "empresa",
+          "start": 3.412,
+          "end": 3.686
+        },
+        {
+          "word": "que",
+          "start": 3.686,
+          "end": 3.922
+        },
+        {
+          "word": "vale",
+          "start": 3.922,
+          "end": 4.098
+        },
+        {
+          "word": "ocho",
+          "start": 4.098,
+          "end": 4.431
+        },
+        {
+          "word": "mil",
+          "start": 4.431,
+          "end": 4.647
+        },
+        {
+          "word": "millones.",
+          "start": 4.647,
+          "end": 5.039
+        },
+        {
+          "word": "El",
+          "start": 5.451,
+          "end": 5.706
+        },
+        {
+          "word": "préstamo",
+          "start": 5.706,
+          "end": 6.039
+        },
+        {
+          "word": "sería",
+          "start": 6.039,
+          "end": 6.275
+        },
+        {
+          "word": "casi",
+          "start": 6.275,
+          "end": 6.569
+        },
+        {
+          "word": "el",
+          "start": 6.569,
+          "end": 6.784
+        },
+        {
+          "word": "doble",
+          "start": 6.784,
+          "end": 7.02
+        },
+        {
+          "word": "de",
+          "start": 7.02,
+          "end": 7.137
+        },
+        {
+          "word": "lo",
+          "start": 7.137,
+          "end": 7.255
+        },
+        {
+          "word": "que",
+          "start": 7.255,
+          "end": 7.353
+        },
+        {
+          "word": "vale",
+          "start": 7.353,
+          "end": 7.51
+        },
+        {
+          "word": "la",
+          "start": 7.51,
+          "end": 7.647
+        },
+        {
+          "word": "empresa.",
+          "start": 7.647,
+          "end": 7.922
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "La empresa es Hadrian Automation, de California: construye fábricas automatizadas con inteligencia artificial y robots que fabrican piezas para el ejército, municiones, drones y componentes de submarinos.",
+      "start": 8.529,
+      "end": 19.333,
+      "words": [
+        {
+          "word": "La",
+          "start": 8.529,
+          "end": 8.647
+        },
+        {
+          "word": "empresa",
+          "start": 8.647,
+          "end": 8.922
+        },
+        {
+          "word": "es",
+          "start": 8.922,
+          "end": 9.196
+        },
+        {
+          "word": "Hadrian",
+          "start": 9.196,
+          "end": 9.608
+        },
+        {
+          "word": "Automation,",
+          "start": 9.608,
+          "end": 10.196
+        },
+        {
+          "word": "de",
+          "start": 10.49,
+          "end": 10.569
+        },
+        {
+          "word": "California.",
+          "start": 10.569,
+          "end": 10.98
+        },
+        {
+          "word": "Construye",
+          "start": 11.49,
+          "end": 11.922
+        },
+        {
+          "word": "fábricas",
+          "start": 11.922,
+          "end": 12.333
+        },
+        {
+          "word": "automatizadas",
+          "start": 12.333,
+          "end": 12.961
+        },
+        {
+          "word": "con",
+          "start": 12.961,
+          "end": 13.157
+        },
+        {
+          "word": "inteligencia",
+          "start": 13.157,
+          "end": 13.686
+        },
+        {
+          "word": "artificial",
+          "start": 13.686,
+          "end": 14.059
+        },
+        {
+          "word": "y",
+          "start": 14.059,
+          "end": 14.588
+        },
+        {
+          "word": "robots",
+          "start": 14.588,
+          "end": 14.843
+        },
+        {
+          "word": "que",
+          "start": 14.843,
+          "end": 15.059
+        },
+        {
+          "word": "fabrican",
+          "start": 15.059,
+          "end": 15.451
+        },
+        {
+          "word": "piezas",
+          "start": 15.451,
+          "end": 15.745
+        },
+        {
+          "word": "para",
+          "start": 15.745,
+          "end": 15.961
+        },
+        {
+          "word": "el",
+          "start": 15.961,
+          "end": 16.059
+        },
+        {
+          "word": "ejército,",
+          "start": 16.059,
+          "end": 16.451
+        },
+        {
+          "word": "municiones,",
+          "start": 16.922,
+          "end": 17.196
+        },
+        {
+          "word": "drones",
+          "start": 17.627,
+          "end": 17.922
+        },
+        {
+          "word": "y",
+          "start": 17.922,
+          "end": 18.235
+        },
+        {
+          "word": "componentes",
+          "start": 18.235,
+          "end": 18.784
+        },
+        {
+          "word": "de",
+          "start": 18.784,
+          "end": 18.882
+        },
+        {
+          "word": "submarinos.",
+          "start": 18.882,
+          "end": 19.333
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "El dinero sería para construir doce fábricas nuevas en todo Estados Unidos, para producir más rápido lo que hoy tarda años: municiones y piezas de submarinos para la Marina.",
+      "start": 19.863,
+      "end": 28.549,
+      "words": [
+        {
+          "word": "El",
+          "start": 19.863,
+          "end": 19.98
+        },
+        {
+          "word": "dinero",
+          "start": 19.98,
+          "end": 20.216
+        },
+        {
+          "word": "sería",
+          "start": 20.216,
+          "end": 20.49
+        },
+        {
+          "word": "para",
+          "start": 20.49,
+          "end": 20.686
+        },
+        {
+          "word": "construir",
+          "start": 20.686,
+          "end": 21.098
+        },
+        {
+          "word": "doce",
+          "start": 21.098,
+          "end": 21.373
+        },
+        {
+          "word": "fábricas",
+          "start": 21.373,
+          "end": 21.882
+        },
+        {
+          "word": "nuevas",
+          "start": 21.882,
+          "end": 22.078
+        },
+        {
+          "word": "en",
+          "start": 22.078,
+          "end": 22.451
+        },
+        {
+          "word": "todo",
+          "start": 22.451,
+          "end": 22.608
+        },
+        {
+          "word": "Estados",
+          "start": 22.608,
+          "end": 22.824
+        },
+        {
+          "word": "Unidos,",
+          "start": 22.824,
+          "end": 23.235
+        },
+        {
+          "word": "para",
+          "start": 23.804,
+          "end": 23.843
+        },
+        {
+          "word": "producir",
+          "start": 23.843,
+          "end": 24.255
+        },
+        {
+          "word": "más",
+          "start": 24.255,
+          "end": 24.451
+        },
+        {
+          "word": "rápido",
+          "start": 24.451,
+          "end": 24.725
+        },
+        {
+          "word": "lo",
+          "start": 24.725,
+          "end": 24.902
+        },
+        {
+          "word": "que",
+          "start": 24.902,
+          "end": 25.059
+        },
+        {
+          "word": "hoy",
+          "start": 25.059,
+          "end": 25.176
+        },
+        {
+          "word": "tarda",
+          "start": 25.176,
+          "end": 25.431
+        },
+        {
+          "word": "años,",
+          "start": 25.431,
+          "end": 25.765
+        },
+        {
+          "word": "municiones",
+          "start": 26.176,
+          "end": 26.647
+        },
+        {
+          "word": "y",
+          "start": 26.647,
+          "end": 27.0
+        },
+        {
+          "word": "piezas",
+          "start": 27.0,
+          "end": 27.275
+        },
+        {
+          "word": "de",
+          "start": 27.275,
+          "end": 27.412
+        },
+        {
+          "word": "submarinos",
+          "start": 27.412,
+          "end": 27.843
+        },
+        {
+          "word": "para",
+          "start": 27.843,
+          "end": 28.059
+        },
+        {
+          "word": "la",
+          "start": 28.059,
+          "end": 28.176
+        },
+        {
+          "word": "marina.",
+          "start": 28.176,
+          "end": 28.549
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Lo reveló ProPublica el veinticuatro de noviembre, con entrevistas y documentos internos del Pentágono. Pero ojo: son conversaciones preliminares, nada está aprobado, y el Pentágono discute la cifra.",
+      "start": 28.549,
+      "end": 39.647,
+      "words": [
+        {
+          "word": "Lo",
+          "start": 28.549,
+          "end": 29.098
+        },
+        {
+          "word": "reveló",
+          "start": 29.098,
+          "end": 29.451
+        },
+        {
+          "word": "ProPublica",
+          "start": 29.451,
+          "end": 30.02
+        },
+        {
+          "word": "el",
+          "start": 30.02,
+          "end": 30.275
+        },
+        {
+          "word": "veinticuatro",
+          "start": 30.275,
+          "end": 30.686
+        },
+        {
+          "word": "de",
+          "start": 30.686,
+          "end": 30.922
+        },
+        {
+          "word": "noviembre,",
+          "start": 30.922,
+          "end": 31.314
+        },
+        {
+          "word": "con",
+          "start": 31.588,
+          "end": 31.765
+        },
+        {
+          "word": "entrevistas",
+          "start": 31.765,
+          "end": 32.235
+        },
+        {
+          "word": "y",
+          "start": 32.235,
+          "end": 32.471
+        },
+        {
+          "word": "documentos",
+          "start": 32.471,
+          "end": 32.922
+        },
+        {
+          "word": "internos",
+          "start": 32.922,
+          "end": 33.353
+        },
+        {
+          "word": "del",
+          "start": 33.353,
+          "end": 33.471
+        },
+        {
+          "word": "Pentágono,",
+          "start": 33.471,
+          "end": 33.961
+        },
+        {
+          "word": "pero",
+          "start": 34.333,
+          "end": 34.51
+        },
+        {
+          "word": "ojo,",
+          "start": 34.51,
+          "end": 34.824
+        },
+        {
+          "word": "son",
+          "start": 35.196,
+          "end": 35.314
+        },
+        {
+          "word": "conversaciones",
+          "start": 35.314,
+          "end": 35.902
+        },
+        {
+          "word": "preliminares,",
+          "start": 35.902,
+          "end": 36.667
+        },
+        {
+          "word": "nada",
+          "start": 36.941,
+          "end": 37.176
+        },
+        {
+          "word": "está",
+          "start": 37.176,
+          "end": 37.392
+        },
+        {
+          "word": "aprobado,",
+          "start": 37.392,
+          "end": 37.824
+        },
+        {
+          "word": "y",
+          "start": 38.137,
+          "end": 38.255
+        },
+        {
+          "word": "el",
+          "start": 38.255,
+          "end": 38.353
+        },
+        {
+          "word": "Pentágono",
+          "start": 38.353,
+          "end": 38.784
+        },
+        {
+          "word": "discute",
+          "start": 38.784,
+          "end": 39.216
+        },
+        {
+          "word": "la",
+          "start": 39.216,
+          "end": 39.353
+        },
+        {
+          "word": "cifra.",
+          "start": 39.353,
+          "end": 39.647
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "El préstamo llama la atención por un inversionista: 1789 Capital, donde Donald Trump hijo es socio. El fondo invirtió en Hadrian en julio de dos mil veinticinco y repitió fuerte en agosto.",
+      "start": 40.137,
+      "end": 53.471,
+      "words": [
+        {
+          "word": "El",
+          "start": 40.137,
+          "end": 40.333
+        },
+        {
+          "word": "préstamo",
+          "start": 40.333,
+          "end": 40.725
+        },
+        {
+          "word": "llama",
+          "start": 40.725,
+          "end": 41.137
+        },
+        {
+          "word": "la",
+          "start": 41.137,
+          "end": 41.294
+        },
+        {
+          "word": "atención",
+          "start": 41.294,
+          "end": 41.588
+        },
+        {
+          "word": "por",
+          "start": 41.588,
+          "end": 41.922
+        },
+        {
+          "word": "un",
+          "start": 41.922,
+          "end": 42.02
+        },
+        {
+          "word": "inversionista.",
+          "start": 42.02,
+          "end": 42.627
+        },
+        {
+          "word": "1789",
+          "start": 43.451,
+          "end": 44.647
+        },
+        {
+          "word": "capital,",
+          "start": 44.647,
+          "end": 45.137
+        },
+        {
+          "word": "donde",
+          "start": 45.686,
+          "end": 46.0
+        },
+        {
+          "word": "Donald",
+          "start": 46.0,
+          "end": 46.353
+        },
+        {
+          "word": "Trump,",
+          "start": 46.353,
+          "end": 46.745
+        },
+        {
+          "word": "hijo,",
+          "start": 46.882,
+          "end": 47.118
+        },
+        {
+          "word": "es",
+          "start": 47.49,
+          "end": 47.608
+        },
+        {
+          "word": "socio.",
+          "start": 47.608,
+          "end": 47.843
+        },
+        {
+          "word": "El",
+          "start": 48.549,
+          "end": 48.765
+        },
+        {
+          "word": "fondo",
+          "start": 48.765,
+          "end": 49.02
+        },
+        {
+          "word": "invirtió",
+          "start": 49.02,
+          "end": 49.451
+        },
+        {
+          "word": "en",
+          "start": 49.451,
+          "end": 49.569
+        },
+        {
+          "word": "Hadrian",
+          "start": 49.569,
+          "end": 49.961
+        },
+        {
+          "word": "en",
+          "start": 49.961,
+          "end": 50.294
+        },
+        {
+          "word": "julio",
+          "start": 50.294,
+          "end": 50.608
+        },
+        {
+          "word": "de",
+          "start": 50.608,
+          "end": 50.706
+        },
+        {
+          "word": "dos",
+          "start": 50.706,
+          "end": 50.915
+        },
+        {
+          "word": "mil",
+          "start": 50.915,
+          "end": 51.125
+        },
+        {
+          "word": "veinticinco",
+          "start": 51.125,
+          "end": 51.333
+        },
+        {
+          "word": "y",
+          "start": 51.333,
+          "end": 52.118
+        },
+        {
+          "word": "repitió",
+          "start": 52.118,
+          "end": 52.588
+        },
+        {
+          "word": "fuerte",
+          "start": 52.588,
+          "end": 52.961
+        },
+        {
+          "word": "en",
+          "start": 52.961,
+          "end": 53.137
+        },
+        {
+          "word": "agosto.",
+          "start": 53.137,
+          "end": 53.471
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Hadrian no es nueva en el Pentágono: en marzo de dos mil veintiséis la Marina le dio un contrato de novecientos millones para piezas de submarinos, con una planta gigante en Muscle Shoals, Alabama. Hoy tiene cuatro plantas.",
+      "start": 54.098,
+      "end": 66.098,
+      "words": [
+        {
+          "word": "Hadrian",
+          "start": 54.098,
+          "end": 54.451
+        },
+        {
+          "word": "no",
+          "start": 54.451,
+          "end": 54.784
+        },
+        {
+          "word": "es",
+          "start": 54.784,
+          "end": 54.863
+        },
+        {
+          "word": "nueva",
+          "start": 54.863,
+          "end": 55.078
+        },
+        {
+          "word": "en",
+          "start": 55.078,
+          "end": 55.216
+        },
+        {
+          "word": "el",
+          "start": 55.216,
+          "end": 55.314
+        },
+        {
+          "word": "Pentágono.",
+          "start": 55.314,
+          "end": 55.765
+        },
+        {
+          "word": "En",
+          "start": 56.216,
+          "end": 56.431
+        },
+        {
+          "word": "marzo",
+          "start": 56.431,
+          "end": 56.745
+        },
+        {
+          "word": "de",
+          "start": 56.745,
+          "end": 56.843
+        },
+        {
+          "word": "dos",
+          "start": 56.843,
+          "end": 57.072
+        },
+        {
+          "word": "mil",
+          "start": 57.072,
+          "end": 57.301
+        },
+        {
+          "word": "veintiséis,",
+          "start": 57.301,
+          "end": 57.529
+        },
+        {
+          "word": "la",
+          "start": 57.863,
+          "end": 57.941
+        },
+        {
+          "word": "marina",
+          "start": 57.941,
+          "end": 58.255
+        },
+        {
+          "word": "le",
+          "start": 58.255,
+          "end": 58.392
+        },
+        {
+          "word": "dio",
+          "start": 58.392,
+          "end": 58.51
+        },
+        {
+          "word": "un",
+          "start": 58.51,
+          "end": 58.588
+        },
+        {
+          "word": "contrato",
+          "start": 58.588,
+          "end": 59.0
+        },
+        {
+          "word": "de",
+          "start": 59.0,
+          "end": 59.137
+        },
+        {
+          "word": "novecientos",
+          "start": 59.137,
+          "end": 59.451
+        },
+        {
+          "word": "millones",
+          "start": 59.451,
+          "end": 60.0
+        },
+        {
+          "word": "para",
+          "start": 60.0,
+          "end": 60.333
+        },
+        {
+          "word": "piezas",
+          "start": 60.333,
+          "end": 60.706
+        },
+        {
+          "word": "de",
+          "start": 60.706,
+          "end": 60.824
+        },
+        {
+          "word": "submarinos,",
+          "start": 60.824,
+          "end": 61.314
+        },
+        {
+          "word": "con",
+          "start": 61.725,
+          "end": 62.0
+        },
+        {
+          "word": "una",
+          "start": 62.0,
+          "end": 62.176
+        },
+        {
+          "word": "planta",
+          "start": 62.176,
+          "end": 62.49
+        },
+        {
+          "word": "gigante",
+          "start": 62.49,
+          "end": 62.863
+        },
+        {
+          "word": "en",
+          "start": 62.863,
+          "end": 63.039
+        },
+        {
+          "word": "Muscle",
+          "start": 63.039,
+          "end": 63.353
+        },
+        {
+          "word": "Shoals,",
+          "start": 63.353,
+          "end": 63.706
+        },
+        {
+          "word": "Alabama.",
+          "start": 63.863,
+          "end": 64.059
+        },
+        {
+          "word": "Hoy",
+          "start": 64.882,
+          "end": 65.118
+        },
+        {
+          "word": "tiene",
+          "start": 65.118,
+          "end": 65.373
+        },
+        {
+          "word": "cuatro",
+          "start": 65.373,
+          "end": 65.588
+        },
+        {
+          "word": "plantas.",
+          "start": 65.588,
+          "end": 66.098
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Para comparar: sería diez veces mayor que el préstamo más grande del Pentágono, mil quinientos millones a Wolfspeed. Y ya hay una auditoría del Inspector General y una investigación del congresista Jamie Raskin.",
+      "start": 66.529,
+      "end": 77.725,
+      "words": [
+        {
+          "word": "Para",
+          "start": 66.529,
+          "end": 66.706
+        },
+        {
+          "word": "comparar,",
+          "start": 66.706,
+          "end": 67.196
+        },
+        {
+          "word": "sería",
+          "start": 67.471,
+          "end": 67.745
+        },
+        {
+          "word": "diez",
+          "start": 67.745,
+          "end": 68.039
+        },
+        {
+          "word": "veces",
+          "start": 68.039,
+          "end": 68.333
+        },
+        {
+          "word": "mayor",
+          "start": 68.333,
+          "end": 68.608
+        },
+        {
+          "word": "que",
+          "start": 68.608,
+          "end": 68.765
+        },
+        {
+          "word": "el",
+          "start": 68.765,
+          "end": 68.882
+        },
+        {
+          "word": "préstamo",
+          "start": 68.882,
+          "end": 69.176
+        },
+        {
+          "word": "más",
+          "start": 69.176,
+          "end": 69.431
+        },
+        {
+          "word": "grande",
+          "start": 69.431,
+          "end": 69.667
+        },
+        {
+          "word": "del",
+          "start": 69.667,
+          "end": 69.824
+        },
+        {
+          "word": "Pentágono,",
+          "start": 69.824,
+          "end": 70.314
+        },
+        {
+          "word": "mil",
+          "start": 70.706,
+          "end": 70.931
+        },
+        {
+          "word": "quinientos",
+          "start": 70.931,
+          "end": 71.157
+        },
+        {
+          "word": "millones",
+          "start": 71.157,
+          "end": 71.706
+        },
+        {
+          "word": "a",
+          "start": 71.706,
+          "end": 72.0
+        },
+        {
+          "word": "Wolfspeed.",
+          "start": 72.0,
+          "end": 72.588
+        },
+        {
+          "word": "Y",
+          "start": 73.02,
+          "end": 73.275
+        },
+        {
+          "word": "ya",
+          "start": 73.275,
+          "end": 73.451
+        },
+        {
+          "word": "hay",
+          "start": 73.451,
+          "end": 73.569
+        },
+        {
+          "word": "una",
+          "start": 73.569,
+          "end": 73.686
+        },
+        {
+          "word": "auditoría",
+          "start": 73.686,
+          "end": 74.098
+        },
+        {
+          "word": "del",
+          "start": 74.098,
+          "end": 74.255
+        },
+        {
+          "word": "inspector",
+          "start": 74.255,
+          "end": 74.549
+        },
+        {
+          "word": "general",
+          "start": 74.549,
+          "end": 74.961
+        },
+        {
+          "word": "y",
+          "start": 74.961,
+          "end": 75.314
+        },
+        {
+          "word": "una",
+          "start": 75.314,
+          "end": 75.451
+        },
+        {
+          "word": "investigación",
+          "start": 75.451,
+          "end": 75.824
+        },
+        {
+          "word": "del",
+          "start": 75.824,
+          "end": 76.137
+        },
+        {
+          "word": "congresista,",
+          "start": 76.137,
+          "end": 76.725
+        },
+        {
+          "word": "Jamie",
+          "start": 77.0,
+          "end": 77.216
+        },
+        {
+          "word": "Raskin.",
+          "start": 77.216,
+          "end": 77.725
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Hadrian dice que no es solo ella: sería un consorcio de fabricantes para resolver la escasez de municiones. ¿Un préstamo así es inversión en defensa o un favor? ¿Tú qué dices?",
+      "start": 78.353,
+      "end": 87.941,
+      "words": [
+        {
+          "word": "Hadrian",
+          "start": 78.353,
+          "end": 78.725
+        },
+        {
+          "word": "dice",
+          "start": 78.725,
+          "end": 78.961
+        },
+        {
+          "word": "que",
+          "start": 78.961,
+          "end": 79.137
+        },
+        {
+          "word": "no",
+          "start": 79.137,
+          "end": 79.255
+        },
+        {
+          "word": "es",
+          "start": 79.255,
+          "end": 79.373
+        },
+        {
+          "word": "solo",
+          "start": 79.373,
+          "end": 79.49
+        },
+        {
+          "word": "ella.",
+          "start": 79.49,
+          "end": 79.745
+        },
+        {
+          "word": "Sería",
+          "start": 80.216,
+          "end": 80.51
+        },
+        {
+          "word": "un",
+          "start": 80.51,
+          "end": 80.608
+        },
+        {
+          "word": "consorcio",
+          "start": 80.608,
+          "end": 81.098
+        },
+        {
+          "word": "de",
+          "start": 81.098,
+          "end": 81.196
+        },
+        {
+          "word": "fabricantes",
+          "start": 81.196,
+          "end": 81.706
+        },
+        {
+          "word": "para",
+          "start": 81.706,
+          "end": 81.941
+        },
+        {
+          "word": "resolver",
+          "start": 81.941,
+          "end": 82.275
+        },
+        {
+          "word": "la",
+          "start": 82.275,
+          "end": 82.49
+        },
+        {
+          "word": "escasez",
+          "start": 82.49,
+          "end": 82.882
+        },
+        {
+          "word": "de",
+          "start": 82.882,
+          "end": 82.941
+        },
+        {
+          "word": "municiones.",
+          "start": 82.941,
+          "end": 83.373
+        },
+        {
+          "word": "Un",
+          "start": 83.98,
+          "end": 84.255
+        },
+        {
+          "word": "préstamo",
+          "start": 84.255,
+          "end": 84.647
+        },
+        {
+          "word": "así",
+          "start": 84.647,
+          "end": 84.882
+        },
+        {
+          "word": "es",
+          "start": 84.882,
+          "end": 85.176
+        },
+        {
+          "word": "inversión",
+          "start": 85.176,
+          "end": 85.627
+        },
+        {
+          "word": "en",
+          "start": 85.627,
+          "end": 85.725
+        },
+        {
+          "word": "defensa",
+          "start": 85.725,
+          "end": 86.157
+        },
+        {
+          "word": "o",
+          "start": 86.157,
+          "end": 86.49
+        },
+        {
+          "word": "un",
+          "start": 86.49,
+          "end": 86.608
+        },
+        {
+          "word": "favor.",
+          "start": 86.608,
+          "end": 86.843
+        },
+        {
+          "word": "¿Tú",
+          "start": 87.471,
+          "end": 87.608
+        },
+        {
+          "word": "qué",
+          "start": 87.608,
+          "end": 87.706
+        },
+        {
+          "word": "dices?",
+          "start": 87.706,
+          "end": 87.941
+        }
+      ]
+    }
+  ]
+}
