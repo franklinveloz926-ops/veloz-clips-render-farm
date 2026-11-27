@@ -1,0 +1,271 @@
+# Render de un video COMPLETO (30 s = 900 fotogramas, 61-90 s = hasta 2.700)
+# en GitHub Actions, en trozos de 60 fotogramas en paralelo.
+# Solo minutos gratis (plan Free, repo público = minutos ilimitados).
+#
+# DISPARO PRINCIPAL: push de videos/<id>/word_timings.json a main.
+# Al subir los archivos del video, la corrida arranca sola, sin que nadie
+# tenga que tocar nada: Muse sube pagina.html y luego word_timings.json por
+# la API de contenidos (que sí escribe archivos normales) y el push del
+# word_timings.json dispara el workflow. El orden importa: pagina.html
+# PRIMERO y word_timings.json AL FINAL, porque solo el word_timings.json
+# dispara la corrida. Si se subiera primero, "prepare" fallaría con un
+# error claro ("falta pagina.html").
+# DISPARO SECUNDARIO: workflow_dispatch con video_id, para volver a lanzar
+# un video ya subido sin subir los archivos otra vez.
+#
+# Flujo: prepare (cuenta fotogramas y emite la matriz) -> render (un job por
+# trozo, en paralelo) -> join (une los trozos, verifica y sube el video).
+# GitHub gratis permite 20 jobs concurrentes por corrida: un video de 90 s
+# son 45 trozos, así que corren en oleadas (20 + 20 + 5); está contemplado,
+# la pared total sigue siendo de pocos minutos.
+# La granja solo entrega el video de fotogramas (video_sin_audio.mp4). La
+# mezcla con la voz y la música se hace en local, fuera de GitHub.
+# Cada trozo deja su informe en su rama resultados-<id>-chunk-N y el
+# informe final + el video terminado quedan en la rama resultados-<id>,
+# de donde se descargan por URL en bruto sin iniciar sesión.
+name: render-video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'videos/**/word_timings.json'
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'Carpeta del video en videos/<video_id>/ (con pagina.html y word_timings.json)'
+        required: true
+        type: string
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      video_id: ${{ steps.calc.outputs.video_id }}
+      total_frames: ${{ steps.calc.outputs.total_frames }}
+      n_chunks: ${{ steps.calc.outputs.n_chunks }}
+      matrix: ${{ steps.calc.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Determinar el video y contar fotogramas
+        id: calc
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VIDEO_ID="${{ inputs.video_id }}"
+          else
+            BEFORE="${{ github.event.before }}"
+            SHA="${{ github.sha }}"
+            CHANGED=$(git diff --name-only "$BEFORE" "$SHA" -- 'videos/*/word_timings.json' 2>/dev/null | head -n 1 || true)
+            if [ -z "$CHANGED" ]; then
+              CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'videos/*/word_timings.json' 2>/dev/null | head -n 1 || true)
+            fi
+            VIDEO_ID=$(echo "$CHANGED" | cut -d/ -f2)
+          fi
+          if [ -z "$VIDEO_ID" ]; then
+            echo "::error::No se detectó ningún videos/<id>/word_timings.json cambiado. Lanza el workflow con workflow_dispatch y el video_id."
+            exit 1
+          fi
+          if ! echo "$VIDEO_ID" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]*$'; then
+            echo "::error::video_id no válido: $VIDEO_ID (solo letras, números, guion, punto y guion bajo)"
+            exit 1
+          fi
+          [ -f "videos/$VIDEO_ID/pagina.html" ] || { echo "::error::Falta videos/$VIDEO_ID/pagina.html (súbelo antes que word_timings.json)"; exit 1; }
+          [ -f "videos/$VIDEO_ID/word_timings.json" ] || { echo "::error::Falta videos/$VIDEO_ID/word_timings.json"; exit 1; }
+          python3 - "$VIDEO_ID" <<'PY'
+          import json, math, os, re, sys
+          vid = sys.argv[1]
+          base = f"videos/{vid}"
+          with open(f"{base}/word_timings.json") as f:
+              timings = json.load(f)
+          words = timings.get("words") or [
+              w for s in timings.get("scenes", []) for w in s.get("words", [])
+          ]
+          last_end = max(float(w["end"]) for w in words)
+          total_formula = round(last_end + 1.8, 1)
+          total = total_formula
+          source = "word_timings.json (última palabra + 1,8 s)"
+          html = open(f"{base}/pagina.html").read()
+          m = re.search(r'"total"\s*:\s*([0-9]+(?:\.[0-9]+)?)', html)
+          if m:
+              total_page = float(m.group(1))
+              if abs(total_page - total_formula) > 0.05:
+                  print(f"::warning::TOTAL de pagina.html ({total_page} s) difiere de la fórmula ({total_formula} s); manda la página.")
+                  total = total_page
+                  source = "pagina.html (P.total)"
+          total_frames = math.ceil(total * 30)
+          chunk_size = 60
+          n_chunks = math.ceil(total_frames / chunk_size)
+          matrix = json.dumps({"chunk": list(range(n_chunks))})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"video_id={vid}\n")
+              out.write(f"total_frames={total_frames}\n")
+              out.write(f"n_chunks={n_chunks}\n")
+              out.write(f"matrix={matrix}\n")
+          print(f"video={vid} total={total} s ({source}) frames={total_frames} trozos={n_chunks} x {chunk_size}")
+          PY
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    env:
+      VIDEO_ID: ${{ needs.prepare.outputs.video_id }}
+      TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Playwright, Chromium y ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Capturar trozo
+        env:
+          VIDEO_DIR: videos/${{ needs.prepare.outputs.video_id }}
+          CHUNK_INDEX: ${{ matrix.chunk }}
+          CHUNK_SIZE: 60
+        run: |
+          T0=$(date +%s)
+          python captura_chunk.py --outdir frames
+          T1=$(date +%s)
+          echo $(( T1 - T0 )) > tiempo_captura_s.txt
+          ls frames | wc -l
+      - name: Codificar trozo a MP4
+        run: |
+          echo "fotogramas en frames/: $(ls frames | wc -l)"
+          ffmpeg -y -framerate 30 -i frames/f_%04d.jpg -c:v libx264 -pix_fmt yuv420p chunk-${{ matrix.chunk }}.mp4
+      - name: Informe del trozo
+        run: |
+          START=$(( ${{ matrix.chunk }} * 60 ))
+          REST=$(( TOTAL_FRAMES - START ))
+          if [ "$REST" -gt 60 ]; then ESP=60; else ESP=$REST; fi
+          ESP_DUR=$(awk -v e=$ESP 'BEGIN{printf "%.2f", e/30}')
+          NFRAMES=$(ls frames | wc -l)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
+          VFRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 chunk-${{ matrix.chunk }}.mp4)
+          FFMPEG_V=$(ffmpeg -version | head -1)
+          mkdir -p chunk_out
+          cp chunk-${{ matrix.chunk }}.mp4 chunk_out/
+          cat > chunk_out/chunk-${{ matrix.chunk }}.md <<EOF
+          # Resultados chunk ${{ matrix.chunk }} — video $VIDEO_ID (fotogramas $START..$(( START + ESP - 1 )))
+          - Video: $VIDEO_ID
+          - Fotogramas capturados: $NFRAMES (esperados: $ESP)
+          - Tiempo de captura: $(cat tiempo_captura_s.txt) s
+          - Duración del MP4 del trozo: $DUR s (esperada: $ESP_DUR s)
+          - Fotogramas en el MP4: $VFRAMES (esperados: $ESP)
+          - $FFMPEG_V
+          - Runner: ubuntu-latest, $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          EOF
+          cat chunk_out/chunk-${{ matrix.chunk }}.md
+          cp chunk_out/chunk-${{ matrix.chunk }}.md resultados-chunk-${{ matrix.chunk }}.md
+      - name: Subir trozo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.video_id }}-chunk-${{ matrix.chunk }}
+          path: chunk_out/
+          retention-days: 7
+      - name: Subir informe a su rama
+        run: |
+          git config user.name "veloz-render-bot"
+          git config user.email "bot@veloz.local"
+          BRANCH="resultados-$VIDEO_ID-chunk-${{ matrix.chunk }}"
+          git checkout -B "$BRANCH"
+          git add resultados-chunk-${{ matrix.chunk }}.md
+          git commit -m "Resultados chunk ${{ matrix.chunk }} de $VIDEO_ID [skip ci]"
+          git push --force origin "$BRANCH"
+
+  join:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VIDEO_ID: ${{ needs.prepare.outputs.video_id }}
+      TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+      N_CHUNKS: ${{ needs.prepare.outputs.n_chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: Descargar todos los trozos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.prepare.outputs.video_id }}-chunk-*
+          merge-multiple: true
+          path: chunks
+      - name: Unir trozos en video_sin_audio.mp4
+        run: |
+          set -euo pipefail
+          ls chunks/chunk-*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > lista.txt
+          echo "trozos descargados: $(wc -l < lista.txt) (esperados: $N_CHUNKS)"
+          [ "$(wc -l < lista.txt)" = "$N_CHUNKS" ] || { echo "::error::Faltan trozos: no están todos los artefactos"; exit 1; }
+          ffmpeg -y -f concat -safe 0 -i lista.txt -c copy video_sin_audio.mp4
+          FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 video_sin_audio.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_sin_audio.mp4)
+          echo "fotogramas unidos: $FRAMES (esperados: $TOTAL_FRAMES), duración: $DUR s"
+          if [ "$FRAMES" != "$TOTAL_FRAMES" ]; then
+            echo "::warning::El concat sin recodificar dio $FRAMES fotogramas; reintentando con filtro concat (recodifica)."
+            ffmpeg -y -f concat -safe 0 -i lista.txt -c:v libx264 -pix_fmt yuv420p video_sin_audio.mp4
+            FRAMES=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 video_sin_audio.mp4)
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_sin_audio.mp4)
+            echo "fotogramas tras reintento: $FRAMES (esperados: $TOTAL_FRAMES), duración: $DUR s"
+          fi
+          [ "$FRAMES" = "$TOTAL_FRAMES" ] || { echo "::error::La unión no tiene los fotogramas esperados"; exit 1; }
+          echo "$FRAMES" > frames_unidos.txt
+          echo "$DUR" > duracion.txt
+          ls -l video_sin_audio.mp4
+      - name: Informe final
+        run: |
+          {
+            echo "# Resultados video $VIDEO_ID"
+            echo ""
+            echo "- Fotogramas totales: $(cat frames_unidos.txt) (esperados: $TOTAL_FRAMES)"
+            echo "- Duración del video: $(cat duracion.txt) s"
+            echo "- Trozos: $N_CHUNKS x 60 fotogramas"
+            echo "- Runner: ubuntu-latest, $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            echo "## Por trozo"
+            for f in $(ls chunks/chunk-*.md | sort -V); do
+              grep -E "Fotogramas capturados|Tiempo de captura" "$f" | sed "s/^/- $(basename "$f" .md): /"
+            done
+            echo ""
+            echo "## Recoger el video"
+            echo "- Artefacto: $VIDEO_ID-video_sin_audio (Actions, 7 días)"
+            echo "- Rama: resultados-$VIDEO_ID (video_sin_audio.mp4 en bruto)"
+          } > resultados-$VIDEO_ID.md
+          cat resultados-$VIDEO_ID.md
+      - name: Subir video final
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.video_id }}-video_sin_audio
+          path: video_sin_audio.mp4
+          retention-days: 7
+      - name: Subir informe y video a la rama de resultados
+        run: |
+          SIZE=$(stat -c%s video_sin_audio.mp4)
+          echo "tamaño video_sin_audio.mp4: $SIZE bytes"
+          git config user.name "veloz-render-bot"
+          git config user.email "bot@veloz.local"
+          BRANCH="resultados-$VIDEO_ID"
+          git checkout -B "$BRANCH"
+          git add resultados-$VIDEO_ID.md
+          if [ "$SIZE" -lt 100000000 ]; then
+            git add video_sin_audio.mp4
+          else
+            echo "::warning::El video pesa más de 100 MB; GitHub no lo acepta por push. Recogerlo del artefacto."
+          fi
+          git commit -m "Video $VIDEO_ID renderizado [skip ci]"
+          git push --force origin "$BRANCH"
