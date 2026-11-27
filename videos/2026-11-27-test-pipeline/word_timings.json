@@ -1,0 +1,1217 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "En",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": "Singapur,",
+      "start": 0.12,
+      "end": 0.58
+    },
+    {
+      "word": "un",
+      "start": 0.86,
+      "end": 0.98
+    },
+    {
+      "word": "robot",
+      "start": 0.98,
+      "end": 1.2
+    },
+    {
+      "word": "humanoide",
+      "start": 1.2,
+      "end": 1.7
+    },
+    {
+      "word": "será",
+      "start": 1.7,
+      "end": 1.94
+    },
+    {
+      "word": "el",
+      "start": 1.94,
+      "end": 2.06
+    },
+    {
+      "word": "conserje",
+      "start": 2.06,
+      "end": 2.54
+    },
+    {
+      "word": "de",
+      "start": 2.54,
+      "end": 2.66
+    },
+    {
+      "word": "tu",
+      "start": 2.66,
+      "end": 2.78
+    },
+    {
+      "word": "hotel,",
+      "start": 2.78,
+      "end": 2.98
+    },
+    {
+      "word": "y",
+      "start": 2.98,
+      "end": 3.54
+    },
+    {
+      "word": "no",
+      "start": 3.54,
+      "end": 3.74
+    },
+    {
+      "word": "es",
+      "start": 3.74,
+      "end": 3.92
+    },
+    {
+      "word": "ciencia",
+      "start": 3.92,
+      "end": 4.16
+    },
+    {
+      "word": "ficción:",
+      "start": 4.16,
+      "end": 4.54
+    },
+    {
+      "word": "es",
+      "start": 4.94,
+      "end": 5.2
+    },
+    {
+      "word": "un",
+      "start": 5.2,
+      "end": 5.32
+    },
+    {
+      "word": "anuncio",
+      "start": 5.32,
+      "end": 5.62
+    },
+    {
+      "word": "de",
+      "start": 5.62,
+      "end": 5.76
+    },
+    {
+      "word": "hoy.",
+      "start": 5.76,
+      "end": 5.9
+    },
+    {
+      "word": "La",
+      "start": 6.48,
+      "end": 6.68
+    },
+    {
+      "word": "empresa",
+      "start": 6.68,
+      "end": 6.98
+    },
+    {
+      "word": "YYForce",
+      "start": 6.98,
+      "end": 7.76
+    },
+    {
+      "word": "anunció",
+      "start": 7.76,
+      "end": 8.6
+    },
+    {
+      "word": "hoy",
+      "start": 8.6,
+      "end": 8.86
+    },
+    {
+      "word": "un",
+      "start": 8.86,
+      "end": 9.1
+    },
+    {
+      "word": "conserje",
+      "start": 9.1,
+      "end": 9.54
+    },
+    {
+      "word": "humanoide",
+      "start": 9.54,
+      "end": 9.98
+    },
+    {
+      "word": "con",
+      "start": 9.98,
+      "end": 10.16
+    },
+    {
+      "word": "tecnología",
+      "start": 10.16,
+      "end": 10.62
+    },
+    {
+      "word": "de",
+      "start": 10.62,
+      "end": 10.8
+    },
+    {
+      "word": "NVIDIA:",
+      "start": 10.8,
+      "end": 11.4
+    },
+    {
+      "word": "Jetson",
+      "start": 11.98,
+      "end": 12.42
+    },
+    {
+      "word": "piensa",
+      "start": 12.42,
+      "end": 12.8
+    },
+    {
+      "word": "dentro",
+      "start": 12.8,
+      "end": 13.02
+    },
+    {
+      "word": "del",
+      "start": 13.02,
+      "end": 13.22
+    },
+    {
+      "word": "robot",
+      "start": 13.22,
+      "end": 13.42
+    },
+    {
+      "word": "e",
+      "start": 13.42,
+      "end": 13.96
+    },
+    {
+      "word": "Isaac",
+      "start": 13.96,
+      "end": 14.16
+    },
+    {
+      "word": "Sim",
+      "start": 14.16,
+      "end": 14.52
+    },
+    {
+      "word": "lo",
+      "start": 14.52,
+      "end": 14.84
+    },
+    {
+      "word": "entrenó",
+      "start": 14.84,
+      "end": 15.18
+    },
+    {
+      "word": "en",
+      "start": 15.18,
+      "end": 15.26
+    },
+    {
+      "word": "simulación.",
+      "start": 15.26,
+      "end": 15.74
+    },
+    {
+      "word": "Atiende",
+      "start": 16.36,
+      "end": 16.74
+    },
+    {
+      "word": "en",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "recepción",
+      "start": 16.94,
+      "end": 17.4
+    },
+    {
+      "word": "y",
+      "start": 17.4,
+      "end": 17.6
+    },
+    {
+      "word": "recomienda",
+      "start": 17.6,
+      "end": 18.02
+    },
+    {
+      "word": "restaurantes,",
+      "start": 18.02,
+      "end": 18.74
+    },
+    {
+      "word": "horarios",
+      "start": 18.96,
+      "end": 19.24
+    },
+    {
+      "word": "y",
+      "start": 19.24,
+      "end": 19.56
+    },
+    {
+      "word": "eventos;",
+      "start": 19.56,
+      "end": 20.0
+    },
+    {
+      "word": "guía",
+      "start": 20.5,
+      "end": 20.74
+    },
+    {
+      "word": "por",
+      "start": 20.74,
+      "end": 20.88
+    },
+    {
+      "word": "Singapur,",
+      "start": 20.88,
+      "end": 21.38
+    },
+    {
+      "word": "barrios",
+      "start": 21.68,
+      "end": 21.98
+    },
+    {
+      "word": "y",
+      "start": 21.98,
+      "end": 22.18
+    },
+    {
+      "word": "transporte,",
+      "start": 22.18,
+      "end": 22.76
+    },
+    {
+      "word": "y",
+      "start": 22.76,
+      "end": 23.24
+    },
+    {
+      "word": "hasta",
+      "start": 23.24,
+      "end": 23.4
+    },
+    {
+      "word": "les",
+      "start": 23.4,
+      "end": 23.56
+    },
+    {
+      "word": "cuenta",
+      "start": 23.56,
+      "end": 23.72
+    },
+    {
+      "word": "historias",
+      "start": 23.72,
+      "end": 24.16
+    },
+    {
+      "word": "a",
+      "start": 24.16,
+      "end": 24.36
+    },
+    {
+      "word": "las",
+      "start": 24.36,
+      "end": 24.5
+    },
+    {
+      "word": "familias",
+      "start": 24.5,
+      "end": 24.88
+    },
+    {
+      "word": "en",
+      "start": 24.88,
+      "end": 25.02
+    },
+    {
+      "word": "el",
+      "start": 25.02,
+      "end": 25.12
+    },
+    {
+      "word": "hotel.",
+      "start": 25.12,
+      "end": 25.3
+    },
+    {
+      "word": "El",
+      "start": 25.86,
+      "end": 25.98
+    },
+    {
+      "word": "primer",
+      "start": 25.98,
+      "end": 26.18
+    },
+    {
+      "word": "hotel",
+      "start": 26.18,
+      "end": 26.44
+    },
+    {
+      "word": "lo",
+      "start": 26.44,
+      "end": 26.72
+    },
+    {
+      "word": "recibe",
+      "start": 26.72,
+      "end": 27.02
+    },
+    {
+      "word": "a",
+      "start": 27.02,
+      "end": 27.1
+    },
+    {
+      "word": "finales",
+      "start": 27.1,
+      "end": 27.42
+    },
+    {
+      "word": "de",
+      "start": 27.42,
+      "end": 27.52
+    },
+    {
+      "word": "este",
+      "start": 27.52,
+      "end": 27.72
+    },
+    {
+      "word": "año",
+      "start": 27.72,
+      "end": 27.92
+    },
+    {
+      "word": "en",
+      "start": 27.92,
+      "end": 28.2
+    },
+    {
+      "word": "Singapur.",
+      "start": 28.2,
+      "end": 28.76
+    },
+    {
+      "word": "Ojo:",
+      "start": 28.76,
+      "end": 29.6
+    },
+    {
+      "word": "es",
+      "start": 29.94,
+      "end": 29.98
+    },
+    {
+      "word": "un",
+      "start": 29.98,
+      "end": 30.1
+    },
+    {
+      "word": "anuncio,",
+      "start": 30.1,
+      "end": 30.44
+    },
+    {
+      "word": "el",
+      "start": 30.66,
+      "end": 30.76
+    },
+    {
+      "word": "robot",
+      "start": 30.76,
+      "end": 30.96
+    },
+    {
+      "word": "aún",
+      "start": 30.96,
+      "end": 31.3
+    },
+    {
+      "word": "no",
+      "start": 31.3,
+      "end": 31.48
+    },
+    {
+      "word": "atiende",
+      "start": 31.48,
+      "end": 31.72
+    },
+    {
+      "word": "huéspedes.",
+      "start": 31.72,
+      "end": 32.26
+    },
+    {
+      "word": "El",
+      "start": 32.76,
+      "end": 32.88
+    },
+    {
+      "word": "director",
+      "start": 32.88,
+      "end": 33.12
+    },
+    {
+      "word": "general,",
+      "start": 33.12,
+      "end": 33.48
+    },
+    {
+      "word": "Mike",
+      "start": 33.82,
+      "end": 34.08
+    },
+    {
+      "word": "Fu,",
+      "start": 34.08,
+      "end": 34.32
+    },
+    {
+      "word": "dice",
+      "start": 34.74,
+      "end": 34.94
+    },
+    {
+      "word": "que",
+      "start": 34.94,
+      "end": 35.1
+    },
+    {
+      "word": "dará",
+      "start": 35.1,
+      "end": 35.32
+    },
+    {
+      "word": "calidez",
+      "start": 35.32,
+      "end": 35.68
+    },
+    {
+      "word": "y",
+      "start": 35.68,
+      "end": 35.94
+    },
+    {
+      "word": "precisión",
+      "start": 35.94,
+      "end": 36.46
+    },
+    {
+      "word": "donde",
+      "start": 36.46,
+      "end": 36.74
+    },
+    {
+      "word": "falta",
+      "start": 36.74,
+      "end": 37.06
+    },
+    {
+      "word": "personal.",
+      "start": 37.06,
+      "end": 37.5
+    },
+    {
+      "word": "¿Te",
+      "start": 38.2,
+      "end": 38.36
+    },
+    {
+      "word": "atendería",
+      "start": 38.36,
+      "end": 38.78
+    },
+    {
+      "word": "un",
+      "start": 38.78,
+      "end": 38.88
+    },
+    {
+      "word": "robot",
+      "start": 38.88,
+      "end": 39.08
+    },
+    {
+      "word": "en",
+      "start": 39.08,
+      "end": 39.24
+    },
+    {
+      "word": "tu",
+      "start": 39.24,
+      "end": 39.34
+    },
+    {
+      "word": "hotel?",
+      "start": 39.34,
+      "end": 39.52
+    },
+    {
+      "word": "¿Tú",
+      "start": 40.08,
+      "end": 40.22
+    },
+    {
+      "word": "qué",
+      "start": 40.22,
+      "end": 40.32
+    },
+    {
+      "word": "dices?",
+      "start": 40.32,
+      "end": 40.58
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "En Singapur, un robot humanoide será el conserje de tu hotel, y no es ciencia ficción: es un anuncio de hoy.",
+      "start": 0.0,
+      "end": 5.9,
+      "words": [
+        {
+          "word": "En",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": "Singapur,",
+          "start": 0.12,
+          "end": 0.58
+        },
+        {
+          "word": "un",
+          "start": 0.86,
+          "end": 0.98
+        },
+        {
+          "word": "robot",
+          "start": 0.98,
+          "end": 1.2
+        },
+        {
+          "word": "humanoide",
+          "start": 1.2,
+          "end": 1.7
+        },
+        {
+          "word": "será",
+          "start": 1.7,
+          "end": 1.94
+        },
+        {
+          "word": "el",
+          "start": 1.94,
+          "end": 2.06
+        },
+        {
+          "word": "conserje",
+          "start": 2.06,
+          "end": 2.54
+        },
+        {
+          "word": "de",
+          "start": 2.54,
+          "end": 2.66
+        },
+        {
+          "word": "tu",
+          "start": 2.66,
+          "end": 2.78
+        },
+        {
+          "word": "hotel,",
+          "start": 2.78,
+          "end": 2.98
+        },
+        {
+          "word": "y",
+          "start": 2.98,
+          "end": 3.54
+        },
+        {
+          "word": "no",
+          "start": 3.54,
+          "end": 3.74
+        },
+        {
+          "word": "es",
+          "start": 3.74,
+          "end": 3.92
+        },
+        {
+          "word": "ciencia",
+          "start": 3.92,
+          "end": 4.16
+        },
+        {
+          "word": "ficción:",
+          "start": 4.16,
+          "end": 4.54
+        },
+        {
+          "word": "es",
+          "start": 4.94,
+          "end": 5.2
+        },
+        {
+          "word": "un",
+          "start": 5.2,
+          "end": 5.32
+        },
+        {
+          "word": "anuncio",
+          "start": 5.32,
+          "end": 5.62
+        },
+        {
+          "word": "de",
+          "start": 5.62,
+          "end": 5.76
+        },
+        {
+          "word": "hoy.",
+          "start": 5.76,
+          "end": 5.9
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "La empresa YYForce anunció hoy un conserje humanoide con tecnología de NVIDIA: Jetson piensa dentro del robot e Isaac Sim lo entrenó en simulación.",
+      "start": 6.48,
+      "end": 15.74,
+      "words": [
+        {
+          "word": "La",
+          "start": 6.48,
+          "end": 6.68
+        },
+        {
+          "word": "empresa",
+          "start": 6.68,
+          "end": 6.98
+        },
+        {
+          "word": "YYForce",
+          "start": 6.98,
+          "end": 7.76
+        },
+        {
+          "word": "anunció",
+          "start": 7.76,
+          "end": 8.6
+        },
+        {
+          "word": "hoy",
+          "start": 8.6,
+          "end": 8.86
+        },
+        {
+          "word": "un",
+          "start": 8.86,
+          "end": 9.1
+        },
+        {
+          "word": "conserje",
+          "start": 9.1,
+          "end": 9.54
+        },
+        {
+          "word": "humanoide",
+          "start": 9.54,
+          "end": 9.98
+        },
+        {
+          "word": "con",
+          "start": 9.98,
+          "end": 10.16
+        },
+        {
+          "word": "tecnología",
+          "start": 10.16,
+          "end": 10.62
+        },
+        {
+          "word": "de",
+          "start": 10.62,
+          "end": 10.8
+        },
+        {
+          "word": "NVIDIA:",
+          "start": 10.8,
+          "end": 11.4
+        },
+        {
+          "word": "Jetson",
+          "start": 11.98,
+          "end": 12.42
+        },
+        {
+          "word": "piensa",
+          "start": 12.42,
+          "end": 12.8
+        },
+        {
+          "word": "dentro",
+          "start": 12.8,
+          "end": 13.02
+        },
+        {
+          "word": "del",
+          "start": 13.02,
+          "end": 13.22
+        },
+        {
+          "word": "robot",
+          "start": 13.22,
+          "end": 13.42
+        },
+        {
+          "word": "e",
+          "start": 13.42,
+          "end": 13.96
+        },
+        {
+          "word": "Isaac",
+          "start": 13.96,
+          "end": 14.16
+        },
+        {
+          "word": "Sim",
+          "start": 14.16,
+          "end": 14.52
+        },
+        {
+          "word": "lo",
+          "start": 14.52,
+          "end": 14.84
+        },
+        {
+          "word": "entrenó",
+          "start": 14.84,
+          "end": 15.18
+        },
+        {
+          "word": "en",
+          "start": 15.18,
+          "end": 15.26
+        },
+        {
+          "word": "simulación.",
+          "start": 15.26,
+          "end": 15.74
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Atiende en recepción y recomienda restaurantes, horarios y eventos; guía por Singapur, barrios y transporte, y hasta les cuenta historias a las familias en el hotel.",
+      "start": 16.36,
+      "end": 25.3,
+      "words": [
+        {
+          "word": "Atiende",
+          "start": 16.36,
+          "end": 16.74
+        },
+        {
+          "word": "en",
+          "start": 16.74,
+          "end": 16.94
+        },
+        {
+          "word": "recepción",
+          "start": 16.94,
+          "end": 17.4
+        },
+        {
+          "word": "y",
+          "start": 17.4,
+          "end": 17.6
+        },
+        {
+          "word": "recomienda",
+          "start": 17.6,
+          "end": 18.02
+        },
+        {
+          "word": "restaurantes,",
+          "start": 18.02,
+          "end": 18.74
+        },
+        {
+          "word": "horarios",
+          "start": 18.96,
+          "end": 19.24
+        },
+        {
+          "word": "y",
+          "start": 19.24,
+          "end": 19.56
+        },
+        {
+          "word": "eventos;",
+          "start": 19.56,
+          "end": 20.0
+        },
+        {
+          "word": "guía",
+          "start": 20.5,
+          "end": 20.74
+        },
+        {
+          "word": "por",
+          "start": 20.74,
+          "end": 20.88
+        },
+        {
+          "word": "Singapur,",
+          "start": 20.88,
+          "end": 21.38
+        },
+        {
+          "word": "barrios",
+          "start": 21.68,
+          "end": 21.98
+        },
+        {
+          "word": "y",
+          "start": 21.98,
+          "end": 22.18
+        },
+        {
+          "word": "transporte,",
+          "start": 22.18,
+          "end": 22.76
+        },
+        {
+          "word": "y",
+          "start": 22.76,
+          "end": 23.24
+        },
+        {
+          "word": "hasta",
+          "start": 23.24,
+          "end": 23.4
+        },
+        {
+          "word": "les",
+          "start": 23.4,
+          "end": 23.56
+        },
+        {
+          "word": "cuenta",
+          "start": 23.56,
+          "end": 23.72
+        },
+        {
+          "word": "historias",
+          "start": 23.72,
+          "end": 24.16
+        },
+        {
+          "word": "a",
+          "start": 24.16,
+          "end": 24.36
+        },
+        {
+          "word": "las",
+          "start": 24.36,
+          "end": 24.5
+        },
+        {
+          "word": "familias",
+          "start": 24.5,
+          "end": 24.88
+        },
+        {
+          "word": "en",
+          "start": 24.88,
+          "end": 25.02
+        },
+        {
+          "word": "el",
+          "start": 25.02,
+          "end": 25.12
+        },
+        {
+          "word": "hotel.",
+          "start": 25.12,
+          "end": 25.3
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "El primer hotel lo recibe a finales de este año en Singapur. Ojo: es un anuncio, el robot aún no atiende huéspedes.",
+      "start": 25.86,
+      "end": 32.26,
+      "words": [
+        {
+          "word": "El",
+          "start": 25.86,
+          "end": 25.98
+        },
+        {
+          "word": "primer",
+          "start": 25.98,
+          "end": 26.18
+        },
+        {
+          "word": "hotel",
+          "start": 26.18,
+          "end": 26.44
+        },
+        {
+          "word": "lo",
+          "start": 26.44,
+          "end": 26.72
+        },
+        {
+          "word": "recibe",
+          "start": 26.72,
+          "end": 27.02
+        },
+        {
+          "word": "a",
+          "start": 27.02,
+          "end": 27.1
+        },
+        {
+          "word": "finales",
+          "start": 27.1,
+          "end": 27.42
+        },
+        {
+          "word": "de",
+          "start": 27.42,
+          "end": 27.52
+        },
+        {
+          "word": "este",
+          "start": 27.52,
+          "end": 27.72
+        },
+        {
+          "word": "año",
+          "start": 27.72,
+          "end": 27.92
+        },
+        {
+          "word": "en",
+          "start": 27.92,
+          "end": 28.2
+        },
+        {
+          "word": "Singapur.",
+          "start": 28.2,
+          "end": 28.76
+        },
+        {
+          "word": "Ojo:",
+          "start": 28.76,
+          "end": 29.6
+        },
+        {
+          "word": "es",
+          "start": 29.94,
+          "end": 29.98
+        },
+        {
+          "word": "un",
+          "start": 29.98,
+          "end": 30.1
+        },
+        {
+          "word": "anuncio,",
+          "start": 30.1,
+          "end": 30.44
+        },
+        {
+          "word": "el",
+          "start": 30.66,
+          "end": 30.76
+        },
+        {
+          "word": "robot",
+          "start": 30.76,
+          "end": 30.96
+        },
+        {
+          "word": "aún",
+          "start": 30.96,
+          "end": 31.3
+        },
+        {
+          "word": "no",
+          "start": 31.3,
+          "end": 31.48
+        },
+        {
+          "word": "atiende",
+          "start": 31.48,
+          "end": 31.72
+        },
+        {
+          "word": "huéspedes.",
+          "start": 31.72,
+          "end": 32.26
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "El director general, Mike Fu, dice que dará calidez y precisión donde falta personal. ¿Te atendería un robot en tu hotel? ¿Tú qué dices?",
+      "start": 32.76,
+      "end": 40.58,
+      "words": [
+        {
+          "word": "El",
+          "start": 32.76,
+          "end": 32.88
+        },
+        {
+          "word": "director",
+          "start": 32.88,
+          "end": 33.12
+        },
+        {
+          "word": "general,",
+          "start": 33.12,
+          "end": 33.48
+        },
+        {
+          "word": "Mike",
+          "start": 33.82,
+          "end": 34.08
+        },
+        {
+          "word": "Fu,",
+          "start": 34.08,
+          "end": 34.32
+        },
+        {
+          "word": "dice",
+          "start": 34.74,
+          "end": 34.94
+        },
+        {
+          "word": "que",
+          "start": 34.94,
+          "end": 35.1
+        },
+        {
+          "word": "dará",
+          "start": 35.1,
+          "end": 35.32
+        },
+        {
+          "word": "calidez",
+          "start": 35.32,
+          "end": 35.68
+        },
+        {
+          "word": "y",
+          "start": 35.68,
+          "end": 35.94
+        },
+        {
+          "word": "precisión",
+          "start": 35.94,
+          "end": 36.46
+        },
+        {
+          "word": "donde",
+          "start": 36.46,
+          "end": 36.74
+        },
+        {
+          "word": "falta",
+          "start": 36.74,
+          "end": 37.06
+        },
+        {
+          "word": "personal.",
+          "start": 37.06,
+          "end": 37.5
+        },
+        {
+          "word": "¿Te",
+          "start": 38.2,
+          "end": 38.36
+        },
+        {
+          "word": "atendería",
+          "start": 38.36,
+          "end": 38.78
+        },
+        {
+          "word": "un",
+          "start": 38.78,
+          "end": 38.88
+        },
+        {
+          "word": "robot",
+          "start": 38.88,
+          "end": 39.08
+        },
+        {
+          "word": "en",
+          "start": 39.08,
+          "end": 39.24
+        },
+        {
+          "word": "tu",
+          "start": 39.24,
+          "end": 39.34
+        },
+        {
+          "word": "hotel?",
+          "start": 39.34,
+          "end": 39.52
+        },
+        {
+          "word": "¿Tú",
+          "start": 40.08,
+          "end": 40.22
+        },
+        {
+          "word": "qué",
+          "start": 40.22,
+          "end": 40.32
+        },
+        {
+          "word": "dices?",
+          "start": 40.32,
+          "end": 40.58
+        }
+      ]
+    }
+  ]
+}
