@@ -1,0 +1,102 @@
+# Resultados video 2026-11-27-extra-13-hadrian
+
+- Fotogramas totales: 2691 (esperados: 2691)
+- Duración del video: 89.700000 s
+- Trozos: 45 x 60 fotogramas
+- Runner: ubuntu-latest, 2026-11-27T23:26:07Z
+
+## Por trozo
+- chunk-0: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-0: - Tiempo de captura: 7 s
+- chunk-1: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-1: - Tiempo de captura: 7 s
+- chunk-2: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-2: - Tiempo de captura: 8 s
+- chunk-3: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-3: - Tiempo de captura: 7 s
+- chunk-4: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-4: - Tiempo de captura: 8 s
+- chunk-5: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-5: - Tiempo de captura: 7 s
+- chunk-6: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-6: - Tiempo de captura: 8 s
+- chunk-7: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-7: - Tiempo de captura: 8 s
+- chunk-8: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-8: - Tiempo de captura: 8 s
+- chunk-9: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-9: - Tiempo de captura: 8 s
+- chunk-10: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-10: - Tiempo de captura: 9 s
+- chunk-11: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-11: - Tiempo de captura: 8 s
+- chunk-12: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-12: - Tiempo de captura: 9 s
+- chunk-13: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-13: - Tiempo de captura: 6 s
+- chunk-14: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-14: - Tiempo de captura: 11 s
+- chunk-15: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-15: - Tiempo de captura: 8 s
+- chunk-16: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-16: - Tiempo de captura: 8 s
+- chunk-17: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-17: - Tiempo de captura: 8 s
+- chunk-18: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-18: - Tiempo de captura: 8 s
+- chunk-19: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-19: - Tiempo de captura: 8 s
+- chunk-20: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-20: - Tiempo de captura: 8 s
+- chunk-21: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-21: - Tiempo de captura: 8 s
+- chunk-22: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-22: - Tiempo de captura: 7 s
+- chunk-23: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-23: - Tiempo de captura: 8 s
+- chunk-24: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-24: - Tiempo de captura: 8 s
+- chunk-25: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-25: - Tiempo de captura: 10 s
+- chunk-26: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-26: - Tiempo de captura: 9 s
+- chunk-27: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-27: - Tiempo de captura: 7 s
+- chunk-28: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-28: - Tiempo de captura: 10 s
+- chunk-29: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-29: - Tiempo de captura: 8 s
+- chunk-30: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-30: - Tiempo de captura: 8 s
+- chunk-31: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-31: - Tiempo de captura: 9 s
+- chunk-32: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-32: - Tiempo de captura: 8 s
+- chunk-33: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-33: - Tiempo de captura: 9 s
+- chunk-34: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-34: - Tiempo de captura: 8 s
+- chunk-35: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-35: - Tiempo de captura: 8 s
+- chunk-36: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-36: - Tiempo de captura: 7 s
+- chunk-37: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-37: - Tiempo de captura: 7 s
+- chunk-38: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-38: - Tiempo de captura: 8 s
+- chunk-39: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-39: - Tiempo de captura: 8 s
+- chunk-40: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-40: - Tiempo de captura: 7 s
+- chunk-41: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-41: - Tiempo de captura: 8 s
+- chunk-42: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-42: - Tiempo de captura: 8 s
+- chunk-43: - Fotogramas capturados: 60 (esperados: 60)
+- chunk-43: - Tiempo de captura: 8 s
+- chunk-44: - Fotogramas capturados: 51 (esperados: 51)
+- chunk-44: - Tiempo de captura: 7 s
+
+## Recoger el video
+- Artefacto: 2026-11-27-extra-13-hadrian-video_sin_audio (Actions, 7 días)
+- Rama: resultados-2026-11-27-extra-13-hadrian (video_sin_audio.mp4 en bruto)
