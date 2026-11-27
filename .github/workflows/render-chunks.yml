@@ -25,8 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instalar Playwright y Chromium
+      - name: Instalar Playwright, Chromium y ffmpeg
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
           pip install playwright
           playwright install --with-deps chromium
       - name: Capturar trozo
@@ -40,6 +43,7 @@ jobs:
           ls frames | wc -l
       - name: Codificar trozo a MP4
         run: |
+          echo "fotogramas en frames/: $(ls frames | wc -l)"
           ffmpeg -y -framerate 30 -i frames/f_%04d.jpg -c:v libx264 -pix_fmt yuv420p chunk-${{ matrix.chunk }}.mp4
       - name: Subir trozo
         uses: actions/upload-artifact@v4
