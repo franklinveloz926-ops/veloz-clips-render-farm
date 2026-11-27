@@ -1,0 +1,2541 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Nio",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": "presentó",
+      "start": 0.2,
+      "end": 0.72
+    },
+    {
+      "word": "dos",
+      "start": 0.72,
+      "end": 1.0
+    },
+    {
+      "word": "cerebros",
+      "start": 1.0,
+      "end": 1.34
+    },
+    {
+      "word": "para",
+      "start": 1.34,
+      "end": 1.52
+    },
+    {
+      "word": "sus",
+      "start": 1.52,
+      "end": 1.7
+    },
+    {
+      "word": "carros.",
+      "start": 1.7,
+      "end": 2.04
+    },
+    {
+      "word": "En",
+      "start": 2.54,
+      "end": 2.72
+    },
+    {
+      "word": "Guangzhou",
+      "start": 2.72,
+      "end": 3.12
+    },
+    {
+      "word": "el",
+      "start": 3.12,
+      "end": 3.28
+    },
+    {
+      "word": "veinticinco",
+      "start": 3.28,
+      "end": 3.64
+    },
+    {
+      "word": "de",
+      "start": 3.64,
+      "end": 3.88
+    },
+    {
+      "word": "noviembre,",
+      "start": 3.88,
+      "end": 4.28
+    },
+    {
+      "word": "celebrando",
+      "start": 4.48,
+      "end": 4.92
+    },
+    {
+      "word": "doce",
+      "start": 4.92,
+      "end": 5.3
+    },
+    {
+      "word": "años,",
+      "start": 5.3,
+      "end": 5.62
+    },
+    {
+      "word": "lanzó",
+      "start": 6.16,
+      "end": 6.44
+    },
+    {
+      "word": "el",
+      "start": 6.44,
+      "end": 6.5
+    },
+    {
+      "word": "modelo",
+      "start": 6.5,
+      "end": 6.7
+    },
+    {
+      "word": "de",
+      "start": 6.7,
+      "end": 6.94
+    },
+    {
+      "word": "mundo",
+      "start": 6.94,
+      "end": 7.12
+    },
+    {
+      "word": "ene",
+      "start": 7.12,
+      "end": 7.507
+    },
+    {
+      "word": "uve",
+      "start": 7.507,
+      "end": 7.893
+    },
+    {
+      "word": "eme",
+      "start": 7.893,
+      "end": 8.28
+    },
+    {
+      "word": "tres",
+      "start": 8.28,
+      "end": 8.66
+    },
+    {
+      "word": "punto",
+      "start": 8.66,
+      "end": 8.95
+    },
+    {
+      "word": "cero",
+      "start": 8.95,
+      "end": 9.24
+    },
+    {
+      "word": "y",
+      "start": 9.24,
+      "end": 9.74
+    },
+    {
+      "word": "el",
+      "start": 9.74,
+      "end": 9.86
+    },
+    {
+      "word": "agente",
+      "start": 9.86,
+      "end": 10.12
+    },
+    {
+      "word": "Nomi",
+      "start": 10.12,
+      "end": 10.52
+    },
+    {
+      "word": "cuatro",
+      "start": 10.52,
+      "end": 10.82
+    },
+    {
+      "word": "punto",
+      "start": 10.82,
+      "end": 11.12
+    },
+    {
+      "word": "cero.",
+      "start": 11.12,
+      "end": 11.42
+    },
+    {
+      "word": "Tercera",
+      "start": 11.96,
+      "end": 12.3
+    },
+    {
+      "word": "generación",
+      "start": 12.3,
+      "end": 12.76
+    },
+    {
+      "word": "del",
+      "start": 12.76,
+      "end": 12.92
+    },
+    {
+      "word": "modelo",
+      "start": 12.92,
+      "end": 13.18
+    },
+    {
+      "word": "de",
+      "start": 13.18,
+      "end": 13.32
+    },
+    {
+      "word": "mundo,",
+      "start": 13.32,
+      "end": 13.58
+    },
+    {
+      "word": "nacido",
+      "start": 13.88,
+      "end": 14.28
+    },
+    {
+      "word": "en",
+      "start": 14.28,
+      "end": 14.38
+    },
+    {
+      "word": "julio",
+      "start": 14.38,
+      "end": 14.68
+    },
+    {
+      "word": "de",
+      "start": 14.68,
+      "end": 14.76
+    },
+    {
+      "word": "dos",
+      "start": 14.76,
+      "end": 14.98
+    },
+    {
+      "word": "mil",
+      "start": 14.98,
+      "end": 15.2
+    },
+    {
+      "word": "veinticuatro.",
+      "start": 15.2,
+      "end": 15.42
+    },
+    {
+      "word": "El",
+      "start": 16.08,
+      "end": 16.24
+    },
+    {
+      "word": "carro",
+      "start": 16.24,
+      "end": 16.46
+    },
+    {
+      "word": "entiende",
+      "start": 16.46,
+      "end": 16.74
+    },
+    {
+      "word": "el",
+      "start": 16.74,
+      "end": 16.9
+    },
+    {
+      "word": "mundo",
+      "start": 16.9,
+      "end": 17.06
+    },
+    {
+      "word": "físico",
+      "start": 17.06,
+      "end": 17.54
+    },
+    {
+      "word": "y",
+      "start": 17.54,
+      "end": 17.76
+    },
+    {
+      "word": "anticipa",
+      "start": 17.76,
+      "end": 18.2
+    },
+    {
+      "word": "la",
+      "start": 18.2,
+      "end": 18.3
+    },
+    {
+      "word": "carretera,",
+      "start": 18.3,
+      "end": 18.74
+    },
+    {
+      "word": "con",
+      "start": 19.1,
+      "end": 19.28
+    },
+    {
+      "word": "compresión",
+      "start": 19.28,
+      "end": 19.76
+    },
+    {
+      "word": "tubelet",
+      "start": 19.76,
+      "end": 20.14
+    },
+    {
+      "word": "y",
+      "start": 20.14,
+      "end": 20.44
+    },
+    {
+      "word": "treinta",
+      "start": 20.44,
+      "end": 20.547
+    },
+    {
+      "word": "y",
+      "start": 20.547,
+      "end": 20.653
+    },
+    {
+      "word": "seis",
+      "start": 20.653,
+      "end": 20.76
+    },
+    {
+      "word": "veces",
+      "start": 20.76,
+      "end": 21.26
+    },
+    {
+      "word": "menos",
+      "start": 21.26,
+      "end": 21.54
+    },
+    {
+      "word": "cómputo.",
+      "start": 21.54,
+      "end": 22.0
+    },
+    {
+      "word": "El",
+      "start": 22.54,
+      "end": 22.7
+    },
+    {
+      "word": "control",
+      "start": 22.7,
+      "end": 23.0
+    },
+    {
+      "word": "del",
+      "start": 23.0,
+      "end": 23.16
+    },
+    {
+      "word": "chasis",
+      "start": 23.16,
+      "end": 23.46
+    },
+    {
+      "word": "es",
+      "start": 23.46,
+      "end": 23.68
+    },
+    {
+      "word": "setenta",
+      "start": 23.68,
+      "end": 23.847
+    },
+    {
+      "word": "y",
+      "start": 23.847,
+      "end": 24.013
+    },
+    {
+      "word": "ocho",
+      "start": 24.013,
+      "end": 24.18
+    },
+    {
+      "word": "por",
+      "start": 24.18,
+      "end": 24.4
+    },
+    {
+      "word": "ciento",
+      "start": 24.4,
+      "end": 24.62
+    },
+    {
+      "word": "más",
+      "start": 24.62,
+      "end": 24.96
+    },
+    {
+      "word": "rápido",
+      "start": 24.96,
+      "end": 25.26
+    },
+    {
+      "word": "y",
+      "start": 25.26,
+      "end": 25.78
+    },
+    {
+      "word": "el",
+      "start": 25.78,
+      "end": 25.9
+    },
+    {
+      "word": "control",
+      "start": 25.9,
+      "end": 26.22
+    },
+    {
+      "word": "total",
+      "start": 26.22,
+      "end": 26.52
+    },
+    {
+      "word": "del",
+      "start": 26.52,
+      "end": 26.68
+    },
+    {
+      "word": "vehículo",
+      "start": 26.68,
+      "end": 27.08
+    },
+    {
+      "word": "cincuenta",
+      "start": 27.08,
+      "end": 27.307
+    },
+    {
+      "word": "y",
+      "start": 27.307,
+      "end": 27.533
+    },
+    {
+      "word": "cuatro",
+      "start": 27.533,
+      "end": 27.76
+    },
+    {
+      "word": "por",
+      "start": 27.76,
+      "end": 28.08
+    },
+    {
+      "word": "ciento",
+      "start": 28.08,
+      "end": 28.4
+    },
+    {
+      "word": "más",
+      "start": 28.4,
+      "end": 28.7
+    },
+    {
+      "word": "rápido.",
+      "start": 28.7,
+      "end": 29.02
+    },
+    {
+      "word": "Lo",
+      "start": 29.18,
+      "end": 29.64
+    },
+    {
+      "word": "entrena",
+      "start": 29.64,
+      "end": 30.02
+    },
+    {
+      "word": "con",
+      "start": 30.02,
+      "end": 30.16
+    },
+    {
+      "word": "un",
+      "start": 30.16,
+      "end": 30.28
+    },
+    {
+      "word": "doble",
+      "start": 30.28,
+      "end": 30.54
+    },
+    {
+      "word": "bucle",
+      "start": 30.54,
+      "end": 30.82
+    },
+    {
+      "word": "cerrado.",
+      "start": 30.82,
+      "end": 31.24
+    },
+    {
+      "word": "Uno",
+      "start": 31.56,
+      "end": 31.86
+    },
+    {
+      "word": "observa",
+      "start": 31.86,
+      "end": 32.24
+    },
+    {
+      "word": "el",
+      "start": 32.24,
+      "end": 32.34
+    },
+    {
+      "word": "mundo",
+      "start": 32.34,
+      "end": 32.52
+    },
+    {
+      "word": "y",
+      "start": 32.52,
+      "end": 33.0
+    },
+    {
+      "word": "el",
+      "start": 33.0,
+      "end": 33.12
+    },
+    {
+      "word": "otro",
+      "start": 33.12,
+      "end": 33.28
+    },
+    {
+      "word": "aprende",
+      "start": 33.28,
+      "end": 33.64
+    },
+    {
+      "word": "en",
+      "start": 33.64,
+      "end": 33.78
+    },
+    {
+      "word": "el",
+      "start": 33.78,
+      "end": 33.86
+    },
+    {
+      "word": "espacio",
+      "start": 33.86,
+      "end": 34.12
+    },
+    {
+      "word": "latente,",
+      "start": 34.12,
+      "end": 34.56
+    },
+    {
+      "word": "sin",
+      "start": 34.88,
+      "end": 35.1
+    },
+    {
+      "word": "renderizar",
+      "start": 35.1,
+      "end": 35.62
+    },
+    {
+      "word": "video.",
+      "start": 35.62,
+      "end": 35.88
+    },
+    {
+      "word": "entrena",
+      "start": 36.32,
+      "end": 36.84
+    },
+    {
+      "word": "cinco",
+      "start": 36.84,
+      "end": 37.12
+    },
+    {
+      "word": "veces",
+      "start": 37.12,
+      "end": 37.4
+    },
+    {
+      "word": "más",
+      "start": 37.4,
+      "end": 37.6
+    },
+    {
+      "word": "rápido,",
+      "start": 37.6,
+      "end": 37.92
+    },
+    {
+      "word": "con",
+      "start": 38.34,
+      "end": 38.46
+    },
+    {
+      "word": "siete",
+      "start": 38.46,
+      "end": 38.68
+    },
+    {
+      "word": "veces",
+      "start": 38.68,
+      "end": 39.0
+    },
+    {
+      "word": "más",
+      "start": 39.0,
+      "end": 39.22
+    },
+    {
+      "word": "datos.",
+      "start": 39.22,
+      "end": 39.54
+    },
+    {
+      "word": "En",
+      "start": 40.2,
+      "end": 40.3
+    },
+    {
+      "word": "la",
+      "start": 40.3,
+      "end": 40.38
+    },
+    {
+      "word": "carretera",
+      "start": 40.38,
+      "end": 40.76
+    },
+    {
+      "word": "se",
+      "start": 40.76,
+      "end": 40.92
+    },
+    {
+      "word": "nota",
+      "start": 40.92,
+      "end": 41.12
+    },
+    {
+      "word": "cuarenta",
+      "start": 41.12,
+      "end": 42.04
+    },
+    {
+      "word": "por",
+      "start": 42.04,
+      "end": 42.22
+    },
+    {
+      "word": "ciento",
+      "start": 42.22,
+      "end": 42.4
+    },
+    {
+      "word": "menos",
+      "start": 42.4,
+      "end": 42.62
+    },
+    {
+      "word": "intervenciones",
+      "start": 42.62,
+      "end": 43.24
+    },
+    {
+      "word": "y",
+      "start": 43.24,
+      "end": 43.56
+    },
+    {
+      "word": "sesenta",
+      "start": 43.56,
+      "end": 43.92
+    },
+    {
+      "word": "por",
+      "start": 43.92,
+      "end": 44.16
+    },
+    {
+      "word": "ciento",
+      "start": 44.16,
+      "end": 44.4
+    },
+    {
+      "word": "más",
+      "start": 44.4,
+      "end": 44.68
+    },
+    {
+      "word": "sensación",
+      "start": 44.68,
+      "end": 45.16
+    },
+    {
+      "word": "de",
+      "start": 45.16,
+      "end": 45.26
+    },
+    {
+      "word": "seguridad.",
+      "start": 45.26,
+      "end": 45.64
+    },
+    {
+      "word": "Llega",
+      "start": 46.44,
+      "end": 46.72
+    },
+    {
+      "word": "en",
+      "start": 46.72,
+      "end": 46.84
+    },
+    {
+      "word": "diciembre",
+      "start": 46.84,
+      "end": 47.14
+    },
+    {
+      "word": "a",
+      "start": 47.14,
+      "end": 47.3
+    },
+    {
+      "word": "Banyan,",
+      "start": 47.3,
+      "end": 47.72
+    },
+    {
+      "word": "Cedar,",
+      "start": 47.72,
+      "end": 48.38
+    },
+    {
+      "word": "Cedar",
+      "start": 48.52,
+      "end": 49.18
+    },
+    {
+      "word": "ese",
+      "start": 49.18,
+      "end": 49.4
+    },
+    {
+      "word": "y",
+      "start": 49.4,
+      "end": 49.78
+    },
+    {
+      "word": "Coconut.",
+      "start": 49.78,
+      "end": 50.26
+    },
+    {
+      "word": "Adentro",
+      "start": 50.96,
+      "end": 51.5
+    },
+    {
+      "word": "está",
+      "start": 51.5,
+      "end": 51.66
+    },
+    {
+      "word": "Nomi",
+      "start": 51.66,
+      "end": 52.0
+    },
+    {
+      "word": "cuatro",
+      "start": 52.0,
+      "end": 52.24
+    },
+    {
+      "word": "punto",
+      "start": 52.24,
+      "end": 52.51
+    },
+    {
+      "word": "cero,",
+      "start": 52.51,
+      "end": 52.78
+    },
+    {
+      "word": "cuarta",
+      "start": 53.26,
+      "end": 53.5
+    },
+    {
+      "word": "generación",
+      "start": 53.5,
+      "end": 54.0
+    },
+    {
+      "word": "tras",
+      "start": 54.0,
+      "end": 54.24
+    },
+    {
+      "word": "doce",
+      "start": 54.24,
+      "end": 54.5
+    },
+    {
+      "word": "años.",
+      "start": 54.5,
+      "end": 54.8
+    },
+    {
+      "word": "Su",
+      "start": 55.48,
+      "end": 55.62
+    },
+    {
+      "word": "cerebro",
+      "start": 55.62,
+      "end": 55.94
+    },
+    {
+      "word": "es",
+      "start": 55.94,
+      "end": 56.06
+    },
+    {
+      "word": "un",
+      "start": 56.06,
+      "end": 56.18
+    },
+    {
+      "word": "modelo",
+      "start": 56.18,
+      "end": 56.4
+    },
+    {
+      "word": "de",
+      "start": 56.4,
+      "end": 56.54
+    },
+    {
+      "word": "expertos,",
+      "start": 56.54,
+      "end": 57.1
+    },
+    {
+      "word": "un",
+      "start": 57.28,
+      "end": 57.48
+    },
+    {
+      "word": "moe",
+      "start": 57.48,
+      "end": 57.74
+    },
+    {
+      "word": "de",
+      "start": 57.74,
+      "end": 58.0
+    },
+    {
+      "word": "más",
+      "start": 58.0,
+      "end": 58.14
+    },
+    {
+      "word": "de",
+      "start": 58.14,
+      "end": 58.32
+    },
+    {
+      "word": "cien",
+      "start": 58.32,
+      "end": 58.46
+    },
+    {
+      "word": "mil",
+      "start": 58.46,
+      "end": 58.7
+    },
+    {
+      "word": "millones",
+      "start": 58.7,
+      "end": 59.06
+    },
+    {
+      "word": "de",
+      "start": 59.06,
+      "end": 59.18
+    },
+    {
+      "word": "parámetros.",
+      "start": 59.18,
+      "end": 59.56
+    },
+    {
+      "word": "El",
+      "start": 60.28,
+      "end": 60.48
+    },
+    {
+      "word": "carro",
+      "start": 60.48,
+      "end": 60.74
+    },
+    {
+      "word": "ya",
+      "start": 60.74,
+      "end": 60.92
+    },
+    {
+      "word": "es",
+      "start": 60.92,
+      "end": 61.02
+    },
+    {
+      "word": "un",
+      "start": 61.02,
+      "end": 61.14
+    },
+    {
+      "word": "agente,",
+      "start": 61.14,
+      "end": 61.42
+    },
+    {
+      "word": "percibe",
+      "start": 62.02,
+      "end": 62.32
+    },
+    {
+      "word": "adentro",
+      "start": 62.32,
+      "end": 62.68
+    },
+    {
+      "word": "y",
+      "start": 62.68,
+      "end": 62.76
+    },
+    {
+      "word": "afuera,",
+      "start": 62.76,
+      "end": 63.06
+    },
+    {
+      "word": "usa",
+      "start": 63.42,
+      "end": 63.58
+    },
+    {
+      "word": "las",
+      "start": 63.58,
+      "end": 63.74
+    },
+    {
+      "word": "herramientas",
+      "start": 63.74,
+      "end": 64.18
+    },
+    {
+      "word": "del",
+      "start": 64.18,
+      "end": 64.32
+    },
+    {
+      "word": "vehículo,",
+      "start": 64.32,
+      "end": 64.72
+    },
+    {
+      "word": "entiende",
+      "start": 65.18,
+      "end": 65.46
+    },
+    {
+      "word": "tu",
+      "start": 65.46,
+      "end": 65.64
+    },
+    {
+      "word": "intención,",
+      "start": 65.64,
+      "end": 66.02
+    },
+    {
+      "word": "planea",
+      "start": 66.5,
+      "end": 66.86
+    },
+    {
+      "word": "y",
+      "start": 66.86,
+      "end": 67.16
+    },
+    {
+      "word": "ejecuta",
+      "start": 67.16,
+      "end": 67.6
+    },
+    {
+      "word": "solo.",
+      "start": 67.6,
+      "end": 67.82
+    },
+    {
+      "word": "Responde",
+      "start": 68.42,
+      "end": 68.9
+    },
+    {
+      "word": "en",
+      "start": 68.9,
+      "end": 69.06
+    },
+    {
+      "word": "seis",
+      "start": 69.06,
+      "end": 69.24
+    },
+    {
+      "word": "décimas",
+      "start": 69.24,
+      "end": 69.58
+    },
+    {
+      "word": "de",
+      "start": 69.58,
+      "end": 69.72
+    },
+    {
+      "word": "segundo.",
+      "start": 69.72,
+      "end": 70.04
+    },
+    {
+      "word": "Llega",
+      "start": 70.6,
+      "end": 70.88
+    },
+    {
+      "word": "en",
+      "start": 70.88,
+      "end": 70.98
+    },
+    {
+      "word": "diciembre",
+      "start": 70.98,
+      "end": 71.32
+    },
+    {
+      "word": "con",
+      "start": 71.32,
+      "end": 71.52
+    },
+    {
+      "word": "Cedar",
+      "start": 71.52,
+      "end": 71.82
+    },
+    {
+      "word": "dos",
+      "start": 71.82,
+      "end": 72.02
+    },
+    {
+      "word": "punto",
+      "start": 72.02,
+      "end": 72.29
+    },
+    {
+      "word": "cero",
+      "start": 72.29,
+      "end": 72.56
+    },
+    {
+      "word": "punto",
+      "start": 72.56,
+      "end": 72.85
+    },
+    {
+      "word": "cero",
+      "start": 72.85,
+      "end": 73.14
+    },
+    {
+      "word": "y",
+      "start": 73.14,
+      "end": 73.68
+    },
+    {
+      "word": "el",
+      "start": 73.68,
+      "end": 73.82
+    },
+    {
+      "word": "resto",
+      "start": 73.82,
+      "end": 74.06
+    },
+    {
+      "word": "en",
+      "start": 74.06,
+      "end": 74.2
+    },
+    {
+      "word": "el",
+      "start": 74.2,
+      "end": 74.3
+    },
+    {
+      "word": "segundo",
+      "start": 74.3,
+      "end": 74.52
+    },
+    {
+      "word": "trimestre",
+      "start": 74.52,
+      "end": 75.0
+    },
+    {
+      "word": "de",
+      "start": 75.0,
+      "end": 75.16
+    },
+    {
+      "word": "dos",
+      "start": 75.16,
+      "end": 75.427
+    },
+    {
+      "word": "mil",
+      "start": 75.427,
+      "end": 75.693
+    },
+    {
+      "word": "veintisiete.",
+      "start": 75.693,
+      "end": 75.96
+    },
+    {
+      "word": "Nio",
+      "start": 76.46,
+      "end": 76.9
+    },
+    {
+      "word": "ya",
+      "start": 76.9,
+      "end": 77.06
+    },
+    {
+      "word": "usa",
+      "start": 77.06,
+      "end": 77.26
+    },
+    {
+      "word": "siete",
+      "start": 77.26,
+      "end": 77.52
+    },
+    {
+      "word": "mil",
+      "start": 77.52,
+      "end": 77.8
+    },
+    {
+      "word": "quinientos",
+      "start": 77.8,
+      "end": 78.08
+    },
+    {
+      "word": "agentes.",
+      "start": 78.08,
+      "end": 78.58
+    },
+    {
+      "word": "Y",
+      "start": 79.06,
+      "end": 79.22
+    },
+    {
+      "word": "la",
+      "start": 79.22,
+      "end": 79.34
+    },
+    {
+      "word": "pregunta",
+      "start": 79.34,
+      "end": 79.62
+    },
+    {
+      "word": "es,",
+      "start": 79.62,
+      "end": 79.94
+    },
+    {
+      "word": "¿dejarías",
+      "start": 80.42,
+      "end": 80.88
+    },
+    {
+      "word": "que",
+      "start": 80.88,
+      "end": 81.0
+    },
+    {
+      "word": "tu",
+      "start": 81.0,
+      "end": 81.12
+    },
+    {
+      "word": "carro",
+      "start": 81.12,
+      "end": 81.32
+    },
+    {
+      "word": "piense",
+      "start": 81.32,
+      "end": 81.7
+    },
+    {
+      "word": "por",
+      "start": 81.7,
+      "end": 81.84
+    },
+    {
+      "word": "ti?",
+      "start": 81.84,
+      "end": 82.0
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "NIO presentó dos cerebros para sus carros. En Guangzhou, el veinticinco de noviembre, celebrando doce años, lanzó el modelo de mundo ene uve eme tres punto cero y el agente NOMI cuatro punto cero.",
+      "start": 0.0,
+      "end": 11.42,
+      "words": [
+        {
+          "word": "Nio",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "presentó",
+          "start": 0.2,
+          "end": 0.72
+        },
+        {
+          "word": "dos",
+          "start": 0.72,
+          "end": 1.0
+        },
+        {
+          "word": "cerebros",
+          "start": 1.0,
+          "end": 1.34
+        },
+        {
+          "word": "para",
+          "start": 1.34,
+          "end": 1.52
+        },
+        {
+          "word": "sus",
+          "start": 1.52,
+          "end": 1.7
+        },
+        {
+          "word": "carros.",
+          "start": 1.7,
+          "end": 2.04
+        },
+        {
+          "word": "En",
+          "start": 2.54,
+          "end": 2.72
+        },
+        {
+          "word": "Guangzhou",
+          "start": 2.72,
+          "end": 3.12
+        },
+        {
+          "word": "el",
+          "start": 3.12,
+          "end": 3.28
+        },
+        {
+          "word": "veinticinco",
+          "start": 3.28,
+          "end": 3.64
+        },
+        {
+          "word": "de",
+          "start": 3.64,
+          "end": 3.88
+        },
+        {
+          "word": "noviembre,",
+          "start": 3.88,
+          "end": 4.28
+        },
+        {
+          "word": "celebrando",
+          "start": 4.48,
+          "end": 4.92
+        },
+        {
+          "word": "doce",
+          "start": 4.92,
+          "end": 5.3
+        },
+        {
+          "word": "años,",
+          "start": 5.3,
+          "end": 5.62
+        },
+        {
+          "word": "lanzó",
+          "start": 6.16,
+          "end": 6.44
+        },
+        {
+          "word": "el",
+          "start": 6.44,
+          "end": 6.5
+        },
+        {
+          "word": "modelo",
+          "start": 6.5,
+          "end": 6.7
+        },
+        {
+          "word": "de",
+          "start": 6.7,
+          "end": 6.94
+        },
+        {
+          "word": "mundo",
+          "start": 6.94,
+          "end": 7.12
+        },
+        {
+          "word": "ene",
+          "start": 7.12,
+          "end": 7.507
+        },
+        {
+          "word": "uve",
+          "start": 7.507,
+          "end": 7.893
+        },
+        {
+          "word": "eme",
+          "start": 7.893,
+          "end": 8.28
+        },
+        {
+          "word": "tres",
+          "start": 8.28,
+          "end": 8.66
+        },
+        {
+          "word": "punto",
+          "start": 8.66,
+          "end": 8.95
+        },
+        {
+          "word": "cero",
+          "start": 8.95,
+          "end": 9.24
+        },
+        {
+          "word": "y",
+          "start": 9.24,
+          "end": 9.74
+        },
+        {
+          "word": "el",
+          "start": 9.74,
+          "end": 9.86
+        },
+        {
+          "word": "agente",
+          "start": 9.86,
+          "end": 10.12
+        },
+        {
+          "word": "Nomi",
+          "start": 10.12,
+          "end": 10.52
+        },
+        {
+          "word": "cuatro",
+          "start": 10.52,
+          "end": 10.82
+        },
+        {
+          "word": "punto",
+          "start": 10.82,
+          "end": 11.12
+        },
+        {
+          "word": "cero.",
+          "start": 11.12,
+          "end": 11.42
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Tercera generación del modelo de mundo, nacido en julio de dos mil veinticuatro. El carro entiende el mundo físico y anticipa la carretera, con compresión tubelet y treinta y seis veces menos cómputo.",
+      "start": 11.96,
+      "end": 22.0,
+      "words": [
+        {
+          "word": "Tercera",
+          "start": 11.96,
+          "end": 12.3
+        },
+        {
+          "word": "generación",
+          "start": 12.3,
+          "end": 12.76
+        },
+        {
+          "word": "del",
+          "start": 12.76,
+          "end": 12.92
+        },
+        {
+          "word": "modelo",
+          "start": 12.92,
+          "end": 13.18
+        },
+        {
+          "word": "de",
+          "start": 13.18,
+          "end": 13.32
+        },
+        {
+          "word": "mundo,",
+          "start": 13.32,
+          "end": 13.58
+        },
+        {
+          "word": "nacido",
+          "start": 13.88,
+          "end": 14.28
+        },
+        {
+          "word": "en",
+          "start": 14.28,
+          "end": 14.38
+        },
+        {
+          "word": "julio",
+          "start": 14.38,
+          "end": 14.68
+        },
+        {
+          "word": "de",
+          "start": 14.68,
+          "end": 14.76
+        },
+        {
+          "word": "dos",
+          "start": 14.76,
+          "end": 14.98
+        },
+        {
+          "word": "mil",
+          "start": 14.98,
+          "end": 15.2
+        },
+        {
+          "word": "veinticuatro.",
+          "start": 15.2,
+          "end": 15.42
+        },
+        {
+          "word": "El",
+          "start": 16.08,
+          "end": 16.24
+        },
+        {
+          "word": "carro",
+          "start": 16.24,
+          "end": 16.46
+        },
+        {
+          "word": "entiende",
+          "start": 16.46,
+          "end": 16.74
+        },
+        {
+          "word": "el",
+          "start": 16.74,
+          "end": 16.9
+        },
+        {
+          "word": "mundo",
+          "start": 16.9,
+          "end": 17.06
+        },
+        {
+          "word": "físico",
+          "start": 17.06,
+          "end": 17.54
+        },
+        {
+          "word": "y",
+          "start": 17.54,
+          "end": 17.76
+        },
+        {
+          "word": "anticipa",
+          "start": 17.76,
+          "end": 18.2
+        },
+        {
+          "word": "la",
+          "start": 18.2,
+          "end": 18.3
+        },
+        {
+          "word": "carretera,",
+          "start": 18.3,
+          "end": 18.74
+        },
+        {
+          "word": "con",
+          "start": 19.1,
+          "end": 19.28
+        },
+        {
+          "word": "compresión",
+          "start": 19.28,
+          "end": 19.76
+        },
+        {
+          "word": "tubelet",
+          "start": 19.76,
+          "end": 20.14
+        },
+        {
+          "word": "y",
+          "start": 20.14,
+          "end": 20.44
+        },
+        {
+          "word": "treinta",
+          "start": 20.44,
+          "end": 20.547
+        },
+        {
+          "word": "y",
+          "start": 20.547,
+          "end": 20.653
+        },
+        {
+          "word": "seis",
+          "start": 20.653,
+          "end": 20.76
+        },
+        {
+          "word": "veces",
+          "start": 20.76,
+          "end": 21.26
+        },
+        {
+          "word": "menos",
+          "start": 21.26,
+          "end": 21.54
+        },
+        {
+          "word": "cómputo.",
+          "start": 21.54,
+          "end": 22.0
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "El control del chasis es setenta y ocho por ciento más rápido, y el control total del vehículo, cincuenta y cuatro por ciento más rápido.",
+      "start": 22.54,
+      "end": 29.02,
+      "words": [
+        {
+          "word": "El",
+          "start": 22.54,
+          "end": 22.7
+        },
+        {
+          "word": "control",
+          "start": 22.7,
+          "end": 23.0
+        },
+        {
+          "word": "del",
+          "start": 23.0,
+          "end": 23.16
+        },
+        {
+          "word": "chasis",
+          "start": 23.16,
+          "end": 23.46
+        },
+        {
+          "word": "es",
+          "start": 23.46,
+          "end": 23.68
+        },
+        {
+          "word": "setenta",
+          "start": 23.68,
+          "end": 23.847
+        },
+        {
+          "word": "y",
+          "start": 23.847,
+          "end": 24.013
+        },
+        {
+          "word": "ocho",
+          "start": 24.013,
+          "end": 24.18
+        },
+        {
+          "word": "por",
+          "start": 24.18,
+          "end": 24.4
+        },
+        {
+          "word": "ciento",
+          "start": 24.4,
+          "end": 24.62
+        },
+        {
+          "word": "más",
+          "start": 24.62,
+          "end": 24.96
+        },
+        {
+          "word": "rápido",
+          "start": 24.96,
+          "end": 25.26
+        },
+        {
+          "word": "y",
+          "start": 25.26,
+          "end": 25.78
+        },
+        {
+          "word": "el",
+          "start": 25.78,
+          "end": 25.9
+        },
+        {
+          "word": "control",
+          "start": 25.9,
+          "end": 26.22
+        },
+        {
+          "word": "total",
+          "start": 26.22,
+          "end": 26.52
+        },
+        {
+          "word": "del",
+          "start": 26.52,
+          "end": 26.68
+        },
+        {
+          "word": "vehículo",
+          "start": 26.68,
+          "end": 27.08
+        },
+        {
+          "word": "cincuenta",
+          "start": 27.08,
+          "end": 27.307
+        },
+        {
+          "word": "y",
+          "start": 27.307,
+          "end": 27.533
+        },
+        {
+          "word": "cuatro",
+          "start": 27.533,
+          "end": 27.76
+        },
+        {
+          "word": "por",
+          "start": 27.76,
+          "end": 28.08
+        },
+        {
+          "word": "ciento",
+          "start": 28.08,
+          "end": 28.4
+        },
+        {
+          "word": "más",
+          "start": 28.4,
+          "end": 28.7
+        },
+        {
+          "word": "rápido.",
+          "start": 28.7,
+          "end": 29.02
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Lo entrena con un doble bucle cerrado: uno observa el mundo y el otro aprende en el espacio latente, sin renderizar video. Entrena cinco veces más rápido, con siete veces más datos.",
+      "start": 29.18,
+      "end": 39.54,
+      "words": [
+        {
+          "word": "Lo",
+          "start": 29.18,
+          "end": 29.64
+        },
+        {
+          "word": "entrena",
+          "start": 29.64,
+          "end": 30.02
+        },
+        {
+          "word": "con",
+          "start": 30.02,
+          "end": 30.16
+        },
+        {
+          "word": "un",
+          "start": 30.16,
+          "end": 30.28
+        },
+        {
+          "word": "doble",
+          "start": 30.28,
+          "end": 30.54
+        },
+        {
+          "word": "bucle",
+          "start": 30.54,
+          "end": 30.82
+        },
+        {
+          "word": "cerrado.",
+          "start": 30.82,
+          "end": 31.24
+        },
+        {
+          "word": "Uno",
+          "start": 31.56,
+          "end": 31.86
+        },
+        {
+          "word": "observa",
+          "start": 31.86,
+          "end": 32.24
+        },
+        {
+          "word": "el",
+          "start": 32.24,
+          "end": 32.34
+        },
+        {
+          "word": "mundo",
+          "start": 32.34,
+          "end": 32.52
+        },
+        {
+          "word": "y",
+          "start": 32.52,
+          "end": 33.0
+        },
+        {
+          "word": "el",
+          "start": 33.0,
+          "end": 33.12
+        },
+        {
+          "word": "otro",
+          "start": 33.12,
+          "end": 33.28
+        },
+        {
+          "word": "aprende",
+          "start": 33.28,
+          "end": 33.64
+        },
+        {
+          "word": "en",
+          "start": 33.64,
+          "end": 33.78
+        },
+        {
+          "word": "el",
+          "start": 33.78,
+          "end": 33.86
+        },
+        {
+          "word": "espacio",
+          "start": 33.86,
+          "end": 34.12
+        },
+        {
+          "word": "latente,",
+          "start": 34.12,
+          "end": 34.56
+        },
+        {
+          "word": "sin",
+          "start": 34.88,
+          "end": 35.1
+        },
+        {
+          "word": "renderizar",
+          "start": 35.1,
+          "end": 35.62
+        },
+        {
+          "word": "video.",
+          "start": 35.62,
+          "end": 35.88
+        },
+        {
+          "word": "entrena",
+          "start": 36.32,
+          "end": 36.84
+        },
+        {
+          "word": "cinco",
+          "start": 36.84,
+          "end": 37.12
+        },
+        {
+          "word": "veces",
+          "start": 37.12,
+          "end": 37.4
+        },
+        {
+          "word": "más",
+          "start": 37.4,
+          "end": 37.6
+        },
+        {
+          "word": "rápido,",
+          "start": 37.6,
+          "end": 37.92
+        },
+        {
+          "word": "con",
+          "start": 38.34,
+          "end": 38.46
+        },
+        {
+          "word": "siete",
+          "start": 38.46,
+          "end": 38.68
+        },
+        {
+          "word": "veces",
+          "start": 38.68,
+          "end": 39.0
+        },
+        {
+          "word": "más",
+          "start": 39.0,
+          "end": 39.22
+        },
+        {
+          "word": "datos.",
+          "start": 39.22,
+          "end": 39.54
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "En la carretera se nota: cuarenta por ciento menos intervenciones y sesenta por ciento más sensación de seguridad. Llega en diciembre a Banyan, Cedar, Cedar ese y Coconut.",
+      "start": 40.2,
+      "end": 50.26,
+      "words": [
+        {
+          "word": "En",
+          "start": 40.2,
+          "end": 40.3
+        },
+        {
+          "word": "la",
+          "start": 40.3,
+          "end": 40.38
+        },
+        {
+          "word": "carretera",
+          "start": 40.38,
+          "end": 40.76
+        },
+        {
+          "word": "se",
+          "start": 40.76,
+          "end": 40.92
+        },
+        {
+          "word": "nota",
+          "start": 40.92,
+          "end": 41.12
+        },
+        {
+          "word": "cuarenta",
+          "start": 41.12,
+          "end": 42.04
+        },
+        {
+          "word": "por",
+          "start": 42.04,
+          "end": 42.22
+        },
+        {
+          "word": "ciento",
+          "start": 42.22,
+          "end": 42.4
+        },
+        {
+          "word": "menos",
+          "start": 42.4,
+          "end": 42.62
+        },
+        {
+          "word": "intervenciones",
+          "start": 42.62,
+          "end": 43.24
+        },
+        {
+          "word": "y",
+          "start": 43.24,
+          "end": 43.56
+        },
+        {
+          "word": "sesenta",
+          "start": 43.56,
+          "end": 43.92
+        },
+        {
+          "word": "por",
+          "start": 43.92,
+          "end": 44.16
+        },
+        {
+          "word": "ciento",
+          "start": 44.16,
+          "end": 44.4
+        },
+        {
+          "word": "más",
+          "start": 44.4,
+          "end": 44.68
+        },
+        {
+          "word": "sensación",
+          "start": 44.68,
+          "end": 45.16
+        },
+        {
+          "word": "de",
+          "start": 45.16,
+          "end": 45.26
+        },
+        {
+          "word": "seguridad.",
+          "start": 45.26,
+          "end": 45.64
+        },
+        {
+          "word": "Llega",
+          "start": 46.44,
+          "end": 46.72
+        },
+        {
+          "word": "en",
+          "start": 46.72,
+          "end": 46.84
+        },
+        {
+          "word": "diciembre",
+          "start": 46.84,
+          "end": 47.14
+        },
+        {
+          "word": "a",
+          "start": 47.14,
+          "end": 47.3
+        },
+        {
+          "word": "Banyan,",
+          "start": 47.3,
+          "end": 47.72
+        },
+        {
+          "word": "Cedar,",
+          "start": 47.72,
+          "end": 48.38
+        },
+        {
+          "word": "Cedar",
+          "start": 48.52,
+          "end": 49.18
+        },
+        {
+          "word": "ese",
+          "start": 49.18,
+          "end": 49.4
+        },
+        {
+          "word": "y",
+          "start": 49.4,
+          "end": 49.78
+        },
+        {
+          "word": "Coconut.",
+          "start": 49.78,
+          "end": 50.26
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Adentro está NOMI cuatro punto cero, cuarta generación tras doce años. Su cerebro es un modelo de expertos, un moe de más de cien mil millones de parámetros.",
+      "start": 50.96,
+      "end": 59.56,
+      "words": [
+        {
+          "word": "Adentro",
+          "start": 50.96,
+          "end": 51.5
+        },
+        {
+          "word": "está",
+          "start": 51.5,
+          "end": 51.66
+        },
+        {
+          "word": "Nomi",
+          "start": 51.66,
+          "end": 52.0
+        },
+        {
+          "word": "cuatro",
+          "start": 52.0,
+          "end": 52.24
+        },
+        {
+          "word": "punto",
+          "start": 52.24,
+          "end": 52.51
+        },
+        {
+          "word": "cero,",
+          "start": 52.51,
+          "end": 52.78
+        },
+        {
+          "word": "cuarta",
+          "start": 53.26,
+          "end": 53.5
+        },
+        {
+          "word": "generación",
+          "start": 53.5,
+          "end": 54.0
+        },
+        {
+          "word": "tras",
+          "start": 54.0,
+          "end": 54.24
+        },
+        {
+          "word": "doce",
+          "start": 54.24,
+          "end": 54.5
+        },
+        {
+          "word": "años.",
+          "start": 54.5,
+          "end": 54.8
+        },
+        {
+          "word": "Su",
+          "start": 55.48,
+          "end": 55.62
+        },
+        {
+          "word": "cerebro",
+          "start": 55.62,
+          "end": 55.94
+        },
+        {
+          "word": "es",
+          "start": 55.94,
+          "end": 56.06
+        },
+        {
+          "word": "un",
+          "start": 56.06,
+          "end": 56.18
+        },
+        {
+          "word": "modelo",
+          "start": 56.18,
+          "end": 56.4
+        },
+        {
+          "word": "de",
+          "start": 56.4,
+          "end": 56.54
+        },
+        {
+          "word": "expertos,",
+          "start": 56.54,
+          "end": 57.1
+        },
+        {
+          "word": "un",
+          "start": 57.28,
+          "end": 57.48
+        },
+        {
+          "word": "moe",
+          "start": 57.48,
+          "end": 57.74
+        },
+        {
+          "word": "de",
+          "start": 57.74,
+          "end": 58.0
+        },
+        {
+          "word": "más",
+          "start": 58.0,
+          "end": 58.14
+        },
+        {
+          "word": "de",
+          "start": 58.14,
+          "end": 58.32
+        },
+        {
+          "word": "cien",
+          "start": 58.32,
+          "end": 58.46
+        },
+        {
+          "word": "mil",
+          "start": 58.46,
+          "end": 58.7
+        },
+        {
+          "word": "millones",
+          "start": 58.7,
+          "end": 59.06
+        },
+        {
+          "word": "de",
+          "start": 59.06,
+          "end": 59.18
+        },
+        {
+          "word": "parámetros.",
+          "start": 59.18,
+          "end": 59.56
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "El carro ya es un agente: percibe adentro y afuera, usa las herramientas del vehículo, entiende tu intención, planea y ejecuta solo. Responde en seis décimas de segundo.",
+      "start": 60.28,
+      "end": 70.04,
+      "words": [
+        {
+          "word": "El",
+          "start": 60.28,
+          "end": 60.48
+        },
+        {
+          "word": "carro",
+          "start": 60.48,
+          "end": 60.74
+        },
+        {
+          "word": "ya",
+          "start": 60.74,
+          "end": 60.92
+        },
+        {
+          "word": "es",
+          "start": 60.92,
+          "end": 61.02
+        },
+        {
+          "word": "un",
+          "start": 61.02,
+          "end": 61.14
+        },
+        {
+          "word": "agente,",
+          "start": 61.14,
+          "end": 61.42
+        },
+        {
+          "word": "percibe",
+          "start": 62.02,
+          "end": 62.32
+        },
+        {
+          "word": "adentro",
+          "start": 62.32,
+          "end": 62.68
+        },
+        {
+          "word": "y",
+          "start": 62.68,
+          "end": 62.76
+        },
+        {
+          "word": "afuera,",
+          "start": 62.76,
+          "end": 63.06
+        },
+        {
+          "word": "usa",
+          "start": 63.42,
+          "end": 63.58
+        },
+        {
+          "word": "las",
+          "start": 63.58,
+          "end": 63.74
+        },
+        {
+          "word": "herramientas",
+          "start": 63.74,
+          "end": 64.18
+        },
+        {
+          "word": "del",
+          "start": 64.18,
+          "end": 64.32
+        },
+        {
+          "word": "vehículo,",
+          "start": 64.32,
+          "end": 64.72
+        },
+        {
+          "word": "entiende",
+          "start": 65.18,
+          "end": 65.46
+        },
+        {
+          "word": "tu",
+          "start": 65.46,
+          "end": 65.64
+        },
+        {
+          "word": "intención,",
+          "start": 65.64,
+          "end": 66.02
+        },
+        {
+          "word": "planea",
+          "start": 66.5,
+          "end": 66.86
+        },
+        {
+          "word": "y",
+          "start": 66.86,
+          "end": 67.16
+        },
+        {
+          "word": "ejecuta",
+          "start": 67.16,
+          "end": 67.6
+        },
+        {
+          "word": "solo.",
+          "start": 67.6,
+          "end": 67.82
+        },
+        {
+          "word": "Responde",
+          "start": 68.42,
+          "end": 68.9
+        },
+        {
+          "word": "en",
+          "start": 68.9,
+          "end": 69.06
+        },
+        {
+          "word": "seis",
+          "start": 69.06,
+          "end": 69.24
+        },
+        {
+          "word": "décimas",
+          "start": 69.24,
+          "end": 69.58
+        },
+        {
+          "word": "de",
+          "start": 69.58,
+          "end": 69.72
+        },
+        {
+          "word": "segundo.",
+          "start": 69.72,
+          "end": 70.04
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Llega en diciembre con Cedar dos punto cero punto cero, y el resto en el segundo trimestre de dos mil veintisiete. NIO ya usa siete mil quinientos agentes. Y la pregunta es: ¿dejarías que tu carro piense por ti?",
+      "start": 70.6,
+      "end": 82.0,
+      "words": [
+        {
+          "word": "Llega",
+          "start": 70.6,
+          "end": 70.88
+        },
+        {
+          "word": "en",
+          "start": 70.88,
+          "end": 70.98
+        },
+        {
+          "word": "diciembre",
+          "start": 70.98,
+          "end": 71.32
+        },
+        {
+          "word": "con",
+          "start": 71.32,
+          "end": 71.52
+        },
+        {
+          "word": "Cedar",
+          "start": 71.52,
+          "end": 71.82
+        },
+        {
+          "word": "dos",
+          "start": 71.82,
+          "end": 72.02
+        },
+        {
+          "word": "punto",
+          "start": 72.02,
+          "end": 72.29
+        },
+        {
+          "word": "cero",
+          "start": 72.29,
+          "end": 72.56
+        },
+        {
+          "word": "punto",
+          "start": 72.56,
+          "end": 72.85
+        },
+        {
+          "word": "cero",
+          "start": 72.85,
+          "end": 73.14
+        },
+        {
+          "word": "y",
+          "start": 73.14,
+          "end": 73.68
+        },
+        {
+          "word": "el",
+          "start": 73.68,
+          "end": 73.82
+        },
+        {
+          "word": "resto",
+          "start": 73.82,
+          "end": 74.06
+        },
+        {
+          "word": "en",
+          "start": 74.06,
+          "end": 74.2
+        },
+        {
+          "word": "el",
+          "start": 74.2,
+          "end": 74.3
+        },
+        {
+          "word": "segundo",
+          "start": 74.3,
+          "end": 74.52
+        },
+        {
+          "word": "trimestre",
+          "start": 74.52,
+          "end": 75.0
+        },
+        {
+          "word": "de",
+          "start": 75.0,
+          "end": 75.16
+        },
+        {
+          "word": "dos",
+          "start": 75.16,
+          "end": 75.427
+        },
+        {
+          "word": "mil",
+          "start": 75.427,
+          "end": 75.693
+        },
+        {
+          "word": "veintisiete.",
+          "start": 75.693,
+          "end": 75.96
+        },
+        {
+          "word": "Nio",
+          "start": 76.46,
+          "end": 76.9
+        },
+        {
+          "word": "ya",
+          "start": 76.9,
+          "end": 77.06
+        },
+        {
+          "word": "usa",
+          "start": 77.06,
+          "end": 77.26
+        },
+        {
+          "word": "siete",
+          "start": 77.26,
+          "end": 77.52
+        },
+        {
+          "word": "mil",
+          "start": 77.52,
+          "end": 77.8
+        },
+        {
+          "word": "quinientos",
+          "start": 77.8,
+          "end": 78.08
+        },
+        {
+          "word": "agentes.",
+          "start": 78.08,
+          "end": 78.58
+        },
+        {
+          "word": "Y",
+          "start": 79.06,
+          "end": 79.22
+        },
+        {
+          "word": "la",
+          "start": 79.22,
+          "end": 79.34
+        },
+        {
+          "word": "pregunta",
+          "start": 79.34,
+          "end": 79.62
+        },
+        {
+          "word": "es,",
+          "start": 79.62,
+          "end": 79.94
+        },
+        {
+          "word": "¿dejarías",
+          "start": 80.42,
+          "end": 80.88
+        },
+        {
+          "word": "que",
+          "start": 80.88,
+          "end": 81.0
+        },
+        {
+          "word": "tu",
+          "start": 81.0,
+          "end": 81.12
+        },
+        {
+          "word": "carro",
+          "start": 81.12,
+          "end": 81.32
+        },
+        {
+          "word": "piense",
+          "start": 81.32,
+          "end": 81.7
+        },
+        {
+          "word": "por",
+          "start": 81.7,
+          "end": 81.84
+        },
+        {
+          "word": "ti?",
+          "start": 81.84,
+          "end": 82.0
+        }
+      ]
+    }
+  ]
+}

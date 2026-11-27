@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+ background-color:#F5EFE2;
+ background-image:
+  linear-gradient(#E7DCC4 1.5px, transparent 1.5px),
+  linear-gradient(90deg, #E7DCC4 1.5px, transparent 1.5px);
+ background-size:34px 34px;
+ font-family:'Arial Black',Arial,'DejaVu Sans',sans-serif;color:#111}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#prog{position:absolute;top:0;left:0;height:12px;width:100%;background:#E7DCC4;z-index:5}
+#pfill{height:100%;width:0%;background:#F97316}
+#label{position:absolute;top:178px;left:60px;font-family:'Courier New',monospace;
+ font-size:34px;font-weight:700;color:#666;letter-spacing:1px;z-index:5}
+#karaoke{position:absolute;top:238px;left:60px;width:960px;min-height:120px;
+ text-align:center;font-size:56px;line-height:1.25;font-weight:900;z-index:5;
+ --up:#C9BFA5;--said:#111;--on:#F97316}
+#karaoke .w{display:inline-block;margin:0 14px;color:var(--up)}
+#karaoke .w.said{color:var(--said)}
+#karaoke .w.on{color:var(--on)}
+.scene{position:absolute;top:420px;left:60px;width:440px}
+.pop{transform-origin:50% 50%}
+.mock{width:440px;background:#fff;border:4px solid #111;
+ border-radius:24px;box-shadow:10px 12px 0 rgba(17,17,17,.9);overflow:hidden;margin-bottom:20px}
+.mockBar{height:52px;background:#111;display:flex;align-items:center;gap:10px;padding:0 18px}
+.mockBar .dot{width:16px;height:16px;border-radius:50%}
+.mockBar .url{margin-left:8px;background:#fff;color:#111;font-family:Arial,sans-serif;
+ font-size:19px;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.mockBody{padding:20px 22px}
+.mockHead{font-size:28px;font-weight:900;line-height:1.15}
+.mockChart{display:block;margin-top:8px}
+.mockNum{font-size:56px;font-weight:900;color:#F97316;line-height:1;margin-top:12px}
+.mockSub{font-size:20px;font-weight:900;color:#555;letter-spacing:1px;margin-top:6px}
+.mockChip{display:inline-block;background:#111;color:#fff;font-size:24px;font-weight:900;
+ border-radius:999px;padding:8px 18px;margin-top:14px}
+.bignum{text-align:center;margin-bottom:20px}
+.bigval{font-size:150px;font-weight:900;line-height:1;color:#F97316}
+.bigsub{font-size:28px;font-weight:900;color:#555;letter-spacing:2px;margin-top:8px;text-align:center}
+.bars{display:flex;gap:14px;align-items:flex-end;height:200px;margin-top:26px}
+.bartrack{flex:1;height:200px;background:rgba(255,255,255,.45);border:3px solid #DDD2B8;
+ border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}
+.bar{width:100%;height:0;background:linear-gradient(180deg,#FF8A3D,#F97316);
+ border-radius:9px 9px 0 0;box-shadow:0 0 20px rgba(249,115,22,.35)}
+.stamp{width:428px;margin:6px 6px 24px;text-align:center;border:6px solid #F97316;border-radius:20px;
+ color:#F97316;background:rgba(255,255,255,.6);font-size:60px;font-weight:900;
+ letter-spacing:2px;padding:16px 0 12px;transform:rotate(-4deg);
+ box-shadow:6px 7px 0 rgba(17,17,17,.85);transform-origin:50% 50%}
+.stamp small{display:block;font-size:26px;letter-spacing:4px}
+.pills{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:20px}
+.bpill{background:#111;color:#fff;font-size:24px;font-weight:900;
+ letter-spacing:2px;border-radius:999px;padding:10px 22px;white-space:nowrap}
+.tags{display:flex;flex-direction:column;gap:12px;width:440px;margin-bottom:20px}
+.tag{background:#EFE6CE;border:2px solid #DDD2B8;border-radius:14px;
+ padding:12px 18px;font-size:24px;font-weight:900;color:#444}
+.tag b{color:#F97316}
+#narrGlow{position:absolute;left:500px;bottom:320px;width:520px;height:640px;
+ background:radial-gradient(ellipse at 50% 62%, rgba(0,0,0,.14), rgba(0,0,0,.03) 55%, transparent 72%)}
+#narrWrap{position:absolute;left:500px;bottom:320px;width:520px;height:640px;z-index:6}
+#narrWrap svg{width:100%;height:100%}
+#follow{position:absolute;left:60px;bottom:420px;width:330px;background:#1D7CFF;color:#fff;
+ text-align:center;font-size:44px;font-weight:900;padding:18px 0;border-radius:24px;
+ box-shadow:0 14px 34px rgba(29,124,255,.45);z-index:5}
+#foot{position:absolute;bottom:350px;left:60px;font-size:24px;font-weight:700;
+ color:#999;font-family:Arial,'DejaVu Sans',sans-serif;z-index:5}
+#wipe{position:absolute;top:0;left:-300px;width:280px;height:1920px;z-index:40;
+ background:linear-gradient(90deg,transparent,#F97316 50%,transparent);display:none}
+</style></head><body>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="prog"><div id="pfill"></div></div>
+<div id="label"></div>
+<div id="karaoke"></div>
+<div class='scene' id='sc-1' style='display:none' data-cs='0.0' data-ce='0.0' data-mode='zero'><div class='pop' data-t='0.0' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · 25 nov 2026</div></div><div class='mockBody'><div class='pop' data-t='0.0' data-idx='0'><div class='mockHead'>NIO LANZA<br>DOS CEREBROS NUEVOS</div></div><div class='pop' data-t='0.0' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#F97316' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#F97316' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='12' data-dec='0' data-pre='' data-suf=' AÑOS' data-dur='2.0' data-cs='0.0' data-ce='0.0' data-mode='zero'>0 AÑOS</span></div><div class='pop' data-t='0.0' data-idx='2'><div class='mockSub'>NWM 3.0 + NOMI 4.0</div></div><div class='pop' data-t='2.72' data-idx='3'><div class='mockChip'>GUANGZHOU · 25 NOV</div></div></div></div></div><div class='tags'><div class='pop' data-t='0.0' data-idx='0'><div class='tag'>evento · <b>NIO IN 2026</b></div></div><div class='pop' data-t='2.72' data-idx='1'><div class='tag'>ciudad · <b>Guangzhou</b></div></div></div></div><div class='scene' id='sc-2' style='display:none' data-cs='4.92' data-ce='5.62' data-mode='count'><div class='pop' data-t='3.12' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='12' data-dec='0' data-pre='' data-suf=' AÑOS' data-dur='2.0' data-cs='4.92' data-ce='5.62' data-mode='count'>0 AÑOS</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='3.28' data-idx='1'><div class='bigsub'>NWM 3.0 + NOMI 4.0</div></div></div><div class='pills'><div class='pop' data-t='5.3' data-idx='0'><div class='bpill'>NWM 3.0</div></div><div class='pop' data-t='6.16' data-idx='1'><div class='bpill'>NOMI 4.0</div></div></div></div><div class='scene' id='sc-3' style='display:none' data-cs='6.44' data-ce='6.44' data-mode='final'><div class='stamp' data-delay='0.4'>¡DOS CEREBROS!<small>EN UN CARRO</small></div><div class='pills'><div class='pop' data-t='8.28' data-idx='0'><div class='bpill'>NWM 3.0</div></div><div class='pop' data-t='9.24' data-idx='1'><div class='bpill'>NOMI 4.0</div></div></div><div class='tags'><div class='pop' data-t='8.28' data-idx='0'><div class='tag'>evento · <b>NIO IN 2026</b></div></div><div class='pop' data-t='9.24' data-idx='1'><div class='tag'>ciudad · <b>Guangzhou</b></div></div></div></div><div class='scene' id='sc-4' style='display:none' data-cs='9.74' data-ce='9.74' data-mode='final'><div class='pop' data-t='9.74' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · 25 nov 2026</div></div><div class='mockBody'><div class='pop' data-t='9.86' data-idx='0'><div class='mockHead'>NIO LANZA<br>DOS CEREBROS NUEVOS</div></div><div class='pop' data-t='9.74' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#F97316' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#F97316' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='12' data-dec='0' data-pre='' data-suf=' AÑOS' data-dur='2.0' data-cs='9.74' data-ce='9.74' data-mode='final'>0 AÑOS</span></div><div class='pop' data-t='9.86' data-idx='2'><div class='mockSub'>NWM 3.0 + NOMI 4.0</div></div><div class='pop' data-t='10.52' data-idx='3'><div class='mockChip'>GUANGZHOU · 25 NOV</div></div></div></div></div><div class='tags'><div class='pop' data-t='10.52' data-idx='0'><div class='tag'>evento · <b>NIO IN 2026</b></div></div><div class='pop' data-t='12.76' data-idx='1'><div class='tag'>ciudad · <b>Guangzhou</b></div></div></div></div><div class='scene' id='sc-5' style='display:none' data-cs='12.92' data-ce='12.92' data-mode='zero'><div class='pop' data-t='12.92' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='36' data-dec='0' data-pre='' data-suf=' VECES' data-dur='2.0' data-cs='12.92' data-ce='12.92' data-mode='zero'>0 VECES</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='12.92' data-idx='1'><div class='bigsub'>TERCERA GENERACIÓN</div></div></div><div class='pills'><div class='pop' data-t='15.2' data-idx='0'><div class='bpill'>3.ª GENERACIÓN</div></div><div class='pop' data-t='16.08' data-idx='1'><div class='bpill'>COMPRESIÓN 4D</div></div></div></div><div class='scene' id='sc-6' style='display:none' data-cs='16.24' data-ce='16.24' data-mode='zero'><div class='stamp' data-delay='0.4'>36 VECES<small>MENOS CÓMPUTO</small></div><div class='pills'><div class='pop' data-t='16.46' data-idx='0'><div class='bpill'>3.ª GENERACIÓN</div></div><div class='pop' data-t='19.28' data-idx='1'><div class='bpill'>COMPRESIÓN 4D</div></div></div><div class='tags'><div class='pop' data-t='16.46' data-idx='0'><div class='tag'>debut · <b>julio 2024</b></div></div><div class='pop' data-t='19.28' data-idx='1'><div class='tag'>técnica · <b>tubelet</b></div></div></div></div><div class='scene' id='sc-7' style='display:none' data-cs='20.44' data-ce='21.26' data-mode='count'><div class='pop' data-t='19.76' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · NWM 3.0</div></div><div class='mockBody'><div class='pop' data-t='19.76' data-idx='0'><div class='mockHead'>EL CARRO ENTIENDE<br>EL MUNDO FÍSICO</div></div><div class='pop' data-t='19.76' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#5A9E00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#5A9E00' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='36' data-dec='0' data-pre='' data-suf=' VECES' data-dur='2.0' data-cs='20.44' data-ce='21.26' data-mode='count'>0 VECES</span></div><div class='pop' data-t='19.76' data-idx='2'><div class='mockSub'>TERCERA GENERACIÓN</div></div><div class='pop' data-t='20.76' data-idx='3'><div class='mockChip'>DESDE JULIO 2024</div></div></div></div></div><div class='tags'><div class='pop' data-t='20.76' data-idx='0'><div class='tag'>debut · <b>julio 2024</b></div></div><div class='pop' data-t='19.76' data-idx='1'><div class='tag'>técnica · <b>tubelet</b></div></div></div></div><div class='scene' id='sc-8' style='display:none' data-cs='23.68' data-ce='24.62' data-mode='count'><div class='pop' data-t='23.0' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='78' data-dec='0' data-pre='' data-suf='%' data-dur='2.0' data-cs='23.68' data-ce='24.62' data-mode='count'>0%</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='23.16' data-idx='1'><div class='bigsub'>CHASIS −78% · VEHÍCULO −54%</div></div></div><div class='pills'><div class='pop' data-t='23.16' data-idx='0'><div class='bpill'>−78% CHASIS</div></div><div class='pop' data-t='25.9' data-idx='1'><div class='bpill'>−54% VEHÍCULO</div></div></div></div><div class='scene' id='sc-9' style='display:none' data-cs='26.22' data-ce='26.22' data-mode='final'><div class='stamp' data-delay='0.4'>¡MÁS RÁPIDO!<small>CHASIS −78%</small></div><div class='pills'><div class='pop' data-t='28.08' data-idx='0'><div class='bpill'>−78% CHASIS</div></div><div class='pop' data-t='26.68' data-idx='1'><div class='bpill'>−54% VEHÍCULO</div></div></div><div class='tags'><div class='pop' data-t='28.08' data-idx='0'><div class='tag'>chasis · <b>menos 78%</b></div></div><div class='pop' data-t='26.68' data-idx='1'><div class='tag'>vehículo · <b>menos 54%</b></div></div></div></div><div class='scene' id='sc-10' style='display:none' data-cs='29.18' data-ce='29.18' data-mode='zero'><div class='pop' data-t='29.18' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · entrenamiento</div></div><div class='mockBody'><div class='pop' data-t='29.64' data-idx='0'><div class='mockHead'>APRENDE SIN<br>RENDERIZAR VIDEO</div></div><div class='pop' data-t='29.18' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#5A9E00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#5A9E00' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='5' data-dec='0' data-pre='' data-suf=' VECES' data-dur='2.0' data-cs='29.18' data-ce='29.18' data-mode='zero'>0 VECES</span></div><div class='pop' data-t='29.64' data-idx='2'><div class='mockSub'>DOBLE BUCLE CERRADO</div></div><div class='pop' data-t='31.86' data-idx='3'><div class='mockChip'>OBSERVACIÓN + LATENTE</div></div></div></div></div><div class='tags'><div class='pop' data-t='30.54' data-idx='0'><div class='tag'>bucle 1 · <b>observación</b></div></div><div class='pop' data-t='30.54' data-idx='1'><div class='tag'>bucle 2 · <b>latente</b></div></div></div></div><div class='scene' id='sc-11' style='display:none' data-cs='32.34' data-ce='32.34' data-mode='zero'><div class='pop' data-t='32.34' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='5' data-dec='0' data-pre='' data-suf=' VECES' data-dur='2.0' data-cs='32.34' data-ce='32.34' data-mode='zero'>0 VECES</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='32.34' data-idx='1'><div class='bigsub'>DOBLE BUCLE CERRADO</div></div></div><div class='pills'><div class='pop' data-t='32.52' data-idx='0'><div class='bpill'>×5 EFICIENCIA</div></div><div class='pop' data-t='35.1' data-idx='1'><div class='bpill'>×7 DATOS</div></div></div></div><div class='scene' id='sc-12' style='display:none' data-cs='36.84' data-ce='37.4' data-mode='count'><div class='stamp' data-delay='0.4'>DOBLE BUCLE<small>SIN VIDEO</small></div><div class='pills'><div class='pop' data-t='36.84' data-idx='0'><div class='bpill'>×5 EFICIENCIA</div></div><div class='pop' data-t='38.46' data-idx='1'><div class='bpill'>×7 DATOS</div></div></div><div class='tags'><div class='pop' data-t='38.68' data-idx='0'><div class='tag'>bucle 1 · <b>observación</b></div></div><div class='pop' data-t='38.68' data-idx='1'><div class='tag'>bucle 2 · <b>latente</b></div></div></div></div><div class='scene' id='sc-13' style='display:none' data-cs='41.12' data-ce='42.4' data-mode='count'><div class='pop' data-t='39.0' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · diciembre</div></div><div class='mockBody'><div class='pop' data-t='39.22' data-idx='0'><div class='mockHead'>MENOS MANOS<br>EN EL VOLANTE</div></div><div class='pop' data-t='39.0' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 42 L70 72 L140 46 L210 76 L280 50 L360 72 L424 46' fill='none' stroke='#F97316' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='46' r='10' fill='#F97316' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='40' data-dec='0' data-pre='' data-suf='%' data-dur='2.0' data-cs='41.12' data-ce='42.4' data-mode='count'>0%</span></div><div class='pop' data-t='39.22' data-idx='2'><div class='mockSub'>40% MENOS INTERVENCIONES</div></div><div class='pop' data-t='42.22' data-idx='3'><div class='mockChip'>DICIEMBRE · 4 SISTEMAS</div></div></div></div></div><div class='tags'><div class='pop' data-t='41.12' data-idx='0'><div class='tag'>conductor · <b>40% menos</b></div></div><div class='pop' data-t='42.22' data-idx='1'><div class='tag'>seguridad · <b>60% más</b></div></div></div></div><div class='scene' id='sc-14' style='display:none' data-cs='42.4' data-ce='42.4' data-mode='final'><div class='pop' data-t='42.4' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='40' data-dec='0' data-pre='' data-suf='%' data-dur='2.0' data-cs='42.4' data-ce='42.4' data-mode='final'>0%</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='42.4' data-idx='1'><div class='bigsub'>40% MENOS INTERVENCIONES</div></div></div><div class='pills'><div class='pop' data-t='42.62' data-idx='0'><div class='bpill'>BANYAN · CEDAR</div></div><div class='pop' data-t='45.26' data-idx='1'><div class='bpill'>CEDAR S · COCONUT+</div></div></div></div><div class='scene' id='sc-15' style='display:none' data-cs='46.44' data-ce='46.44' data-mode='final'><div class='stamp' data-delay='0.4'>¡40% MENOS!<small>INTERVENCIONES</small></div><div class='pills'><div class='pop' data-t='47.3' data-idx='0'><div class='bpill'>BANYAN · CEDAR</div></div><div class='pop' data-t='47.72' data-idx='1'><div class='bpill'>CEDAR S · COCONUT+</div></div></div><div class='tags'><div class='pop' data-t='46.72' data-idx='0'><div class='tag'>conductor · <b>40% menos</b></div></div><div class='pop' data-t='49.4' data-idx='1'><div class='tag'>seguridad · <b>60% más</b></div></div></div></div><div class='scene' id='sc-16' style='display:none' data-cs='49.78' data-ce='49.78' data-mode='zero'><div class='pop' data-t='49.78' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · NOMI 4.0</div></div><div class='mockBody'><div class='pop' data-t='49.78' data-idx='0'><div class='mockHead'>UN CEREBRO DE<br>CIEN MIL MILLONES</div></div><div class='pop' data-t='49.78' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#5A9E00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#5A9E00' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='100' data-dec='0' data-pre='' data-suf=' MIL M' data-dur='2.0' data-cs='49.78' data-ce='49.78' data-mode='zero'>0 MIL M</span></div><div class='pop' data-t='49.78' data-idx='2'><div class='mockSub'>MODELO MOE EMOCIONAL</div></div><div class='pop' data-t='51.66' data-idx='3'><div class='mockChip'>12 AÑOS DE NOMI</div></div></div></div></div><div class='tags'><div class='pop' data-t='52.0' data-idx='0'><div class='tag'>cerebro · <b>más de 100.000 M</b></div></div><div class='pop' data-t='52.51' data-idx='1'><div class='tag'>edad · <b>12 años</b></div></div></div></div><div class='scene' id='sc-17' style='display:none' data-cs='53.26' data-ce='53.26' data-mode='zero'><div class='pop' data-t='53.26' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='100' data-dec='0' data-pre='' data-suf=' MIL M' data-dur='2.0' data-cs='53.26' data-ce='53.26' data-mode='zero'>0 MIL M</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='53.26' data-idx='1'><div class='bigsub'>MODELO MOE EMOCIONAL</div></div></div><div class='pills'><div class='pop' data-t='54.5' data-idx='0'><div class='bpill'>MOE · 100 MIL M</div></div><div class='pop' data-t='53.5' data-idx='1'><div class='bpill'>4.ª GENERACIÓN</div></div></div></div><div class='scene' id='sc-18' style='display:none' data-cs='58.32' data-ce='59.06' data-mode='count'><div class='stamp' data-delay='0.4'>CIEN MIL M<small>PARÁMETROS</small></div><div class='pills'><div class='pop' data-t='57.48' data-idx='0'><div class='bpill'>MOE · 100 MIL M</div></div><div class='pop' data-t='59.18' data-idx='1'><div class='bpill'>4.ª GENERACIÓN</div></div></div><div class='tags'><div class='pop' data-t='58.32' data-idx='0'><div class='tag'>cerebro · <b>más de 100.000 M</b></div></div><div class='pop' data-t='59.18' data-idx='1'><div class='tag'>edad · <b>12 años</b></div></div></div></div><div class='scene' id='sc-19' style='display:none' data-cs='60.28' data-ce='60.28' data-mode='zero'><div class='pop' data-t='60.28' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · agente nativo</div></div><div class='mockBody'><div class='pop' data-t='60.48' data-idx='0'><div class='mockHead'>EL CARRO DECIDE<br>Y ACTÚA SOLO</div></div><div class='pop' data-t='60.28' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 42 L70 72 L140 46 L210 76 L280 50 L360 72 L424 46' fill='none' stroke='#F97316' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='46' r='10' fill='#F97316' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='6' data-dec='0' data-pre='' data-suf=' DÉCIMAS' data-dur='2.0' data-cs='60.28' data-ce='60.28' data-mode='zero'>0 DÉCIMAS</span></div><div class='pop' data-t='60.48' data-idx='2'><div class='mockSub'>PRIMER FRAMEWORK NATIVO</div></div><div class='pop' data-t='62.02' data-idx='3'><div class='mockChip'>PERCIBE · PLANEA · EJECUTA</div></div></div></div></div><div class='tags'><div class='pop' data-t='60.48' data-idx='0'><div class='tag'>respuesta · <b>seis décimas</b></div></div><div class='pop' data-t='61.14' data-idx='1'><div class='tag'>agente · <b>nativo</b></div></div></div></div><div class='scene' id='sc-20' style='display:none' data-cs='63.58' data-ce='63.58' data-mode='zero'><div class='pop' data-t='63.58' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='6' data-dec='0' data-pre='' data-suf=' DÉCIMAS' data-dur='2.0' data-cs='63.58' data-ce='63.58' data-mode='zero'>0 DÉCIMAS</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='63.74' data-idx='1'><div class='bigsub'>PRIMER FRAMEWORK NATIVO</div></div></div><div class='pills'><div class='pop' data-t='63.74' data-idx='0'><div class='bpill'>0,6 SEGUNDOS</div></div><div class='pop' data-t='66.5' data-idx='1'><div class='bpill'>PERCIBE Y EJECUTA</div></div></div></div><div class='scene' id='sc-21' style='display:none' data-cs='69.06' data-ce='69.24' data-mode='count'><div class='stamp' data-delay='0.4'>¡SOLO!<small>EN 0,6 S</small></div><div class='pills'><div class='pop' data-t='69.06' data-idx='0'><div class='bpill'>0,6 SEGUNDOS</div></div><div class='pop' data-t='67.16' data-idx='1'><div class='bpill'>PERCIBE Y EJECUTA</div></div></div><div class='tags'><div class='pop' data-t='69.06' data-idx='0'><div class='tag'>respuesta · <b>seis décimas</b></div></div><div class='pop' data-t='69.72' data-idx='1'><div class='tag'>agente · <b>nativo</b></div></div></div></div><div class='scene' id='sc-22' style='display:none' data-cs='70.6' data-ce='70.6' data-mode='zero'><div class='pop' data-t='70.6' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · despliegue</div></div><div class='mockBody'><div class='pop' data-t='70.6' data-idx='0'><div class='mockHead'>LLEGA EN<br>DICIEMBRE</div></div><div class='pop' data-t='70.6' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#5A9E00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#5A9E00' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='7500' data-dec='0' data-pre='' data-suf=' AGENTES' data-dur='2.0' data-cs='70.6' data-ce='70.6' data-mode='zero'>0 AGENTES</span></div><div class='pop' data-t='70.6' data-idx='2'><div class='mockSub'>CEDAR 2.0.0 PRIMERO</div></div><div class='pop' data-t='71.82' data-idx='3'><div class='mockChip'>2.º TRIMESTRE 2027 · RESTO</div></div></div></div></div><div class='tags'><div class='pop' data-t='71.52' data-idx='0'><div class='tag'>primero · <b>Cedar 2.0.0</b></div></div><div class='pop' data-t='73.68' data-idx='1'><div class='tag'>empresa · <b>7.500 agentes</b></div></div></div></div><div class='scene' id='sc-23' style='display:none' data-cs='73.82' data-ce='73.82' data-mode='zero'><div class='pop' data-t='73.82' data-idx='0'><div class='bignum'><div class='bigval'><span class='cnt' data-v='7500' data-dec='0' data-pre='' data-suf=' AGENTES' data-dur='2.0' data-cs='73.82' data-ce='73.82' data-mode='zero'>0 AGENTES</span></div><div class='bars'><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div><div class='bartrack'><div class='bar'></div></div></div></div><div class='pop' data-t='73.82' data-idx='1'><div class='bigsub'>CEDAR 2.0.0 PRIMERO</div></div></div><div class='pills'><div class='pop' data-t='75.16' data-idx='0'><div class='bpill'>CEDAR 2.0.0</div></div><div class='pop' data-t='74.52' data-idx='1'><div class='bpill'>2.º TRIMESTRE 2027</div></div></div></div><div class='scene' id='sc-24' style='display:none' data-cs='77.26' data-ce='78.08' data-mode='count'><div class='stamp' data-delay='0.4'>¿Y TÚ?<small>¿TE SUBES?</small></div><div class='pills'><div class='pop' data-t='77.8' data-idx='0'><div class='bpill'>CEDAR 2.0.0</div></div><div class='pop' data-t='79.62' data-idx='1'><div class='bpill'>2.º TRIMESTRE 2027</div></div></div><div class='tags'><div class='pop' data-t='77.8' data-idx='0'><div class='tag'>primero · <b>Cedar 2.0.0</b></div></div><div class='pop' data-t='77.26' data-idx='1'><div class='tag'>empresa · <b>7.500 agentes</b></div></div></div></div><div class='scene' id='sc-25' style='display:none' data-cs='80.42' data-ce='80.42' data-mode='final'><div class='pop' data-t='80.42' data-idx='0'><div class='mock'><div class='mockBar'><div class='dot' style='background:#F97316'></div><div class='dot' style='background:#F5C518'></div><div class='dot' style='background:#5A9E00'></div><div class='url'>nio.com · despliegue</div></div><div class='mockBody'><div class='pop' data-t='80.42' data-idx='0'><div class='mockHead'>LLEGA EN<br>DICIEMBRE</div></div><div class='pop' data-t='80.42' data-idx='1'><svg class='mockChart' viewBox='0 0 432 110' width='392' height='100'><line x1='8' y1='102' x2='424' y2='102' stroke='#E7DCC4' stroke-width='3'/><line x1='110' y1='8' x2='110' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='216' y1='8' x2='216' y2='102' stroke='#EFE6CE' stroke-width='2'/><line x1='322' y1='8' x2='322' y2='102' stroke='#EFE6CE' stroke-width='2'/><path class='drawline' d='M8 88 L70 92 L140 78 L210 60 L280 38 L360 22 L424 10' fill='none' stroke='#5A9E00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle class='dot-end' cx='424' cy='10' r='10' fill='#5A9E00' opacity='0'/></svg></div><div class='mockNum'><span class='cnt' data-v='7500' data-dec='0' data-pre='' data-suf=' AGENTES' data-dur='2.0' data-cs='80.42' data-ce='80.42' data-mode='final'>0 AGENTES</span></div><div class='pop' data-t='80.42' data-idx='2'><div class='mockSub'>CEDAR 2.0.0 PRIMERO</div></div><div class='pop' data-t='80.88' data-idx='3'><div class='mockChip'>2.º TRIMESTRE 2027 · RESTO</div></div></div></div></div><div class='tags'><div class='pop' data-t='80.88' data-idx='0'><div class='tag'>primero · <b>Cedar 2.0.0</b></div></div><div class='pop' data-t='81.84' data-idx='1'><div class='tag'>empresa · <b>7.500 agentes</b></div></div></div></div>
+<div id="follow" style="opacity:0">SÍGUEME</div>
+<div id="narrGlow"></div>
+<div id="narrWrap"><svg id="narr" viewBox="0 0 520 640" width="480" height="591">
+ <defs>
+  <clipPath id="faceClip"><ellipse cx="330" cy="290" rx="100" ry="118"/></clipPath>
+ </defs>
+ <g id="narrAll">
+  <rect x="310" y="382" width="40" height="68" fill="#8f8f8f"/>
+  <polygon points="310,382 326,382 322,450 310,450" fill="#767676"/>
+  <path d="M150 640 L150 545 Q200 482 330 482 Q460 482 510 545 L510 640 Z" fill="#111111"/>
+  <path d="M282 492 Q330 524 378 492" fill="none" stroke="#333333" stroke-width="6"/>
+  <path d="M210 560 Q240 600 226 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M450 560 Q420 600 434 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 520 Q330 580 330 640" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <g id="armPoint" class="gest">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="26" ry="24" fill="#b8b8b8"/>
+    <rect x="48" y="398" width="48" height="15" rx="7" fill="#b8b8b8" transform="rotate(-38 72 405)"/>
+    <rect x="66" y="440" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="70" y="454" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="armOpen" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="28" ry="26" fill="#b8b8b8"/>
+    <rect x="52" y="392" width="13" height="44" rx="6" fill="#b8b8b8" transform="rotate(-22 58 414)"/>
+    <rect x="68" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(-8 74 410)"/>
+    <rect x="84" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(6 90 410)"/>
+    <rect x="98" y="392" width="13" height="42" rx="6" fill="#b8b8b8" transform="rotate(20 104 413)"/>
+  </g>
+  <g id="armThumb" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="27" ry="25" fill="#b8b8b8"/>
+    <rect x="76" y="382" width="16" height="46" rx="8" fill="#b8b8b8" transform="rotate(-14 84 405)"/>
+    <rect x="62" y="420" width="34" height="14" rx="7" fill="#a8a8a8"/>
+    <rect x="64" y="436" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="66" y="451" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="narrHead">
+    <ellipse cx="232" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <ellipse cx="428" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <g id="hairG" fill="#111111">
+      <circle cx="330" cy="118" r="42"/><circle cx="272" cy="132" r="38"/><circle cx="388" cy="132" r="38"/>
+      <circle cx="228" cy="168" r="36"/><circle cx="432" cy="168" r="36"/><circle cx="330" cy="88" r="36"/>
+      <circle cx="282" cy="92" r="32"/><circle cx="378" cy="92" r="32"/><circle cx="240" cy="118" r="30"/>
+      <circle cx="420" cy="118" r="30"/><circle cx="212" cy="212" r="30"/><circle cx="448" cy="212" r="30"/>
+      <circle cx="252" cy="205" r="26"/><circle cx="408" cy="205" r="26"/><circle cx="330" cy="148" r="40"/>
+      <circle cx="300" cy="180" r="28"/><circle cx="360" cy="180" r="28"/>
+      <circle cx="222" cy="258" r="22"/><circle cx="438" cy="258" r="22"/>
+    </g>
+    <g fill="#333333">
+      <circle cx="318" cy="86" r="14"/><circle cx="262" cy="104" r="12"/><circle cx="392" cy="104" r="12"/>
+      <circle cx="224" cy="150" r="11"/><circle cx="436" cy="150" r="11"/><circle cx="330" cy="62" r="12"/>
+    </g>
+    <g fill="#4a4a4a">
+      <circle cx="306" cy="74" r="6"/><circle cx="356" cy="78" r="6"/><circle cx="246" cy="128" r="5"/>
+      <circle cx="414" cy="128" r="5"/><circle cx="210" cy="196" r="5"/><circle cx="450" cy="196" r="5"/>
+    </g>
+    <ellipse cx="330" cy="290" rx="100" ry="118" fill="#d9d9d9"/>
+    <g clip-path="url(#faceClip)">
+      <polygon points="232,170 302,170 288,410 228,410" fill="#b0b0b0"/>
+      <polygon points="372,170 430,190 424,410 380,410" fill="#f4f4f4"/>
+      <polygon points="318,300 340,300 334,354 324,354" fill="#b0b0b0"/>
+      <ellipse cx="296" cy="252" rx="30" ry="16" fill="#ececec" opacity="0.6"/>
+    </g>
+    <path d="M262 266 Q290 254 316 262" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M344 262 Q370 254 398 266" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g id="eyeL"><ellipse cx="290" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupL"><circle cx="290" cy="296" r="7.5" fill="#111111"/><circle cx="293" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <g id="eyeR"><ellipse cx="370" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupR"><circle cx="370" cy="296" r="7.5" fill="#111111"/><circle cx="373" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <path d="M322 296 Q330 291 338 296" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M258 296 L234 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M402 296 L426 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="272" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 272 286)"/>
+    <ellipse cx="352" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 352 286)"/>
+    <path d="M330 306 Q342 336 330 350" stroke="#a8a8a8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g id="mouthG">
+      <path d="M298 384 Q312 374 330 378 Q348 374 362 384 Q348 390 330 390 Q312 390 298 384 Z" fill="#111111"/>
+      <path d="M298 398 Q330 410 362 398 Q350 406 330 406 Q310 406 298 398 Z" fill="#555555"/>
+      <ellipse id="mouth" cx="330" cy="388" rx="30" ry="2.5" fill="#1a1a1a"/>
+      <ellipse id="tongue" cx="330" cy="393" rx="14" ry="3" fill="#7a2a2a" opacity="0"/>
+      <rect id="teeth" x="302" y="381" width="56" height="5" rx="2" fill="#ffffff" opacity="0"/>
+    </g>
+    <path d="M306 414 Q330 408 354 414 Q352 442 330 448 Q308 442 306 414 Z" fill="#111111"/>
+  </g>
+ </g>
+</svg></div>
+<div id="foot">Fuentes: NIO, QbitAI, CnEVPost · 25 nov 2026</div>
+<div id="wipe"></div>
+</div>
+<script>
+const P = {"total": 83.8, "cuts": [3.12, 6.44, 9.74, 12.92, 16.24, 19.76, 23.0, 26.22, 29.18, 32.34, 35.62, 39.0, 42.4, 46.44, 49.78, 53.26, 56.4, 60.28, 63.58, 66.86, 70.6, 73.82, 77.06, 80.42], "subs": [{"start": 0.0, "end": 3.12, "parent": 0, "visual": "mock", "sync": {"mode": "zero", "cnt_start": 0.0, "cnt_end": 0.0, "head_at": 0.0, "stamp_at": null, "chip_at": 2.72, "items": [2.72, 0.72, 2.72, 0.0, 2.72], "runs": [[0.72, 1.0]]}, "label": "// 01 · el gancho"}, {"start": 3.12, "end": 6.44, "parent": 0, "visual": "big", "sync": {"mode": "count", "cnt_start": 4.92, "cnt_end": 5.62, "head_at": 3.28, "stamp_at": null, "chip_at": 3.28, "items": [3.28, 5.3, 6.16, 5.3, 6.16], "runs": [[3.28, 3.64], [4.92, 5.62]]}, "label": "// 02 · el gancho"}, {"start": 6.44, "end": 9.74, "parent": 0, "visual": "stamp", "sync": {"mode": "final", "cnt_start": 6.44, "cnt_end": 6.44, "head_at": 6.5, "stamp_at": 6.5, "chip_at": 8.28, "items": [8.28, 8.28, 9.24, 8.28, 9.24], "runs": [[8.28, 8.66]]}, "label": "// 03 · el gancho"}, {"start": 9.74, "end": 12.92, "parent": 0, "visual": "mock", "sync": {"mode": "final", "cnt_start": 9.74, "cnt_end": 9.74, "head_at": 9.86, "stamp_at": null, "chip_at": 10.52, "items": [10.52, 10.52, 10.12, 10.52, 12.76], "runs": [[10.52, 10.82]]}, "label": "// 04 · el gancho"}, {"start": 12.92, "end": 16.24, "parent": 1, "visual": "big", "sync": {"mode": "zero", "cnt_start": 12.92, "cnt_end": 12.92, "head_at": 12.92, "stamp_at": null, "chip_at": 14.38, "items": [14.38, 15.2, 16.08, 14.38, 16.08], "runs": [[14.76, 15.42]]}, "label": "// 05 · el modelo de mundo"}, {"start": 16.24, "end": 19.76, "parent": 1, "visual": "stamp", "sync": {"mode": "zero", "cnt_start": 16.24, "cnt_end": 16.24, "head_at": 16.24, "stamp_at": 16.24, "chip_at": 16.46, "items": [16.46, 16.46, 19.28, 16.46, 19.28], "runs": []}, "label": "// 06 · el modelo de mundo"}, {"start": 19.76, "end": 23.0, "parent": 1, "visual": "mock", "sync": {"mode": "count", "cnt_start": 20.44, "cnt_end": 21.26, "head_at": 19.76, "stamp_at": null, "chip_at": 20.76, "items": [20.76, 20.76, 22.7, 20.76, 19.76], "runs": [[20.44, 21.26]]}, "label": "// 07 · el modelo de mundo"}, {"start": 23.0, "end": 26.22, "parent": 2, "visual": "big", "sync": {"mode": "count", "cnt_start": 23.68, "cnt_end": 24.62, "head_at": 23.16, "stamp_at": null, "chip_at": 23.16, "items": [23.16, 23.16, 25.9, 23.16, 25.9], "runs": [[23.68, 24.62]]}, "label": "// 08 · la velocidad"}, {"start": 26.22, "end": 29.18, "parent": 2, "visual": "stamp", "sync": {"mode": "final", "cnt_start": 26.22, "cnt_end": 26.22, "head_at": 26.22, "stamp_at": 26.22, "chip_at": 28.08, "items": [28.08, 28.08, 26.68, 28.08, 26.68], "runs": [[27.08, 28.4]]}, "label": "// 09 · la velocidad"}, {"start": 29.18, "end": 32.34, "parent": 3, "visual": "mock", "sync": {"mode": "zero", "cnt_start": 29.18, "cnt_end": 29.18, "head_at": 29.64, "stamp_at": null, "chip_at": 31.86, "items": [31.86, 31.56, 32.24, 30.54, 30.54], "runs": [[31.56, 31.86]]}, "label": "// 10 · el entrenamiento"}, {"start": 32.34, "end": 35.62, "parent": 3, "visual": "big", "sync": {"mode": "zero", "cnt_start": 32.34, "cnt_end": 32.34, "head_at": 32.34, "stamp_at": null, "chip_at": 34.12, "items": [34.12, 32.52, 35.1, 32.52, 34.12], "runs": []}, "label": "// 11 · el entrenamiento"}, {"start": 35.62, "end": 39.0, "parent": 3, "visual": "stamp", "sync": {"mode": "count", "cnt_start": 36.84, "cnt_end": 37.4, "head_at": 35.62, "stamp_at": 35.62, "chip_at": 36.32, "items": [36.32, 36.84, 38.46, 38.68, 38.68], "runs": [[36.84, 37.4], [38.46, 39.0]]}, "label": "// 12 · el entrenamiento"}, {"start": 39.0, "end": 42.4, "parent": 4, "visual": "mock", "sync": {"mode": "count", "cnt_start": 41.12, "cnt_end": 42.4, "head_at": 39.22, "stamp_at": null, "chip_at": 42.22, "items": [42.22, 39.22, 42.22, 41.12, 42.22], "runs": [[41.12, 42.4]]}, "label": "// 13 · en la carretera"}, {"start": 42.4, "end": 46.44, "parent": 4, "visual": "big", "sync": {"mode": "final", "cnt_start": 42.4, "cnt_end": 42.4, "head_at": 42.4, "stamp_at": null, "chip_at": 44.16, "items": [44.16, 42.62, 45.26, 42.4, 43.56], "runs": [[43.56, 44.4]]}, "label": "// 14 · en la carretera"}, {"start": 46.44, "end": 49.78, "parent": 4, "visual": "stamp", "sync": {"mode": "final", "cnt_start": 46.44, "cnt_end": 46.44, "head_at": 46.44, "stamp_at": 46.44, "chip_at": 46.84, "items": [46.84, 47.3, 47.72, 46.72, 49.4], "runs": []}, "label": "// 15 · en la carretera"}, {"start": 49.78, "end": 53.26, "parent": 5, "visual": "mock", "sync": {"mode": "zero", "cnt_start": 49.78, "cnt_end": 49.78, "head_at": 49.78, "stamp_at": null, "chip_at": 51.66, "items": [51.66, 52.0, 52.0, 52.0, 52.51], "runs": [[52.0, 52.24]]}, "label": "// 16 · NOMI 4.0"}, {"start": 53.26, "end": 56.4, "parent": 5, "visual": "big", "sync": {"mode": "zero", "cnt_start": 53.26, "cnt_end": 53.26, "head_at": 53.26, "stamp_at": null, "chip_at": 54.24, "items": [54.24, 54.5, 53.5, 55.62, 54.24], "runs": [[54.24, 54.8]]}, "label": "// 17 · NOMI 4.0"}, {"start": 56.4, "end": 60.28, "parent": 5, "visual": "stamp", "sync": {"mode": "count", "cnt_start": 58.32, "cnt_end": 59.06, "head_at": 56.54, "stamp_at": 56.54, "chip_at": 58.7, "items": [58.7, 57.48, 59.18, 58.32, 59.18], "runs": [[58.32, 59.06]]}, "label": "// 18 · NOMI 4.0"}, {"start": 60.28, "end": 63.58, "parent": 6, "visual": "mock", "sync": {"mode": "zero", "cnt_start": 60.28, "cnt_end": 60.28, "head_at": 60.48, "stamp_at": null, "chip_at": 62.02, "items": [62.02, 60.48, 62.02, 60.48, 61.14], "runs": []}, "label": "// 19 · el agente"}, {"start": 63.58, "end": 66.86, "parent": 6, "visual": "big", "sync": {"mode": "zero", "cnt_start": 63.58, "cnt_end": 63.58, "head_at": 63.74, "stamp_at": null, "chip_at": 66.5, "items": [66.5, 63.74, 66.5, 63.74, 66.5], "runs": []}, "label": "// 20 · el agente"}, {"start": 66.86, "end": 70.6, "parent": 6, "visual": "stamp", "sync": {"mode": "count", "cnt_start": 69.06, "cnt_end": 69.24, "head_at": 67.16, "stamp_at": 67.6, "chip_at": 67.16, "items": [67.16, 69.06, 67.16, 69.06, 69.72], "runs": [[69.06, 69.24]]}, "label": "// 21 · el agente"}, {"start": 70.6, "end": 73.82, "parent": 7, "visual": "mock", "sync": {"mode": "zero", "cnt_start": 70.6, "cnt_end": 70.6, "head_at": 70.6, "stamp_at": null, "chip_at": 71.82, "items": [71.82, 71.52, 71.82, 71.52, 73.68], "runs": [[71.82, 72.02]]}, "label": "// 22 · la pregunta"}, {"start": 73.82, "end": 77.06, "parent": 7, "visual": "big", "sync": {"mode": "zero", "cnt_start": 73.82, "cnt_end": 73.82, "head_at": 73.82, "stamp_at": null, "chip_at": 73.82, "items": [73.82, 75.16, 74.52, 75.16, 76.9], "runs": [[75.16, 75.69]]}, "label": "// 23 · la pregunta"}, {"start": 77.06, "end": 80.42, "parent": 7, "visual": "stamp", "sync": {"mode": "count", "cnt_start": 77.26, "cnt_end": 78.08, "head_at": 77.06, "stamp_at": 77.06, "chip_at": 77.8, "items": [77.8, 77.8, 79.62, 77.8, 77.26], "runs": [[77.26, 78.08]]}, "label": "// 24 · la pregunta"}, {"start": 80.42, "end": 83.8, "parent": 7, "visual": "mock", "sync": {"mode": "final", "cnt_start": 80.42, "cnt_end": 80.42, "head_at": 80.42, "stamp_at": null, "chip_at": 80.88, "items": [80.88, 80.88, 81.84, 80.88, 81.84], "runs": []}, "label": "// 25 · la pregunta"}], "chunks": [[0, 1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20], [21, 22, 23, 24], [25, 26, 27], [28, 29, 30, 31], [32, 33, 34], [35, 36], [37, 38, 39, 40], [41, 42, 43, 44], [45, 46, 47], [48, 49, 50, 51], [52, 53, 54, 55], [56, 57, 58], [59, 60, 61, 62], [63, 64, 65, 66], [67, 68], [69, 70, 71, 72], [73, 74, 75, 76], [77, 78, 79], [80, 81], [82, 83, 84, 85], [86, 87, 88, 89], [90, 91], [92, 93, 94, 95], [96, 97, 98, 99], [100, 101], [102, 103, 104, 105], [106, 107, 108, 109], [110, 111, 112], [113, 114, 115, 116], [117, 118, 119], [120, 121], [122, 123, 124, 125], [126, 127, 128, 129], [130, 131], [132, 133, 134, 135], [136, 137, 138, 139], [140, 141], [142, 143, 144, 145], [146, 147, 148], [149, 150], [151, 152, 153, 154], [155, 156, 157], [158, 159, 160, 161], [162, 163, 164, 165], [166, 167], [168, 169, 170, 171], [172, 173, 174, 175], [176, 177, 178, 179], [180, 181, 182, 183], [184, 185, 186, 187], [188, 189, 190], [191, 192, 193, 194], [195, 196, 197, 198], [199, 200, 201, 202], [203, 204, 205], [206, 207], [208, 209, 210, 211], [212, 213, 214, 215], [216, 217, 218, 219], [220, 221, 222, 223], [224, 225, 226, 227], [228, 229, 230], [231, 232, 233, 234], [235, 236, 237], [238, 239], [240, 241, 242, 243], [244, 245, 246]], "words": [{"word": "Nio", "start": 0.0, "end": 0.2}, {"word": "presentó", "start": 0.2, "end": 0.72}, {"word": "dos", "start": 0.72, "end": 1.0}, {"word": "cerebros", "start": 1.0, "end": 1.34}, {"word": "para", "start": 1.34, "end": 1.52}, {"word": "sus", "start": 1.52, "end": 1.7}, {"word": "carros.", "start": 1.7, "end": 2.04}, {"word": "En", "start": 2.54, "end": 2.72}, {"word": "Guangzhou", "start": 2.72, "end": 3.12}, {"word": "el", "start": 3.12, "end": 3.28}, {"word": "veinticinco", "start": 3.28, "end": 3.64}, {"word": "de", "start": 3.64, "end": 3.88}, {"word": "noviembre,", "start": 3.88, "end": 4.28}, {"word": "celebrando", "start": 4.48, "end": 4.92}, {"word": "doce", "start": 4.92, "end": 5.3}, {"word": "años,", "start": 5.3, "end": 5.62}, {"word": "lanzó", "start": 6.16, "end": 6.44}, {"word": "el", "start": 6.44, "end": 6.5}, {"word": "modelo", "start": 6.5, "end": 6.7}, {"word": "de", "start": 6.7, "end": 6.94}, {"word": "mundo", "start": 6.94, "end": 7.12}, {"word": "ene", "start": 7.12, "end": 7.507}, {"word": "uve", "start": 7.507, "end": 7.893}, {"word": "eme", "start": 7.893, "end": 8.28}, {"word": "tres", "start": 8.28, "end": 8.66}, {"word": "punto", "start": 8.66, "end": 8.95}, {"word": "cero", "start": 8.95, "end": 9.24}, {"word": "y", "start": 9.24, "end": 9.74}, {"word": "el", "start": 9.74, "end": 9.86}, {"word": "agente", "start": 9.86, "end": 10.12}, {"word": "Nomi", "start": 10.12, "end": 10.52}, {"word": "cuatro", "start": 10.52, "end": 10.82}, {"word": "punto", "start": 10.82, "end": 11.12}, {"word": "cero.", "start": 11.12, "end": 11.42}, {"word": "Tercera", "start": 11.96, "end": 12.3}, {"word": "generación", "start": 12.3, "end": 12.76}, {"word": "del", "start": 12.76, "end": 12.92}, {"word": "modelo", "start": 12.92, "end": 13.18}, {"word": "de", "start": 13.18, "end": 13.32}, {"word": "mundo,", "start": 13.32, "end": 13.58}, {"word": "nacido", "start": 13.88, "end": 14.28}, {"word": "en", "start": 14.28, "end": 14.38}, {"word": "julio", "start": 14.38, "end": 14.68}, {"word": "de", "start": 14.68, "end": 14.76}, {"word": "dos", "start": 14.76, "end": 14.98}, {"word": "mil", "start": 14.98, "end": 15.2}, {"word": "veinticuatro.", "start": 15.2, "end": 15.42}, {"word": "El", "start": 16.08, "end": 16.24}, {"word": "carro", "start": 16.24, "end": 16.46}, {"word": "entiende", "start": 16.46, "end": 16.74}, {"word": "el", "start": 16.74, "end": 16.9}, {"word": "mundo", "start": 16.9, "end": 17.06}, {"word": "físico", "start": 17.06, "end": 17.54}, {"word": "y", "start": 17.54, "end": 17.76}, {"word": "anticipa", "start": 17.76, "end": 18.2}, {"word": "la", "start": 18.2, "end": 18.3}, {"word": "carretera,", "start": 18.3, "end": 18.74}, {"word": "con", "start": 19.1, "end": 19.28}, {"word": "compresión", "start": 19.28, "end": 19.76}, {"word": "tubelet", "start": 19.76, "end": 20.14}, {"word": "y", "start": 20.14, "end": 20.44}, {"word": "treinta", "start": 20.44, "end": 20.547}, {"word": "y", "start": 20.547, "end": 20.653}, {"word": "seis", "start": 20.653, "end": 20.76}, {"word": "veces", "start": 20.76, "end": 21.26}, {"word": "menos", "start": 21.26, "end": 21.54}, {"word": "cómputo.", "start": 21.54, "end": 22.0}, {"word": "El", "start": 22.54, "end": 22.7}, {"word": "control", "start": 22.7, "end": 23.0}, {"word": "del", "start": 23.0, "end": 23.16}, {"word": "chasis", "start": 23.16, "end": 23.46}, {"word": "es", "start": 23.46, "end": 23.68}, {"word": "setenta", "start": 23.68, "end": 23.847}, {"word": "y", "start": 23.847, "end": 24.013}, {"word": "ocho", "start": 24.013, "end": 24.18}, {"word": "por", "start": 24.18, "end": 24.4}, {"word": "ciento", "start": 24.4, "end": 24.62}, {"word": "más", "start": 24.62, "end": 24.96}, {"word": "rápido", "start": 24.96, "end": 25.26}, {"word": "y", "start": 25.26, "end": 25.78}, {"word": "el", "start": 25.78, "end": 25.9}, {"word": "control", "start": 25.9, "end": 26.22}, {"word": "total", "start": 26.22, "end": 26.52}, {"word": "del", "start": 26.52, "end": 26.68}, {"word": "vehículo", "start": 26.68, "end": 27.08}, {"word": "cincuenta", "start": 27.08, "end": 27.307}, {"word": "y", "start": 27.307, "end": 27.533}, {"word": "cuatro", "start": 27.533, "end": 27.76}, {"word": "por", "start": 27.76, "end": 28.08}, {"word": "ciento", "start": 28.08, "end": 28.4}, {"word": "más", "start": 28.4, "end": 28.7}, {"word": "rápido.", "start": 28.7, "end": 29.02}, {"word": "Lo", "start": 29.18, "end": 29.64}, {"word": "entrena", "start": 29.64, "end": 30.02}, {"word": "con", "start": 30.02, "end": 30.16}, {"word": "un", "start": 30.16, "end": 30.28}, {"word": "doble", "start": 30.28, "end": 30.54}, {"word": "bucle", "start": 30.54, "end": 30.82}, {"word": "cerrado.", "start": 30.82, "end": 31.24}, {"word": "Uno", "start": 31.56, "end": 31.86}, {"word": "observa", "start": 31.86, "end": 32.24}, {"word": "el", "start": 32.24, "end": 32.34}, {"word": "mundo", "start": 32.34, "end": 32.52}, {"word": "y", "start": 32.52, "end": 33.0}, {"word": "el", "start": 33.0, "end": 33.12}, {"word": "otro", "start": 33.12, "end": 33.28}, {"word": "aprende", "start": 33.28, "end": 33.64}, {"word": "en", "start": 33.64, "end": 33.78}, {"word": "el", "start": 33.78, "end": 33.86}, {"word": "espacio", "start": 33.86, "end": 34.12}, {"word": "latente,", "start": 34.12, "end": 34.56}, {"word": "sin", "start": 34.88, "end": 35.1}, {"word": "renderizar", "start": 35.1, "end": 35.62}, {"word": "video.", "start": 35.62, "end": 35.88}, {"word": "entrena", "start": 36.32, "end": 36.84}, {"word": "cinco", "start": 36.84, "end": 37.12}, {"word": "veces", "start": 37.12, "end": 37.4}, {"word": "más", "start": 37.4, "end": 37.6}, {"word": "rápido,", "start": 37.6, "end": 37.92}, {"word": "con", "start": 38.34, "end": 38.46}, {"word": "siete", "start": 38.46, "end": 38.68}, {"word": "veces", "start": 38.68, "end": 39.0}, {"word": "más", "start": 39.0, "end": 39.22}, {"word": "datos.", "start": 39.22, "end": 39.54}, {"word": "En", "start": 40.2, "end": 40.3}, {"word": "la", "start": 40.3, "end": 40.38}, {"word": "carretera", "start": 40.38, "end": 40.76}, {"word": "se", "start": 40.76, "end": 40.92}, {"word": "nota", "start": 40.92, "end": 41.12}, {"word": "cuarenta", "start": 41.12, "end": 42.04}, {"word": "por", "start": 42.04, "end": 42.22}, {"word": "ciento", "start": 42.22, "end": 42.4}, {"word": "menos", "start": 42.4, "end": 42.62}, {"word": "intervenciones", "start": 42.62, "end": 43.24}, {"word": "y", "start": 43.24, "end": 43.56}, {"word": "sesenta", "start": 43.56, "end": 43.92}, {"word": "por", "start": 43.92, "end": 44.16}, {"word": "ciento", "start": 44.16, "end": 44.4}, {"word": "más", "start": 44.4, "end": 44.68}, {"word": "sensación", "start": 44.68, "end": 45.16}, {"word": "de", "start": 45.16, "end": 45.26}, {"word": "seguridad.", "start": 45.26, "end": 45.64}, {"word": "Llega", "start": 46.44, "end": 46.72}, {"word": "en", "start": 46.72, "end": 46.84}, {"word": "diciembre", "start": 46.84, "end": 47.14}, {"word": "a", "start": 47.14, "end": 47.3}, {"word": "Banyan,", "start": 47.3, "end": 47.72}, {"word": "Cedar,", "start": 47.72, "end": 48.38}, {"word": "Cedar", "start": 48.52, "end": 49.18}, {"word": "ese", "start": 49.18, "end": 49.4}, {"word": "y", "start": 49.4, "end": 49.78}, {"word": "Coconut.", "start": 49.78, "end": 50.26}, {"word": "Adentro", "start": 50.96, "end": 51.5}, {"word": "está", "start": 51.5, "end": 51.66}, {"word": "Nomi", "start": 51.66, "end": 52.0}, {"word": "cuatro", "start": 52.0, "end": 52.24}, {"word": "punto", "start": 52.24, "end": 52.51}, {"word": "cero,", "start": 52.51, "end": 52.78}, {"word": "cuarta", "start": 53.26, "end": 53.5}, {"word": "generación", "start": 53.5, "end": 54.0}, {"word": "tras", "start": 54.0, "end": 54.24}, {"word": "doce", "start": 54.24, "end": 54.5}, {"word": "años.", "start": 54.5, "end": 54.8}, {"word": "Su", "start": 55.48, "end": 55.62}, {"word": "cerebro", "start": 55.62, "end": 55.94}, {"word": "es", "start": 55.94, "end": 56.06}, {"word": "un", "start": 56.06, "end": 56.18}, {"word": "modelo", "start": 56.18, "end": 56.4}, {"word": "de", "start": 56.4, "end": 56.54}, {"word": "expertos,", "start": 56.54, "end": 57.1}, {"word": "un", "start": 57.28, "end": 57.48}, {"word": "moe", "start": 57.48, "end": 57.74}, {"word": "de", "start": 57.74, "end": 58.0}, {"word": "más", "start": 58.0, "end": 58.14}, {"word": "de", "start": 58.14, "end": 58.32}, {"word": "cien", "start": 58.32, "end": 58.46}, {"word": "mil", "start": 58.46, "end": 58.7}, {"word": "millones", "start": 58.7, "end": 59.06}, {"word": "de", "start": 59.06, "end": 59.18}, {"word": "parámetros.", "start": 59.18, "end": 59.56}, {"word": "El", "start": 60.28, "end": 60.48}, {"word": "carro", "start": 60.48, "end": 60.74}, {"word": "ya", "start": 60.74, "end": 60.92}, {"word": "es", "start": 60.92, "end": 61.02}, {"word": "un", "start": 61.02, "end": 61.14}, {"word": "agente,", "start": 61.14, "end": 61.42}, {"word": "percibe", "start": 62.02, "end": 62.32}, {"word": "adentro", "start": 62.32, "end": 62.68}, {"word": "y", "start": 62.68, "end": 62.76}, {"word": "afuera,", "start": 62.76, "end": 63.06}, {"word": "usa", "start": 63.42, "end": 63.58}, {"word": "las", "start": 63.58, "end": 63.74}, {"word": "herramientas", "start": 63.74, "end": 64.18}, {"word": "del", "start": 64.18, "end": 64.32}, {"word": "vehículo,", "start": 64.32, "end": 64.72}, {"word": "entiende", "start": 65.18, "end": 65.46}, {"word": "tu", "start": 65.46, "end": 65.64}, {"word": "intención,", "start": 65.64, "end": 66.02}, {"word": "planea", "start": 66.5, "end": 66.86}, {"word": "y", "start": 66.86, "end": 67.16}, {"word": "ejecuta", "start": 67.16, "end": 67.6}, {"word": "solo.", "start": 67.6, "end": 67.82}, {"word": "Responde", "start": 68.42, "end": 68.9}, {"word": "en", "start": 68.9, "end": 69.06}, {"word": "seis", "start": 69.06, "end": 69.24}, {"word": "décimas", "start": 69.24, "end": 69.58}, {"word": "de", "start": 69.58, "end": 69.72}, {"word": "segundo.", "start": 69.72, "end": 70.04}, {"word": "Llega", "start": 70.6, "end": 70.88}, {"word": "en", "start": 70.88, "end": 70.98}, {"word": "diciembre", "start": 70.98, "end": 71.32}, {"word": "con", "start": 71.32, "end": 71.52}, {"word": "Cedar", "start": 71.52, "end": 71.82}, {"word": "dos", "start": 71.82, "end": 72.02}, {"word": "punto", "start": 72.02, "end": 72.29}, {"word": "cero", "start": 72.29, "end": 72.56}, {"word": "punto", "start": 72.56, "end": 72.85}, {"word": "cero", "start": 72.85, "end": 73.14}, {"word": "y", "start": 73.14, "end": 73.68}, {"word": "el", "start": 73.68, "end": 73.82}, {"word": "resto", "start": 73.82, "end": 74.06}, {"word": "en", "start": 74.06, "end": 74.2}, {"word": "el", "start": 74.2, "end": 74.3}, {"word": "segundo", "start": 74.3, "end": 74.52}, {"word": "trimestre", "start": 74.52, "end": 75.0}, {"word": "de", "start": 75.0, "end": 75.16}, {"word": "dos", "start": 75.16, "end": 75.427}, {"word": "mil", "start": 75.427, "end": 75.693}, {"word": "veintisiete.", "start": 75.693, "end": 75.96}, {"word": "Nio", "start": 76.46, "end": 76.9}, {"word": "ya", "start": 76.9, "end": 77.06}, {"word": "usa", "start": 77.06, "end": 77.26}, {"word": "siete", "start": 77.26, "end": 77.52}, {"word": "mil", "start": 77.52, "end": 77.8}, {"word": "quinientos", "start": 77.8, "end": 78.08}, {"word": "agentes.", "start": 78.08, "end": 78.58}, {"word": "Y", "start": 79.06, "end": 79.22}, {"word": "la", "start": 79.22, "end": 79.34}, {"word": "pregunta", "start": 79.34, "end": 79.62}, {"word": "es,", "start": 79.62, "end": 79.94}, {"word": "¿dejarías", "start": 80.42, "end": 80.88}, {"word": "que", "start": 80.88, "end": 81.0}, {"word": "tu", "start": 81.0, "end": 81.12}, {"word": "carro", "start": 81.12, "end": 81.32}, {"word": "piense", "start": 81.32, "end": 81.7}, {"word": "por", "start": 81.7, "end": 81.84}, {"word": "ti?", "start": 81.84, "end": 82.0}], "stamp_hits": [6.5, 16.24, 26.22, 35.62, 46.44, 56.54, 67.6, 77.06], "gest_trans": [{"t": 0.0, "g": 0}, {"t": 6.5, "g": 1}, {"t": 9.74, "g": 0}, {"t": 16.24, "g": 1}, {"t": 19.76, "g": 0}, {"t": 26.22, "g": 1}, {"t": 29.18, "g": 0}, {"t": 35.62, "g": 1}, {"t": 39.0, "g": 0}, {"t": 46.44, "g": 1}, {"t": 49.78, "g": 0}, {"t": 56.54, "g": 1}, {"t": 60.28, "g": 0}, {"t": 67.6, "g": 1}, {"t": 70.6, "g": 0}, {"t": 77.06, "g": 1}, {"t": 80.42, "g": 0}, {"t": 82.4, "g": 2}], "follow_at": 82.2, "thumb_at": 82.4, "sync_pops": [0.0, 0.72, 2.72, 3.28, 4.92, 5.3, 5.62, 6.16, 6.44, 6.5, 8.28, 9.24, 9.74, 10.12, 10.52, 12.76, 12.92, 14.38, 15.2, 16.08, 16.24, 16.46, 19.28, 19.76, 20.44, 20.76, 21.26, 22.7, 23.16, 23.68, 24.62, 25.9, 26.22, 26.68, 28.08, 29.18, 30.54, 31.56, 31.86, 32.24, 32.34, 32.52, 34.12, 35.1, 35.62, 36.32, 36.84, 37.4, 38.46, 38.68, 39.22, 41.12, 42.22, 42.4, 42.62, 43.56, 44.16, 45.26, 46.44, 46.72, 46.84, 47.3, 47.72, 49.4, 49.78, 51.66, 52.0, 52.51, 53.26, 53.5, 54.24, 54.5, 55.62, 56.54, 57.48, 58.32, 58.7, 59.06, 59.18, 60.28, 60.48, 61.14, 62.02, 63.58, 63.74, 66.5, 67.16, 67.6, 69.06, 69.24, 69.72, 70.6, 71.52, 71.82, 73.68, 73.82, 74.52, 75.16, 76.9, 77.06, 77.26, 77.8, 78.08, 79.62, 80.42, 80.88, 81.84], "narr_switch": 42.04};
+const TOTAL = P.total;
+const CUTS = P.cuts;
+const SUBS = P.subs;
+const ALLW = P.words;
+const SUB_START = SUBS.map(s => s.start);
+function clamp(u){return u<0?0:u>1?1:u;}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+function fmtNum(v, dec){
+  const s = v.toFixed(dec);
+  const parts = s.split('.');
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return dec > 0 ? ip + ',' + parts[1] : ip;
+}
+const stage = document.getElementById('stage');
+const pfill = document.getElementById('pfill');
+const labelEl = document.getElementById('label');
+const karaoke = document.getElementById('karaoke');
+const footEl = document.getElementById('foot');
+const follow = document.getElementById('follow');
+const wipe = document.getElementById('wipe');
+const SCENES = SUBS.map((s,i)=>document.getElementById('sc-'+(i+1)));
+const mouth = document.getElementById('mouth');
+const teeth = document.getElementById('teeth');
+const tongue = document.getElementById('tongue');
+const eyeL = document.getElementById('eyeL'), eyeR = document.getElementById('eyeR');
+const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
+const narrAll = document.getElementById('narrAll');
+const narrHead = document.getElementById('narrHead');
+const narrWrap = document.getElementById('narrWrap');
+const narrGlow = document.getElementById('narrGlow');
+const narrSvg = narrWrap.querySelector('svg');
+const hairG = document.getElementById('hairG');
+const armPoint = document.getElementById('armPoint');
+const armOpen = document.getElementById('armOpen');
+const armThumb = document.getElementById('armThumb');
+const DOTS = [];
+for(let i=0;i<48;i++){
+  const s = (i*2654435761)%1000/1000;
+  DOTS.push({x: 40+s*1000, y: 200+((i*40503)%1600), r: 3+(i%3)*1.6,
+             ph: s*6.28, ph2: ((i*7919)%1000)/1000*6.28, sp: 0.10+((i%5)*0.03)});
+}
+const bg = document.getElementById('bg').getContext('2d');
+const MOUTH = {
+  wide:   {s:[30,6],  m:[34,10], l:[36,15]},
+  round:  {s:[18,8],  m:[20,12], l:[22,18]},
+  narrow: {s:[36,4],  m:[38,6],  l:[40,8]}
+};
+function vowelShape(w){
+  const s = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c = {a:0,e:0,i:0,o:0,u:0};
+  for(const ch of s){ if(ch in c) c[ch]++; }
+  const order = ['a','o','e','u','i'];
+  let best='a', n=-1;
+  for(const v of order){ if(c[v]>n){ n=c[v]; best=v; } }
+  if(n<=0) return 'wide';
+  return (best==='a'||best==='e') ? 'wide' : (best==='o'||best==='u') ? 'round' : 'narrow';
+}
+const STRONG = [];
+ALLW.forEach(w => { if(w.end - w.start > 0.35) STRONG.push([w.start, w.end]); });
+const GEST_TRANS = P.gest_trans;
+// Variantes de fondo dentro de la paleta beige/naranja (una por escena, ciclo de 4)
+const BG = [
+  {c:'#F5EFE2', img:'linear-gradient(#E7DCC4 1.5px, transparent 1.5px),linear-gradient(90deg,#E7DCC4 1.5px, transparent 1.5px)',
+   dot:'rgba(180,160,120,0.30)', up:'#C9BFA5', said:'#111111', on:'#F97316', label:'#666666', foot:'#999999'},
+  {c:'#FDF6E3', img:'radial-gradient(ellipse 700px 500px at 85% 12%, rgba(249,115,22,0.16), transparent 70%),linear-gradient(#EFE0B8 1.5px, transparent 1.5px),linear-gradient(90deg,#EFE0B8 1.5px, transparent 1.5px)',
+   dot:'rgba(249,115,22,0.35)', up:'#D3C49C', said:'#111111', on:'#F97316', label:'#7A6A45', foot:'#A08A5E'},
+  {c:'#FBE7C9', img:'radial-gradient(ellipse 700px 600px at 15% 90%, rgba(249,115,22,0.18), transparent 70%),linear-gradient(#EFC9A0 1.5px, transparent 1.5px),linear-gradient(90deg,#EFC9A0 1.5px, transparent 1.5px)',
+   dot:'rgba(225,120,60,0.35)', up:'#D8A982', said:'#3A1F14', on:'#E11D2E', label:'#8A5A3B', foot:'#A97B5C'},
+  {c:'#EFE0BC', img:'radial-gradient(ellipse 800px 500px at 50% 0%, rgba(249,115,22,0.14), transparent 70%),linear-gradient(#DFC89A 1.5px, transparent 1.5px),linear-gradient(90deg,#DFC89A 1.5px, transparent 1.5px)',
+   dot:'rgba(160,130,70,0.35)', up:'#BFAE85', said:'#241A08', on:'#F97316', label:'#6E5B2E', foot:'#97814F'}
+];
+let curScene = -1, curBg = -1;
+function setTime(t){
+  // --- CÁMARA FIJA: sin zoom. Solo la sacudida del golpe del sello ---
+  let shx = 0, shy = 0;
+  for(const hit of P.stamp_hits){
+    if(t>=hit && t<hit+0.32){
+      const q = t-hit;
+      shx = 7*Math.sin(q*55)*Math.exp(-q*10);
+      shy = 5*Math.sin(q*47+1)*Math.exp(-q*10);
+    }
+  }
+  stage.style.transform = 'translate('+shx.toFixed(1)+'px,'+shy.toFixed(1)+'px)';
+  // --- ESCENA ACTUAL ---
+  let si = SUBS.length-1;
+  for(let i=0;i<SUBS.length;i++){ if(t < SUBS[i].end){ si = i; break; } }
+  // Deslizamiento del cambio de lado (se usa también en el estallido del
+  // sello, para que siga el centro de la columna en ambos lados).
+  const NSW = P.narr_switch;
+  const SLIDE = 0.4;
+  const su = clamp((t - NSW) / SLIDE);
+  const se = su < 0.5 ? 4*su*su*su : 1 - Math.pow(-2*su + 2, 3) / 2;
+  // --- FONDO por escena (cambia en el corte, el barrido lo tapa) ---
+  const bi = si % 4;
+  if(bi !== curBg){
+    document.body.style.backgroundColor = BG[bi].c;
+    document.body.style.backgroundImage = BG[bi].img;
+    karaoke.style.setProperty('--up', BG[bi].up);
+    karaoke.style.setProperty('--said', BG[bi].said);
+    karaoke.style.setProperty('--on', BG[bi].on);
+    labelEl.style.color = BG[bi].label;
+    footEl.style.color = BG[bi].foot;
+    curBg = bi;
+  }
+  // --- FONDO VIVO: rejilla que se mueve + puntos a la deriva ---
+  const go = (t*4)%34;
+  document.body.style.backgroundPosition = go.toFixed(1)+'px '+(go*0.6).toFixed(1)+'px';
+  bg.clearRect(0,0,1080,1920);
+  for(const d of DOTS){
+    const x = d.x + 20*Math.sin(t*d.sp + d.ph);
+    const y = d.y + 14*Math.cos(t*d.sp*0.8 + d.ph2);
+    bg.beginPath();
+    bg.arc(x, y, d.r, 0, 6.2832);
+    bg.fillStyle = BG[bi].dot;
+    bg.fill();
+  }
+  // Estallido de estrellas naranjas desde el sello (golpe + 1,2 s)
+  if(SUBS[si].visual==='stamp'){
+    for(const hit of P.stamp_hits){
+      if(t>=hit && t<hit+1.2){
+        const bt = t-hit;
+        const alpha = Math.max(0, 1-bt/1.2);
+        for(let k=0;k<12;k++){
+          const ang = k/12*6.2832+0.3;
+          const r = bt*420;
+          const x = (280 + 520*se)+Math.cos(ang)*r, y = 640+Math.sin(ang)*r*0.7;
+          bg.beginPath();
+          bg.arc(x, y, 5+3*Math.sin(bt*8+k), 0, 6.2832);
+          bg.fillStyle = 'rgba(249,115,22,'+alpha.toFixed(2)+')';
+          bg.fill();
+        }
+      }
+    }
+  }
+  pfill.style.width = (100*clamp(t/TOTAL))+'%';
+  // --- TRANSICIONES: barrido naranja en cada corte ---
+  if(si !== curScene){
+    SCENES.forEach((s,i)=>{ s.style.display = i===si ? 'block' : 'none'; });
+    curScene = si;
+  }
+  let wipeCut = -1;
+  for(const c of CUTS){ if(t>=c && t<c+0.3) wipeCut = c; }
+  if(wipeCut >= 0){
+    const u = (t-wipeCut)/0.3;
+    wipe.style.display = 'block';
+    wipe.style.left = (-300 + u*1680).toFixed(0)+'px';
+    const oldSc = SCENES[si-1];
+    if(oldSc){
+      oldSc.style.display = 'block';
+      oldSc.style.transform = 'translateX('+(-1080*easeOutCubic(u)).toFixed(0)+'px)';
+    }
+    const u2 = clamp((t-wipeCut)/0.45);
+    SCENES[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u2)).toFixed(3)+')';
+    SCENES[si].style.transformOrigin = '280px 800px';
+  } else {
+    wipe.style.display = 'none';
+    SCENES.forEach((s,i)=>{
+      s.style.display = i===si ? 'block' : 'none';
+      if(i!==si) s.style.transform = 'none';
+    });
+    if(si>0){
+      const u = clamp((t-CUTS[si-1])/0.45);
+      SCENES[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u)).toFixed(3)+')';
+      SCENES[si].style.transformOrigin = '280px 800px';
+    }
+  }
+  labelEl.textContent = SUBS[si].label;
+  const scEl = SCENES[si];
+  const since = t - SUBS[si].start;
+  // --- ELEMENTOS con rebote y deslizamiento (sin fundidos) ---
+  // Cada .pop entra en su instante absoluto de sincronía (data-t, cuando
+  // la voz dice su palabra clave); el marco entra al inicio de la escena.
+  scEl.querySelectorAll('.pop').forEach(el=>{
+    const t0 = parseFloat(el.dataset.t || 0);
+    const idx = parseInt(el.dataset.idx||0);
+    const lt = t - t0;
+    if(lt <= 0){ el.style.opacity='0'; el.style.transform='scale(0.55)'; return; }
+    const p = Math.min(1, lt/0.35);
+    const b = easeOutBack(p);
+    const fl = Math.sin(since*1.6 + idx*1.3)*6;
+    let tx = 0;
+    const side = (idx % 2 === 0) ? -1 : 1;
+    tx = side*70*(1-b);
+    el.style.opacity = String(Math.min(1, lt/0.15));
+    el.style.transform = 'translate('+tx.toFixed(1)+'px,'+fl.toFixed(1)+'px) scale('+(0.55+0.45*b).toFixed(3)+')';
+  });
+  // --- CONTADORES: cuentan durante la frase numérica que la voz dice ---
+  let cntP = null;
+  scEl.querySelectorAll('.cnt').forEach(el=>{
+    const cs = parseFloat(el.dataset.cs || 0);
+    const ce = parseFloat(el.dataset.ce || 0);
+    const mode = el.dataset.mode || 'count';
+    const target = parseFloat(el.dataset.v||0);
+    const dec = parseInt(el.dataset.dec||0);
+    let p;
+    if(mode === 'final'){ p = 1; }
+    else if(mode === 'zero'){ p = 0; }
+    else { p = ce > cs ? clamp((t - cs)/(ce - cs)) : 0; }
+    const val = target * easeOutCubic(p);
+    el.textContent = el.dataset.pre + fmtNum(val, dec) + el.dataset.suf;
+    cntP = p;
+  });
+  // --- BARRAS: crecen con el contador ---
+  if(cntP !== null){
+    scEl.querySelectorAll('.bars .bar').forEach((b,i)=>{
+      const h = clamp(cntP*5-i, 0, 1)*180;
+      b.style.height = h.toFixed(0)+'px';
+    });
+  }
+  // --- GRÁFICOS: la línea se dibuja durante la frase numérica ---
+  const scCs = parseFloat(scEl.dataset.cs || 0);
+  const scCe = parseFloat(scEl.dataset.ce || 0);
+  const scMode = scEl.dataset.mode || 'count';
+  scEl.querySelectorAll('.drawline').forEach(el=>{
+    if(!el._len) el._len = el.getTotalLength();
+    let p;
+    if(scMode === 'zero'){ p = 0; }
+    else if(scMode === 'final'){ p = 1; }
+    else { p = scCe > scCs ? clamp((t - scCs)/(scCe - scCs)) : clamp(since/2.0); }
+    el.style.strokeDasharray = el._len;
+    el.style.strokeDashoffset = (el._len*(1-p)).toFixed(1);
+  });
+  const de = scEl.querySelector('.dot-end');
+  if(de){
+    const q = scMode === 'zero' ? 0 : clamp((t - scCe)/0.3);
+    de.style.opacity = String(q);
+    de.style.transform = 'scale('+(0.5+0.5*easeOutBack(Math.max(0,q))).toFixed(3)+')';
+  }
+  // --- SELLO naranja con golpe en su palabra clave (sync.stamp_at) ---
+  const stEl = scEl.querySelector('.stamp');
+  if(stEl){
+    const hit = SUBS[si].sync.stamp_at;
+    const lt = t - hit;
+    if(lt < 0){
+      stEl.style.opacity = '0';
+    } else {
+      const p = Math.min(1, lt/0.15);
+      const s = 2.4 + (1-2.4)*p;
+      let rot = -8*(1-p);
+      if(lt > 0.15){
+        const q = lt-0.15;
+        rot += 4*Math.sin(q*30)*Math.exp(-q*8);
+      }
+      stEl.style.opacity = '1';
+      stEl.style.transform = 'rotate(-4deg) scale('+s.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+      const glow = 0.45+0.25*Math.sin(lt*6);
+      stEl.style.boxShadow = '6px 7px 0 rgba(17,17,17,'+glow.toFixed(2)+')';
+    }
+  }
+  // --- SÍGUEME al cierre ---
+  if(t < P.follow_at){
+    follow.style.opacity = '0';
+  } else {
+    const p = Math.min(1, (t-P.follow_at)/0.3);
+    follow.style.opacity = String(Math.min(1, (t-P.follow_at)/0.15));
+    follow.style.transform = 'scale('+(0.6+0.4*easeOutBack(p)).toFixed(3)+')';
+  }
+  // --- KARAOKE: solo el chunk de 3-4 palabras, activa en naranja y más grande ---
+  let ci = 0;
+  P.chunks.forEach((ch, i)=>{
+    if(t >= ALLW[ch[0]].start) ci = i;
+  });
+  const chunk = P.chunks[ci];
+  const cstart = ALLW[chunk[0]].start;
+  const cp = Math.min(1, (t-cstart)/0.25);
+  let html = '';
+  let activeWord = null;
+  for(const wi of chunk){
+    const w = ALLW[wi];
+    let cls = 'w';
+    if(t >= w.start && t < w.end){ cls += ' on'; activeWord = w; }
+    else if(t >= w.end){ cls += ' said'; }
+    const sc = cls.indexOf(' on')>=0 ? 1.2 : 1;
+    html += '<span class="'+cls+'" style="transform:scale('+sc+')">'+w.word+'</span>';
+  }
+  karaoke.innerHTML = html;
+  karaoke.style.transform = 'scale('+(0.85+0.15*easeOutBack(cp)).toFixed(3)+')';
+  karaoke.style.opacity = String(Math.min(1, (t-cstart)/0.1 + 0.0) || 1);
+  // --- NARRADOR v3: respiración + cabeceo en palabras fuertes ---
+  narrAll.setAttribute('transform','translate(0,'+(Math.sin(t*1.5)*4).toFixed(1)+')');
+  let rot = Math.sin(t*1.1)*1.2;
+  for(const s of STRONG){
+    if(t>=s[0] && t<s[0]+0.22){
+      const u = (t-s[0])/0.22;
+      rot += -2.5*Math.sin(Math.PI*u);
+    }
+  }
+  narrHead.setAttribute('transform','rotate('+rot.toFixed(2)+' 330 460)');
+  hairG.setAttribute('transform','translate('+(-Math.sin(t*1.1)*3).toFixed(1)+','+(Math.sin(t*1.5)*2).toFixed(1)+')');
+  const blink = (((t - 2.5) % 3.3) + 3.3) % 3.3 < 0.12 ? 0.15 : 1;
+  eyeL.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  eyeR.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  // --- NARRADOR: cambia de lado a mitad del video ---
+  // Primera mitad abajo a la DERECHA (left:500px); segunda mitad abajo a
+  // la IZQUIERDA (left:40px). El cambio cae en P.narr_switch (frontera
+  // entre palabras más cercana a TOTAL/2), con deslizamiento suave de
+  // 0,4 s (easeInOutCubic). A la izquierda va ESPEJADO (scaleX(-1)) para
+  // que el brazo que señala apunte hacia el contenido; el espejo se
+  // activa a mitad del deslizamiento, cuando el narrador ya cruzó el
+  // centro, así el brazo apunta al contenido durante todo el trayecto.
+  // La columna de escenas (mockup, dato gigante, sello) se desliza al
+  // lado contrario con el mismo easing: la columna ocupa x 60-500 y el
+  // narrador a la izquierda ocupa x 40-560 con la cabeza desde y~960,
+  // así que sin este espejo el afro taparía las píldoras de las escenas
+  // "big" y las etiquetas de las escenas "mock". SÍGUEME y el pie de
+  // fuentes cambian de lado con el narrador para no quedar tapados.
+  // (NSW/SLIDE/su/se ya se calcularon arriba, junto al estallido del sello.)
+  narrWrap.style.left = (500 - 460*se).toFixed(1) + 'px';
+  narrGlow.style.left = (500 - 460*se).toFixed(1) + 'px';
+  SCENES.forEach(s => { s.style.left = (60 + 520*se).toFixed(1) + 'px'; });
+  // Durante el deslizamiento (0,4 s) la columna pasa POR DELANTE del
+  // narrador (z-index 7 > 6): el afro cruza la zona de las píldoras
+  // (y~990-1060) y sin esto taparía el texto de una píldora ("$952."
+  // quedaba oculto). Con la columna delante, el texto se lee siempre
+  // y el afro solo queda brevemente detrás, como si el narrador pasara
+  // por detrás del tablero. Lo mismo durante el barrido de cambio de
+  // escena (0,3 s): la escena que sale se desliza a la izquierda y en
+  // la segunda mitad cruzaría por detrás del afro, tapando sus píldoras
+  // (visto en la prueba de sincronía, t=6,5). Fuera de ambos, z-index normal.
+  SCENES.forEach(s => { s.style.zIndex = ((su > 0 && su < 1) || wipeCut >= 0) ? '7' : ''; });
+  const flipped = t >= NSW + SLIDE / 2;
+  narrSvg.style.transform = flipped ? 'scaleX(-1)' : 'none';
+  // El pie de fuentes cambia de lado a mitad del deslizamiento, pero el
+  // narrador todavía está cruzando el centro en ese momento y el pie
+  // quedaría detrás de su torso (z-index 5 < 6) con la palabra
+  // "Fuentes:" partida. Por eso el pie se desvanece suave durante el
+  // deslizamiento (opacidad 1 -> 0 -> 1, solo 0,4 s) y reaparece ya en
+  // su lado nuevo. Es una línea de crédito menor; el parpadeo no se nota.
+  footEl.style.opacity = (su > 0 && su < 1) ? (1 - Math.sin(Math.PI * su)).toFixed(2) : '1';
+  if(flipped){
+    follow.style.left = 'auto'; follow.style.right = '60px';
+    footEl.style.left = 'auto'; footEl.style.right = '60px';
+    footEl.style.textAlign = 'right';
+  } else {
+    follow.style.left = '60px'; follow.style.right = 'auto';
+    footEl.style.left = '60px'; footEl.style.right = 'auto';
+    footEl.style.textAlign = 'left';
+  }
+  // --- GESTOS v3 con crossfade de 0.3 s ---
+  let gi = 0;
+  for(let i=0;i<GEST_TRANS.length;i++){ if(GEST_TRANS[i].t <= t) gi = i; else break; }
+  const curG = GEST_TRANS[gi];
+  const prevG = gi > 0 ? GEST_TRANS[gi-1] : null;
+  const op = [0,0,0];
+  if(prevG){
+    const f = clamp((t - curG.t)/0.3);
+    if(curG.g === prevG.g){ op[curG.g] = 1; }
+    else { op[curG.g] = f; op[prevG.g] = 1 - f; }
+  } else {
+    op[curG.g] = 1;
+  }
+  armPoint.style.opacity = op[0].toFixed(2);
+  armOpen.style.opacity = op[1].toFixed(2);
+  armThumb.style.opacity = op[2].toFixed(2);
+  const gaze = curG.g===0 ? [-4,-3] : curG.g===1 ? [0,0] : [0,-3];
+  pupL.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  pupR.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  // --- BOCA v3: forma por vocal + tamaño por duración; cerrada en pausas ---
+  let rx = 30, ry = 2.5, showTeeth = 0, showTongue = 0;
+  if(activeWord){
+    const dur = activeWord.end - activeWord.start;
+    const size = dur < 0.15 ? 's' : dur <= 0.35 ? 'm' : 'l';
+    const shape = vowelShape(activeWord.word);
+    const base = MOUTH[shape][size];
+    const osc = 0.85 + 0.15*Math.abs(Math.sin(t*28));
+    rx = base[0];
+    ry = base[1]*osc;
+    showTeeth = ry >= 9 ? 1 : 0;
+    showTongue = ry >= 12 ? 1 : 0;
+  }
+  mouth.setAttribute('rx', rx.toFixed(1));
+  mouth.setAttribute('ry', ry.toFixed(1));
+  teeth.setAttribute('opacity', showTeeth ? '1':'0');
+  teeth.setAttribute('x', (330-rx*0.7).toFixed(1));
+  teeth.setAttribute('width', (rx*1.4).toFixed(1));
+  teeth.setAttribute('y', (388-ry).toFixed(1));
+  teeth.setAttribute('height', (ry*0.55).toFixed(1));
+  tongue.setAttribute('opacity', showTongue ? '1':'0');
+  tongue.setAttribute('rx', (rx*0.55).toFixed(1));
+  tongue.setAttribute('ry', (ry*0.4).toFixed(1));
+  tongue.setAttribute('cy', (388+ry*0.45).toFixed(1));
+}
+window.setTime = setTime;
+setTime(0);
+</script></body></html>
