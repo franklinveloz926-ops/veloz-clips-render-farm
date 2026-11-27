@@ -1,0 +1,331 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "El",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": "jefe",
+      "start": 0.12,
+      "end": 0.38
+    },
+    {
+      "word": "de",
+      "start": 0.38,
+      "end": 0.44
+    },
+    {
+      "word": "NVIDIA",
+      "start": 0.44,
+      "end": 0.8
+    },
+    {
+      "word": "volvió",
+      "start": 0.8,
+      "end": 1.24
+    },
+    {
+      "word": "en",
+      "start": 1.24,
+      "end": 1.28
+    },
+    {
+      "word": "solo",
+      "start": 1.28,
+      "end": 1.46
+    },
+    {
+      "word": "once",
+      "start": 1.46,
+      "end": 1.82
+    },
+    {
+      "word": "días",
+      "start": 1.82,
+      "end": 2.1
+    },
+    {
+      "word": "y",
+      "start": 2.1,
+      "end": 2.66
+    },
+    {
+      "word": "en",
+      "start": 2.66,
+      "end": 2.8
+    },
+    {
+      "word": "un",
+      "start": 2.8,
+      "end": 2.9
+    },
+    {
+      "word": "día",
+      "start": 2.9,
+      "end": 3.1
+    },
+    {
+      "word": "la",
+      "start": 3.1,
+      "end": 3.36
+    },
+    {
+      "word": "empresa",
+      "start": 3.36,
+      "end": 3.6
+    },
+    {
+      "word": "ganó",
+      "start": 3.6,
+      "end": 3.98
+    },
+    {
+      "word": "novecientos",
+      "start": 3.98,
+      "end": 4.245
+    },
+    {
+      "word": "cincuenta",
+      "start": 4.245,
+      "end": 4.51
+    },
+    {
+      "word": "y",
+      "start": 4.51,
+      "end": 4.775
+    },
+    {
+      "word": "dos",
+      "start": 4.775,
+      "end": 5.04
+    },
+    {
+      "word": "mil",
+      "start": 5.04,
+      "end": 5.26
+    },
+    {
+      "word": "millones",
+      "start": 5.26,
+      "end": 5.68
+    },
+    {
+      "word": "de",
+      "start": 5.68,
+      "end": 5.8
+    },
+    {
+      "word": "dólares,",
+      "start": 5.8,
+      "end": 6.08
+    },
+    {
+      "word": "un",
+      "start": 6.44,
+      "end": 6.68
+    },
+    {
+      "word": "récord",
+      "start": 6.68,
+      "end": 7.12
+    },
+    {
+      "word": "en",
+      "start": 7.12,
+      "end": 7.36
+    },
+    {
+      "word": "un",
+      "start": 7.36,
+      "end": 7.48
+    },
+    {
+      "word": "solo",
+      "start": 7.48,
+      "end": 7.68
+    },
+    {
+      "word": "día.",
+      "start": 7.68,
+      "end": 7.92
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "El jefe de NVIDIA volvió en solo once días, y en un día",
+      "start": 0.0,
+      "end": 3.1,
+      "words": [
+        {
+          "word": "El",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": "jefe",
+          "start": 0.12,
+          "end": 0.38
+        },
+        {
+          "word": "de",
+          "start": 0.38,
+          "end": 0.44
+        },
+        {
+          "word": "NVIDIA",
+          "start": 0.44,
+          "end": 0.8
+        },
+        {
+          "word": "volvió",
+          "start": 0.8,
+          "end": 1.24
+        },
+        {
+          "word": "en",
+          "start": 1.24,
+          "end": 1.28
+        },
+        {
+          "word": "solo",
+          "start": 1.28,
+          "end": 1.46
+        },
+        {
+          "word": "once",
+          "start": 1.46,
+          "end": 1.82
+        },
+        {
+          "word": "días",
+          "start": 1.82,
+          "end": 2.1
+        },
+        {
+          "word": "y",
+          "start": 2.1,
+          "end": 2.66
+        },
+        {
+          "word": "en",
+          "start": 2.66,
+          "end": 2.8
+        },
+        {
+          "word": "un",
+          "start": 2.8,
+          "end": 2.9
+        },
+        {
+          "word": "día",
+          "start": 2.9,
+          "end": 3.1
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "la empresa ganó novecientos cincuenta y dos mil millones de dólares,",
+      "start": 3.1,
+      "end": 6.44,
+      "words": [
+        {
+          "word": "la",
+          "start": 3.1,
+          "end": 3.36
+        },
+        {
+          "word": "empresa",
+          "start": 3.36,
+          "end": 3.6
+        },
+        {
+          "word": "ganó",
+          "start": 3.6,
+          "end": 3.98
+        },
+        {
+          "word": "novecientos",
+          "start": 3.98,
+          "end": 4.245
+        },
+        {
+          "word": "cincuenta",
+          "start": 4.245,
+          "end": 4.51
+        },
+        {
+          "word": "y",
+          "start": 4.51,
+          "end": 4.775
+        },
+        {
+          "word": "dos",
+          "start": 4.775,
+          "end": 5.04
+        },
+        {
+          "word": "mil",
+          "start": 5.04,
+          "end": 5.26
+        },
+        {
+          "word": "millones",
+          "start": 5.26,
+          "end": 5.68
+        },
+        {
+          "word": "de",
+          "start": 5.68,
+          "end": 5.8
+        },
+        {
+          "word": "dólares,",
+          "start": 5.8,
+          "end": 6.08
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "un récord en un solo día.",
+      "start": 6.44,
+      "end": 7.92,
+      "words": [
+        {
+          "word": "un",
+          "start": 6.44,
+          "end": 6.68
+        },
+        {
+          "word": "récord",
+          "start": 6.68,
+          "end": 7.12
+        },
+        {
+          "word": "en",
+          "start": 7.12,
+          "end": 7.36
+        },
+        {
+          "word": "un",
+          "start": 7.36,
+          "end": 7.48
+        },
+        {
+          "word": "solo",
+          "start": 7.48,
+          "end": 7.68
+        },
+        {
+          "word": "día.",
+          "start": 7.68,
+          "end": 7.92
+        }
+      ]
+    }
+  ]
+}
