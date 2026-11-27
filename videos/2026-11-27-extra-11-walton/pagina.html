@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+ background-color:#F7F2E8;
+ background-image:radial-gradient(#ddd3bd 2.2px, transparent 2.2px);
+ background-size:34px 34px;
+ font-family:'Arial Black',Arial,'DejaVu Sans',sans-serif;color:#111}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#prog{position:absolute;top:0;left:0;height:12px;width:100%;background:#e5dcc4;z-index:5}
+#pfill{height:100%;width:0%;background:#E11D2E}
+#label{position:absolute;top:178px;left:60px;font-family:'Courier New',monospace;
+ font-size:34px;font-weight:700;color:#666;letter-spacing:1px;z-index:5}
+#karaoke{position:absolute;top:238px;left:60px;width:960px;min-height:120px;
+ text-align:center;font-size:56px;line-height:1.25;font-weight:900;z-index:5;
+ --up:#cfc8b8;--said:#111;--on:#E11D2E}
+#karaoke .w{display:inline-block;margin:0 16px;color:var(--up)}
+#karaoke .w.said{color:var(--said)}
+#karaoke .w.on{color:var(--on)}
+.scene{position:absolute;top:430px;left:60px;width:960px;height:680px;
+ display:flex;flex-direction:column;justify-content:center}
+.pop{transform-origin:50% 50%}
+.visual{text-align:center;margin-bottom:20px}
+.visual svg{width:700px;height:auto}
+.dot-start,.dot-end{transform-box:fill-box;transform-origin:center}
+.hero{font-size:84px;font-weight:900;line-height:1;text-align:center}
+.herosub{font-size:28px;font-weight:900;color:#555;margin-top:10px;letter-spacing:2px;text-align:center}
+.row{display:flex;gap:20px;justify-content:center;margin-bottom:24px}
+.mini{flex:1;background:#fff;border-radius:22px;box-shadow:0 10px 26px rgba(60,45,0,.13);
+ padding:20px 16px;border:3px solid #efe8d5;text-align:center;position:relative;overflow:hidden}
+.mini .big{font-size:44px;font-weight:900;line-height:1.05}
+.mini .lab{font-size:21px;font-weight:900;color:#777;margin-top:8px;letter-spacing:1px}
+.mini.gold .big{color:#C9A227}.mini.red .big{color:#E11D2E}.mini.green .big{color:#5a9e00}
+.card{background:#fff;border-radius:24px;box-shadow:0 12px 30px rgba(60,45,0,.14);
+ padding:20px;margin-bottom:24px;text-align:center;border:3px solid #efe8d5;position:relative;overflow:hidden}
+.card .lab{font-size:28px;font-weight:900;color:#777;margin-top:10px;letter-spacing:1px}
+.card.quote .q{font-size:42px;font-weight:900;line-height:1.15}
+.shine{position:absolute;top:0;bottom:0;left:-160px;width:140px;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,0.65),transparent);
+ transform:skewX(-15deg)}
+.bignum{font-size:190px;font-weight:900;line-height:1;color:#111;text-align:center}
+.bignum .cur{color:#C9A227}
+.bignumsub{font-size:36px;font-weight:900;color:#555;margin-top:10px;letter-spacing:2px;text-align:center}
+.bignumwrap{text-align:center}
+.bars{display:flex;gap:24px;align-items:flex-end}
+.bartrack{flex:1;height:100%;background:#efe8d5;border-radius:14px 14px 0 0;
+ position:relative;overflow:hidden}
+.bar2{position:absolute;left:0;right:0;bottom:0;height:0;
+ background:linear-gradient(180deg,#FFD23F,#C9A227);
+ border-radius:14px 14px 0 0;box-shadow:0 0 24px rgba(255,210,63,.35)}
+/* anillo dorado alrededor de un contador gigante (.ringwrap) */
+.ringwrap{position:relative;width:400px;height:400px;margin:0 auto}
+.ringwrap .ringsvg{position:absolute;left:0;top:0}
+.ringnum{position:absolute;left:0;top:0;width:400px;height:400px;display:flex;align-items:center;justify-content:center}
+.ringnum .bignum{font-size:132px;margin:0}
+/* --- SINCRONÍA: el valor se revela solo con su palabra; antes, "···" --- */
+.mini .ph{color:#d8d2c2}
+.mini .val{display:none}
+.mini.on .val{display:inline}
+.mini.on .ph{display:none}
+.syncspan{opacity:0}
+.syncspan.on{opacity:1}
+.xmark{opacity:0}
+.litstrip{display:flex;gap:6px;justify-content:center}
+.litstrip .cell{width:44px;height:44px;border-radius:12px;background:#EFE8D5;
+ border:3px solid #e0d7bf;font-size:22px;font-weight:900;color:#8a7f63;
+ display:flex;align-items:center;justify-content:center}
+.litstrip .cell.lit{background:#FFC93C;border-color:#C9A227;color:#111;
+ box-shadow:0 0 18px rgba(255,201,60,.8)}
+.ringsvg{display:block;margin:0 auto}
+.endlabel{opacity:0}
+#stamp{position:absolute;left:50%;top:940px;transform:translateX(-50%);
+ background:#E11D2E;color:#fff;font-size:96px;font-weight:900;padding:10px 44px;
+ border-radius:18px;box-shadow:0 16px 40px rgba(225,29,46,.45);white-space:nowrap;
+ transform-origin:50% 50%;opacity:0;z-index:7}
+#follow{position:absolute;left:60px;bottom:420px;width:330px;background:#1D7CFF;color:#fff;
+ text-align:center;font-size:44px;font-weight:900;padding:18px 0;border-radius:24px;
+ box-shadow:0 14px 34px rgba(29,124,255,.45);z-index:5;opacity:0}
+#narrWrap{position:absolute;left:640px;bottom:330px;width:400px;height:492px;z-index:6}
+#narrWrap svg{width:100%;height:100%}
+#wipe{position:absolute;top:0;left:-300px;width:280px;height:1920px;z-index:40;
+ background:linear-gradient(90deg,transparent,#E11D2E 50%,transparent);display:none}
+#foot{position:absolute;bottom:352px;left:60px;font-size:24px;font-weight:700;
+ color:#999;font-family:Arial,'DejaVu Sans',sans-serif;z-index:5}
+</style></head><body>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="prog"><div id="pfill"></div></div>
+<div id="label"></div>
+<div id="karaoke"></div>
+<div class='scene' id='sc-1' style='display:none'></div><div class='scene' id='sc-2' style='display:none'><div class='pop' data-t0='3.58' data-idx='0'><div class='visual'><svg viewBox="0 0 900 260" width="900" height="260">
+<rect x="300" y="12" width="300" height="236" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>
+<line x1="332" y1="58" x2="568" y2="58" stroke="#999" stroke-width="8" stroke-linecap="round"/>
+<line x1="332" y1="94" x2="568" y2="94" stroke="#999" stroke-width="8" stroke-linecap="round"/>
+<line x1="332" y1="130" x2="520" y2="130" stroke="#999" stroke-width="8" stroke-linecap="round"/>
+<polyline class="drawline" data-t0='3.58' data-endword="transacción" points="352,192 392,226 482,158" fill="none" stroke="#E11D2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" data-dur='1.18'/>
+</svg></div></div><div class='pop' data-t0='3.58' data-idx='1'><div class='hero' style='color:#E11D2E'>LA IA <span class='syncspan' data-t0='3.58'>EJECUTA</span> EL TRATO</div><div class='herosub'>DE PRINCIPIO A FIN</div></div></div><div class='scene' id='sc-3' style='display:none'><div class='pop' data-t0='7.36' data-idx='0'><div class='row'><div class='mini ' data-t0='7.78'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>WALTON</span></div><div class='lab'>STARTUP DE IA JURÍDICA</div></div></div></div><div class='pop' data-t0='7.36' data-idx='1'><div class='row'><div class='mini ' data-t0='9.44'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>EE. UU.</span></div><div class='lab'>EL PAÍS</div></div></div></div></div><div class='scene' id='sc-4' style='display:none'><div class='pop' data-t0='10.82' data-idx='0'><div class='row'><div class='mini ' data-t0='13.32'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>17 NOV</span></div><div class='lab'>DE 2026</div></div></div></div><div class='pop' data-t0='10.82' data-idx='1'><div class='row'><div class='mini ' data-t0='11.00'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>2 EXABOGADOS</span></div><div class='lab'>FUNDADORES</div></div></div></div></div><div class='scene' id='sc-5' style='display:none'></div><div class='scene' id='sc-6' style='display:none'><div class='pop' data-t0='17.98' data-idx='0'><div class='visual'><svg viewBox="0 0 900 260" width="900" height="260">
+<rect x="140" y="180" width="95" height="60" fill="#E11D2E"/>
+<rect x="325" y="130" width="95" height="110" fill="#E11D2E"/>
+<rect x="510" y="80" width="95" height="160" fill="#E11D2E"/>
+<rect x="695" y="30" width="95" height="210" fill="#111"/>
+</svg></div></div></div><div class='scene' id='sc-7' style='display:none'><div class='pop' data-t0='21.30' data-idx='0'><div class='row'><div class='mini ' data-t0='21.30'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>TRATOS PASADOS</span></div><div class='lab'>LA MATERIA PRIMA</div></div></div></div><div class='pop' data-t0='21.30' data-idx='1'><div class='row'><div class='mini ' data-t0='23.76'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>A MEDIDA</span></div><div class='lab'>PARA CADA TIPO</div></div></div></div></div><div class='scene' id='sc-8' style='display:none'></div><div class='scene' id='sc-9' style='display:none'><div class='pop' data-t0='28.14' data-idx='0'><div class='bignumwrap'><div class='bignum'><span class='cur'></span><span class='num' data-v='4' data-segs='[[28.14, 29.64, 0, 4.0]]'>0</span><span class='cur'></span></div><div class='bignumsub'>CAPAS DEL SISTEMA</div><div class='bars' style='height:120px'><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div></div></div></div><div class='pop' data-t0='28.14' data-idx='1'><div class='row'><div class='mini ' data-t0='28.14'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>1 · PRECEDENTE</span></div><div class='lab'>POSICIONES Y CRITERIO</div></div></div></div></div><div class='scene' id='sc-10' style='display:none'><div class='pop' data-t0='31.80' data-idx='0'><div class='row'><div class='mini ' data-t0='31.80'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>2 · MAPA DE TÉRMINOS</span></div><div class='lab'>EL ESTADO DEL TRATO</div></div></div></div><div class='pop' data-t0='31.80' data-idx='1'><div class='row'><div class='mini ' data-t0='34.62'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>3 · GRAFO</span></div><div class='lab'>EL ORDEN DEL TRABAJO</div></div></div></div></div><div class='scene' id='sc-11' style='display:none'><div class='pop' data-t0='35.06' data-idx='0'><div class='row'><div class='mini ' data-t0='37.66'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>4 · MOTOR</span></div><div class='lab'>GENERA DOCUMENTOS</div></div></div></div></div><div class='scene' id='sc-12' style='display:none'></div><div class='scene' id='sc-13' style='display:none'><div class='pop' data-t0='41.70' data-idx='0'><div class='row'><div class='mini ' data-t0='42.02'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>TÉRMINOS</span></div><div class='lab'>RASTREADOS</div></div><div class='mini ' data-t0='43.48'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>DOCUMENTOS</span></div><div class='lab'>GENERADOS</div></div><div class='mini ' data-t0='44.70'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>MARCAS</span></div><div class='lab'>DEL CONTRARIO</div></div></div></div></div><div class='scene' id='sc-14' style='display:none'><div class='pop' data-t0='45.16' data-idx='0'><div class='row'><div class='mini ' data-t0='46.78'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>MODELOS</span></div><div class='lab'>ECONÓMICOS</div></div></div></div></div><div class='scene' id='sc-15' style='display:none'><div class='pop' data-t0='48.38' data-idx='0'><div class='row'><div class='mini ' data-t0='48.38'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>CRONOGRAMAS</span></div><div class='lab'>PREPARADOS</div></div><div class='mini ' data-t0='50.94'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>FIRMAS</span></div><div class='lab'>HASTA EL CIERRE</div></div></div></div></div><div class='scene' id='sc-16' style='display:none'><div class='pop' data-t0='52.18' data-idx='0'><div class='row'><div class='mini ' data-t0='53.58'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>CAPITAL DE RIESGO</span></div><div class='lab'>FINANCIAMIENTO</div></div><div class='mini ' data-t0='53.92'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>FUSIONES</span></div><div class='lab'>Y ADQUISICIONES</div></div></div></div></div><div class='scene' id='sc-17' style='display:none'><div class='pop' data-t0='55.94' data-idx='0'><div class='row'><div class='mini ' data-t0='56.52'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>FONDOS</span></div><div class='lab'>FORMACIÓN</div></div><div class='mini ' data-t0='57.90'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>DEUDA</span></div><div class='lab'>FINANCIAMIENTO</div></div></div></div><div class='pop' data-t0='55.94' data-idx='1'><div class='row'><div class='mini ' data-t0='58.84'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>1ER USUARIO</span></div><div class='lab'>DE WALTON</div></div></div></div></div><div class='scene' id='sc-18' style='display:none'><div class='pop' data-t0='59.10' data-idx='0'><div class='row'><div class='mini ' data-t0='59.88'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>ELEGO LAW</span></div><div class='lab'>PRIMER USUARIO</div></div></div></div></div><div class='scene' id='sc-19' style='display:none'><div class='pop' data-t0='64.24' data-idx='0'><div class='hero' style='color:#E11D2E'>NO <span class='syncspan' data-t0='64.24'>REEMPLAZA</span> AL ABOGADO</div><div class='herosub'>LA ESTRATEGIA QUEDA CON EL HUMANO</div></div></div><div class='scene' id='sc-20' style='display:none'></div><div class='scene' id='sc-21' style='display:none'></div><div class='scene' id='sc-22' style='display:none'><div class='pop' data-t0='74.10' data-idx='0'><div class='bignumwrap'><div class='bignum'><span class='cur'></span><span class='num' data-v='41' data-segs='[[75.08, 75.96, 0, 41.0]]'>0</span><span class='cur'>%</span></div><div class='bignumsub'>DE LOS BUFETES YA USA IA GENERATIVA</div><div class='bars' style='height:120px'><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div><div class='bartrack' style='height:120px'><div class='bar2'></div></div></div></div></div></div><div class='scene' id='sc-23' style='display:none'><div class='pop' data-t0='77.32' data-idx='0'><div class='row'><div class='mini ' data-t0='79.20'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>28%</span></div><div class='lab'>EL AÑO PASADO</div></div></div></div></div><div class='scene' id='sc-24' style='display:none'><div class='pop' data-t0='81.20' data-idx='0'><div class='visual'><svg viewBox="0 0 900 260" width="900" height="260">
+<line x1="450" y1="18" x2="450" y2="222" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+<line x1="180" y1="58" x2="720" y2="58" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+<line x1="180" y1="58" x2="130" y2="148" stroke="#111" stroke-width="5"/>
+<line x1="180" y1="58" x2="230" y2="148" stroke="#111" stroke-width="5"/>
+<polygon points="110,148 250,148 180,212" fill="#E11D2E"/>
+<line x1="720" y1="58" x2="670" y2="148" stroke="#111" stroke-width="5"/>
+<line x1="720" y1="58" x2="770" y2="148" stroke="#111" stroke-width="5"/>
+<polygon points="650,148 790,148 720,212" fill="#111"/>
+<rect x="380" y="222" width="140" height="14" fill="#111"/>
+</svg></div></div><div class='pop' data-t0='81.70' data-idx='1'><div class='hero' style='color:#E11D2E'>¿LE DEJARÍAS EL TRATO A UNA IA?</div></div></div><div class='scene' id='sc-25' style='display:none'><div class='pop' data-t0='85.16' data-idx='0'><div class='row'><div class='mini ' data-t0='85.50'><div class='shine'></div><div class='big'><span class='ph'>···</span><span class='val'>TÚ QUÉ DICES</span></div><div class='lab'>RESPONDE EN COMENTARIOS</div></div></div></div></div>
+<div id="stamp"></div>
+<div id="follow">SÍGUEME</div>
+<div id="narrWrap"><svg id="narr" viewBox="0 0 520 640" width="480" height="591">
+ <defs>
+  <clipPath id="faceClip"><ellipse cx="330" cy="290" rx="100" ry="118"/></clipPath>
+ </defs>
+ <g id="narrAll">
+  <rect x="310" y="382" width="40" height="68" fill="#8f8f8f"/>
+  <polygon points="310,382 326,382 322,450 310,450" fill="#767676"/>
+  <path d="M150 640 L150 545 Q200 482 330 482 Q460 482 510 545 L510 640 Z" fill="#111111"/>
+  <path d="M282 492 Q330 524 378 492" fill="none" stroke="#333333" stroke-width="6"/>
+  <path d="M210 560 Q240 600 226 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M450 560 Q420 600 434 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 520 Q330 580 330 640" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <g id="armPoint" class="gest">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="26" ry="24" fill="#b8b8b8"/>
+    <rect x="48" y="398" width="48" height="15" rx="7" fill="#b8b8b8" transform="rotate(-38 72 405)"/>
+    <rect x="66" y="440" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="70" y="454" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="armOpen" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="28" ry="26" fill="#b8b8b8"/>
+    <rect x="52" y="392" width="13" height="44" rx="6" fill="#b8b8b8" transform="rotate(-22 58 414)"/>
+    <rect x="68" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(-8 74 410)"/>
+    <rect x="84" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(6 90 410)"/>
+    <rect x="98" y="392" width="13" height="42" rx="6" fill="#b8b8b8" transform="rotate(20 104 413)"/>
+  </g>
+  <g id="armThumb" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="27" ry="25" fill="#b8b8b8"/>
+    <rect x="76" y="382" width="16" height="46" rx="8" fill="#b8b8b8" transform="rotate(-14 84 405)"/>
+    <rect x="62" y="420" width="34" height="14" rx="7" fill="#a8a8a8"/>
+    <rect x="64" y="436" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="66" y="451" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="narrHead">
+    <ellipse cx="232" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <ellipse cx="428" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <g id="hairG" fill="#111111">
+      <circle cx="330" cy="118" r="42"/><circle cx="272" cy="132" r="38"/><circle cx="388" cy="132" r="38"/>
+      <circle cx="228" cy="168" r="36"/><circle cx="432" cy="168" r="36"/><circle cx="330" cy="88" r="36"/>
+      <circle cx="282" cy="92" r="32"/><circle cx="378" cy="92" r="32"/><circle cx="240" cy="118" r="30"/>
+      <circle cx="420" cy="118" r="30"/><circle cx="212" cy="212" r="30"/><circle cx="448" cy="212" r="30"/>
+      <circle cx="252" cy="205" r="26"/><circle cx="408" cy="205" r="26"/><circle cx="330" cy="148" r="40"/>
+      <circle cx="300" cy="180" r="28"/><circle cx="360" cy="180" r="28"/>
+      <circle cx="222" cy="258" r="22"/><circle cx="438" cy="258" r="22"/>
+    </g>
+    <g fill="#333333">
+      <circle cx="318" cy="86" r="14"/><circle cx="262" cy="104" r="12"/><circle cx="392" cy="104" r="12"/>
+      <circle cx="224" cy="150" r="11"/><circle cx="436" cy="150" r="11"/><circle cx="330" cy="62" r="12"/>
+    </g>
+    <g fill="#4a4a4a">
+      <circle cx="306" cy="74" r="6"/><circle cx="356" cy="78" r="6"/><circle cx="246" cy="128" r="5"/>
+      <circle cx="414" cy="128" r="5"/><circle cx="210" cy="196" r="5"/><circle cx="450" cy="196" r="5"/>
+    </g>
+    <ellipse cx="330" cy="290" rx="100" ry="118" fill="#d9d9d9"/>
+    <g clip-path="url(#faceClip)">
+      <polygon points="232,170 302,170 288,410 228,410" fill="#b0b0b0"/>
+      <polygon points="372,170 430,190 424,410 380,410" fill="#f4f4f4"/>
+      <polygon points="318,300 340,300 334,354 324,354" fill="#b0b0b0"/>
+      <ellipse cx="296" cy="252" rx="30" ry="16" fill="#ececec" opacity="0.6"/>
+    </g>
+    <path d="M262 266 Q290 254 316 262" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M344 262 Q370 254 398 266" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g id="eyeL"><ellipse cx="290" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupL"><circle cx="290" cy="296" r="7.5" fill="#111111"/><circle cx="293" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <g id="eyeR"><ellipse cx="370" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupR"><circle cx="370" cy="296" r="7.5" fill="#111111"/><circle cx="373" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <path d="M322 296 Q330 291 338 296" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M258 296 L234 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M402 296 L426 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="272" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 272 286)"/>
+    <ellipse cx="352" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 352 286)"/>
+    <path d="M330 306 Q342 336 330 350" stroke="#a8a8a8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g id="mouthG">
+      <path d="M298 384 Q312 374 330 378 Q348 374 362 384 Q348 390 330 390 Q312 390 298 384 Z" fill="#111111"/>
+      <path d="M298 398 Q330 410 362 398 Q350 406 330 406 Q310 406 298 398 Z" fill="#555555"/>
+      <ellipse id="mouth" cx="330" cy="388" rx="30" ry="2.5" fill="#1a1a1a"/>
+      <ellipse id="tongue" cx="330" cy="393" rx="14" ry="3" fill="#7a2a2a" opacity="0"/>
+      <rect id="teeth" x="302" y="381" width="56" height="5" rx="2" fill="#ffffff" opacity="0"/>
+    </g>
+    <path d="M306 414 Q330 408 354 414 Q352 442 330 448 Q308 442 306 414 Z" fill="#111111"/>
+  </g>
+ </g>
+</svg></div>
+<div id="foot">Fuentes: GAO, AP, Fox News · nov 2026</div>
+<div id="wipe"></div>
+</div>
+<script>
+const P = {"total": 87.6, "cuts": [3.58, 7.36, 10.82, 14.26, 17.98, 21.3, 24.8, 28.14, 31.8, 35.06, 38.4, 41.7, 45.16, 48.38, 52.18, 55.94, 59.1, 63.24, 67.02, 70.46, 74.1, 77.32, 81.2, 85.16], "narr_switch": 43.48, "scenes": [{"start": 0.0, "end": 3.58, "label": "// 01 · el gancho", "bg": 0, "parent": 0, "words": [{"word": "La", "start": 0.0, "end": 0.1}, {"word": "inteligencia", "start": 0.1, "end": 0.48}, {"word": "artificial", "start": 0.48, "end": 0.9}, {"word": "ya", "start": 0.9, "end": 1.3}, {"word": "no", "start": 1.3, "end": 1.42}, {"word": "solo", "start": 1.42, "end": 1.6}, {"word": "busca", "start": 1.6, "end": 1.82}, {"word": "casos", "start": 1.82, "end": 2.2}, {"word": "en", "start": 2.2, "end": 2.38}, {"word": "un", "start": 2.38, "end": 2.48}, {"word": "bufete,", "start": 2.48, "end": 2.78}, {"word": "ahora", "start": 3.3, "end": 3.58}], "chunks": [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]}, {"start": 3.58, "end": 6.82, "label": "// 02 · el gancho", "bg": 1, "parent": 0, "words": [{"word": "ejecuta", "start": 3.58, "end": 4.24}, {"word": "la", "start": 4.24, "end": 4.34}, {"word": "transacción", "start": 4.34, "end": 4.76}, {"word": "completa,", "start": 4.76, "end": 5.24}, {"word": "de", "start": 5.7, "end": 5.82}, {"word": "principio", "start": 5.82, "end": 6.22}, {"word": "a", "start": 6.22, "end": 6.64}, {"word": "fin.", "start": 6.64, "end": 6.82}], "chunks": [[12, 13, 14, 15], [16, 17, 18, 19]]}, {"start": 7.36, "end": 10.82, "label": "// 03 · quién es Walton", "bg": 2, "parent": 1, "words": [{"word": "Se", "start": 7.36, "end": 7.58}, {"word": "llama", "start": 7.58, "end": 7.78}, {"word": "Walton,", "start": 7.78, "end": 8.36}, {"word": "una", "start": 8.76, "end": 8.88}, {"word": "startup", "start": 8.88, "end": 9.32}, {"word": "de", "start": 9.32, "end": 9.44}, {"word": "Estados", "start": 9.44, "end": 9.64}, {"word": "Unidos", "start": 9.64, "end": 9.98}, {"word": "fundada", "start": 9.98, "end": 10.6}, {"word": "por", "start": 10.6, "end": 10.82}], "chunks": [[20, 21, 22, 23], [24, 25, 26, 27], [28, 29]]}, {"start": 10.82, "end": 14.26, "label": "// 04 · quién es Walton", "bg": 3, "parent": 1, "words": [{"word": "dos", "start": 10.82, "end": 11.0}, {"word": "exabogados", "start": 11.0, "end": 11.7}, {"word": "corporativos,", "start": 11.7, "end": 12.36}, {"word": "y", "start": 12.9, "end": 13.18}, {"word": "el", "start": 13.18, "end": 13.32}, {"word": "diecisiete", "start": 13.32, "end": 13.7}, {"word": "de", "start": 13.7, "end": 13.88}, {"word": "noviembre", "start": 13.88, "end": 14.26}], "chunks": [[30, 31, 32, 33], [34, 35, 36, 37]]}, {"start": 14.26, "end": 17.98, "label": "// 05 · quién es Walton", "bg": 4, "parent": 1, "words": [{"word": "anunció", "start": 14.26, "end": 15.06}, {"word": "su", "start": 15.06, "end": 15.18}, {"word": "sistema", "start": 15.18, "end": 15.5}, {"word": "de", "start": 15.5, "end": 15.64}, {"word": "transacciones", "start": 15.64, "end": 16.14}, {"word": "autónomas.", "start": 16.14, "end": 16.86}, {"word": "La", "start": 17.58, "end": 17.98}], "chunks": [[38, 39, 40, 41], [42, 43, 44]]}, {"start": 17.98, "end": 21.3, "label": "// 06 · cómo aprende", "bg": 5, "parent": 2, "words": [{"word": "idea", "start": 17.98, "end": 18.18}, {"word": "es", "start": 18.18, "end": 18.5}, {"word": "simple", "start": 18.5, "end": 18.8}, {"word": "y", "start": 18.8, "end": 18.96}, {"word": "potente.", "start": 18.96, "end": 19.28}, {"word": "El", "start": 20.0, "end": 20.08}, {"word": "sistema", "start": 20.08, "end": 20.42}, {"word": "aprende", "start": 20.42, "end": 20.8}, {"word": "de", "start": 20.8, "end": 20.86}, {"word": "los", "start": 20.86, "end": 20.98}, {"word": "tratos", "start": 20.98, "end": 21.3}], "chunks": [[45, 46, 47, 48], [49, 50, 51, 52], [53, 54, 55]]}, {"start": 21.3, "end": 24.8, "label": "// 07 · cómo aprende", "bg": 0, "parent": 2, "words": [{"word": "pasados", "start": 21.3, "end": 21.64}, {"word": "del", "start": 21.64, "end": 21.82}, {"word": "bufete", "start": 21.82, "end": 22.2}, {"word": "y", "start": 22.2, "end": 22.54}, {"word": "construye", "start": 22.54, "end": 23.1}, {"word": "un", "start": 23.1, "end": 23.22}, {"word": "sistema", "start": 23.22, "end": 23.58}, {"word": "a", "start": 23.58, "end": 23.76}, {"word": "medida", "start": 23.76, "end": 23.96}, {"word": "para", "start": 23.96, "end": 24.28}, {"word": "cada", "start": 24.28, "end": 24.52}, {"word": "tipo", "start": 24.52, "end": 24.8}], "chunks": [[56, 57, 58, 59], [60, 61, 62, 63], [64, 65, 66, 67]]}, {"start": 24.8, "end": 28.14, "label": "// 08 · cómo aprende", "bg": 1, "parent": 2, "words": [{"word": "de", "start": 24.8, "end": 24.94}, {"word": "transacción.", "start": 24.94, "end": 25.46}, {"word": "Funciona", "start": 26.34, "end": 26.66}, {"word": "en", "start": 26.66, "end": 26.72}, {"word": "cuatro", "start": 26.72, "end": 26.92}, {"word": "capas.", "start": 26.92, "end": 27.36}, {"word": "El", "start": 27.85, "end": 28.14}], "chunks": [[68, 69, 70, 71], [72, 73, 74]]}, {"start": 28.14, "end": 31.8, "label": "// 09 · las cuatro capas", "bg": 2, "parent": 3, "words": [{"word": "precedente", "start": 28.14, "end": 28.62}, {"word": "del", "start": 28.62, "end": 28.78}, {"word": "bufete,", "start": 28.78, "end": 29.14}, {"word": "con", "start": 29.38, "end": 29.62}, {"word": "sus", "start": 29.62, "end": 29.78}, {"word": "posiciones", "start": 29.78, "end": 30.26}, {"word": "y", "start": 30.26, "end": 30.54}, {"word": "su", "start": 30.54, "end": 30.68}, {"word": "criterio.", "start": 30.68, "end": 31.08}, {"word": "El", "start": 31.54, "end": 31.8}], "chunks": [[75, 76, 77, 78], [79, 80, 81, 82], [83, 84]]}, {"start": 31.8, "end": 35.06, "label": "// 10 · las cuatro capas", "bg": 3, "parent": 3, "words": [{"word": "mapa", "start": 31.8, "end": 32.0}, {"word": "de", "start": 32.0, "end": 32.2}, {"word": "términos,", "start": 32.2, "end": 32.68}, {"word": "con", "start": 32.84, "end": 32.98}, {"word": "el", "start": 32.98, "end": 33.1}, {"word": "estado", "start": 33.1, "end": 33.34}, {"word": "del", "start": 33.34, "end": 33.56}, {"word": "trato.", "start": 33.56, "end": 33.86}, {"word": "El", "start": 34.4, "end": 34.62}, {"word": "grafo", "start": 34.62, "end": 34.92}, {"word": "de", "start": 34.92, "end": 35.06}], "chunks": [[85, 86, 87, 88], [89, 90, 91, 92], [93, 94, 95]]}, {"start": 35.06, "end": 38.4, "label": "// 11 · las cuatro capas", "bg": 4, "parent": 3, "words": [{"word": "ejecución,", "start": 35.06, "end": 35.58}, {"word": "con", "start": 35.8, "end": 35.98}, {"word": "el", "start": 35.98, "end": 36.1}, {"word": "orden", "start": 36.1, "end": 36.28}, {"word": "del", "start": 36.28, "end": 36.48}, {"word": "trabajo.", "start": 36.48, "end": 36.82}, {"word": "Y", "start": 37.08, "end": 37.54}, {"word": "el", "start": 37.54, "end": 37.66}, {"word": "motor,", "start": 37.66, "end": 37.98}, {"word": "que", "start": 38.32, "end": 38.4}], "chunks": [[96, 97, 98, 99], [100, 101, 102, 103], [104, 105]]}, {"start": 38.4, "end": 41.7, "label": "// 12 · las cuatro capas", "bg": 5, "parent": 3, "words": [{"word": "genera", "start": 38.4, "end": 38.76}, {"word": "los", "start": 38.76, "end": 38.88}, {"word": "documentos.", "start": 38.88, "end": 39.48}, {"word": "En", "start": 40.04, "end": 40.3}, {"word": "la", "start": 40.3, "end": 40.42}, {"word": "práctica,", "start": 40.42, "end": 40.86}, {"word": "rastrea", "start": 41.26, "end": 41.7}], "chunks": [[106, 107, 108, 109], [110, 111, 112]]}, {"start": 41.7, "end": 45.16, "label": "// 13 · qué hace", "bg": 0, "parent": 4, "words": [{"word": "cada", "start": 41.7, "end": 42.02}, {"word": "término.", "start": 42.02, "end": 42.5}, {"word": "Genera", "start": 42.84, "end": 43.14}, {"word": "todos", "start": 43.14, "end": 43.3}, {"word": "los", "start": 43.3, "end": 43.48}, {"word": "documentos,", "start": 43.48, "end": 44.06}, {"word": "procesa", "start": 44.2, "end": 44.56}, {"word": "las", "start": 44.56, "end": 44.7}, {"word": "marcas", "start": 44.7, "end": 45.0}, {"word": "del", "start": 45.0, "end": 45.16}], "chunks": [[113, 114, 115, 116], [117, 118, 119, 120], [121, 122]]}, {"start": 45.16, "end": 48.38, "label": "// 14 · qué hace", "bg": 1, "parent": 4, "words": [{"word": "abogado", "start": 45.16, "end": 45.48}, {"word": "contrario,", "start": 45.48, "end": 45.88}, {"word": "arma", "start": 46.42, "end": 46.6}, {"word": "los", "start": 46.6, "end": 46.78}, {"word": "modelos", "start": 46.78, "end": 47.12}, {"word": "económicos,", "start": 47.12, "end": 47.66}, {"word": "prepara", "start": 47.92, "end": 48.24}, {"word": "los", "start": 48.24, "end": 48.38}], "chunks": [[123, 124, 125, 126], [127, 128, 129, 130]]}, {"start": 48.38, "end": 52.18, "label": "// 15 · qué hace", "bg": 2, "parent": 4, "words": [{"word": "cronogramas,", "start": 48.38, "end": 48.96}, {"word": "y", "start": 49.36, "end": 49.38}, {"word": "lleva", "start": 49.38, "end": 49.6}, {"word": "la", "start": 49.6, "end": 49.72}, {"word": "lista", "start": 49.72, "end": 49.92}, {"word": "de", "start": 49.92, "end": 50.06}, {"word": "cierre", "start": 50.06, "end": 50.42}, {"word": "hasta", "start": 50.42, "end": 50.74}, {"word": "las", "start": 50.74, "end": 50.94}, {"word": "firmas.", "start": 50.94, "end": 51.32}, {"word": "Sirve", "start": 51.76, "end": 52.18}], "chunks": [[131, 132, 133, 134], [135, 136, 137, 138], [139, 140, 141]]}, {"start": 52.18, "end": 55.52, "label": "// 16 · dónde se usa", "bg": 3, "parent": 5, "words": [{"word": "para", "start": 52.18, "end": 52.36}, {"word": "financiamientos", "start": 52.36, "end": 52.94}, {"word": "de", "start": 52.94, "end": 53.12}, {"word": "capital", "start": 53.12, "end": 53.44}, {"word": "de", "start": 53.44, "end": 53.58}, {"word": "riesgo,", "start": 53.58, "end": 53.92}, {"word": "fusiones", "start": 53.92, "end": 54.7}, {"word": "y", "start": 54.7, "end": 54.98}, {"word": "adquisiciones,", "start": 54.98, "end": 55.52}], "chunks": [[142, 143, 144, 145], [146, 147, 148], [149, 150]]}, {"start": 55.94, "end": 59.1, "label": "// 17 · dónde se usa", "bg": 4, "parent": 5, "words": [{"word": "formación", "start": 55.94, "end": 56.36}, {"word": "de", "start": 56.36, "end": 56.52}, {"word": "fondos", "start": 56.52, "end": 56.88}, {"word": "y", "start": 56.88, "end": 57.08}, {"word": "financiamientos", "start": 57.08, "end": 57.7}, {"word": "de", "start": 57.7, "end": 57.9}, {"word": "deuda.", "start": 57.9, "end": 58.14}, {"word": "Su", "start": 58.62, "end": 58.84}, {"word": "primer", "start": 58.84, "end": 59.1}], "chunks": [[151, 152, 153, 154], [155, 156, 157], [158, 159]]}, {"start": 59.1, "end": 62.58, "label": "// 18 · dónde se usa", "bg": 5, "parent": 5, "words": [{"word": "usuario", "start": 59.1, "end": 59.46}, {"word": "es", "start": 59.46, "end": 59.88}, {"word": "Elego", "start": 59.88, "end": 60.36}, {"word": "Law", "start": 60.36, "end": 60.56}, {"word": "un", "start": 60.96, "end": 61.14}, {"word": "bufete", "start": 61.14, "end": 61.5}, {"word": "de", "start": 61.5, "end": 61.68}, {"word": "capital", "start": 61.68, "end": 62.06}, {"word": "de", "start": 62.06, "end": 62.22}, {"word": "riesgo.", "start": 62.22, "end": 62.58}], "chunks": [[160, 161, 162, 163], [164, 165, 166, 167], [168, 169]]}, {"start": 63.24, "end": 66.72, "label": "// 19 · el matiz", "bg": 0, "parent": 6, "words": [{"word": "Ojo,", "start": 63.24, "end": 63.6}, {"word": "no", "start": 64.14, "end": 64.24}, {"word": "reemplaza", "start": 64.24, "end": 64.76}, {"word": "al", "start": 64.76, "end": 64.94}, {"word": "abogado.", "start": 64.94, "end": 65.26}, {"word": "La", "start": 65.86, "end": 66.06}, {"word": "estrategia,", "start": 66.06, "end": 66.72}], "chunks": [[170, 171, 172, 173], [174, 175, 176]]}, {"start": 67.02, "end": 70.04, "label": "// 20 · el matiz", "bg": 1, "parent": 6, "words": [{"word": "la", "start": 67.02, "end": 67.08}, {"word": "negociación", "start": 67.08, "end": 67.72}, {"word": "y", "start": 67.72, "end": 67.92}, {"word": "la", "start": 67.92, "end": 68.04}, {"word": "revisión", "start": 68.04, "end": 68.42}, {"word": "final,", "start": 68.42, "end": 68.72}, {"word": "quedan", "start": 69.08, "end": 69.4}, {"word": "con", "start": 69.4, "end": 69.58}, {"word": "el", "start": 69.58, "end": 69.74}, {"word": "humano,", "start": 69.74, "end": 70.04}], "chunks": [[177, 178, 179, 180], [181, 182, 183, 184], [185, 186]]}, {"start": 70.46, "end": 74.1, "label": "// 21 · el matiz", "bg": 2, "parent": 6, "words": [{"word": "que", "start": 70.46, "end": 70.7}, {"word": "puede", "start": 70.7, "end": 70.94}, {"word": "editar", "start": 70.94, "end": 71.38}, {"word": "o", "start": 71.38, "end": 71.56}, {"word": "anular", "start": 71.56, "end": 71.84}, {"word": "todo", "start": 71.84, "end": 72.2}, {"word": "lo", "start": 72.2, "end": 72.4}, {"word": "que", "start": 72.4, "end": 72.5}, {"word": "la", "start": 72.5, "end": 72.64}, {"word": "IA", "start": 72.64, "end": 72.86}, {"word": "produce.", "start": 72.86, "end": 73.16}, {"word": "Y", "start": 73.9, "end": 74.1}], "chunks": [[187, 188, 189, 190], [191, 192, 193, 194], [195, 196, 197, 198]]}, {"start": 74.1, "end": 77.32, "label": "// 22 · el matiz", "bg": 3, "parent": 6, "words": [{"word": "hay", "start": 74.1, "end": 74.22}, {"word": "un", "start": 74.22, "end": 74.36}, {"word": "dato,", "start": 74.36, "end": 74.52}, {"word": "cuarenta", "start": 75.08, "end": 75.213}, {"word": "y", "start": 75.213, "end": 75.347}, {"word": "uno", "start": 75.347, "end": 75.48}, {"word": "por", "start": 75.48, "end": 75.72}, {"word": "ciento", "start": 75.72, "end": 75.96}, {"word": "de", "start": 75.96, "end": 76.2}, {"word": "los", "start": 76.2, "end": 76.3}, {"word": "bufetes", "start": 76.3, "end": 76.66}, {"word": "ya", "start": 76.66, "end": 77.1}, {"word": "usa", "start": 77.1, "end": 77.32}], "chunks": [[199, 200, 201, 202], [203, 204, 205, 206], [207, 208, 209], [210, 211]]}, {"start": 77.32, "end": 80.66, "label": "// 23 · el matiz", "bg": 4, "parent": 6, "words": [{"word": "IA", "start": 77.32, "end": 77.64}, {"word": "generativa,", "start": 77.64, "end": 78.22}, {"word": "frente", "start": 78.72, "end": 79.0}, {"word": "a", "start": 79.0, "end": 79.2}, {"word": "veintiocho", "start": 79.2, "end": 79.48}, {"word": "por", "start": 79.48, "end": 79.7}, {"word": "ciento", "start": 79.7, "end": 79.92}, {"word": "el", "start": 79.92, "end": 80.24}, {"word": "año", "start": 80.24, "end": 80.4}, {"word": "pasado.", "start": 80.4, "end": 80.66}], "chunks": [[212, 213, 214, 215], [216, 217, 218, 219], [220, 221]]}, {"start": 81.2, "end": 84.56, "label": "// 24 · la pregunta", "bg": 5, "parent": 7, "words": [{"word": "¿Le", "start": 81.2, "end": 81.7}, {"word": "dejarías", "start": 81.7, "end": 82.18}, {"word": "a", "start": 82.18, "end": 82.28}, {"word": "una", "start": 82.28, "end": 82.42}, {"word": "IA", "start": 82.42, "end": 82.7}, {"word": "llevar", "start": 82.7, "end": 82.92}, {"word": "el", "start": 82.92, "end": 83.08}, {"word": "trato", "start": 83.08, "end": 83.34}, {"word": "más", "start": 83.34, "end": 83.56}, {"word": "importante", "start": 83.56, "end": 84.02}, {"word": "de", "start": 84.02, "end": 84.18}, {"word": "tu", "start": 84.18, "end": 84.28}, {"word": "empresa?", "start": 84.28, "end": 84.56}], "chunks": [[222, 223, 224, 225], [226, 227, 228, 229], [230, 231, 232], [233, 234]]}, {"start": 85.16, "end": 85.76, "label": "// 25 · la pregunta", "bg": 0, "parent": 7, "words": [{"word": "¿Tú", "start": 85.16, "end": 85.4}, {"word": "qué", "start": 85.4, "end": 85.5}, {"word": "dices?", "start": 85.5, "end": 85.76}], "chunks": [[235, 236, 237]]}], "stamp": {"t": 16.14, "text": "¡AUTÓNOMA!", "end": 17.98, "scene": 4}, "bg": [{"c": "rgb(247,242,232)", "dots": "radial-gradient(#ddd3bd 2.2px, transparent 2.2px)", "dot": "rgba(120,105,80,0.30)", "up": "#cfc8b8", "said": "#111111", "on": "#E11D2E", "label": "#666666", "foot": "#999999"}, {"c": "rgb(243,231,206)", "dots": "radial-gradient(#dcc9a4 2.2px, transparent 2.2px)", "dot": "rgba(150,120,70,0.32)", "up": "#c9b699", "said": "#111111", "on": "#E11D2E", "label": "#6b5b3e", "foot": "#a08c62"}, {"c": "rgb(255,233,210)", "dots": "radial-gradient(#e8b48a 2.2px, transparent 2.2px)", "dot": "rgba(225,120,60,0.35)", "up": "#d8a982", "said": "#3A1F14", "on": "#E11D2E", "label": "#8A5A3B", "foot": "#A97B5C"}, {"c": "rgb(251,243,217)", "dots": "radial-gradient(#e0cf9e 2.2px, transparent 2.2px)", "dot": "rgba(160,130,60,0.32)", "up": "#cbbd93", "said": "#111111", "on": "#E11D2E", "label": "#7a6a3f", "foot": "#a89a6d"}, {"c": "rgb(247,232,226)", "dots": "radial-gradient(#e0b8a8 2.2px, transparent 2.2px)", "dot": "rgba(200,110,90,0.30)", "up": "#d3a894", "said": "#3A1F14", "on": "#E11D2E", "label": "#8a5f52", "foot": "#b08a7c"}, {"c": "rgb(239,233,220)", "dots": "radial-gradient(#cfc4ae 2.2px, transparent 2.2px)", "dot": "rgba(110,100,80,0.30)", "up": "#bfb6a2", "said": "#111111", "on": "#E11D2E", "label": "#6e6552", "foot": "#9a8f78"}], "keywords": [["ejecuta", "fin"], ["Walton", "noviembre"], ["aprende", "medida"], ["cuatro", "documentos"], ["rastrea", "firmas"], ["fusiones", "Elego"], ["reemplaza", "ciento"], ["dejarías", "empresa"]]};
+const TOTAL = P.total;
+const CUTS = P.cuts;
+const SCENE_START = P.scenes.map(s=>s.start);
+const ALLW = P.scenes.flatMap(s=>s.words);
+const BG = P.bg;
+const STAMP = P.stamp;
+function clamp(u){return u<0?0:u>1?1:u;}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+function fmtNum(v, dec){
+  const s = v.toFixed(dec);
+  const parts = s.split('.');
+  const ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return dec > 0 ? ip + ',' + parts[1] : ip;
+}
+const stage = document.getElementById('stage');
+const pfill = document.getElementById('pfill');
+const labelEl = document.getElementById('label');
+const karaoke = document.getElementById('karaoke');
+const footEl = document.getElementById('foot');
+const stampEl = document.getElementById('stamp');
+const follow = document.getElementById('follow');
+const wipe = document.getElementById('wipe');
+const bg = document.getElementById('bg').getContext('2d');
+const SCENES = P.scenes.map((s,i)=>document.getElementById('sc-'+(i+1)));
+const mouth = document.getElementById('mouth');
+const teeth = document.getElementById('teeth');
+const tongue = document.getElementById('tongue');
+const eyeL = document.getElementById('eyeL'), eyeR = document.getElementById('eyeR');
+const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
+const narrAll = document.getElementById('narrAll');
+const narrWrap = document.getElementById('narrWrap');
+const narrSvg = narrWrap.querySelector('svg');
+const narrHead = document.getElementById('narrHead');
+const hairG = document.getElementById('hairG');
+const armPoint = document.getElementById('armPoint');
+const armOpen = document.getElementById('armOpen');
+const armThumb = document.getElementById('armThumb');
+// Puntos del fondo vivo (posiciones fijas, deriva con t)
+const DOTS = [];
+for(let i=0;i<48;i++){
+  const s = (i*2654435761)%1000/1000;
+  DOTS.push({x: 40+s*1000, y: 200+((i*40503)%1600), r: 3+(i%3)*1.6,
+             ph: s*6.28, ph2: ((i*7919)%1000)/1000*6.28, sp: 0.10+((i%5)*0.03)});
+}
+// Forma de boca v3 por vocal dominante: ancha (a/e), redonda (o/u), estrecha (i).
+// Tamaño por duración: s<0.15, m 0.15-0.35, l>0.35
+const MOUTH = {
+  wide:   {s:[30,6],  m:[34,10], l:[36,15]},
+  round:  {s:[18,8],  m:[20,12], l:[22,18]},
+  narrow: {s:[36,4],  m:[38,6],  l:[40,8]}
+};
+function vowelShape(w){
+  const s = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c = {a:0,e:0,i:0,o:0,u:0};
+  for(const ch of s){ if(ch in c) c[ch]++; }
+  const order = ['a','o','e','u','i'];
+  let best='a', n=-1;
+  for(const v of order){ if(c[v]>n){ n=c[v]; best=v; } }
+  if(n<=0) return 'wide';
+  return (best==='a'||best==='e') ? 'wide' : (best==='o'||best==='u') ? 'round' : 'narrow';
+}
+// Palabras fuertes (cabeceo del narrador v3) en todo el video
+const STRONG = [];
+ALLW.forEach(w => { if(w.end - w.start > 0.35) STRONG.push([w.start, w.end]); });
+// Transiciones de gesto v3: señalar por defecto, manos abiertas en las
+// palabras clave de cada sección, pulgar arriba en la última sub-escena.
+const GEST_TRANS = [];
+P.scenes.forEach((sc, si) => {
+  const isLast = si === P.scenes.length - 1;
+  const kws = P.keywords[sc.parent] || [];
+  let lastG = isLast ? 2 : 0;
+  GEST_TRANS.push({t: sc.start, g: lastG});
+  sc.words.forEach(w => {
+    const bare = w.word.toLowerCase().replace(/[^a-záéíóúñü]/g,'');
+    // En la última escena el pulgar es el gesto por defecto, pero las
+    // palabras clave siguen abriendo las manos (el gesto de sorpresa).
+    const g = (kws.indexOf(bare) >= 0) ? 1 : (isLast ? 2 : 0);
+    if(g !== lastG){ GEST_TRANS.push({t: w.start, g: g}); lastG = g; }
+  });
+});
+let curScene = -1, curBg = -1;
+function setTime(t){
+  // --- CÁMARA FIJA: sin zoom. Solo la sacudida del golpe del sello ---
+  let shx = 0, shy = 0;
+  if(STAMP && t>=STAMP.t && t<STAMP.t+0.32){
+    const q = t-STAMP.t;
+    shx = 7*Math.sin(q*55)*Math.exp(-q*10);
+    shy = 5*Math.sin(q*47+1)*Math.exp(-q*10);
+  }
+  stage.style.transform = 'translate('+shx.toFixed(1)+'px,'+shy.toFixed(1)+'px)';
+  // --- SUB-ESCENA ACTUAL ---
+  let si = P.scenes.length-1;
+  for(let i=0;i<SCENE_START.length;i++){ if(t < SCENE_START[i]){ si = i-1; break; } si = i; }
+  if(si < 0) si = 0;
+  const sc = P.scenes[si];
+  const since = t - sc.start;
+  // --- FONDO por escena (cambia en el corte, el barrido lo tapa) ---
+  if(si !== curBg){
+    const b = BG[sc.bg];
+    document.body.style.backgroundColor = b.c;
+    document.body.style.backgroundImage = b.dots;
+    karaoke.style.setProperty('--up', b.up);
+    karaoke.style.setProperty('--said', b.said);
+    karaoke.style.setProperty('--on', b.on);
+    labelEl.style.color = b.label;
+    footEl.style.color = b.foot;
+    curBg = si;
+  }
+  // --- FONDO VIVO: rejilla a la deriva + puntos ---
+  const go = (t*4)%34;
+  document.body.style.backgroundPosition = go.toFixed(1)+'px '+(go*0.6).toFixed(1)+'px';
+  bg.clearRect(0,0,1080,1920);
+  for(const d of DOTS){
+    const x = d.x + 20*Math.sin(t*d.sp + d.ph);
+    const y = d.y + 14*Math.cos(t*d.sp*0.8 + d.ph2);
+    bg.beginPath();
+    bg.arc(x, y, d.r, 0, 6.2832);
+    bg.fillStyle = BG[sc.bg].dot;
+    bg.fill();
+  }
+  // Estallido de estrellas doradas desde el sello
+  if(STAMP && t>=STAMP.t && t<STAMP.t+1.2){
+    const bt = t-STAMP.t;
+    const alpha = Math.max(0, 1-bt/1.2);
+    for(let k=0;k<12;k++){
+      const ang = k/12*6.2832+0.3;
+      const r = bt*420;
+      const x = 540+Math.cos(ang)*r, y = 990+Math.sin(ang)*r*0.7;
+      bg.beginPath();
+      bg.arc(x, y, 5+3*Math.sin(bt*8+k), 0, 6.2832);
+      bg.fillStyle = 'rgba(255,200,60,'+alpha.toFixed(2)+')';
+      bg.fill();
+    }
+  }
+  pfill.style.width = (100*clamp(t/TOTAL))+'%';
+  // --- TRANSICIONES: barrido rojo en cada corte, escena vieja sale, nueva entra ---
+  if(si !== curScene){
+    SCENES.forEach((s,i)=>{ s.style.display = i===si ? 'flex' : 'none'; });
+    curScene = si;
+  }
+  let wipeCut = -1;
+  for(const c of CUTS){ if(t>=c && t<c+0.3) wipeCut = c; }
+  if(wipeCut >= 0){
+    const u = (t-wipeCut)/0.3;
+    wipe.style.display = 'block';
+    wipe.style.left = (-300 + u*1680).toFixed(0)+'px';
+    const oldSc = SCENES[si-1];
+    if(oldSc){
+      oldSc.style.display = 'flex';
+      oldSc.style.transform = 'translateX('+(-1080*easeOutCubic(u)).toFixed(0)+'px)';
+    }
+    const u2 = clamp((t-wipeCut)/0.45);
+    SCENES[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u2)).toFixed(3)+')';
+    SCENES[si].style.transformOrigin = '480px 350px';
+  } else {
+    wipe.style.display = 'none';
+    SCENES.forEach((s,i)=>{
+      s.style.display = i===si ? 'flex' : 'none';
+      if(i!==si) s.style.transform = 'none';
+    });
+    if(si>0){
+      const u = clamp((t-CUTS[si-1])/0.45);
+      SCENES[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u)).toFixed(3)+')';
+      SCENES[si].style.transformOrigin = '480px 350px';
+    }
+  }
+  labelEl.textContent = sc.label;
+  // --- BRILLO que barre las tarjetas de la escena ---
+  const scEl = SCENES[si];
+  scEl.querySelectorAll('.shine').forEach(sh=>{
+    const cyc = (t%2.2)/2.2;
+    const w = sh.parentElement.offsetWidth || 300;
+    sh.style.left = (-160 + cyc*(w+320)).toFixed(0)+'px';
+    sh.style.opacity = cyc<0.75 ? '1' : '0';
+  });
+  // --- SINCRONÍA: valor de un contador por segmentos [t0,t1,v0,v1] ---
+  function segValue(segs, t){
+    if(!segs || !segs.length) return 0;
+    const first = segs[0], last = segs[segs.length-1];
+    if(t <= first[0]) return first[2];
+    if(t >= last[1]) return last[3];
+    for(const s of segs){
+      if(t >= s[0] && t <= s[1]){
+        const p = s[1] > s[0] ? (t - s[0]) / (s[1] - s[0]) : 1;
+        return s[2] + (s[3] - s[2]) * easeOutCubic(p);
+      }
+    }
+    return last[3];
+  }
+  function segEnd(segs){
+    return (segs && segs.length) ? segs[segs.length-1][1] : 0;
+  }
+  // --- ELEMENTOS con rebote y deslizamiento (sin fundidos) ---
+  // Cada .pop entra en su data-t0 ABSOLUTO (la palabra que lo dispara,
+  // resuelta en el build); sin data-t0, al inicio de la sub-escena.
+  scEl.querySelectorAll('.pop').forEach(el=>{
+    const t0 = parseFloat(el.dataset.t0 || sc.start);
+    const idx = parseInt(el.dataset.idx||0);
+    const lt = t - t0;
+    if(lt <= 0){ el.style.opacity='0'; el.style.transform='scale(0.55)'; return; }
+    const p = Math.min(1, lt/0.35);
+    const b = easeOutBack(p);
+    const side = (idx % 2 === 0) ? -1 : 1;
+    const tx = side*70*(1-b);
+    const fl = Math.sin(t*1.6 + idx*1.3)*6;
+    el.style.opacity = String(Math.min(1, lt/0.15));
+    el.style.transform = 'translate('+tx.toFixed(1)+'px,'+fl.toFixed(1)+'px) scale('+(0.55+0.45*b).toFixed(3)+')';
+  });
+  // --- CONTADORES .cnt: siguen sus segmentos (palabra por palabra) ---
+  scEl.querySelectorAll('.cnt').forEach(el=>{
+    const target = parseFloat(el.dataset.v||0);
+    const dec = parseInt(el.dataset.dec||0);
+    let segs = null;
+    try { segs = el.dataset.segs ? JSON.parse(el.dataset.segs) : null; } catch(e){}
+    if(!segs){
+      const dur = parseFloat(el.dataset.dur||1.5);
+      segs = [[sc.start, sc.start+dur, 0, target]];
+    }
+    const val = segValue(segs, t);
+    el.textContent = el.dataset.pre + fmtNum(val, dec) + el.dataset.suf;
+    if(el.dataset.bounce){
+      const hero = el.closest('.hero');
+      if(hero){
+        const q = t - segEnd(segs);
+        if(q > 0 && q < 0.8){
+          const bs = 1 + 0.07*Math.sin(q*10)*Math.exp(-q*6);
+          hero.style.transform = 'scale('+bs.toFixed(3)+')';
+        } else { hero.style.transform = 'scale(1)'; }
+      }
+    }
+  });
+  // --- CONTADOR GIGANTE .num + BARRAS .bar2 (crecen con el contador) ---
+  const numEl = scEl.querySelector('.num');
+  if(numEl){
+    const target = parseFloat(numEl.dataset.v||0);
+    let segs = null;
+    try { segs = numEl.dataset.segs ? JSON.parse(numEl.dataset.segs) : null; } catch(e){}
+    if(!segs){
+      const dur = parseFloat(numEl.dataset.dur||1.7);
+      segs = [[sc.start, sc.start+dur, 0, target]];
+    }
+    const val = segValue(segs, t);
+    const pe = target ? val/target : 0;
+    numEl.textContent = String(Math.round(val)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const ctr = numEl.closest('.bignum');
+    if(ctr){
+      ctr.style.textShadow = val > target*0.5
+        ? '0 0 34px rgba(255,210,63,'+(0.35+0.25*Math.sin(t*9)).toFixed(2)+')' : 'none';
+      const q = t - segEnd(segs);
+      if(q > 0 && q < 0.6){
+        ctr.style.transform = 'scale('+(1+0.06*Math.sin(q*10)*Math.exp(-q*6)).toFixed(3)+')';
+      } else { ctr.style.transform = 'scale(1)'; }
+    }
+    scEl.querySelectorAll('.bar2').forEach((b,i)=>{
+      const th = b.parentElement.clientHeight || 280;
+      const h = clamp(pe*5-i, 0, 1)*th;
+      b.style.height = h.toFixed(0)+'px';
+    });
+  }
+  // --- GRÁFICOS: la línea se dibuja con la voz (data-t0/dur absolutos) ---
+  scEl.querySelectorAll('.drawline').forEach(el=>{
+    if(!el._len) el._len = el.getTotalLength();
+    const t0 = parseFloat(el.dataset.t0 || sc.start);
+    const dur = parseFloat(el.dataset.dur || 2.0);
+    const p = clamp((t-t0)/dur);
+    el.style.strokeDasharray = el._len;
+    el.style.strokeDashoffset = (el._len*(1-p)).toFixed(1);
+  });
+  // Etiquetas al final del dibujo (sin data-t0: al terminar la primera
+  // línea de la escena; con data-t0: al terminar su palabra).
+  const firstDraw = scEl.querySelector('.drawline');
+  scEl.querySelectorAll('.endlabel').forEach(el=>{
+    let t0;
+    if(el.dataset.t0){
+      t0 = parseFloat(el.dataset.t0);
+    } else if(firstDraw){
+      t0 = parseFloat(firstDraw.dataset.t0 || sc.start) + parseFloat(firstDraw.dataset.dur || 2.0);
+    } else {
+      t0 = sc.start + 2.0;
+    }
+    const q = clamp((t-t0)/0.3);
+    el.style.opacity = String(q);
+    el.style.transform = 'translate(0px,'+((1-q)*20).toFixed(1)+'px)';
+  });
+  // --- TARJETAS .mini: el valor se revela solo con su palabra ---
+  // (la cáscara + la etiqueta ya están visibles desde el inicio: marco).
+  scEl.querySelectorAll('.mini').forEach(el=>{
+    if(!el.dataset.t0) return;
+    el.classList.toggle('on', t >= parseFloat(el.dataset.t0));
+  });
+  // --- Fragmentos .syncspan: se revelan con su palabra ---
+  scEl.querySelectorAll('.syncspan').forEach(el=>{
+    if(!el.dataset.t0) return;
+    const q = clamp((t - parseFloat(el.dataset.t0))/0.15);
+    el.style.opacity = String(q);
+  });
+  // --- Marcas X de los escudos: aparecen con su palabra ---
+  scEl.querySelectorAll('.xmark').forEach(el=>{
+    if(!el.dataset.t0) return;
+    el.style.opacity = t >= parseFloat(el.dataset.t0) ? '1' : '0';
+  });
+  // --- Anillo que se llena con la voz ---
+  scEl.querySelectorAll('.ringfill').forEach(el=>{
+    const circ = parseFloat(el.getAttribute('stroke-dasharray'));
+    const t0 = parseFloat(el.dataset.t0 || sc.start);
+    const dur = parseFloat(el.dataset.dur || 0.4);
+    const p = clamp((t-t0)/dur);
+    el.setAttribute('stroke-dashoffset', (circ*(1-p)).toFixed(1));
+  });
+  // --- Tira de calendario: casillas que se encienden una a una ---
+  scEl.querySelectorAll('.litstrip').forEach(el=>{
+    const cells = el.querySelectorAll('.cell');
+    const t0 = parseFloat(el.dataset.t0 || sc.start);
+    const t1 = parseFloat(el.dataset.t1 || t0);
+    const n = cells.length;
+    const lit = t < t0 ? 0 : Math.min(n, Math.ceil((t-t0)/Math.max(0.01,(t1-t0))*n));
+    cells.forEach((c,i)=>{ c.classList.toggle('lit', i < lit); });
+  });
+  // --- SELLO con golpe en su palabra + brillo pulsante ---
+  if(STAMP){
+    stampEl.textContent = STAMP.text;
+    if(t < STAMP.t || t > STAMP.end){
+      stampEl.style.opacity = '0';
+    } else {
+      const lt = t-STAMP.t;
+      const p = Math.min(1, lt/0.15);
+      const s = 2.4 + (1-2.4)*p;
+      let rot = -8*(1-p);
+      if(lt > 0.15){
+        const q = lt-0.15;
+        rot += 4*Math.sin(q*30)*Math.exp(-q*8);
+      }
+      stampEl.style.opacity = '1';
+      stampEl.style.transform = 'translateX(-50%) scale('+s.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+      const glow = 0.45+0.25*Math.sin(lt*6);
+      stampEl.style.boxShadow = '0 16px 40px rgba(225,29,46,'+glow.toFixed(2)+')';
+    }
+  }
+  // --- SÍGUEME al cierre (TOTAL-1,6 s) ---
+  if(t < TOTAL-1.6){
+    follow.style.opacity = '0';
+  } else {
+    const p = Math.min(1, (t-(TOTAL-1.6))/0.3);
+    follow.style.opacity = String(Math.min(1, (t-(TOTAL-1.6))/0.15));
+    follow.style.transform = 'scale('+(0.6+0.4*easeOutBack(p)).toFixed(3)+')';
+  }
+  // --- KARAOKE: solo el chunk de 3-4 palabras, activa en rojo y más grande ---
+  let ci = 0;
+  sc.chunks.forEach((ch, i)=>{
+    if(t >= ALLW[ch[0]].start) ci = i;
+  });
+  const chunk = sc.chunks[ci];
+  const cstart = ALLW[chunk[0]].start;
+  const cp = Math.min(1, (t-cstart)/0.25);
+  let html = '';
+  let activeWord = null;
+  for(const wi of chunk){
+    const w = ALLW[wi];
+    let cls = 'w';
+    if(t >= w.start && t < w.end){ cls += ' on'; activeWord = w; }
+    else if(t >= w.end){ cls += ' said'; }
+    const sc2 = cls.indexOf(' on')>=0 ? 1.2 : 1;
+    html += '<span class="'+cls+'" style="transform:scale('+sc2+')">'+w.word+'</span>';
+  }
+  karaoke.innerHTML = html;
+  karaoke.style.transform = 'scale('+(0.85+0.15*easeOutBack(cp)).toFixed(3)+')';
+  karaoke.style.opacity = String(Math.min(1, (t-cstart)/0.1 + 0.0) || 1);
+  // --- NARRADOR v3: respiración + cabeceo en palabras fuertes ---
+  narrAll.setAttribute('transform','translate(0,'+(Math.sin(t*1.5)*4).toFixed(1)+')');
+  let rot = Math.sin(t*1.1)*1.2;
+  for(const s of STRONG){
+    if(t>=s[0] && t<s[0]+0.22){
+      const u = (t-s[0])/0.22;
+      rot += -2.5*Math.sin(Math.PI*u);
+    }
+  }
+  narrHead.setAttribute('transform','rotate('+rot.toFixed(2)+' 330 460)');
+  hairG.setAttribute('transform','translate('+(-Math.sin(t*1.1)*3).toFixed(1)+','+(Math.sin(t*1.5)*2).toFixed(1)+')');
+  const blink = (((t - 2.5) % 3.3) + 3.3) % 3.3 < 0.12 ? 0.15 : 1;
+  eyeL.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  eyeR.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  // --- GESTOS con crossfade de 0.3 s ---
+  let gi = 0;
+  for(let i=0;i<GEST_TRANS.length;i++){ if(GEST_TRANS[i].t <= t) gi = i; else break; }
+  const curG = GEST_TRANS[gi];
+  const prevG = gi > 0 ? GEST_TRANS[gi-1] : null;
+  const op = [0,0,0];
+  if(prevG){
+    const f = clamp((t - curG.t)/0.3);
+    if(curG.g === prevG.g){ op[curG.g] = 1; }
+    else { op[curG.g] = f; op[prevG.g] = 1 - f; }
+  } else {
+    op[curG.g] = 1;
+  }
+  armPoint.style.opacity = op[0].toFixed(2);
+  armOpen.style.opacity = op[1].toFixed(2);
+  armThumb.style.opacity = op[2].toFixed(2);
+  const gaze = curG.g===0 ? [-4,-3] : curG.g===1 ? [0,0] : [0,-3];
+  pupL.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  pupR.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  // --- NARRADOR: cambia de lado a mitad del video ---
+  // Primera mitad abajo a la DERECHA (left:640px); segunda mitad abajo a
+  // la IZQUIERDA (left:40px). El cambio cae en P.narr_switch (frontera
+  // entre palabras más cercana a TOTAL/2), con deslizamiento suave de
+  // 0,4 s (easeInOutCubic). A la izquierda va ESPEJADO (scaleX(-1)) para
+  // que el brazo que señala apunte hacia el contenido; el espejo se
+  // activa a mitad del deslizamiento, cuando el narrador ya cruzó el
+  // centro, así el brazo apunta al contenido durante todo el trayecto.
+  // SÍGUEME y el pie de fuentes cambian de lado con él para no quedar
+  // tapados (el narrador a la izquierda ocupa x 40-440).
+  const NSW = P.narr_switch;
+  const SLIDE = 0.4;
+  const su = clamp((t - NSW) / SLIDE);
+  const se = su < 0.5 ? 4*su*su*su : 1 - Math.pow(-2*su + 2, 3) / 2;
+  narrWrap.style.left = (640 - 600*se).toFixed(1) + 'px';
+  const flipped = t >= NSW + SLIDE / 2;
+  narrSvg.style.transform = flipped ? 'scaleX(-1)' : 'none';
+  if(flipped){
+    follow.style.left = 'auto'; follow.style.right = '60px';
+    footEl.style.left = 'auto'; footEl.style.right = '60px';
+    footEl.style.textAlign = 'right';
+  } else {
+    follow.style.left = '60px'; follow.style.right = 'auto';
+    footEl.style.left = '60px'; footEl.style.right = 'auto';
+    footEl.style.textAlign = 'left';
+  }
+  // --- BOCA v3: forma por vocal + tamaño por duración; cerrada en pausas ---
+  let rx = 30, ry = 2.5, showTeeth = 0, showTongue = 0;
+  if(activeWord){
+    const dur = activeWord.end - activeWord.start;
+    const size = dur < 0.15 ? 's' : dur <= 0.35 ? 'm' : 'l';
+    const shape = vowelShape(activeWord.word);
+    const base = MOUTH[shape][size];
+    const osc = 0.85 + 0.15*Math.abs(Math.sin(t*28));
+    rx = base[0];
+    ry = base[1]*osc;
+    showTeeth = ry >= 9 ? 1 : 0;
+    showTongue = ry >= 12 ? 1 : 0;
+  }
+  mouth.setAttribute('rx', rx.toFixed(1));
+  mouth.setAttribute('ry', ry.toFixed(1));
+  teeth.setAttribute('opacity', showTeeth ? '1':'0');
+  teeth.setAttribute('x', (330-rx*0.7).toFixed(1));
+  teeth.setAttribute('width', (rx*1.4).toFixed(1));
+  teeth.setAttribute('y', (388-ry).toFixed(1));
+  teeth.setAttribute('height', (ry*0.55).toFixed(1));
+  tongue.setAttribute('opacity', showTongue ? '1':'0');
+  tongue.setAttribute('rx', (rx*0.55).toFixed(1));
+  tongue.setAttribute('ry', (ry*0.4).toFixed(1));
+  tongue.setAttribute('cy', (388+ry*0.45).toFixed(1));
+}
+window.setTime = setTime;
+setTime(0);
+</script></body></html>

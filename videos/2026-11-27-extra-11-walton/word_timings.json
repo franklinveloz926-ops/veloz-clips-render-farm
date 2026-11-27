@@ -1,0 +1,2451 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "La",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": "inteligencia",
+      "start": 0.1,
+      "end": 0.48
+    },
+    {
+      "word": "artificial",
+      "start": 0.48,
+      "end": 0.9
+    },
+    {
+      "word": "ya",
+      "start": 0.9,
+      "end": 1.3
+    },
+    {
+      "word": "no",
+      "start": 1.3,
+      "end": 1.42
+    },
+    {
+      "word": "solo",
+      "start": 1.42,
+      "end": 1.6
+    },
+    {
+      "word": "busca",
+      "start": 1.6,
+      "end": 1.82
+    },
+    {
+      "word": "casos",
+      "start": 1.82,
+      "end": 2.2
+    },
+    {
+      "word": "en",
+      "start": 2.2,
+      "end": 2.38
+    },
+    {
+      "word": "un",
+      "start": 2.38,
+      "end": 2.48
+    },
+    {
+      "word": "bufete,",
+      "start": 2.48,
+      "end": 2.78
+    },
+    {
+      "word": "ahora",
+      "start": 3.3,
+      "end": 3.58
+    },
+    {
+      "word": "ejecuta",
+      "start": 3.58,
+      "end": 4.24
+    },
+    {
+      "word": "la",
+      "start": 4.24,
+      "end": 4.34
+    },
+    {
+      "word": "transacción",
+      "start": 4.34,
+      "end": 4.76
+    },
+    {
+      "word": "completa,",
+      "start": 4.76,
+      "end": 5.24
+    },
+    {
+      "word": "de",
+      "start": 5.7,
+      "end": 5.82
+    },
+    {
+      "word": "principio",
+      "start": 5.82,
+      "end": 6.22
+    },
+    {
+      "word": "a",
+      "start": 6.22,
+      "end": 6.64
+    },
+    {
+      "word": "fin.",
+      "start": 6.64,
+      "end": 6.82
+    },
+    {
+      "word": "Se",
+      "start": 7.36,
+      "end": 7.58
+    },
+    {
+      "word": "llama",
+      "start": 7.58,
+      "end": 7.78
+    },
+    {
+      "word": "Walton,",
+      "start": 7.78,
+      "end": 8.36
+    },
+    {
+      "word": "una",
+      "start": 8.76,
+      "end": 8.88
+    },
+    {
+      "word": "startup",
+      "start": 8.88,
+      "end": 9.32
+    },
+    {
+      "word": "de",
+      "start": 9.32,
+      "end": 9.44
+    },
+    {
+      "word": "Estados",
+      "start": 9.44,
+      "end": 9.64
+    },
+    {
+      "word": "Unidos",
+      "start": 9.64,
+      "end": 9.98
+    },
+    {
+      "word": "fundada",
+      "start": 9.98,
+      "end": 10.6
+    },
+    {
+      "word": "por",
+      "start": 10.6,
+      "end": 10.82
+    },
+    {
+      "word": "dos",
+      "start": 10.82,
+      "end": 11.0
+    },
+    {
+      "word": "exabogados",
+      "start": 11.0,
+      "end": 11.7
+    },
+    {
+      "word": "corporativos,",
+      "start": 11.7,
+      "end": 12.36
+    },
+    {
+      "word": "y",
+      "start": 12.9,
+      "end": 13.18
+    },
+    {
+      "word": "el",
+      "start": 13.18,
+      "end": 13.32
+    },
+    {
+      "word": "diecisiete",
+      "start": 13.32,
+      "end": 13.7
+    },
+    {
+      "word": "de",
+      "start": 13.7,
+      "end": 13.88
+    },
+    {
+      "word": "noviembre",
+      "start": 13.88,
+      "end": 14.26
+    },
+    {
+      "word": "anunció",
+      "start": 14.26,
+      "end": 15.06
+    },
+    {
+      "word": "su",
+      "start": 15.06,
+      "end": 15.18
+    },
+    {
+      "word": "sistema",
+      "start": 15.18,
+      "end": 15.5
+    },
+    {
+      "word": "de",
+      "start": 15.5,
+      "end": 15.64
+    },
+    {
+      "word": "transacciones",
+      "start": 15.64,
+      "end": 16.14
+    },
+    {
+      "word": "autónomas.",
+      "start": 16.14,
+      "end": 16.86
+    },
+    {
+      "word": "La",
+      "start": 17.58,
+      "end": 17.98
+    },
+    {
+      "word": "idea",
+      "start": 17.98,
+      "end": 18.18
+    },
+    {
+      "word": "es",
+      "start": 18.18,
+      "end": 18.5
+    },
+    {
+      "word": "simple",
+      "start": 18.5,
+      "end": 18.8
+    },
+    {
+      "word": "y",
+      "start": 18.8,
+      "end": 18.96
+    },
+    {
+      "word": "potente.",
+      "start": 18.96,
+      "end": 19.28
+    },
+    {
+      "word": "El",
+      "start": 20.0,
+      "end": 20.08
+    },
+    {
+      "word": "sistema",
+      "start": 20.08,
+      "end": 20.42
+    },
+    {
+      "word": "aprende",
+      "start": 20.42,
+      "end": 20.8
+    },
+    {
+      "word": "de",
+      "start": 20.8,
+      "end": 20.86
+    },
+    {
+      "word": "los",
+      "start": 20.86,
+      "end": 20.98
+    },
+    {
+      "word": "tratos",
+      "start": 20.98,
+      "end": 21.3
+    },
+    {
+      "word": "pasados",
+      "start": 21.3,
+      "end": 21.64
+    },
+    {
+      "word": "del",
+      "start": 21.64,
+      "end": 21.82
+    },
+    {
+      "word": "bufete",
+      "start": 21.82,
+      "end": 22.2
+    },
+    {
+      "word": "y",
+      "start": 22.2,
+      "end": 22.54
+    },
+    {
+      "word": "construye",
+      "start": 22.54,
+      "end": 23.1
+    },
+    {
+      "word": "un",
+      "start": 23.1,
+      "end": 23.22
+    },
+    {
+      "word": "sistema",
+      "start": 23.22,
+      "end": 23.58
+    },
+    {
+      "word": "a",
+      "start": 23.58,
+      "end": 23.76
+    },
+    {
+      "word": "medida",
+      "start": 23.76,
+      "end": 23.96
+    },
+    {
+      "word": "para",
+      "start": 23.96,
+      "end": 24.28
+    },
+    {
+      "word": "cada",
+      "start": 24.28,
+      "end": 24.52
+    },
+    {
+      "word": "tipo",
+      "start": 24.52,
+      "end": 24.8
+    },
+    {
+      "word": "de",
+      "start": 24.8,
+      "end": 24.94
+    },
+    {
+      "word": "transacción.",
+      "start": 24.94,
+      "end": 25.46
+    },
+    {
+      "word": "Funciona",
+      "start": 26.34,
+      "end": 26.66
+    },
+    {
+      "word": "en",
+      "start": 26.66,
+      "end": 26.72
+    },
+    {
+      "word": "cuatro",
+      "start": 26.72,
+      "end": 26.92
+    },
+    {
+      "word": "capas.",
+      "start": 26.92,
+      "end": 27.36
+    },
+    {
+      "word": "El",
+      "start": 27.85,
+      "end": 28.14
+    },
+    {
+      "word": "precedente",
+      "start": 28.14,
+      "end": 28.62
+    },
+    {
+      "word": "del",
+      "start": 28.62,
+      "end": 28.78
+    },
+    {
+      "word": "bufete,",
+      "start": 28.78,
+      "end": 29.14
+    },
+    {
+      "word": "con",
+      "start": 29.38,
+      "end": 29.62
+    },
+    {
+      "word": "sus",
+      "start": 29.62,
+      "end": 29.78
+    },
+    {
+      "word": "posiciones",
+      "start": 29.78,
+      "end": 30.26
+    },
+    {
+      "word": "y",
+      "start": 30.26,
+      "end": 30.54
+    },
+    {
+      "word": "su",
+      "start": 30.54,
+      "end": 30.68
+    },
+    {
+      "word": "criterio.",
+      "start": 30.68,
+      "end": 31.08
+    },
+    {
+      "word": "El",
+      "start": 31.54,
+      "end": 31.8
+    },
+    {
+      "word": "mapa",
+      "start": 31.8,
+      "end": 32.0
+    },
+    {
+      "word": "de",
+      "start": 32.0,
+      "end": 32.2
+    },
+    {
+      "word": "términos,",
+      "start": 32.2,
+      "end": 32.68
+    },
+    {
+      "word": "con",
+      "start": 32.84,
+      "end": 32.98
+    },
+    {
+      "word": "el",
+      "start": 32.98,
+      "end": 33.1
+    },
+    {
+      "word": "estado",
+      "start": 33.1,
+      "end": 33.34
+    },
+    {
+      "word": "del",
+      "start": 33.34,
+      "end": 33.56
+    },
+    {
+      "word": "trato.",
+      "start": 33.56,
+      "end": 33.86
+    },
+    {
+      "word": "El",
+      "start": 34.4,
+      "end": 34.62
+    },
+    {
+      "word": "grafo",
+      "start": 34.62,
+      "end": 34.92
+    },
+    {
+      "word": "de",
+      "start": 34.92,
+      "end": 35.06
+    },
+    {
+      "word": "ejecución,",
+      "start": 35.06,
+      "end": 35.58
+    },
+    {
+      "word": "con",
+      "start": 35.8,
+      "end": 35.98
+    },
+    {
+      "word": "el",
+      "start": 35.98,
+      "end": 36.1
+    },
+    {
+      "word": "orden",
+      "start": 36.1,
+      "end": 36.28
+    },
+    {
+      "word": "del",
+      "start": 36.28,
+      "end": 36.48
+    },
+    {
+      "word": "trabajo.",
+      "start": 36.48,
+      "end": 36.82
+    },
+    {
+      "word": "Y",
+      "start": 37.08,
+      "end": 37.54
+    },
+    {
+      "word": "el",
+      "start": 37.54,
+      "end": 37.66
+    },
+    {
+      "word": "motor,",
+      "start": 37.66,
+      "end": 37.98
+    },
+    {
+      "word": "que",
+      "start": 38.32,
+      "end": 38.4
+    },
+    {
+      "word": "genera",
+      "start": 38.4,
+      "end": 38.76
+    },
+    {
+      "word": "los",
+      "start": 38.76,
+      "end": 38.88
+    },
+    {
+      "word": "documentos.",
+      "start": 38.88,
+      "end": 39.48
+    },
+    {
+      "word": "En",
+      "start": 40.04,
+      "end": 40.3
+    },
+    {
+      "word": "la",
+      "start": 40.3,
+      "end": 40.42
+    },
+    {
+      "word": "práctica,",
+      "start": 40.42,
+      "end": 40.86
+    },
+    {
+      "word": "rastrea",
+      "start": 41.26,
+      "end": 41.7
+    },
+    {
+      "word": "cada",
+      "start": 41.7,
+      "end": 42.02
+    },
+    {
+      "word": "término.",
+      "start": 42.02,
+      "end": 42.5
+    },
+    {
+      "word": "Genera",
+      "start": 42.84,
+      "end": 43.14
+    },
+    {
+      "word": "todos",
+      "start": 43.14,
+      "end": 43.3
+    },
+    {
+      "word": "los",
+      "start": 43.3,
+      "end": 43.48
+    },
+    {
+      "word": "documentos,",
+      "start": 43.48,
+      "end": 44.06
+    },
+    {
+      "word": "procesa",
+      "start": 44.2,
+      "end": 44.56
+    },
+    {
+      "word": "las",
+      "start": 44.56,
+      "end": 44.7
+    },
+    {
+      "word": "marcas",
+      "start": 44.7,
+      "end": 45.0
+    },
+    {
+      "word": "del",
+      "start": 45.0,
+      "end": 45.16
+    },
+    {
+      "word": "abogado",
+      "start": 45.16,
+      "end": 45.48
+    },
+    {
+      "word": "contrario,",
+      "start": 45.48,
+      "end": 45.88
+    },
+    {
+      "word": "arma",
+      "start": 46.42,
+      "end": 46.6
+    },
+    {
+      "word": "los",
+      "start": 46.6,
+      "end": 46.78
+    },
+    {
+      "word": "modelos",
+      "start": 46.78,
+      "end": 47.12
+    },
+    {
+      "word": "económicos,",
+      "start": 47.12,
+      "end": 47.66
+    },
+    {
+      "word": "prepara",
+      "start": 47.92,
+      "end": 48.24
+    },
+    {
+      "word": "los",
+      "start": 48.24,
+      "end": 48.38
+    },
+    {
+      "word": "cronogramas,",
+      "start": 48.38,
+      "end": 48.96
+    },
+    {
+      "word": "y",
+      "start": 49.36,
+      "end": 49.38
+    },
+    {
+      "word": "lleva",
+      "start": 49.38,
+      "end": 49.6
+    },
+    {
+      "word": "la",
+      "start": 49.6,
+      "end": 49.72
+    },
+    {
+      "word": "lista",
+      "start": 49.72,
+      "end": 49.92
+    },
+    {
+      "word": "de",
+      "start": 49.92,
+      "end": 50.06
+    },
+    {
+      "word": "cierre",
+      "start": 50.06,
+      "end": 50.42
+    },
+    {
+      "word": "hasta",
+      "start": 50.42,
+      "end": 50.74
+    },
+    {
+      "word": "las",
+      "start": 50.74,
+      "end": 50.94
+    },
+    {
+      "word": "firmas.",
+      "start": 50.94,
+      "end": 51.32
+    },
+    {
+      "word": "Sirve",
+      "start": 51.76,
+      "end": 52.18
+    },
+    {
+      "word": "para",
+      "start": 52.18,
+      "end": 52.36
+    },
+    {
+      "word": "financiamientos",
+      "start": 52.36,
+      "end": 52.94
+    },
+    {
+      "word": "de",
+      "start": 52.94,
+      "end": 53.12
+    },
+    {
+      "word": "capital",
+      "start": 53.12,
+      "end": 53.44
+    },
+    {
+      "word": "de",
+      "start": 53.44,
+      "end": 53.58
+    },
+    {
+      "word": "riesgo,",
+      "start": 53.58,
+      "end": 53.92
+    },
+    {
+      "word": "fusiones",
+      "start": 53.92,
+      "end": 54.7
+    },
+    {
+      "word": "y",
+      "start": 54.7,
+      "end": 54.98
+    },
+    {
+      "word": "adquisiciones,",
+      "start": 54.98,
+      "end": 55.52
+    },
+    {
+      "word": "formación",
+      "start": 55.94,
+      "end": 56.36
+    },
+    {
+      "word": "de",
+      "start": 56.36,
+      "end": 56.52
+    },
+    {
+      "word": "fondos",
+      "start": 56.52,
+      "end": 56.88
+    },
+    {
+      "word": "y",
+      "start": 56.88,
+      "end": 57.08
+    },
+    {
+      "word": "financiamientos",
+      "start": 57.08,
+      "end": 57.7
+    },
+    {
+      "word": "de",
+      "start": 57.7,
+      "end": 57.9
+    },
+    {
+      "word": "deuda.",
+      "start": 57.9,
+      "end": 58.14
+    },
+    {
+      "word": "Su",
+      "start": 58.62,
+      "end": 58.84
+    },
+    {
+      "word": "primer",
+      "start": 58.84,
+      "end": 59.1
+    },
+    {
+      "word": "usuario",
+      "start": 59.1,
+      "end": 59.46
+    },
+    {
+      "word": "es",
+      "start": 59.46,
+      "end": 59.88
+    },
+    {
+      "word": "Elego",
+      "start": 59.88,
+      "end": 60.36
+    },
+    {
+      "word": "Law",
+      "start": 60.36,
+      "end": 60.56
+    },
+    {
+      "word": "un",
+      "start": 60.96,
+      "end": 61.14
+    },
+    {
+      "word": "bufete",
+      "start": 61.14,
+      "end": 61.5
+    },
+    {
+      "word": "de",
+      "start": 61.5,
+      "end": 61.68
+    },
+    {
+      "word": "capital",
+      "start": 61.68,
+      "end": 62.06
+    },
+    {
+      "word": "de",
+      "start": 62.06,
+      "end": 62.22
+    },
+    {
+      "word": "riesgo.",
+      "start": 62.22,
+      "end": 62.58
+    },
+    {
+      "word": "Ojo,",
+      "start": 63.24,
+      "end": 63.6
+    },
+    {
+      "word": "no",
+      "start": 64.14,
+      "end": 64.24
+    },
+    {
+      "word": "reemplaza",
+      "start": 64.24,
+      "end": 64.76
+    },
+    {
+      "word": "al",
+      "start": 64.76,
+      "end": 64.94
+    },
+    {
+      "word": "abogado.",
+      "start": 64.94,
+      "end": 65.26
+    },
+    {
+      "word": "La",
+      "start": 65.86,
+      "end": 66.06
+    },
+    {
+      "word": "estrategia,",
+      "start": 66.06,
+      "end": 66.72
+    },
+    {
+      "word": "la",
+      "start": 67.02,
+      "end": 67.08
+    },
+    {
+      "word": "negociación",
+      "start": 67.08,
+      "end": 67.72
+    },
+    {
+      "word": "y",
+      "start": 67.72,
+      "end": 67.92
+    },
+    {
+      "word": "la",
+      "start": 67.92,
+      "end": 68.04
+    },
+    {
+      "word": "revisión",
+      "start": 68.04,
+      "end": 68.42
+    },
+    {
+      "word": "final,",
+      "start": 68.42,
+      "end": 68.72
+    },
+    {
+      "word": "quedan",
+      "start": 69.08,
+      "end": 69.4
+    },
+    {
+      "word": "con",
+      "start": 69.4,
+      "end": 69.58
+    },
+    {
+      "word": "el",
+      "start": 69.58,
+      "end": 69.74
+    },
+    {
+      "word": "humano,",
+      "start": 69.74,
+      "end": 70.04
+    },
+    {
+      "word": "que",
+      "start": 70.46,
+      "end": 70.7
+    },
+    {
+      "word": "puede",
+      "start": 70.7,
+      "end": 70.94
+    },
+    {
+      "word": "editar",
+      "start": 70.94,
+      "end": 71.38
+    },
+    {
+      "word": "o",
+      "start": 71.38,
+      "end": 71.56
+    },
+    {
+      "word": "anular",
+      "start": 71.56,
+      "end": 71.84
+    },
+    {
+      "word": "todo",
+      "start": 71.84,
+      "end": 72.2
+    },
+    {
+      "word": "lo",
+      "start": 72.2,
+      "end": 72.4
+    },
+    {
+      "word": "que",
+      "start": 72.4,
+      "end": 72.5
+    },
+    {
+      "word": "la",
+      "start": 72.5,
+      "end": 72.64
+    },
+    {
+      "word": "IA",
+      "start": 72.64,
+      "end": 72.86
+    },
+    {
+      "word": "produce.",
+      "start": 72.86,
+      "end": 73.16
+    },
+    {
+      "word": "Y",
+      "start": 73.9,
+      "end": 74.1
+    },
+    {
+      "word": "hay",
+      "start": 74.1,
+      "end": 74.22
+    },
+    {
+      "word": "un",
+      "start": 74.22,
+      "end": 74.36
+    },
+    {
+      "word": "dato,",
+      "start": 74.36,
+      "end": 74.52
+    },
+    {
+      "word": "cuarenta",
+      "start": 75.08,
+      "end": 75.213
+    },
+    {
+      "word": "y",
+      "start": 75.213,
+      "end": 75.347
+    },
+    {
+      "word": "uno",
+      "start": 75.347,
+      "end": 75.48
+    },
+    {
+      "word": "por",
+      "start": 75.48,
+      "end": 75.72
+    },
+    {
+      "word": "ciento",
+      "start": 75.72,
+      "end": 75.96
+    },
+    {
+      "word": "de",
+      "start": 75.96,
+      "end": 76.2
+    },
+    {
+      "word": "los",
+      "start": 76.2,
+      "end": 76.3
+    },
+    {
+      "word": "bufetes",
+      "start": 76.3,
+      "end": 76.66
+    },
+    {
+      "word": "ya",
+      "start": 76.66,
+      "end": 77.1
+    },
+    {
+      "word": "usa",
+      "start": 77.1,
+      "end": 77.32
+    },
+    {
+      "word": "IA",
+      "start": 77.32,
+      "end": 77.64
+    },
+    {
+      "word": "generativa,",
+      "start": 77.64,
+      "end": 78.22
+    },
+    {
+      "word": "frente",
+      "start": 78.72,
+      "end": 79.0
+    },
+    {
+      "word": "a",
+      "start": 79.0,
+      "end": 79.2
+    },
+    {
+      "word": "veintiocho",
+      "start": 79.2,
+      "end": 79.48
+    },
+    {
+      "word": "por",
+      "start": 79.48,
+      "end": 79.7
+    },
+    {
+      "word": "ciento",
+      "start": 79.7,
+      "end": 79.92
+    },
+    {
+      "word": "el",
+      "start": 79.92,
+      "end": 80.24
+    },
+    {
+      "word": "año",
+      "start": 80.24,
+      "end": 80.4
+    },
+    {
+      "word": "pasado.",
+      "start": 80.4,
+      "end": 80.66
+    },
+    {
+      "word": "¿Le",
+      "start": 81.2,
+      "end": 81.7
+    },
+    {
+      "word": "dejarías",
+      "start": 81.7,
+      "end": 82.18
+    },
+    {
+      "word": "a",
+      "start": 82.18,
+      "end": 82.28
+    },
+    {
+      "word": "una",
+      "start": 82.28,
+      "end": 82.42
+    },
+    {
+      "word": "IA",
+      "start": 82.42,
+      "end": 82.7
+    },
+    {
+      "word": "llevar",
+      "start": 82.7,
+      "end": 82.92
+    },
+    {
+      "word": "el",
+      "start": 82.92,
+      "end": 83.08
+    },
+    {
+      "word": "trato",
+      "start": 83.08,
+      "end": 83.34
+    },
+    {
+      "word": "más",
+      "start": 83.34,
+      "end": 83.56
+    },
+    {
+      "word": "importante",
+      "start": 83.56,
+      "end": 84.02
+    },
+    {
+      "word": "de",
+      "start": 84.02,
+      "end": 84.18
+    },
+    {
+      "word": "tu",
+      "start": 84.18,
+      "end": 84.28
+    },
+    {
+      "word": "empresa?",
+      "start": 84.28,
+      "end": 84.56
+    },
+    {
+      "word": "¿Tú",
+      "start": 85.16,
+      "end": 85.4
+    },
+    {
+      "word": "qué",
+      "start": 85.4,
+      "end": 85.5
+    },
+    {
+      "word": "dices?",
+      "start": 85.5,
+      "end": 85.76
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "La inteligencia artificial ya no solo busca casos en un bufete: ahora ejecuta la transacción completa, de principio a fin.",
+      "start": 0.0,
+      "end": 6.82,
+      "words": [
+        {
+          "word": "La",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": "inteligencia",
+          "start": 0.1,
+          "end": 0.48
+        },
+        {
+          "word": "artificial",
+          "start": 0.48,
+          "end": 0.9
+        },
+        {
+          "word": "ya",
+          "start": 0.9,
+          "end": 1.3
+        },
+        {
+          "word": "no",
+          "start": 1.3,
+          "end": 1.42
+        },
+        {
+          "word": "solo",
+          "start": 1.42,
+          "end": 1.6
+        },
+        {
+          "word": "busca",
+          "start": 1.6,
+          "end": 1.82
+        },
+        {
+          "word": "casos",
+          "start": 1.82,
+          "end": 2.2
+        },
+        {
+          "word": "en",
+          "start": 2.2,
+          "end": 2.38
+        },
+        {
+          "word": "un",
+          "start": 2.38,
+          "end": 2.48
+        },
+        {
+          "word": "bufete,",
+          "start": 2.48,
+          "end": 2.78
+        },
+        {
+          "word": "ahora",
+          "start": 3.3,
+          "end": 3.58
+        },
+        {
+          "word": "ejecuta",
+          "start": 3.58,
+          "end": 4.24
+        },
+        {
+          "word": "la",
+          "start": 4.24,
+          "end": 4.34
+        },
+        {
+          "word": "transacción",
+          "start": 4.34,
+          "end": 4.76
+        },
+        {
+          "word": "completa,",
+          "start": 4.76,
+          "end": 5.24
+        },
+        {
+          "word": "de",
+          "start": 5.7,
+          "end": 5.82
+        },
+        {
+          "word": "principio",
+          "start": 5.82,
+          "end": 6.22
+        },
+        {
+          "word": "a",
+          "start": 6.22,
+          "end": 6.64
+        },
+        {
+          "word": "fin.",
+          "start": 6.64,
+          "end": 6.82
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Se llama Walton, una startup de Estados Unidos fundada por dos exabogados corporativos, y el 17 de noviembre anunció su sistema de transacciones autónomas.",
+      "start": 7.36,
+      "end": 16.86,
+      "words": [
+        {
+          "word": "Se",
+          "start": 7.36,
+          "end": 7.58
+        },
+        {
+          "word": "llama",
+          "start": 7.58,
+          "end": 7.78
+        },
+        {
+          "word": "Walton,",
+          "start": 7.78,
+          "end": 8.36
+        },
+        {
+          "word": "una",
+          "start": 8.76,
+          "end": 8.88
+        },
+        {
+          "word": "startup",
+          "start": 8.88,
+          "end": 9.32
+        },
+        {
+          "word": "de",
+          "start": 9.32,
+          "end": 9.44
+        },
+        {
+          "word": "Estados",
+          "start": 9.44,
+          "end": 9.64
+        },
+        {
+          "word": "Unidos",
+          "start": 9.64,
+          "end": 9.98
+        },
+        {
+          "word": "fundada",
+          "start": 9.98,
+          "end": 10.6
+        },
+        {
+          "word": "por",
+          "start": 10.6,
+          "end": 10.82
+        },
+        {
+          "word": "dos",
+          "start": 10.82,
+          "end": 11.0
+        },
+        {
+          "word": "exabogados",
+          "start": 11.0,
+          "end": 11.7
+        },
+        {
+          "word": "corporativos,",
+          "start": 11.7,
+          "end": 12.36
+        },
+        {
+          "word": "y",
+          "start": 12.9,
+          "end": 13.18
+        },
+        {
+          "word": "el",
+          "start": 13.18,
+          "end": 13.32
+        },
+        {
+          "word": "diecisiete",
+          "start": 13.32,
+          "end": 13.7
+        },
+        {
+          "word": "de",
+          "start": 13.7,
+          "end": 13.88
+        },
+        {
+          "word": "noviembre",
+          "start": 13.88,
+          "end": 14.26
+        },
+        {
+          "word": "anunció",
+          "start": 14.26,
+          "end": 15.06
+        },
+        {
+          "word": "su",
+          "start": 15.06,
+          "end": 15.18
+        },
+        {
+          "word": "sistema",
+          "start": 15.18,
+          "end": 15.5
+        },
+        {
+          "word": "de",
+          "start": 15.5,
+          "end": 15.64
+        },
+        {
+          "word": "transacciones",
+          "start": 15.64,
+          "end": 16.14
+        },
+        {
+          "word": "autónomas.",
+          "start": 16.14,
+          "end": 16.86
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "La idea es simple y potente: el sistema aprende de los tratos pasados del bufete y construye un sistema a medida para cada tipo de transacción.",
+      "start": 17.58,
+      "end": 25.46,
+      "words": [
+        {
+          "word": "La",
+          "start": 17.58,
+          "end": 17.98
+        },
+        {
+          "word": "idea",
+          "start": 17.98,
+          "end": 18.18
+        },
+        {
+          "word": "es",
+          "start": 18.18,
+          "end": 18.5
+        },
+        {
+          "word": "simple",
+          "start": 18.5,
+          "end": 18.8
+        },
+        {
+          "word": "y",
+          "start": 18.8,
+          "end": 18.96
+        },
+        {
+          "word": "potente.",
+          "start": 18.96,
+          "end": 19.28
+        },
+        {
+          "word": "El",
+          "start": 20.0,
+          "end": 20.08
+        },
+        {
+          "word": "sistema",
+          "start": 20.08,
+          "end": 20.42
+        },
+        {
+          "word": "aprende",
+          "start": 20.42,
+          "end": 20.8
+        },
+        {
+          "word": "de",
+          "start": 20.8,
+          "end": 20.86
+        },
+        {
+          "word": "los",
+          "start": 20.86,
+          "end": 20.98
+        },
+        {
+          "word": "tratos",
+          "start": 20.98,
+          "end": 21.3
+        },
+        {
+          "word": "pasados",
+          "start": 21.3,
+          "end": 21.64
+        },
+        {
+          "word": "del",
+          "start": 21.64,
+          "end": 21.82
+        },
+        {
+          "word": "bufete",
+          "start": 21.82,
+          "end": 22.2
+        },
+        {
+          "word": "y",
+          "start": 22.2,
+          "end": 22.54
+        },
+        {
+          "word": "construye",
+          "start": 22.54,
+          "end": 23.1
+        },
+        {
+          "word": "un",
+          "start": 23.1,
+          "end": 23.22
+        },
+        {
+          "word": "sistema",
+          "start": 23.22,
+          "end": 23.58
+        },
+        {
+          "word": "a",
+          "start": 23.58,
+          "end": 23.76
+        },
+        {
+          "word": "medida",
+          "start": 23.76,
+          "end": 23.96
+        },
+        {
+          "word": "para",
+          "start": 23.96,
+          "end": 24.28
+        },
+        {
+          "word": "cada",
+          "start": 24.28,
+          "end": 24.52
+        },
+        {
+          "word": "tipo",
+          "start": 24.52,
+          "end": 24.8
+        },
+        {
+          "word": "de",
+          "start": 24.8,
+          "end": 24.94
+        },
+        {
+          "word": "transacción.",
+          "start": 24.94,
+          "end": 25.46
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Funciona en cuatro capas: el precedente del bufete, con sus posiciones y su criterio; el mapa de términos, con el estado del trato; el grafo de ejecución, con el orden del trabajo; y el motor, que genera los documentos.",
+      "start": 26.34,
+      "end": 39.48,
+      "words": [
+        {
+          "word": "Funciona",
+          "start": 26.34,
+          "end": 26.66
+        },
+        {
+          "word": "en",
+          "start": 26.66,
+          "end": 26.72
+        },
+        {
+          "word": "cuatro",
+          "start": 26.72,
+          "end": 26.92
+        },
+        {
+          "word": "capas.",
+          "start": 26.92,
+          "end": 27.36
+        },
+        {
+          "word": "El",
+          "start": 27.85,
+          "end": 28.14
+        },
+        {
+          "word": "precedente",
+          "start": 28.14,
+          "end": 28.62
+        },
+        {
+          "word": "del",
+          "start": 28.62,
+          "end": 28.78
+        },
+        {
+          "word": "bufete,",
+          "start": 28.78,
+          "end": 29.14
+        },
+        {
+          "word": "con",
+          "start": 29.38,
+          "end": 29.62
+        },
+        {
+          "word": "sus",
+          "start": 29.62,
+          "end": 29.78
+        },
+        {
+          "word": "posiciones",
+          "start": 29.78,
+          "end": 30.26
+        },
+        {
+          "word": "y",
+          "start": 30.26,
+          "end": 30.54
+        },
+        {
+          "word": "su",
+          "start": 30.54,
+          "end": 30.68
+        },
+        {
+          "word": "criterio.",
+          "start": 30.68,
+          "end": 31.08
+        },
+        {
+          "word": "El",
+          "start": 31.54,
+          "end": 31.8
+        },
+        {
+          "word": "mapa",
+          "start": 31.8,
+          "end": 32.0
+        },
+        {
+          "word": "de",
+          "start": 32.0,
+          "end": 32.2
+        },
+        {
+          "word": "términos,",
+          "start": 32.2,
+          "end": 32.68
+        },
+        {
+          "word": "con",
+          "start": 32.84,
+          "end": 32.98
+        },
+        {
+          "word": "el",
+          "start": 32.98,
+          "end": 33.1
+        },
+        {
+          "word": "estado",
+          "start": 33.1,
+          "end": 33.34
+        },
+        {
+          "word": "del",
+          "start": 33.34,
+          "end": 33.56
+        },
+        {
+          "word": "trato.",
+          "start": 33.56,
+          "end": 33.86
+        },
+        {
+          "word": "El",
+          "start": 34.4,
+          "end": 34.62
+        },
+        {
+          "word": "grafo",
+          "start": 34.62,
+          "end": 34.92
+        },
+        {
+          "word": "de",
+          "start": 34.92,
+          "end": 35.06
+        },
+        {
+          "word": "ejecución,",
+          "start": 35.06,
+          "end": 35.58
+        },
+        {
+          "word": "con",
+          "start": 35.8,
+          "end": 35.98
+        },
+        {
+          "word": "el",
+          "start": 35.98,
+          "end": 36.1
+        },
+        {
+          "word": "orden",
+          "start": 36.1,
+          "end": 36.28
+        },
+        {
+          "word": "del",
+          "start": 36.28,
+          "end": 36.48
+        },
+        {
+          "word": "trabajo.",
+          "start": 36.48,
+          "end": 36.82
+        },
+        {
+          "word": "Y",
+          "start": 37.08,
+          "end": 37.54
+        },
+        {
+          "word": "el",
+          "start": 37.54,
+          "end": 37.66
+        },
+        {
+          "word": "motor,",
+          "start": 37.66,
+          "end": 37.98
+        },
+        {
+          "word": "que",
+          "start": 38.32,
+          "end": 38.4
+        },
+        {
+          "word": "genera",
+          "start": 38.4,
+          "end": 38.76
+        },
+        {
+          "word": "los",
+          "start": 38.76,
+          "end": 38.88
+        },
+        {
+          "word": "documentos.",
+          "start": 38.88,
+          "end": 39.48
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "En la práctica, rastrea cada término, genera todos los documentos, procesa las marcas del abogado contrario, arma los modelos económicos, prepara los cronogramas y lleva la lista de cierre hasta las firmas.",
+      "start": 40.04,
+      "end": 51.32,
+      "words": [
+        {
+          "word": "En",
+          "start": 40.04,
+          "end": 40.3
+        },
+        {
+          "word": "la",
+          "start": 40.3,
+          "end": 40.42
+        },
+        {
+          "word": "práctica,",
+          "start": 40.42,
+          "end": 40.86
+        },
+        {
+          "word": "rastrea",
+          "start": 41.26,
+          "end": 41.7
+        },
+        {
+          "word": "cada",
+          "start": 41.7,
+          "end": 42.02
+        },
+        {
+          "word": "término.",
+          "start": 42.02,
+          "end": 42.5
+        },
+        {
+          "word": "Genera",
+          "start": 42.84,
+          "end": 43.14
+        },
+        {
+          "word": "todos",
+          "start": 43.14,
+          "end": 43.3
+        },
+        {
+          "word": "los",
+          "start": 43.3,
+          "end": 43.48
+        },
+        {
+          "word": "documentos,",
+          "start": 43.48,
+          "end": 44.06
+        },
+        {
+          "word": "procesa",
+          "start": 44.2,
+          "end": 44.56
+        },
+        {
+          "word": "las",
+          "start": 44.56,
+          "end": 44.7
+        },
+        {
+          "word": "marcas",
+          "start": 44.7,
+          "end": 45.0
+        },
+        {
+          "word": "del",
+          "start": 45.0,
+          "end": 45.16
+        },
+        {
+          "word": "abogado",
+          "start": 45.16,
+          "end": 45.48
+        },
+        {
+          "word": "contrario,",
+          "start": 45.48,
+          "end": 45.88
+        },
+        {
+          "word": "arma",
+          "start": 46.42,
+          "end": 46.6
+        },
+        {
+          "word": "los",
+          "start": 46.6,
+          "end": 46.78
+        },
+        {
+          "word": "modelos",
+          "start": 46.78,
+          "end": 47.12
+        },
+        {
+          "word": "económicos,",
+          "start": 47.12,
+          "end": 47.66
+        },
+        {
+          "word": "prepara",
+          "start": 47.92,
+          "end": 48.24
+        },
+        {
+          "word": "los",
+          "start": 48.24,
+          "end": 48.38
+        },
+        {
+          "word": "cronogramas,",
+          "start": 48.38,
+          "end": 48.96
+        },
+        {
+          "word": "y",
+          "start": 49.36,
+          "end": 49.38
+        },
+        {
+          "word": "lleva",
+          "start": 49.38,
+          "end": 49.6
+        },
+        {
+          "word": "la",
+          "start": 49.6,
+          "end": 49.72
+        },
+        {
+          "word": "lista",
+          "start": 49.72,
+          "end": 49.92
+        },
+        {
+          "word": "de",
+          "start": 49.92,
+          "end": 50.06
+        },
+        {
+          "word": "cierre",
+          "start": 50.06,
+          "end": 50.42
+        },
+        {
+          "word": "hasta",
+          "start": 50.42,
+          "end": 50.74
+        },
+        {
+          "word": "las",
+          "start": 50.74,
+          "end": 50.94
+        },
+        {
+          "word": "firmas.",
+          "start": 50.94,
+          "end": 51.32
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Sirve para financiamientos de capital de riesgo, fusiones y adquisiciones, formación de fondos y financiamientos de deuda. Su primer usuario es Elego Law, un bufete de capital de riesgo.",
+      "start": 51.76,
+      "end": 62.58,
+      "words": [
+        {
+          "word": "Sirve",
+          "start": 51.76,
+          "end": 52.18
+        },
+        {
+          "word": "para",
+          "start": 52.18,
+          "end": 52.36
+        },
+        {
+          "word": "financiamientos",
+          "start": 52.36,
+          "end": 52.94
+        },
+        {
+          "word": "de",
+          "start": 52.94,
+          "end": 53.12
+        },
+        {
+          "word": "capital",
+          "start": 53.12,
+          "end": 53.44
+        },
+        {
+          "word": "de",
+          "start": 53.44,
+          "end": 53.58
+        },
+        {
+          "word": "riesgo,",
+          "start": 53.58,
+          "end": 53.92
+        },
+        {
+          "word": "fusiones",
+          "start": 53.92,
+          "end": 54.7
+        },
+        {
+          "word": "y",
+          "start": 54.7,
+          "end": 54.98
+        },
+        {
+          "word": "adquisiciones,",
+          "start": 54.98,
+          "end": 55.52
+        },
+        {
+          "word": "formación",
+          "start": 55.94,
+          "end": 56.36
+        },
+        {
+          "word": "de",
+          "start": 56.36,
+          "end": 56.52
+        },
+        {
+          "word": "fondos",
+          "start": 56.52,
+          "end": 56.88
+        },
+        {
+          "word": "y",
+          "start": 56.88,
+          "end": 57.08
+        },
+        {
+          "word": "financiamientos",
+          "start": 57.08,
+          "end": 57.7
+        },
+        {
+          "word": "de",
+          "start": 57.7,
+          "end": 57.9
+        },
+        {
+          "word": "deuda.",
+          "start": 57.9,
+          "end": 58.14
+        },
+        {
+          "word": "Su",
+          "start": 58.62,
+          "end": 58.84
+        },
+        {
+          "word": "primer",
+          "start": 58.84,
+          "end": 59.1
+        },
+        {
+          "word": "usuario",
+          "start": 59.1,
+          "end": 59.46
+        },
+        {
+          "word": "es",
+          "start": 59.46,
+          "end": 59.88
+        },
+        {
+          "word": "Elego",
+          "start": 59.88,
+          "end": 60.36
+        },
+        {
+          "word": "Law",
+          "start": 60.36,
+          "end": 60.56
+        },
+        {
+          "word": "un",
+          "start": 60.96,
+          "end": 61.14
+        },
+        {
+          "word": "bufete",
+          "start": 61.14,
+          "end": 61.5
+        },
+        {
+          "word": "de",
+          "start": 61.5,
+          "end": 61.68
+        },
+        {
+          "word": "capital",
+          "start": 61.68,
+          "end": 62.06
+        },
+        {
+          "word": "de",
+          "start": 62.06,
+          "end": 62.22
+        },
+        {
+          "word": "riesgo.",
+          "start": 62.22,
+          "end": 62.58
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Ojo: no reemplaza al abogado. La estrategia, la negociación y la revisión final quedan con el humano, que puede editar o anular todo lo que la IA produce. Y hay un dato: cuarenta y uno por ciento de los bufetes ya usa IA generativa, frente a veintiocho por ciento el año pasado.",
+      "start": 63.24,
+      "end": 80.66,
+      "words": [
+        {
+          "word": "Ojo,",
+          "start": 63.24,
+          "end": 63.6
+        },
+        {
+          "word": "no",
+          "start": 64.14,
+          "end": 64.24
+        },
+        {
+          "word": "reemplaza",
+          "start": 64.24,
+          "end": 64.76
+        },
+        {
+          "word": "al",
+          "start": 64.76,
+          "end": 64.94
+        },
+        {
+          "word": "abogado.",
+          "start": 64.94,
+          "end": 65.26
+        },
+        {
+          "word": "La",
+          "start": 65.86,
+          "end": 66.06
+        },
+        {
+          "word": "estrategia,",
+          "start": 66.06,
+          "end": 66.72
+        },
+        {
+          "word": "la",
+          "start": 67.02,
+          "end": 67.08
+        },
+        {
+          "word": "negociación",
+          "start": 67.08,
+          "end": 67.72
+        },
+        {
+          "word": "y",
+          "start": 67.72,
+          "end": 67.92
+        },
+        {
+          "word": "la",
+          "start": 67.92,
+          "end": 68.04
+        },
+        {
+          "word": "revisión",
+          "start": 68.04,
+          "end": 68.42
+        },
+        {
+          "word": "final,",
+          "start": 68.42,
+          "end": 68.72
+        },
+        {
+          "word": "quedan",
+          "start": 69.08,
+          "end": 69.4
+        },
+        {
+          "word": "con",
+          "start": 69.4,
+          "end": 69.58
+        },
+        {
+          "word": "el",
+          "start": 69.58,
+          "end": 69.74
+        },
+        {
+          "word": "humano,",
+          "start": 69.74,
+          "end": 70.04
+        },
+        {
+          "word": "que",
+          "start": 70.46,
+          "end": 70.7
+        },
+        {
+          "word": "puede",
+          "start": 70.7,
+          "end": 70.94
+        },
+        {
+          "word": "editar",
+          "start": 70.94,
+          "end": 71.38
+        },
+        {
+          "word": "o",
+          "start": 71.38,
+          "end": 71.56
+        },
+        {
+          "word": "anular",
+          "start": 71.56,
+          "end": 71.84
+        },
+        {
+          "word": "todo",
+          "start": 71.84,
+          "end": 72.2
+        },
+        {
+          "word": "lo",
+          "start": 72.2,
+          "end": 72.4
+        },
+        {
+          "word": "que",
+          "start": 72.4,
+          "end": 72.5
+        },
+        {
+          "word": "la",
+          "start": 72.5,
+          "end": 72.64
+        },
+        {
+          "word": "IA",
+          "start": 72.64,
+          "end": 72.86
+        },
+        {
+          "word": "produce.",
+          "start": 72.86,
+          "end": 73.16
+        },
+        {
+          "word": "Y",
+          "start": 73.9,
+          "end": 74.1
+        },
+        {
+          "word": "hay",
+          "start": 74.1,
+          "end": 74.22
+        },
+        {
+          "word": "un",
+          "start": 74.22,
+          "end": 74.36
+        },
+        {
+          "word": "dato,",
+          "start": 74.36,
+          "end": 74.52
+        },
+        {
+          "word": "cuarenta",
+          "start": 75.08,
+          "end": 75.213
+        },
+        {
+          "word": "y",
+          "start": 75.213,
+          "end": 75.347
+        },
+        {
+          "word": "uno",
+          "start": 75.347,
+          "end": 75.48
+        },
+        {
+          "word": "por",
+          "start": 75.48,
+          "end": 75.72
+        },
+        {
+          "word": "ciento",
+          "start": 75.72,
+          "end": 75.96
+        },
+        {
+          "word": "de",
+          "start": 75.96,
+          "end": 76.2
+        },
+        {
+          "word": "los",
+          "start": 76.2,
+          "end": 76.3
+        },
+        {
+          "word": "bufetes",
+          "start": 76.3,
+          "end": 76.66
+        },
+        {
+          "word": "ya",
+          "start": 76.66,
+          "end": 77.1
+        },
+        {
+          "word": "usa",
+          "start": 77.1,
+          "end": 77.32
+        },
+        {
+          "word": "IA",
+          "start": 77.32,
+          "end": 77.64
+        },
+        {
+          "word": "generativa,",
+          "start": 77.64,
+          "end": 78.22
+        },
+        {
+          "word": "frente",
+          "start": 78.72,
+          "end": 79.0
+        },
+        {
+          "word": "a",
+          "start": 79.0,
+          "end": 79.2
+        },
+        {
+          "word": "veintiocho",
+          "start": 79.2,
+          "end": 79.48
+        },
+        {
+          "word": "por",
+          "start": 79.48,
+          "end": 79.7
+        },
+        {
+          "word": "ciento",
+          "start": 79.7,
+          "end": 79.92
+        },
+        {
+          "word": "el",
+          "start": 79.92,
+          "end": 80.24
+        },
+        {
+          "word": "año",
+          "start": 80.24,
+          "end": 80.4
+        },
+        {
+          "word": "pasado.",
+          "start": 80.4,
+          "end": 80.66
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "¿Le dejarías a una IA llevar el trato más importante de tu empresa? ¿Tú qué dices?",
+      "start": 81.2,
+      "end": 85.76,
+      "words": [
+        {
+          "word": "¿Le",
+          "start": 81.2,
+          "end": 81.7
+        },
+        {
+          "word": "dejarías",
+          "start": 81.7,
+          "end": 82.18
+        },
+        {
+          "word": "a",
+          "start": 82.18,
+          "end": 82.28
+        },
+        {
+          "word": "una",
+          "start": 82.28,
+          "end": 82.42
+        },
+        {
+          "word": "IA",
+          "start": 82.42,
+          "end": 82.7
+        },
+        {
+          "word": "llevar",
+          "start": 82.7,
+          "end": 82.92
+        },
+        {
+          "word": "el",
+          "start": 82.92,
+          "end": 83.08
+        },
+        {
+          "word": "trato",
+          "start": 83.08,
+          "end": 83.34
+        },
+        {
+          "word": "más",
+          "start": 83.34,
+          "end": 83.56
+        },
+        {
+          "word": "importante",
+          "start": 83.56,
+          "end": 84.02
+        },
+        {
+          "word": "de",
+          "start": 84.02,
+          "end": 84.18
+        },
+        {
+          "word": "tu",
+          "start": 84.18,
+          "end": 84.28
+        },
+        {
+          "word": "empresa?",
+          "start": 84.28,
+          "end": 84.56
+        },
+        {
+          "word": "¿Tú",
+          "start": 85.16,
+          "end": 85.4
+        },
+        {
+          "word": "qué",
+          "start": 85.4,
+          "end": 85.5
+        },
+        {
+          "word": "dices?",
+          "start": 85.5,
+          "end": 85.76
+        }
+      ]
+    }
+  ]
+}
