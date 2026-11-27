@@ -1,0 +1,8 @@
+# Resultados chunk 24 — video 2026-11-27-slot-1700 (fotogramas 1440..1499)
+- Video: 2026-11-27-slot-1700
+- Fotogramas capturados: 60 (esperados: 60)
+- Tiempo de captura: 6 s
+- Duración del MP4 del trozo: 2.000000 s (esperada: 2.00 s)
+- Fotogramas en el MP4: 60 (esperados: 60)
+- ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+- Runner: ubuntu-latest, 2026-11-27T21:56:41Z
