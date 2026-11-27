@@ -1,0 +1,2611 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "la",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": "inteligencia",
+      "start": 0.1,
+      "end": 0.46
+    },
+    {
+      "word": "artificial",
+      "start": 0.46,
+      "end": 0.86
+    },
+    {
+      "word": "ya",
+      "start": 0.86,
+      "end": 1.14
+    },
+    {
+      "word": "hackea",
+      "start": 1.14,
+      "end": 1.48
+    },
+    {
+      "word": "sola",
+      "start": 1.48,
+      "end": 1.72
+    },
+    {
+      "word": "y",
+      "start": 1.72,
+      "end": 2.2
+    },
+    {
+      "word": "suiza",
+      "start": 2.2,
+      "end": 2.48
+    },
+    {
+      "word": "acaba",
+      "start": 2.48,
+      "end": 2.66
+    },
+    {
+      "word": "de",
+      "start": 2.66,
+      "end": 2.8
+    },
+    {
+      "word": "confirmarlo",
+      "start": 2.8,
+      "end": 3.32
+    },
+    {
+      "word": "cinco",
+      "start": 3.32,
+      "end": 3.92
+    },
+    {
+      "word": "ciberataques",
+      "start": 3.92,
+      "end": 4.52
+    },
+    {
+      "word": "con",
+      "start": 4.52,
+      "end": 4.72
+    },
+    {
+      "word": "agentes",
+      "start": 4.72,
+      "end": 4.98
+    },
+    {
+      "word": "de",
+      "start": 4.98,
+      "end": 5.16
+    },
+    {
+      "word": "ia",
+      "start": 5.16,
+      "end": 5.34
+    },
+    {
+      "word": "y",
+      "start": 5.34,
+      "end": 5.86
+    },
+    {
+      "word": "cuatro",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "word": "entraron",
+      "start": 6.12,
+      "end": 6.62
+    },
+    {
+      "word": "la",
+      "start": 6.62,
+      "end": 7.1
+    },
+    {
+      "word": "oficina",
+      "start": 7.1,
+      "end": 7.44
+    },
+    {
+      "word": "federal",
+      "start": 7.44,
+      "end": 7.72
+    },
+    {
+      "word": "de",
+      "start": 7.72,
+      "end": 7.86
+    },
+    {
+      "word": "ciberseguridad",
+      "start": 7.86,
+      "end": 8.42
+    },
+    {
+      "word": "de",
+      "start": 8.42,
+      "end": 8.56
+    },
+    {
+      "word": "suiza",
+      "start": 8.56,
+      "end": 8.82
+    },
+    {
+      "word": "lo",
+      "start": 8.82,
+      "end": 9.24
+    },
+    {
+      "word": "confirmó",
+      "start": 9.24,
+      "end": 9.64
+    },
+    {
+      "word": "este",
+      "start": 9.64,
+      "end": 9.82
+    },
+    {
+      "word": "jueves",
+      "start": 9.82,
+      "end": 10.08
+    },
+    {
+      "word": "en",
+      "start": 10.08,
+      "end": 10.64
+    },
+    {
+      "word": "los",
+      "start": 10.64,
+      "end": 10.74
+    },
+    {
+      "word": "últimos",
+      "start": 10.74,
+      "end": 10.98
+    },
+    {
+      "word": "días",
+      "start": 10.98,
+      "end": 11.24
+    },
+    {
+      "word": "detectó",
+      "start": 11.24,
+      "end": 11.98
+    },
+    {
+      "word": "cinco",
+      "start": 11.98,
+      "end": 12.24
+    },
+    {
+      "word": "ataques",
+      "start": 12.24,
+      "end": 12.56
+    },
+    {
+      "word": "con",
+      "start": 12.56,
+      "end": 12.76
+    },
+    {
+      "word": "agentes",
+      "start": 12.76,
+      "end": 13.0
+    },
+    {
+      "word": "de",
+      "start": 13.0,
+      "end": 13.16
+    },
+    {
+      "word": "inteligencia",
+      "start": 13.16,
+      "end": 13.56
+    },
+    {
+      "word": "artificial",
+      "start": 13.56,
+      "end": 13.96
+    },
+    {
+      "word": "y",
+      "start": 13.96,
+      "end": 14.52
+    },
+    {
+      "word": "en",
+      "start": 14.52,
+      "end": 14.62
+    },
+    {
+      "word": "cuatro",
+      "start": 14.62,
+      "end": 14.8
+    },
+    {
+      "word": "de",
+      "start": 14.8,
+      "end": 15.0
+    },
+    {
+      "word": "ellos",
+      "start": 15.0,
+      "end": 15.14
+    },
+    {
+      "word": "los",
+      "start": 15.14,
+      "end": 15.3
+    },
+    {
+      "word": "sistemas",
+      "start": 15.3,
+      "end": 15.56
+    },
+    {
+      "word": "quedaron",
+      "start": 15.56,
+      "end": 15.9
+    },
+    {
+      "word": "comprometidos",
+      "start": 15.9,
+      "end": 16.54
+    },
+    {
+      "word": "tres",
+      "start": 16.54,
+      "end": 17.3
+    },
+    {
+      "word": "apuntaron",
+      "start": 17.3,
+      "end": 17.84
+    },
+    {
+      "word": "a",
+      "start": 17.84,
+      "end": 17.94
+    },
+    {
+      "word": "operadores",
+      "start": 17.94,
+      "end": 18.3
+    },
+    {
+      "word": "de",
+      "start": 18.3,
+      "end": 18.42
+    },
+    {
+      "word": "infraestructura",
+      "start": 18.42,
+      "end": 18.88
+    },
+    {
+      "word": "crítica",
+      "start": 18.88,
+      "end": 19.3
+    },
+    {
+      "word": "y",
+      "start": 19.3,
+      "end": 19.76
+    },
+    {
+      "word": "dos",
+      "start": 19.76,
+      "end": 19.9
+    },
+    {
+      "word": "tuvieron",
+      "start": 19.9,
+      "end": 20.26
+    },
+    {
+      "word": "éxito",
+      "start": 20.26,
+      "end": 20.62
+    },
+    {
+      "word": "según",
+      "start": 20.62,
+      "end": 21.28
+    },
+    {
+      "word": "la",
+      "start": 21.28,
+      "end": 21.4
+    },
+    {
+      "word": "televisión",
+      "start": 21.4,
+      "end": 21.76
+    },
+    {
+      "word": "suiza",
+      "start": 21.76,
+      "end": 22.06
+    },
+    {
+      "word": "los",
+      "start": 22.06,
+      "end": 22.5
+    },
+    {
+      "word": "sectores",
+      "start": 22.5,
+      "end": 22.78
+    },
+    {
+      "word": "afectados",
+      "start": 22.78,
+      "end": 23.2
+    },
+    {
+      "word": "son",
+      "start": 23.2,
+      "end": 23.36
+    },
+    {
+      "word": "la",
+      "start": 23.36,
+      "end": 23.46
+    },
+    {
+      "word": "electricidad",
+      "start": 23.46,
+      "end": 24.02
+    },
+    {
+      "word": "el",
+      "start": 24.02,
+      "end": 24.42
+    },
+    {
+      "word": "agua",
+      "start": 24.42,
+      "end": 24.58
+    },
+    {
+      "word": "potable",
+      "start": 24.58,
+      "end": 24.96
+    },
+    {
+      "word": "y",
+      "start": 24.96,
+      "end": 25.32
+    },
+    {
+      "word": "las",
+      "start": 25.32,
+      "end": 25.46
+    },
+    {
+      "word": "telecomunicaciones",
+      "start": 25.46,
+      "end": 26.26
+    },
+    {
+      "word": "sin",
+      "start": 26.26,
+      "end": 26.92
+    },
+    {
+      "word": "grandes",
+      "start": 26.92,
+      "end": 27.16
+    },
+    {
+      "word": "interrupciones",
+      "start": 27.16,
+      "end": 27.76
+    },
+    {
+      "word": "por",
+      "start": 27.76,
+      "end": 28.16
+    },
+    {
+      "word": "ahora",
+      "start": 28.16,
+      "end": 28.4
+    },
+    {
+      "word": "estos",
+      "start": 28.4,
+      "end": 29.12
+    },
+    {
+      "word": "agentes",
+      "start": 29.12,
+      "end": 29.44
+    },
+    {
+      "word": "no",
+      "start": 29.44,
+      "end": 29.84
+    },
+    {
+      "word": "esperan",
+      "start": 29.84,
+      "end": 30.14
+    },
+    {
+      "word": "órdenes",
+      "start": 30.14,
+      "end": 30.54
+    },
+    {
+      "word": "buscan",
+      "start": 30.54,
+      "end": 31.16
+    },
+    {
+      "word": "solos",
+      "start": 31.16,
+      "end": 31.5
+    },
+    {
+      "word": "las",
+      "start": 31.5,
+      "end": 31.62
+    },
+    {
+      "word": "vulnerabilidades",
+      "start": 31.62,
+      "end": 32.3
+    },
+    {
+      "word": "eligen",
+      "start": 32.3,
+      "end": 32.98
+    },
+    {
+      "word": "sus",
+      "start": 32.98,
+      "end": 33.12
+    },
+    {
+      "word": "herramientas",
+      "start": 33.12,
+      "end": 33.62
+    },
+    {
+      "word": "y",
+      "start": 33.62,
+      "end": 33.98
+    },
+    {
+      "word": "planean",
+      "start": 33.98,
+      "end": 34.34
+    },
+    {
+      "word": "el",
+      "start": 34.34,
+      "end": 34.48
+    },
+    {
+      "word": "siguiente",
+      "start": 34.48,
+      "end": 34.66
+    },
+    {
+      "word": "paso",
+      "start": 34.66,
+      "end": 35.02
+    },
+    {
+      "word": "la",
+      "start": 35.02,
+      "end": 35.68
+    },
+    {
+      "word": "agencia",
+      "start": 35.68,
+      "end": 35.96
+    },
+    {
+      "word": "suiza",
+      "start": 35.96,
+      "end": 36.28
+    },
+    {
+      "word": "los",
+      "start": 36.28,
+      "end": 36.44
+    },
+    {
+      "word": "llama",
+      "start": 36.44,
+      "end": 36.62
+    },
+    {
+      "word": "marcos",
+      "start": 36.62,
+      "end": 37.14
+    },
+    {
+      "word": "ofensivos",
+      "start": 37.14,
+      "end": 37.62
+    },
+    {
+      "word": "agénticos",
+      "start": 37.62,
+      "end": 38.26
+    },
+    {
+      "word": "son",
+      "start": 38.26,
+      "end": 38.9
+    },
+    {
+      "word": "mucho",
+      "start": 38.9,
+      "end": 39.12
+    },
+    {
+      "word": "más",
+      "start": 39.12,
+      "end": 39.26
+    },
+    {
+      "word": "rápidos",
+      "start": 39.26,
+      "end": 39.56
+    },
+    {
+      "word": "que",
+      "start": 39.56,
+      "end": 39.74
+    },
+    {
+      "word": "un",
+      "start": 39.74,
+      "end": 39.86
+    },
+    {
+      "word": "atacante",
+      "start": 39.86,
+      "end": 40.22
+    },
+    {
+      "word": "humano",
+      "start": 40.22,
+      "end": 40.52
+    },
+    {
+      "word": "los",
+      "start": 40.52,
+      "end": 41.18
+    },
+    {
+      "word": "nombres",
+      "start": 41.18,
+      "end": 41.38
+    },
+    {
+      "word": "que",
+      "start": 41.38,
+      "end": 41.54
+    },
+    {
+      "word": "suenan",
+      "start": 41.54,
+      "end": 41.78
+    },
+    {
+      "word": "son",
+      "start": 41.78,
+      "end": 42.26
+    },
+    {
+      "word": "artex",
+      "start": 42.26,
+      "end": 42.82
+    },
+    {
+      "word": "CyberStrike",
+      "start": 42.82,
+      "end": 43.52
+    },
+    {
+      "word": "AI",
+      "start": 43.52,
+      "end": 43.88
+    },
+    {
+      "word": "PentAGI",
+      "start": 43.88,
+      "end": 45.06
+    },
+    {
+      "word": "y",
+      "start": 45.06,
+      "end": 45.44
+    },
+    {
+      "word": "DeepSeek",
+      "start": 45.44,
+      "end": 45.8
+    },
+    {
+      "word": "harness",
+      "start": 45.8,
+      "end": 46.16
+    },
+    {
+      "word": "son",
+      "start": 46.16,
+      "end": 46.84
+    },
+    {
+      "word": "herramientas",
+      "start": 46.84,
+      "end": 47.26
+    },
+    {
+      "word": "que",
+      "start": 47.26,
+      "end": 47.38
+    },
+    {
+      "word": "cualquiera",
+      "start": 47.38,
+      "end": 47.74
+    },
+    {
+      "word": "encuentra",
+      "start": 47.74,
+      "end": 48.04
+    },
+    {
+      "word": "en",
+      "start": 48.04,
+      "end": 48.2
+    },
+    {
+      "word": "internet",
+      "start": 48.2,
+      "end": 48.52
+    },
+    {
+      "word": "y",
+      "start": 48.52,
+      "end": 49.04
+    },
+    {
+      "word": "su",
+      "start": 49.04,
+      "end": 49.16
+    },
+    {
+      "word": "número",
+      "start": 49.16,
+      "end": 49.36
+    },
+    {
+      "word": "casi",
+      "start": 49.36,
+      "end": 49.64
+    },
+    {
+      "word": "se",
+      "start": 49.64,
+      "end": 49.8
+    },
+    {
+      "word": "duplicó",
+      "start": 49.8,
+      "end": 50.16
+    },
+    {
+      "word": "desde",
+      "start": 50.16,
+      "end": 50.28
+    },
+    {
+      "word": "octubre",
+      "start": 50.28,
+      "end": 50.7
+    },
+    {
+      "word": "suiza",
+      "start": 50.7,
+      "end": 51.4
+    },
+    {
+      "word": "no",
+      "start": 51.4,
+      "end": 51.54
+    },
+    {
+      "word": "confirmó",
+      "start": 51.54,
+      "end": 51.96
+    },
+    {
+      "word": "cuáles",
+      "start": 51.96,
+      "end": 52.26
+    },
+    {
+      "word": "se",
+      "start": 52.26,
+      "end": 52.4
+    },
+    {
+      "word": "usaron",
+      "start": 52.4,
+      "end": 52.64
+    },
+    {
+      "word": "aquí",
+      "start": 52.64,
+      "end": 52.88
+    },
+    {
+      "word": "y",
+      "start": 52.88,
+      "end": 53.42
+    },
+    {
+      "word": "aquí",
+      "start": 53.42,
+      "end": 53.6
+    },
+    {
+      "word": "viene",
+      "start": 53.6,
+      "end": 53.82
+    },
+    {
+      "word": "lo",
+      "start": 53.82,
+      "end": 53.96
+    },
+    {
+      "word": "más",
+      "start": 53.96,
+      "end": 54.12
+    },
+    {
+      "word": "inquietante",
+      "start": 54.12,
+      "end": 54.6
+    },
+    {
+      "word": "nadie",
+      "start": 54.6,
+      "end": 55.28
+    },
+    {
+      "word": "sabe",
+      "start": 55.28,
+      "end": 55.52
+    },
+    {
+      "word": "quién",
+      "start": 55.52,
+      "end": 55.76
+    },
+    {
+      "word": "está",
+      "start": 55.76,
+      "end": 56.0
+    },
+    {
+      "word": "detrás",
+      "start": 56.0,
+      "end": 56.34
+    },
+    {
+      "word": "las",
+      "start": 56.34,
+      "end": 56.94
+    },
+    {
+      "word": "víctimas",
+      "start": 56.94,
+      "end": 57.26
+    },
+    {
+      "word": "no",
+      "start": 57.26,
+      "end": 57.46
+    },
+    {
+      "word": "han",
+      "start": 57.46,
+      "end": 57.54
+    },
+    {
+      "word": "sido",
+      "start": 57.54,
+      "end": 57.7
+    },
+    {
+      "word": "nombradas",
+      "start": 57.7,
+      "end": 58.06
+    },
+    {
+      "word": "y",
+      "start": 58.06,
+      "end": 58.52
+    },
+    {
+      "word": "los",
+      "start": 58.52,
+      "end": 58.64
+    },
+    {
+      "word": "atacantes",
+      "start": 58.64,
+      "end": 59.04
+    },
+    {
+      "word": "no",
+      "start": 59.04,
+      "end": 59.24
+    },
+    {
+      "word": "han",
+      "start": 59.24,
+      "end": 59.32
+    },
+    {
+      "word": "sido",
+      "start": 59.32,
+      "end": 59.48
+    },
+    {
+      "word": "identificados",
+      "start": 59.48,
+      "end": 60.12
+    },
+    {
+      "word": "cinco",
+      "start": 60.12,
+      "end": 60.8
+    },
+    {
+      "word": "ataques",
+      "start": 60.8,
+      "end": 61.24
+    },
+    {
+      "word": "cuatro",
+      "start": 61.24,
+      "end": 61.74
+    },
+    {
+      "word": "éxitos",
+      "start": 61.74,
+      "end": 62.14
+    },
+    {
+      "word": "cero",
+      "start": 62.14,
+      "end": 62.64
+    },
+    {
+      "word": "responsables",
+      "start": 62.64,
+      "end": 63.2
+    },
+    {
+      "word": "no",
+      "start": 63.2,
+      "end": 63.82
+    },
+    {
+      "word": "es",
+      "start": 63.82,
+      "end": 63.94
+    },
+    {
+      "word": "un",
+      "start": 63.94,
+      "end": 64.04
+    },
+    {
+      "word": "caso",
+      "start": 64.04,
+      "end": 64.2
+    },
+    {
+      "word": "aislado",
+      "start": 64.2,
+      "end": 64.6
+    },
+    {
+      "word": "el",
+      "start": 64.6,
+      "end": 65.08
+    },
+    {
+      "word": "centro",
+      "start": 65.08,
+      "end": 65.32
+    },
+    {
+      "word": "de",
+      "start": 65.32,
+      "end": 65.48
+    },
+    {
+      "word": "ciberseguridad",
+      "start": 65.48,
+      "end": 66.04
+    },
+    {
+      "word": "británico",
+      "start": 66.04,
+      "end": 66.52
+    },
+    {
+      "word": "reportó",
+      "start": 66.52,
+      "end": 67.22
+    },
+    {
+      "word": "esta",
+      "start": 67.22,
+      "end": 67.38
+    },
+    {
+      "word": "semana",
+      "start": 67.38,
+      "end": 67.7
+    },
+    {
+      "word": "un",
+      "start": 67.7,
+      "end": 67.98
+    },
+    {
+      "word": "aumento",
+      "start": 67.98,
+      "end": 68.28
+    },
+    {
+      "word": "marcado",
+      "start": 68.28,
+      "end": 68.74
+    },
+    {
+      "word": "de",
+      "start": 68.74,
+      "end": 69.14
+    },
+    {
+      "word": "ataques",
+      "start": 69.14,
+      "end": 69.38
+    },
+    {
+      "word": "asistidos",
+      "start": 69.38,
+      "end": 69.78
+    },
+    {
+      "word": "por",
+      "start": 69.78,
+      "end": 70.0
+    },
+    {
+      "word": "ia",
+      "start": 70.0,
+      "end": 70.14
+    },
+    {
+      "word": "desde",
+      "start": 70.14,
+      "end": 70.62
+    },
+    {
+      "word": "septiembre",
+      "start": 70.62,
+      "end": 71.1
+    },
+    {
+      "word": "la",
+      "start": 71.1,
+      "end": 71.68
+    },
+    {
+      "word": "primera",
+      "start": 71.68,
+      "end": 71.92
+    },
+    {
+      "word": "advertencia",
+      "start": 71.92,
+      "end": 72.42
+    },
+    {
+      "word": "suiza",
+      "start": 72.42,
+      "end": 72.7
+    },
+    {
+      "word": "llegó",
+      "start": 72.7,
+      "end": 72.92
+    },
+    {
+      "word": "el",
+      "start": 72.92,
+      "end": 73.06
+    },
+    {
+      "word": "martes",
+      "start": 73.06,
+      "end": 73.32
+    },
+    {
+      "word": "veinticuatro",
+      "start": 73.32,
+      "end": 73.72
+    },
+    {
+      "word": "la",
+      "start": 73.72,
+      "end": 74.42
+    },
+    {
+      "word": "recomendación",
+      "start": 74.42,
+      "end": 74.98
+    },
+    {
+      "word": "es",
+      "start": 74.98,
+      "end": 75.14
+    },
+    {
+      "word": "clara",
+      "start": 75.14,
+      "end": 75.36
+    },
+    {
+      "word": "actualiza",
+      "start": 75.36,
+      "end": 76.1
+    },
+    {
+      "word": "tus",
+      "start": 76.1,
+      "end": 76.26
+    },
+    {
+      "word": "sistemas",
+      "start": 76.26,
+      "end": 76.56
+    },
+    {
+      "word": "expuestos",
+      "start": 76.56,
+      "end": 77.0
+    },
+    {
+      "word": "a",
+      "start": 77.0,
+      "end": 77.14
+    },
+    {
+      "word": "internet",
+      "start": 77.14,
+      "end": 77.44
+    },
+    {
+      "word": "en",
+      "start": 77.44,
+      "end": 77.88
+    },
+    {
+      "word": "menos",
+      "start": 77.88,
+      "end": 78.08
+    },
+    {
+      "word": "de",
+      "start": 78.08,
+      "end": 78.22
+    },
+    {
+      "word": "veinticuatro",
+      "start": 78.22,
+      "end": 78.56
+    },
+    {
+      "word": "horas",
+      "start": 78.56,
+      "end": 78.88
+    },
+    {
+      "word": "la",
+      "start": 78.88,
+      "end": 79.46
+    },
+    {
+      "word": "ia",
+      "start": 79.46,
+      "end": 79.68
+    },
+    {
+      "word": "ya",
+      "start": 79.68,
+      "end": 80.16
+    },
+    {
+      "word": "no",
+      "start": 80.16,
+      "end": 80.28
+    },
+    {
+      "word": "solo",
+      "start": 80.28,
+      "end": 80.44
+    },
+    {
+      "word": "escribe",
+      "start": 80.44,
+      "end": 80.72
+    },
+    {
+      "word": "textos",
+      "start": 80.72,
+      "end": 81.22
+    },
+    {
+      "word": "también",
+      "start": 81.22,
+      "end": 81.7
+    },
+    {
+      "word": "abre",
+      "start": 81.7,
+      "end": 82.04
+    },
+    {
+      "word": "puertas",
+      "start": 82.04,
+      "end": 82.44
+    },
+    {
+      "word": "si",
+      "start": 82.44,
+      "end": 83.02
+    },
+    {
+      "word": "quieres",
+      "start": 83.02,
+      "end": 83.22
+    },
+    {
+      "word": "entender",
+      "start": 83.22,
+      "end": 83.52
+    },
+    {
+      "word": "cómo",
+      "start": 83.52,
+      "end": 83.84
+    },
+    {
+      "word": "la",
+      "start": 83.84,
+      "end": 83.96
+    },
+    {
+      "word": "inteligencia",
+      "start": 83.96,
+      "end": 84.42
+    },
+    {
+      "word": "artificial",
+      "start": 84.42,
+      "end": 84.78
+    },
+    {
+      "word": "mueve",
+      "start": 84.78,
+      "end": 85.42
+    },
+    {
+      "word": "el",
+      "start": 85.42,
+      "end": 85.52
+    },
+    {
+      "word": "mundo",
+      "start": 85.52,
+      "end": 85.74
+    },
+    {
+      "word": "sígueme",
+      "start": 85.74,
+      "end": 86.5
+    },
+    {
+      "word": "aquí",
+      "start": 86.5,
+      "end": 86.96
+    },
+    {
+      "word": "te",
+      "start": 86.96,
+      "end": 87.1
+    },
+    {
+      "word": "lo",
+      "start": 87.1,
+      "end": 87.2
+    },
+    {
+      "word": "explico",
+      "start": 87.2,
+      "end": 87.54
+    },
+    {
+      "word": "cada",
+      "start": 87.54,
+      "end": 87.74
+    },
+    {
+      "word": "día",
+      "start": 87.74,
+      "end": 87.98
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "La inteligencia artificial ya hackea sola, y Suiza acaba de confirmarlo: cinco ciberataques con agentes de IA, y cuatro entraron.",
+      "start": 0.0,
+      "end": 6.62,
+      "words": [
+        {
+          "word": "la",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": "inteligencia",
+          "start": 0.1,
+          "end": 0.46
+        },
+        {
+          "word": "artificial",
+          "start": 0.46,
+          "end": 0.86
+        },
+        {
+          "word": "ya",
+          "start": 0.86,
+          "end": 1.14
+        },
+        {
+          "word": "hackea",
+          "start": 1.14,
+          "end": 1.48
+        },
+        {
+          "word": "sola",
+          "start": 1.48,
+          "end": 1.72
+        },
+        {
+          "word": "y",
+          "start": 1.72,
+          "end": 2.2
+        },
+        {
+          "word": "suiza",
+          "start": 2.2,
+          "end": 2.48
+        },
+        {
+          "word": "acaba",
+          "start": 2.48,
+          "end": 2.66
+        },
+        {
+          "word": "de",
+          "start": 2.66,
+          "end": 2.8
+        },
+        {
+          "word": "confirmarlo",
+          "start": 2.8,
+          "end": 3.32
+        },
+        {
+          "word": "cinco",
+          "start": 3.32,
+          "end": 3.92
+        },
+        {
+          "word": "ciberataques",
+          "start": 3.92,
+          "end": 4.52
+        },
+        {
+          "word": "con",
+          "start": 4.52,
+          "end": 4.72
+        },
+        {
+          "word": "agentes",
+          "start": 4.72,
+          "end": 4.98
+        },
+        {
+          "word": "de",
+          "start": 4.98,
+          "end": 5.16
+        },
+        {
+          "word": "ia",
+          "start": 5.16,
+          "end": 5.34
+        },
+        {
+          "word": "y",
+          "start": 5.34,
+          "end": 5.86
+        },
+        {
+          "word": "cuatro",
+          "start": 5.86,
+          "end": 6.12
+        },
+        {
+          "word": "entraron",
+          "start": 6.12,
+          "end": 6.62
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "La Oficina Federal de Ciberseguridad de Suiza lo confirmó este jueves: en los últimos días detectó cinco ataques con agentes de inteligencia artificial, y en cuatro de ellos los sistemas quedaron comprometidos.",
+      "start": 6.62,
+      "end": 16.54,
+      "words": [
+        {
+          "word": "la",
+          "start": 6.62,
+          "end": 7.1
+        },
+        {
+          "word": "oficina",
+          "start": 7.1,
+          "end": 7.44
+        },
+        {
+          "word": "federal",
+          "start": 7.44,
+          "end": 7.72
+        },
+        {
+          "word": "de",
+          "start": 7.72,
+          "end": 7.86
+        },
+        {
+          "word": "ciberseguridad",
+          "start": 7.86,
+          "end": 8.42
+        },
+        {
+          "word": "de",
+          "start": 8.42,
+          "end": 8.56
+        },
+        {
+          "word": "suiza",
+          "start": 8.56,
+          "end": 8.82
+        },
+        {
+          "word": "lo",
+          "start": 8.82,
+          "end": 9.24
+        },
+        {
+          "word": "confirmó",
+          "start": 9.24,
+          "end": 9.64
+        },
+        {
+          "word": "este",
+          "start": 9.64,
+          "end": 9.82
+        },
+        {
+          "word": "jueves",
+          "start": 9.82,
+          "end": 10.08
+        },
+        {
+          "word": "en",
+          "start": 10.08,
+          "end": 10.64
+        },
+        {
+          "word": "los",
+          "start": 10.64,
+          "end": 10.74
+        },
+        {
+          "word": "últimos",
+          "start": 10.74,
+          "end": 10.98
+        },
+        {
+          "word": "días",
+          "start": 10.98,
+          "end": 11.24
+        },
+        {
+          "word": "detectó",
+          "start": 11.24,
+          "end": 11.98
+        },
+        {
+          "word": "cinco",
+          "start": 11.98,
+          "end": 12.24
+        },
+        {
+          "word": "ataques",
+          "start": 12.24,
+          "end": 12.56
+        },
+        {
+          "word": "con",
+          "start": 12.56,
+          "end": 12.76
+        },
+        {
+          "word": "agentes",
+          "start": 12.76,
+          "end": 13.0
+        },
+        {
+          "word": "de",
+          "start": 13.0,
+          "end": 13.16
+        },
+        {
+          "word": "inteligencia",
+          "start": 13.16,
+          "end": 13.56
+        },
+        {
+          "word": "artificial",
+          "start": 13.56,
+          "end": 13.96
+        },
+        {
+          "word": "y",
+          "start": 13.96,
+          "end": 14.52
+        },
+        {
+          "word": "en",
+          "start": 14.52,
+          "end": 14.62
+        },
+        {
+          "word": "cuatro",
+          "start": 14.62,
+          "end": 14.8
+        },
+        {
+          "word": "de",
+          "start": 14.8,
+          "end": 15.0
+        },
+        {
+          "word": "ellos",
+          "start": 15.0,
+          "end": 15.14
+        },
+        {
+          "word": "los",
+          "start": 15.14,
+          "end": 15.3
+        },
+        {
+          "word": "sistemas",
+          "start": 15.3,
+          "end": 15.56
+        },
+        {
+          "word": "quedaron",
+          "start": 15.56,
+          "end": 15.9
+        },
+        {
+          "word": "comprometidos",
+          "start": 15.9,
+          "end": 16.54
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Tres apuntaron a operadores de infraestructura crítica, y dos tuvieron éxito. Según la televisión suiza, los sectores afectados son la electricidad, el agua potable y las telecomunicaciones. Sin grandes interrupciones, por ahora.",
+      "start": 16.54,
+      "end": 28.4,
+      "words": [
+        {
+          "word": "tres",
+          "start": 16.54,
+          "end": 17.3
+        },
+        {
+          "word": "apuntaron",
+          "start": 17.3,
+          "end": 17.84
+        },
+        {
+          "word": "a",
+          "start": 17.84,
+          "end": 17.94
+        },
+        {
+          "word": "operadores",
+          "start": 17.94,
+          "end": 18.3
+        },
+        {
+          "word": "de",
+          "start": 18.3,
+          "end": 18.42
+        },
+        {
+          "word": "infraestructura",
+          "start": 18.42,
+          "end": 18.88
+        },
+        {
+          "word": "crítica",
+          "start": 18.88,
+          "end": 19.3
+        },
+        {
+          "word": "y",
+          "start": 19.3,
+          "end": 19.76
+        },
+        {
+          "word": "dos",
+          "start": 19.76,
+          "end": 19.9
+        },
+        {
+          "word": "tuvieron",
+          "start": 19.9,
+          "end": 20.26
+        },
+        {
+          "word": "éxito",
+          "start": 20.26,
+          "end": 20.62
+        },
+        {
+          "word": "según",
+          "start": 20.62,
+          "end": 21.28
+        },
+        {
+          "word": "la",
+          "start": 21.28,
+          "end": 21.4
+        },
+        {
+          "word": "televisión",
+          "start": 21.4,
+          "end": 21.76
+        },
+        {
+          "word": "suiza",
+          "start": 21.76,
+          "end": 22.06
+        },
+        {
+          "word": "los",
+          "start": 22.06,
+          "end": 22.5
+        },
+        {
+          "word": "sectores",
+          "start": 22.5,
+          "end": 22.78
+        },
+        {
+          "word": "afectados",
+          "start": 22.78,
+          "end": 23.2
+        },
+        {
+          "word": "son",
+          "start": 23.2,
+          "end": 23.36
+        },
+        {
+          "word": "la",
+          "start": 23.36,
+          "end": 23.46
+        },
+        {
+          "word": "electricidad",
+          "start": 23.46,
+          "end": 24.02
+        },
+        {
+          "word": "el",
+          "start": 24.02,
+          "end": 24.42
+        },
+        {
+          "word": "agua",
+          "start": 24.42,
+          "end": 24.58
+        },
+        {
+          "word": "potable",
+          "start": 24.58,
+          "end": 24.96
+        },
+        {
+          "word": "y",
+          "start": 24.96,
+          "end": 25.32
+        },
+        {
+          "word": "las",
+          "start": 25.32,
+          "end": 25.46
+        },
+        {
+          "word": "telecomunicaciones",
+          "start": 25.46,
+          "end": 26.26
+        },
+        {
+          "word": "sin",
+          "start": 26.26,
+          "end": 26.92
+        },
+        {
+          "word": "grandes",
+          "start": 26.92,
+          "end": 27.16
+        },
+        {
+          "word": "interrupciones",
+          "start": 27.16,
+          "end": 27.76
+        },
+        {
+          "word": "por",
+          "start": 27.76,
+          "end": 28.16
+        },
+        {
+          "word": "ahora",
+          "start": 28.16,
+          "end": 28.4
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Estos agentes no esperan órdenes: buscan solos las vulnerabilidades, eligen sus herramientas y planean el siguiente paso. La agencia suiza los llama marcos ofensivos agénticos: son mucho más rápidos que un atacante humano.",
+      "start": 28.4,
+      "end": 40.52,
+      "words": [
+        {
+          "word": "estos",
+          "start": 28.4,
+          "end": 29.12
+        },
+        {
+          "word": "agentes",
+          "start": 29.12,
+          "end": 29.44
+        },
+        {
+          "word": "no",
+          "start": 29.44,
+          "end": 29.84
+        },
+        {
+          "word": "esperan",
+          "start": 29.84,
+          "end": 30.14
+        },
+        {
+          "word": "órdenes",
+          "start": 30.14,
+          "end": 30.54
+        },
+        {
+          "word": "buscan",
+          "start": 30.54,
+          "end": 31.16
+        },
+        {
+          "word": "solos",
+          "start": 31.16,
+          "end": 31.5
+        },
+        {
+          "word": "las",
+          "start": 31.5,
+          "end": 31.62
+        },
+        {
+          "word": "vulnerabilidades",
+          "start": 31.62,
+          "end": 32.3
+        },
+        {
+          "word": "eligen",
+          "start": 32.3,
+          "end": 32.98
+        },
+        {
+          "word": "sus",
+          "start": 32.98,
+          "end": 33.12
+        },
+        {
+          "word": "herramientas",
+          "start": 33.12,
+          "end": 33.62
+        },
+        {
+          "word": "y",
+          "start": 33.62,
+          "end": 33.98
+        },
+        {
+          "word": "planean",
+          "start": 33.98,
+          "end": 34.34
+        },
+        {
+          "word": "el",
+          "start": 34.34,
+          "end": 34.48
+        },
+        {
+          "word": "siguiente",
+          "start": 34.48,
+          "end": 34.66
+        },
+        {
+          "word": "paso",
+          "start": 34.66,
+          "end": 35.02
+        },
+        {
+          "word": "la",
+          "start": 35.02,
+          "end": 35.68
+        },
+        {
+          "word": "agencia",
+          "start": 35.68,
+          "end": 35.96
+        },
+        {
+          "word": "suiza",
+          "start": 35.96,
+          "end": 36.28
+        },
+        {
+          "word": "los",
+          "start": 36.28,
+          "end": 36.44
+        },
+        {
+          "word": "llama",
+          "start": 36.44,
+          "end": 36.62
+        },
+        {
+          "word": "marcos",
+          "start": 36.62,
+          "end": 37.14
+        },
+        {
+          "word": "ofensivos",
+          "start": 37.14,
+          "end": 37.62
+        },
+        {
+          "word": "agénticos",
+          "start": 37.62,
+          "end": 38.26
+        },
+        {
+          "word": "son",
+          "start": 38.26,
+          "end": 38.9
+        },
+        {
+          "word": "mucho",
+          "start": 38.9,
+          "end": 39.12
+        },
+        {
+          "word": "más",
+          "start": 39.12,
+          "end": 39.26
+        },
+        {
+          "word": "rápidos",
+          "start": 39.26,
+          "end": 39.56
+        },
+        {
+          "word": "que",
+          "start": 39.56,
+          "end": 39.74
+        },
+        {
+          "word": "un",
+          "start": 39.74,
+          "end": 39.86
+        },
+        {
+          "word": "atacante",
+          "start": 39.86,
+          "end": 40.22
+        },
+        {
+          "word": "humano",
+          "start": 40.22,
+          "end": 40.52
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Los nombres que suenan son Artex, CyberStrike AI, PentAGI y DeepSeek Harness. Son herramientas que cualquiera encuentra en internet, y su número casi se duplicó desde octubre. Suiza no confirmó cuáles se usaron aquí.",
+      "start": 40.52,
+      "end": 52.88,
+      "words": [
+        {
+          "word": "los",
+          "start": 40.52,
+          "end": 41.18
+        },
+        {
+          "word": "nombres",
+          "start": 41.18,
+          "end": 41.38
+        },
+        {
+          "word": "que",
+          "start": 41.38,
+          "end": 41.54
+        },
+        {
+          "word": "suenan",
+          "start": 41.54,
+          "end": 41.78
+        },
+        {
+          "word": "son",
+          "start": 41.78,
+          "end": 42.26
+        },
+        {
+          "word": "artex",
+          "start": 42.26,
+          "end": 42.82
+        },
+        {
+          "word": "CyberStrike",
+          "start": 42.82,
+          "end": 43.52
+        },
+        {
+          "word": "AI",
+          "start": 43.52,
+          "end": 43.88
+        },
+        {
+          "word": "PentAGI",
+          "start": 43.88,
+          "end": 45.06
+        },
+        {
+          "word": "y",
+          "start": 45.06,
+          "end": 45.44
+        },
+        {
+          "word": "DeepSeek",
+          "start": 45.44,
+          "end": 45.8
+        },
+        {
+          "word": "harness",
+          "start": 45.8,
+          "end": 46.16
+        },
+        {
+          "word": "son",
+          "start": 46.16,
+          "end": 46.84
+        },
+        {
+          "word": "herramientas",
+          "start": 46.84,
+          "end": 47.26
+        },
+        {
+          "word": "que",
+          "start": 47.26,
+          "end": 47.38
+        },
+        {
+          "word": "cualquiera",
+          "start": 47.38,
+          "end": 47.74
+        },
+        {
+          "word": "encuentra",
+          "start": 47.74,
+          "end": 48.04
+        },
+        {
+          "word": "en",
+          "start": 48.04,
+          "end": 48.2
+        },
+        {
+          "word": "internet",
+          "start": 48.2,
+          "end": 48.52
+        },
+        {
+          "word": "y",
+          "start": 48.52,
+          "end": 49.04
+        },
+        {
+          "word": "su",
+          "start": 49.04,
+          "end": 49.16
+        },
+        {
+          "word": "número",
+          "start": 49.16,
+          "end": 49.36
+        },
+        {
+          "word": "casi",
+          "start": 49.36,
+          "end": 49.64
+        },
+        {
+          "word": "se",
+          "start": 49.64,
+          "end": 49.8
+        },
+        {
+          "word": "duplicó",
+          "start": 49.8,
+          "end": 50.16
+        },
+        {
+          "word": "desde",
+          "start": 50.16,
+          "end": 50.28
+        },
+        {
+          "word": "octubre",
+          "start": 50.28,
+          "end": 50.7
+        },
+        {
+          "word": "suiza",
+          "start": 50.7,
+          "end": 51.4
+        },
+        {
+          "word": "no",
+          "start": 51.4,
+          "end": 51.54
+        },
+        {
+          "word": "confirmó",
+          "start": 51.54,
+          "end": 51.96
+        },
+        {
+          "word": "cuáles",
+          "start": 51.96,
+          "end": 52.26
+        },
+        {
+          "word": "se",
+          "start": 52.26,
+          "end": 52.4
+        },
+        {
+          "word": "usaron",
+          "start": 52.4,
+          "end": 52.64
+        },
+        {
+          "word": "aquí",
+          "start": 52.64,
+          "end": 52.88
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Y aquí viene lo más inquietante: nadie sabe quién está detrás. Las víctimas no han sido nombradas y los atacantes no han sido identificados. Cinco ataques, cuatro éxitos, cero responsables.",
+      "start": 52.88,
+      "end": 63.2,
+      "words": [
+        {
+          "word": "y",
+          "start": 52.88,
+          "end": 53.42
+        },
+        {
+          "word": "aquí",
+          "start": 53.42,
+          "end": 53.6
+        },
+        {
+          "word": "viene",
+          "start": 53.6,
+          "end": 53.82
+        },
+        {
+          "word": "lo",
+          "start": 53.82,
+          "end": 53.96
+        },
+        {
+          "word": "más",
+          "start": 53.96,
+          "end": 54.12
+        },
+        {
+          "word": "inquietante",
+          "start": 54.12,
+          "end": 54.6
+        },
+        {
+          "word": "nadie",
+          "start": 54.6,
+          "end": 55.28
+        },
+        {
+          "word": "sabe",
+          "start": 55.28,
+          "end": 55.52
+        },
+        {
+          "word": "quién",
+          "start": 55.52,
+          "end": 55.76
+        },
+        {
+          "word": "está",
+          "start": 55.76,
+          "end": 56.0
+        },
+        {
+          "word": "detrás",
+          "start": 56.0,
+          "end": 56.34
+        },
+        {
+          "word": "las",
+          "start": 56.34,
+          "end": 56.94
+        },
+        {
+          "word": "víctimas",
+          "start": 56.94,
+          "end": 57.26
+        },
+        {
+          "word": "no",
+          "start": 57.26,
+          "end": 57.46
+        },
+        {
+          "word": "han",
+          "start": 57.46,
+          "end": 57.54
+        },
+        {
+          "word": "sido",
+          "start": 57.54,
+          "end": 57.7
+        },
+        {
+          "word": "nombradas",
+          "start": 57.7,
+          "end": 58.06
+        },
+        {
+          "word": "y",
+          "start": 58.06,
+          "end": 58.52
+        },
+        {
+          "word": "los",
+          "start": 58.52,
+          "end": 58.64
+        },
+        {
+          "word": "atacantes",
+          "start": 58.64,
+          "end": 59.04
+        },
+        {
+          "word": "no",
+          "start": 59.04,
+          "end": 59.24
+        },
+        {
+          "word": "han",
+          "start": 59.24,
+          "end": 59.32
+        },
+        {
+          "word": "sido",
+          "start": 59.32,
+          "end": 59.48
+        },
+        {
+          "word": "identificados",
+          "start": 59.48,
+          "end": 60.12
+        },
+        {
+          "word": "cinco",
+          "start": 60.12,
+          "end": 60.8
+        },
+        {
+          "word": "ataques",
+          "start": 60.8,
+          "end": 61.24
+        },
+        {
+          "word": "cuatro",
+          "start": 61.24,
+          "end": 61.74
+        },
+        {
+          "word": "éxitos",
+          "start": 61.74,
+          "end": 62.14
+        },
+        {
+          "word": "cero",
+          "start": 62.14,
+          "end": 62.64
+        },
+        {
+          "word": "responsables",
+          "start": 62.64,
+          "end": 63.2
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "No es un caso aislado: el centro de ciberseguridad británico reportó esta semana un aumento marcado de ataques asistidos por IA desde septiembre. La primera advertencia suiza llegó el martes veinticuatro.",
+      "start": 63.2,
+      "end": 73.72,
+      "words": [
+        {
+          "word": "no",
+          "start": 63.2,
+          "end": 63.82
+        },
+        {
+          "word": "es",
+          "start": 63.82,
+          "end": 63.94
+        },
+        {
+          "word": "un",
+          "start": 63.94,
+          "end": 64.04
+        },
+        {
+          "word": "caso",
+          "start": 64.04,
+          "end": 64.2
+        },
+        {
+          "word": "aislado",
+          "start": 64.2,
+          "end": 64.6
+        },
+        {
+          "word": "el",
+          "start": 64.6,
+          "end": 65.08
+        },
+        {
+          "word": "centro",
+          "start": 65.08,
+          "end": 65.32
+        },
+        {
+          "word": "de",
+          "start": 65.32,
+          "end": 65.48
+        },
+        {
+          "word": "ciberseguridad",
+          "start": 65.48,
+          "end": 66.04
+        },
+        {
+          "word": "británico",
+          "start": 66.04,
+          "end": 66.52
+        },
+        {
+          "word": "reportó",
+          "start": 66.52,
+          "end": 67.22
+        },
+        {
+          "word": "esta",
+          "start": 67.22,
+          "end": 67.38
+        },
+        {
+          "word": "semana",
+          "start": 67.38,
+          "end": 67.7
+        },
+        {
+          "word": "un",
+          "start": 67.7,
+          "end": 67.98
+        },
+        {
+          "word": "aumento",
+          "start": 67.98,
+          "end": 68.28
+        },
+        {
+          "word": "marcado",
+          "start": 68.28,
+          "end": 68.74
+        },
+        {
+          "word": "de",
+          "start": 68.74,
+          "end": 69.14
+        },
+        {
+          "word": "ataques",
+          "start": 69.14,
+          "end": 69.38
+        },
+        {
+          "word": "asistidos",
+          "start": 69.38,
+          "end": 69.78
+        },
+        {
+          "word": "por",
+          "start": 69.78,
+          "end": 70.0
+        },
+        {
+          "word": "ia",
+          "start": 70.0,
+          "end": 70.14
+        },
+        {
+          "word": "desde",
+          "start": 70.14,
+          "end": 70.62
+        },
+        {
+          "word": "septiembre",
+          "start": 70.62,
+          "end": 71.1
+        },
+        {
+          "word": "la",
+          "start": 71.1,
+          "end": 71.68
+        },
+        {
+          "word": "primera",
+          "start": 71.68,
+          "end": 71.92
+        },
+        {
+          "word": "advertencia",
+          "start": 71.92,
+          "end": 72.42
+        },
+        {
+          "word": "suiza",
+          "start": 72.42,
+          "end": 72.7
+        },
+        {
+          "word": "llegó",
+          "start": 72.7,
+          "end": 72.92
+        },
+        {
+          "word": "el",
+          "start": 72.92,
+          "end": 73.06
+        },
+        {
+          "word": "martes",
+          "start": 73.06,
+          "end": 73.32
+        },
+        {
+          "word": "veinticuatro",
+          "start": 73.32,
+          "end": 73.72
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "La recomendación es clara: actualiza tus sistemas expuestos a internet en menos de veinticuatro horas. La IA ya no solo escribe textos: también abre puertas. Si quieres entender cómo la inteligencia artificial mueve el mundo, sígueme. Aquí te lo explico cada día.",
+      "start": 73.72,
+      "end": 87.98,
+      "words": [
+        {
+          "word": "la",
+          "start": 73.72,
+          "end": 74.42
+        },
+        {
+          "word": "recomendación",
+          "start": 74.42,
+          "end": 74.98
+        },
+        {
+          "word": "es",
+          "start": 74.98,
+          "end": 75.14
+        },
+        {
+          "word": "clara",
+          "start": 75.14,
+          "end": 75.36
+        },
+        {
+          "word": "actualiza",
+          "start": 75.36,
+          "end": 76.1
+        },
+        {
+          "word": "tus",
+          "start": 76.1,
+          "end": 76.26
+        },
+        {
+          "word": "sistemas",
+          "start": 76.26,
+          "end": 76.56
+        },
+        {
+          "word": "expuestos",
+          "start": 76.56,
+          "end": 77.0
+        },
+        {
+          "word": "a",
+          "start": 77.0,
+          "end": 77.14
+        },
+        {
+          "word": "internet",
+          "start": 77.14,
+          "end": 77.44
+        },
+        {
+          "word": "en",
+          "start": 77.44,
+          "end": 77.88
+        },
+        {
+          "word": "menos",
+          "start": 77.88,
+          "end": 78.08
+        },
+        {
+          "word": "de",
+          "start": 78.08,
+          "end": 78.22
+        },
+        {
+          "word": "veinticuatro",
+          "start": 78.22,
+          "end": 78.56
+        },
+        {
+          "word": "horas",
+          "start": 78.56,
+          "end": 78.88
+        },
+        {
+          "word": "la",
+          "start": 78.88,
+          "end": 79.46
+        },
+        {
+          "word": "ia",
+          "start": 79.46,
+          "end": 79.68
+        },
+        {
+          "word": "ya",
+          "start": 79.68,
+          "end": 80.16
+        },
+        {
+          "word": "no",
+          "start": 80.16,
+          "end": 80.28
+        },
+        {
+          "word": "solo",
+          "start": 80.28,
+          "end": 80.44
+        },
+        {
+          "word": "escribe",
+          "start": 80.44,
+          "end": 80.72
+        },
+        {
+          "word": "textos",
+          "start": 80.72,
+          "end": 81.22
+        },
+        {
+          "word": "también",
+          "start": 81.22,
+          "end": 81.7
+        },
+        {
+          "word": "abre",
+          "start": 81.7,
+          "end": 82.04
+        },
+        {
+          "word": "puertas",
+          "start": 82.04,
+          "end": 82.44
+        },
+        {
+          "word": "si",
+          "start": 82.44,
+          "end": 83.02
+        },
+        {
+          "word": "quieres",
+          "start": 83.02,
+          "end": 83.22
+        },
+        {
+          "word": "entender",
+          "start": 83.22,
+          "end": 83.52
+        },
+        {
+          "word": "cómo",
+          "start": 83.52,
+          "end": 83.84
+        },
+        {
+          "word": "la",
+          "start": 83.84,
+          "end": 83.96
+        },
+        {
+          "word": "inteligencia",
+          "start": 83.96,
+          "end": 84.42
+        },
+        {
+          "word": "artificial",
+          "start": 84.42,
+          "end": 84.78
+        },
+        {
+          "word": "mueve",
+          "start": 84.78,
+          "end": 85.42
+        },
+        {
+          "word": "el",
+          "start": 85.42,
+          "end": 85.52
+        },
+        {
+          "word": "mundo",
+          "start": 85.52,
+          "end": 85.74
+        },
+        {
+          "word": "sígueme",
+          "start": 85.74,
+          "end": 86.5
+        },
+        {
+          "word": "aquí",
+          "start": 86.5,
+          "end": 86.96
+        },
+        {
+          "word": "te",
+          "start": 86.96,
+          "end": 87.1
+        },
+        {
+          "word": "lo",
+          "start": 87.1,
+          "end": 87.2
+        },
+        {
+          "word": "explico",
+          "start": 87.2,
+          "end": 87.54
+        },
+        {
+          "word": "cada",
+          "start": 87.54,
+          "end": 87.74
+        },
+        {
+          "word": "día",
+          "start": 87.74,
+          "end": 87.98
+        }
+      ]
+    }
+  ]
+}
