@@ -1,0 +1,2831 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "cero",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": "coma",
+      "start": 0.26,
+      "end": 0.5
+    },
+    {
+      "word": "cuatro",
+      "start": 0.5,
+      "end": 0.74
+    },
+    {
+      "word": "por",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "ciento%.",
+      "start": 0.98,
+      "end": 1.22
+    },
+    {
+      "word": "Eso",
+      "start": 1.22,
+      "end": 2.06
+    },
+    {
+      "word": "es",
+      "start": 2.06,
+      "end": 2.24
+    },
+    {
+      "word": "todo",
+      "start": 2.24,
+      "end": 2.38
+    },
+    {
+      "word": "lo",
+      "start": 2.38,
+      "end": 2.54
+    },
+    {
+      "word": "que",
+      "start": 2.54,
+      "end": 2.64
+    },
+    {
+      "word": "los",
+      "start": 2.64,
+      "end": 2.76
+    },
+    {
+      "word": "agentes",
+      "start": 2.76,
+      "end": 3.1
+    },
+    {
+      "word": "de",
+      "start": 3.1,
+      "end": 3.32
+    },
+    {
+      "word": "IA",
+      "start": 3.32,
+      "end": 3.52
+    },
+    {
+      "word": "compraron",
+      "start": 3.52,
+      "end": 4.12
+    },
+    {
+      "word": "en",
+      "start": 4.12,
+      "end": 4.24
+    },
+    {
+      "word": "línea.",
+      "start": 4.24,
+      "end": 4.48
+    },
+    {
+      "word": "Y",
+      "start": 5.12,
+      "end": 5.32
+    },
+    {
+      "word": "aun",
+      "start": 5.32,
+      "end": 5.5
+    },
+    {
+      "word": "así,",
+      "start": 5.5,
+      "end": 5.82
+    },
+    {
+      "word": "te",
+      "start": 6.18,
+      "end": 6.4
+    },
+    {
+      "word": "venden",
+      "start": 6.4,
+      "end": 6.62
+    },
+    {
+      "word": "que",
+      "start": 6.62,
+      "end": 6.84
+    },
+    {
+      "word": "la",
+      "start": 6.84,
+      "end": 7.0
+    },
+    {
+      "word": "IA",
+      "start": 7.0,
+      "end": 7.3
+    },
+    {
+      "word": "ya",
+      "start": 7.3,
+      "end": 7.6
+    },
+    {
+      "word": "compra",
+      "start": 7.6,
+      "end": 7.88
+    },
+    {
+      "word": "por",
+      "start": 7.88,
+      "end": 8.16
+    },
+    {
+      "word": "ti",
+      "start": 8.16,
+      "end": 8.32
+    },
+    {
+      "word": "este",
+      "start": 8.32,
+      "end": 8.5
+    },
+    {
+      "word": "Black",
+      "start": 8.5,
+      "end": 8.68
+    },
+    {
+      "word": "Friday.",
+      "start": 8.68,
+      "end": 9.04
+    },
+    {
+      "word": "La",
+      "start": 9.72,
+      "end": 9.94
+    },
+    {
+      "word": "promesa",
+      "start": 9.94,
+      "end": 10.32
+    },
+    {
+      "word": "viene",
+      "start": 10.32,
+      "end": 10.54
+    },
+    {
+      "word": "de",
+      "start": 10.54,
+      "end": 10.74
+    },
+    {
+      "word": "Salesforce.",
+      "start": 10.74,
+      "end": 11.12
+    },
+    {
+      "word": "Casi",
+      "start": 11.9,
+      "end": 12.08
+    },
+    {
+      "word": "setenta",
+      "start": 12.08,
+      "end": 12.24
+    },
+    {
+      "word": "y",
+      "start": 12.24,
+      "end": 12.4
+    },
+    {
+      "word": "seis",
+      "start": 12.4,
+      "end": 12.56
+    },
+    {
+      "word": "mil",
+      "start": 12.56,
+      "end": 13.06
+    },
+    {
+      "word": "millones",
+      "start": 13.06,
+      "end": 13.48
+    },
+    {
+      "word": "de",
+      "start": 13.48,
+      "end": 13.6
+    },
+    {
+      "word": "dólares",
+      "start": 13.6,
+      "end": 13.88
+    },
+    {
+      "word": "que",
+      "start": 13.88,
+      "end": 14.4
+    },
+    {
+      "word": "la",
+      "start": 14.4,
+      "end": 14.52
+    },
+    {
+      "word": "inteligencia",
+      "start": 14.52,
+      "end": 15.04
+    },
+    {
+      "word": "artificial",
+      "start": 15.04,
+      "end": 15.54
+    },
+    {
+      "word": "moverá",
+      "start": 15.54,
+      "end": 16.26
+    },
+    {
+      "word": "en",
+      "start": 16.26,
+      "end": 16.32
+    },
+    {
+      "word": "la",
+      "start": 16.32,
+      "end": 16.42
+    },
+    {
+      "word": "Cyber",
+      "start": 16.42,
+      "end": 16.7
+    },
+    {
+      "word": "Week,",
+      "start": 16.7,
+      "end": 17.0
+    },
+    {
+      "word": "del",
+      "start": 17.4,
+      "end": 17.68
+    },
+    {
+      "word": "veinticuatro",
+      "start": 17.68,
+      "end": 18.14
+    },
+    {
+      "word": "al",
+      "start": 18.14,
+      "end": 18.54
+    },
+    {
+      "word": "treinta",
+      "start": 18.54,
+      "end": 18.82
+    },
+    {
+      "word": "de",
+      "start": 18.82,
+      "end": 18.98
+    },
+    {
+      "word": "noviembre.",
+      "start": 18.98,
+      "end": 19.36
+    },
+    {
+      "word": "Pero",
+      "start": 19.88,
+      "end": 20.14
+    },
+    {
+      "word": "ojo,",
+      "start": 20.14,
+      "end": 20.42
+    },
+    {
+      "word": "eso",
+      "start": 20.98,
+      "end": 21.14
+    },
+    {
+      "word": "es",
+      "start": 21.14,
+      "end": 21.22
+    },
+    {
+      "word": "lo",
+      "start": 21.22,
+      "end": 21.36
+    },
+    {
+      "word": "que",
+      "start": 21.36,
+      "end": 21.46
+    },
+    {
+      "word": "la",
+      "start": 21.46,
+      "end": 21.62
+    },
+    {
+      "word": "IA",
+      "start": 21.62,
+      "end": 22.04
+    },
+    {
+      "word": "influye,",
+      "start": 22.04,
+      "end": 22.68
+    },
+    {
+      "word": "no",
+      "start": 23.02,
+      "end": 23.18
+    },
+    {
+      "word": "lo",
+      "start": 23.18,
+      "end": 23.3
+    },
+    {
+      "word": "que",
+      "start": 23.3,
+      "end": 23.4
+    },
+    {
+      "word": "compra.",
+      "start": 23.4,
+      "end": 23.66
+    },
+    {
+      "word": "Salesforce",
+      "start": 24.24,
+      "end": 24.7
+    },
+    {
+      "word": "dice",
+      "start": 24.7,
+      "end": 24.98
+    },
+    {
+      "word": "que",
+      "start": 24.98,
+      "end": 25.12
+    },
+    {
+      "word": "la",
+      "start": 25.12,
+      "end": 25.28
+    },
+    {
+      "word": "IA",
+      "start": 25.28,
+      "end": 25.7
+    },
+    {
+      "word": "influye",
+      "start": 25.7,
+      "end": 26.34
+    },
+    {
+      "word": "en",
+      "start": 26.34,
+      "end": 26.54
+    },
+    {
+      "word": "el",
+      "start": 26.54,
+      "end": 26.66
+    },
+    {
+      "word": "veintiuno",
+      "start": 26.66,
+      "end": 26.98
+    },
+    {
+      "word": "por",
+      "start": 26.98,
+      "end": 27.18
+    },
+    {
+      "word": "ciento",
+      "start": 27.18,
+      "end": 27.38
+    },
+    {
+      "word": "de",
+      "start": 27.38,
+      "end": 27.6
+    },
+    {
+      "word": "las",
+      "start": 27.6,
+      "end": 27.74
+    },
+    {
+      "word": "ventas.",
+      "start": 27.74,
+      "end": 28.12
+    },
+    {
+      "word": "Del",
+      "start": 28.54,
+      "end": 28.86
+    },
+    {
+      "word": "valor",
+      "start": 28.86,
+      "end": 29.1
+    },
+    {
+      "word": "total,",
+      "start": 29.1,
+      "end": 29.42
+    },
+    {
+      "word": "solo",
+      "start": 29.84,
+      "end": 30.06
+    },
+    {
+      "word": "dos",
+      "start": 30.06,
+      "end": 30.32
+    },
+    {
+      "word": "décimas",
+      "start": 30.32,
+      "end": 30.62
+    },
+    {
+      "word": "por",
+      "start": 30.62,
+      "end": 30.88
+    },
+    {
+      "word": "ciento.",
+      "start": 30.88,
+      "end": 31.08
+    },
+    {
+      "word": "Y",
+      "start": 31.58,
+      "end": 31.76
+    },
+    {
+      "word": "los",
+      "start": 31.76,
+      "end": 31.9
+    },
+    {
+      "word": "asistentes",
+      "start": 31.9,
+      "end": 32.34
+    },
+    {
+      "word": "de",
+      "start": 32.34,
+      "end": 32.54
+    },
+    {
+      "word": "IA",
+      "start": 32.54,
+      "end": 32.96
+    },
+    {
+      "word": "son",
+      "start": 32.96,
+      "end": 33.46
+    },
+    {
+      "word": "menos",
+      "start": 33.46,
+      "end": 33.68
+    },
+    {
+      "word": "del",
+      "start": 33.68,
+      "end": 33.86
+    },
+    {
+      "word": "uno",
+      "start": 33.86,
+      "end": 34.14
+    },
+    {
+      "word": "por",
+      "start": 34.14,
+      "end": 34.33
+    },
+    {
+      "word": "ciento",
+      "start": 34.33,
+      "end": 34.52
+    },
+    {
+      "word": "del",
+      "start": 34.52,
+      "end": 34.72
+    },
+    {
+      "word": "tráfico",
+      "start": 34.72,
+      "end": 35.12
+    },
+    {
+      "word": "de",
+      "start": 35.12,
+      "end": 35.2
+    },
+    {
+      "word": "las",
+      "start": 35.2,
+      "end": 35.34
+    },
+    {
+      "word": "tiendas.",
+      "start": 35.34,
+      "end": 35.72
+    },
+    {
+      "word": "Uber",
+      "start": 36.24,
+      "end": 36.6
+    },
+    {
+      "word": "lo",
+      "start": 36.6,
+      "end": 36.78
+    },
+    {
+      "word": "midió",
+      "start": 36.78,
+      "end": 37.06
+    },
+    {
+      "word": "en",
+      "start": 37.06,
+      "end": 37.32
+    },
+    {
+      "word": "su",
+      "start": 37.32,
+      "end": 37.42
+    },
+    {
+      "word": "semana",
+      "start": 37.42,
+      "end": 37.7
+    },
+    {
+      "word": "más",
+      "start": 37.7,
+      "end": 37.92
+    },
+    {
+      "word": "fuerte",
+      "start": 37.92,
+      "end": 38.16
+    },
+    {
+      "word": "de",
+      "start": 38.16,
+      "end": 38.32
+    },
+    {
+      "word": "octubre.",
+      "start": 38.32,
+      "end": 38.66
+    },
+    {
+      "word": "De",
+      "start": 39.2,
+      "end": 39.32
+    },
+    {
+      "word": "trescientos",
+      "start": 39.32,
+      "end": 39.5
+    },
+    {
+      "word": "veinte",
+      "start": 39.5,
+      "end": 39.68
+    },
+    {
+      "word": "millones",
+      "start": 39.68,
+      "end": 40.32
+    },
+    {
+      "word": "de",
+      "start": 40.32,
+      "end": 40.56
+    },
+    {
+      "word": "viajes",
+      "start": 40.56,
+      "end": 40.82
+    },
+    {
+      "word": "y",
+      "start": 40.82,
+      "end": 41.0
+    },
+    {
+      "word": "pedidos,",
+      "start": 41.0,
+      "end": 41.34
+    },
+    {
+      "word": "los",
+      "start": 41.84,
+      "end": 41.94
+    },
+    {
+      "word": "agentes",
+      "start": 41.94,
+      "end": 42.26
+    },
+    {
+      "word": "solo",
+      "start": 42.26,
+      "end": 42.58
+    },
+    {
+      "word": "hicieron",
+      "start": 42.58,
+      "end": 42.88
+    },
+    {
+      "word": "quinientos",
+      "start": 42.88,
+      "end": 43.45
+    },
+    {
+      "word": "cuatro.",
+      "start": 43.45,
+      "end": 44.02
+    },
+    {
+      "word": "solo",
+      "start": 44.72,
+      "end": 45.16
+    },
+    {
+      "word": "cuatro",
+      "start": 45.16,
+      "end": 45.38
+    },
+    {
+      "word": "viajes.",
+      "start": 45.38,
+      "end": 45.78
+    },
+    {
+      "word": "La",
+      "start": 46.48,
+      "end": 46.66
+    },
+    {
+      "word": "gente",
+      "start": 46.66,
+      "end": 46.86
+    },
+    {
+      "word": "ya",
+      "start": 46.86,
+      "end": 47.08
+    },
+    {
+      "word": "usa",
+      "start": 47.08,
+      "end": 47.26
+    },
+    {
+      "word": "la",
+      "start": 47.26,
+      "end": 47.4
+    },
+    {
+      "word": "IA",
+      "start": 47.4,
+      "end": 47.66
+    },
+    {
+      "word": "para",
+      "start": 47.66,
+      "end": 47.82
+    },
+    {
+      "word": "comprar,",
+      "start": 47.82,
+      "end": 48.16
+    },
+    {
+      "word": "pero",
+      "start": 48.64,
+      "end": 48.86
+    },
+    {
+      "word": "no",
+      "start": 48.86,
+      "end": 49.04
+    },
+    {
+      "word": "le",
+      "start": 49.04,
+      "end": 49.16
+    },
+    {
+      "word": "suelta",
+      "start": 49.16,
+      "end": 49.42
+    },
+    {
+      "word": "la",
+      "start": 49.42,
+      "end": 49.54
+    },
+    {
+      "word": "tarjeta.",
+      "start": 49.54,
+      "end": 49.96
+    },
+    {
+      "word": "El",
+      "start": 49.96,
+      "end": 50.74
+    },
+    {
+      "word": "cincuenta",
+      "start": 50.74,
+      "end": 50.887
+    },
+    {
+      "word": "y",
+      "start": 50.887,
+      "end": 51.033
+    },
+    {
+      "word": "cuatro",
+      "start": 51.033,
+      "end": 51.18
+    },
+    {
+      "word": "por",
+      "start": 51.18,
+      "end": 51.47
+    },
+    {
+      "word": "ciento",
+      "start": 51.47,
+      "end": 51.76
+    },
+    {
+      "word": "ya",
+      "start": 51.76,
+      "end": 52.02
+    },
+    {
+      "word": "usó",
+      "start": 52.02,
+      "end": 52.24
+    },
+    {
+      "word": "la",
+      "start": 52.24,
+      "end": 52.38
+    },
+    {
+      "word": "IA",
+      "start": 52.38,
+      "end": 52.6
+    },
+    {
+      "word": "para",
+      "start": 52.6,
+      "end": 52.78
+    },
+    {
+      "word": "alguna",
+      "start": 52.78,
+      "end": 53.02
+    },
+    {
+      "word": "compra.",
+      "start": 53.02,
+      "end": 53.34
+    },
+    {
+      "word": "Y",
+      "start": 53.86,
+      "end": 54.02
+    },
+    {
+      "word": "solo",
+      "start": 54.02,
+      "end": 54.2
+    },
+    {
+      "word": "el",
+      "start": 54.2,
+      "end": 54.32
+    },
+    {
+      "word": "veintitrés",
+      "start": 54.32,
+      "end": 54.68
+    },
+    {
+      "word": "por",
+      "start": 54.68,
+      "end": 54.9
+    },
+    {
+      "word": "ciento",
+      "start": 54.9,
+      "end": 55.12
+    },
+    {
+      "word": "confía",
+      "start": 55.12,
+      "end": 55.5
+    },
+    {
+      "word": "en",
+      "start": 55.5,
+      "end": 55.6
+    },
+    {
+      "word": "que",
+      "start": 55.6,
+      "end": 55.7
+    },
+    {
+      "word": "pague.",
+      "start": 55.7,
+      "end": 55.98
+    },
+    {
+      "word": "En",
+      "start": 56.64,
+      "end": 56.82
+    },
+    {
+      "word": "la",
+      "start": 56.82,
+      "end": 56.92
+    },
+    {
+      "word": "prueba",
+      "start": 56.92,
+      "end": 57.12
+    },
+    {
+      "word": "de",
+      "start": 57.12,
+      "end": 57.3
+    },
+    {
+      "word": "visa,",
+      "start": 57.3,
+      "end": 57.48
+    },
+    {
+      "word": "el",
+      "start": 57.96,
+      "end": 58.08
+    },
+    {
+      "word": "cuarenta",
+      "start": 58.08,
+      "end": 58.207
+    },
+    {
+      "word": "y",
+      "start": 58.207,
+      "end": 58.333
+    },
+    {
+      "word": "dos",
+      "start": 58.333,
+      "end": 58.46
+    },
+    {
+      "word": "coma",
+      "start": 58.46,
+      "end": 58.72
+    },
+    {
+      "word": "ocho",
+      "start": 58.72,
+      "end": 58.98
+    },
+    {
+      "word": "por",
+      "start": 58.98,
+      "end": 59.17
+    },
+    {
+      "word": "ciento",
+      "start": 59.17,
+      "end": 59.36
+    },
+    {
+      "word": "de",
+      "start": 59.36,
+      "end": 59.5
+    },
+    {
+      "word": "los",
+      "start": 59.5,
+      "end": 59.6
+    },
+    {
+      "word": "intentos",
+      "start": 59.6,
+      "end": 60.04
+    },
+    {
+      "word": "falló.",
+      "start": 60.04,
+      "end": 60.36
+    },
+    {
+      "word": "Y",
+      "start": 61.02,
+      "end": 61.14
+    },
+    {
+      "word": "las",
+      "start": 61.14,
+      "end": 61.3
+    },
+    {
+      "word": "tiendas",
+      "start": 61.3,
+      "end": 61.56
+    },
+    {
+      "word": "tampoco",
+      "start": 61.56,
+      "end": 61.78
+    },
+    {
+      "word": "lo",
+      "start": 61.78,
+      "end": 62.0
+    },
+    {
+      "word": "ponen",
+      "start": 62.0,
+      "end": 62.24
+    },
+    {
+      "word": "fácil.",
+      "start": 62.24,
+      "end": 62.52
+    },
+    {
+      "word": "Cerca",
+      "start": 63.1,
+      "end": 63.44
+    },
+    {
+      "word": "de",
+      "start": 63.44,
+      "end": 63.58
+    },
+    {
+      "word": "la",
+      "start": 63.58,
+      "end": 63.64
+    },
+    {
+      "word": "mitad",
+      "start": 63.64,
+      "end": 63.82
+    },
+    {
+      "word": "de",
+      "start": 63.82,
+      "end": 63.98
+    },
+    {
+      "word": "los",
+      "start": 63.98,
+      "end": 64.08
+    },
+    {
+      "word": "grandes",
+      "start": 64.08,
+      "end": 64.28
+    },
+    {
+      "word": "comercios",
+      "start": 64.28,
+      "end": 64.74
+    },
+    {
+      "word": "no",
+      "start": 64.74,
+      "end": 64.98
+    },
+    {
+      "word": "deja",
+      "start": 64.98,
+      "end": 65.16
+    },
+    {
+      "word": "comprar",
+      "start": 65.16,
+      "end": 65.46
+    },
+    {
+      "word": "a",
+      "start": 65.46,
+      "end": 65.62
+    },
+    {
+      "word": "los",
+      "start": 65.62,
+      "end": 65.76
+    },
+    {
+      "word": "agentes.",
+      "start": 65.76,
+      "end": 66.12
+    },
+    {
+      "word": "Y",
+      "start": 66.62,
+      "end": 66.88
+    },
+    {
+      "word": "Amazon",
+      "start": 66.88,
+      "end": 67.18
+    },
+    {
+      "word": "sigue",
+      "start": 67.18,
+      "end": 67.58
+    },
+    {
+      "word": "bloqueando",
+      "start": 67.58,
+      "end": 68.0
+    },
+    {
+      "word": "a",
+      "start": 68.0,
+      "end": 68.14
+    },
+    {
+      "word": "Muse.",
+      "start": 68.14,
+      "end": 68.24
+    },
+    {
+      "word": "Lo",
+      "start": 69.26,
+      "end": 69.5
+    },
+    {
+      "word": "que",
+      "start": 69.5,
+      "end": 69.62
+    },
+    {
+      "word": "sí",
+      "start": 69.62,
+      "end": 69.78
+    },
+    {
+      "word": "crece",
+      "start": 69.78,
+      "end": 70.12
+    },
+    {
+      "word": "es",
+      "start": 70.12,
+      "end": 70.36
+    },
+    {
+      "word": "la",
+      "start": 70.36,
+      "end": 70.48
+    },
+    {
+      "word": "pregunta.",
+      "start": 70.48,
+      "end": 70.78
+    },
+    {
+      "word": "El",
+      "start": 71.3,
+      "end": 71.46
+    },
+    {
+      "word": "tráfico",
+      "start": 71.46,
+      "end": 71.86
+    },
+    {
+      "word": "de",
+      "start": 71.86,
+      "end": 71.96
+    },
+    {
+      "word": "IA",
+      "start": 71.96,
+      "end": 72.22
+    },
+    {
+      "word": "subió",
+      "start": 72.22,
+      "end": 72.62
+    },
+    {
+      "word": "ciento",
+      "start": 72.62,
+      "end": 72.865
+    },
+    {
+      "word": "sesenta",
+      "start": 72.865,
+      "end": 73.11
+    },
+    {
+      "word": "y",
+      "start": 73.11,
+      "end": 73.355
+    },
+    {
+      "word": "dos",
+      "start": 73.355,
+      "end": 73.6
+    },
+    {
+      "word": "por",
+      "start": 73.6,
+      "end": 73.74
+    },
+    {
+      "word": "ciento",
+      "start": 73.74,
+      "end": 73.88
+    },
+    {
+      "word": "en",
+      "start": 73.88,
+      "end": 74.18
+    },
+    {
+      "word": "acción",
+      "start": 74.18,
+      "end": 74.46
+    },
+    {
+      "word": "de",
+      "start": 74.46,
+      "end": 74.58
+    },
+    {
+      "word": "gracias.",
+      "start": 74.58,
+      "end": 74.8
+    },
+    {
+      "word": "Hoy,",
+      "start": 74.8,
+      "end": 75.68
+    },
+    {
+      "word": "en",
+      "start": 75.82,
+      "end": 75.96
+    },
+    {
+      "word": "el",
+      "start": 75.96,
+      "end": 76.04
+    },
+    {
+      "word": "Black",
+      "start": 76.04,
+      "end": 76.22
+    },
+    {
+      "word": "Friday,",
+      "start": 76.22,
+      "end": 76.6
+    },
+    {
+      "word": "se",
+      "start": 76.96,
+      "end": 77.06
+    },
+    {
+      "word": "esperan",
+      "start": 77.06,
+      "end": 77.42
+    },
+    {
+      "word": "casi",
+      "start": 77.42,
+      "end": 77.56
+    },
+    {
+      "word": "trece",
+      "start": 77.56,
+      "end": 77.9
+    },
+    {
+      "word": "mil",
+      "start": 77.9,
+      "end": 78.28
+    },
+    {
+      "word": "millones",
+      "start": 78.28,
+      "end": 78.56
+    },
+    {
+      "word": "de",
+      "start": 78.56,
+      "end": 78.74
+    },
+    {
+      "word": "dólares",
+      "start": 78.74,
+      "end": 78.98
+    },
+    {
+      "word": "en",
+      "start": 78.98,
+      "end": 79.3
+    },
+    {
+      "word": "línea,",
+      "start": 79.3,
+      "end": 79.6
+    },
+    {
+      "word": "solo",
+      "start": 79.84,
+      "end": 80.26
+    },
+    {
+      "word": "en",
+      "start": 80.26,
+      "end": 80.54
+    },
+    {
+      "word": "Estados",
+      "start": 80.54,
+      "end": 80.76
+    },
+    {
+      "word": "Unidos.",
+      "start": 80.76,
+      "end": 81.14
+    },
+    {
+      "word": "La",
+      "start": 81.72,
+      "end": 81.88
+    },
+    {
+      "word": "IA",
+      "start": 81.88,
+      "end": 82.1
+    },
+    {
+      "word": "te",
+      "start": 82.1,
+      "end": 82.22
+    },
+    {
+      "word": "ayuda",
+      "start": 82.22,
+      "end": 82.4
+    },
+    {
+      "word": "a",
+      "start": 82.4,
+      "end": 82.52
+    },
+    {
+      "word": "elegir.",
+      "start": 82.52,
+      "end": 82.86
+    },
+    {
+      "word": "Pagar,",
+      "start": 83.2,
+      "end": 83.54
+    },
+    {
+      "word": "pagas",
+      "start": 83.78,
+      "end": 84.1
+    },
+    {
+      "word": "tú.",
+      "start": 84.1,
+      "end": 84.22
+    },
+    {
+      "word": "¿Dejarías",
+      "start": 84.74,
+      "end": 85.12
+    },
+    {
+      "word": "que",
+      "start": 85.12,
+      "end": 85.24
+    },
+    {
+      "word": "una",
+      "start": 85.24,
+      "end": 85.42
+    },
+    {
+      "word": "IA",
+      "start": 85.42,
+      "end": 85.64
+    },
+    {
+      "word": "pagara",
+      "start": 85.64,
+      "end": 85.98
+    },
+    {
+      "word": "por",
+      "start": 85.98,
+      "end": 86.12
+    },
+    {
+      "word": "ti?",
+      "start": 86.12,
+      "end": 86.26
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Cero coma cuatro por ciento. Eso es todo lo que los agentes de IA compraron en línea. Y aun así, te venden que la IA ya compra por ti este Black Friday.",
+      "start": 0.0,
+      "end": 9.04,
+      "words": [
+        {
+          "word": "cero",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": "coma",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "word": "cuatro",
+          "start": 0.5,
+          "end": 0.74
+        },
+        {
+          "word": "por",
+          "start": 0.74,
+          "end": 0.98
+        },
+        {
+          "word": "ciento%.",
+          "start": 0.98,
+          "end": 1.22
+        },
+        {
+          "word": "Eso",
+          "start": 1.22,
+          "end": 2.06
+        },
+        {
+          "word": "es",
+          "start": 2.06,
+          "end": 2.24
+        },
+        {
+          "word": "todo",
+          "start": 2.24,
+          "end": 2.38
+        },
+        {
+          "word": "lo",
+          "start": 2.38,
+          "end": 2.54
+        },
+        {
+          "word": "que",
+          "start": 2.54,
+          "end": 2.64
+        },
+        {
+          "word": "los",
+          "start": 2.64,
+          "end": 2.76
+        },
+        {
+          "word": "agentes",
+          "start": 2.76,
+          "end": 3.1
+        },
+        {
+          "word": "de",
+          "start": 3.1,
+          "end": 3.32
+        },
+        {
+          "word": "IA",
+          "start": 3.32,
+          "end": 3.52
+        },
+        {
+          "word": "compraron",
+          "start": 3.52,
+          "end": 4.12
+        },
+        {
+          "word": "en",
+          "start": 4.12,
+          "end": 4.24
+        },
+        {
+          "word": "línea.",
+          "start": 4.24,
+          "end": 4.48
+        },
+        {
+          "word": "Y",
+          "start": 5.12,
+          "end": 5.32
+        },
+        {
+          "word": "aun",
+          "start": 5.32,
+          "end": 5.5
+        },
+        {
+          "word": "así,",
+          "start": 5.5,
+          "end": 5.82
+        },
+        {
+          "word": "te",
+          "start": 6.18,
+          "end": 6.4
+        },
+        {
+          "word": "venden",
+          "start": 6.4,
+          "end": 6.62
+        },
+        {
+          "word": "que",
+          "start": 6.62,
+          "end": 6.84
+        },
+        {
+          "word": "la",
+          "start": 6.84,
+          "end": 7.0
+        },
+        {
+          "word": "IA",
+          "start": 7.0,
+          "end": 7.3
+        },
+        {
+          "word": "ya",
+          "start": 7.3,
+          "end": 7.6
+        },
+        {
+          "word": "compra",
+          "start": 7.6,
+          "end": 7.88
+        },
+        {
+          "word": "por",
+          "start": 7.88,
+          "end": 8.16
+        },
+        {
+          "word": "ti",
+          "start": 8.16,
+          "end": 8.32
+        },
+        {
+          "word": "este",
+          "start": 8.32,
+          "end": 8.5
+        },
+        {
+          "word": "Black",
+          "start": 8.5,
+          "end": 8.68
+        },
+        {
+          "word": "Friday.",
+          "start": 8.68,
+          "end": 9.04
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "La promesa viene de Salesforce: casi setenta y seis mil millones de dólares que la inteligencia artificial moverá en la Cyber Week, del veinticuatro al treinta de noviembre.",
+      "start": 9.72,
+      "end": 19.36,
+      "words": [
+        {
+          "word": "La",
+          "start": 9.72,
+          "end": 9.94
+        },
+        {
+          "word": "promesa",
+          "start": 9.94,
+          "end": 10.32
+        },
+        {
+          "word": "viene",
+          "start": 10.32,
+          "end": 10.54
+        },
+        {
+          "word": "de",
+          "start": 10.54,
+          "end": 10.74
+        },
+        {
+          "word": "Salesforce.",
+          "start": 10.74,
+          "end": 11.12
+        },
+        {
+          "word": "Casi",
+          "start": 11.9,
+          "end": 12.08
+        },
+        {
+          "word": "setenta",
+          "start": 12.08,
+          "end": 12.24
+        },
+        {
+          "word": "y",
+          "start": 12.24,
+          "end": 12.4
+        },
+        {
+          "word": "seis",
+          "start": 12.4,
+          "end": 12.56
+        },
+        {
+          "word": "mil",
+          "start": 12.56,
+          "end": 13.06
+        },
+        {
+          "word": "millones",
+          "start": 13.06,
+          "end": 13.48
+        },
+        {
+          "word": "de",
+          "start": 13.48,
+          "end": 13.6
+        },
+        {
+          "word": "dólares",
+          "start": 13.6,
+          "end": 13.88
+        },
+        {
+          "word": "que",
+          "start": 13.88,
+          "end": 14.4
+        },
+        {
+          "word": "la",
+          "start": 14.4,
+          "end": 14.52
+        },
+        {
+          "word": "inteligencia",
+          "start": 14.52,
+          "end": 15.04
+        },
+        {
+          "word": "artificial",
+          "start": 15.04,
+          "end": 15.54
+        },
+        {
+          "word": "moverá",
+          "start": 15.54,
+          "end": 16.26
+        },
+        {
+          "word": "en",
+          "start": 16.26,
+          "end": 16.32
+        },
+        {
+          "word": "la",
+          "start": 16.32,
+          "end": 16.42
+        },
+        {
+          "word": "Cyber",
+          "start": 16.42,
+          "end": 16.7
+        },
+        {
+          "word": "Week,",
+          "start": 16.7,
+          "end": 17.0
+        },
+        {
+          "word": "del",
+          "start": 17.4,
+          "end": 17.68
+        },
+        {
+          "word": "veinticuatro",
+          "start": 17.68,
+          "end": 18.14
+        },
+        {
+          "word": "al",
+          "start": 18.14,
+          "end": 18.54
+        },
+        {
+          "word": "treinta",
+          "start": 18.54,
+          "end": 18.82
+        },
+        {
+          "word": "de",
+          "start": 18.82,
+          "end": 18.98
+        },
+        {
+          "word": "noviembre.",
+          "start": 18.98,
+          "end": 19.36
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Pero ojo: eso es lo que la IA influye, no lo que compra. Salesforce dice que la IA influye en el veintiuno por ciento de las ventas.",
+      "start": 19.88,
+      "end": 28.12,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 19.88,
+          "end": 20.14
+        },
+        {
+          "word": "ojo,",
+          "start": 20.14,
+          "end": 20.42
+        },
+        {
+          "word": "eso",
+          "start": 20.98,
+          "end": 21.14
+        },
+        {
+          "word": "es",
+          "start": 21.14,
+          "end": 21.22
+        },
+        {
+          "word": "lo",
+          "start": 21.22,
+          "end": 21.36
+        },
+        {
+          "word": "que",
+          "start": 21.36,
+          "end": 21.46
+        },
+        {
+          "word": "la",
+          "start": 21.46,
+          "end": 21.62
+        },
+        {
+          "word": "IA",
+          "start": 21.62,
+          "end": 22.04
+        },
+        {
+          "word": "influye,",
+          "start": 22.04,
+          "end": 22.68
+        },
+        {
+          "word": "no",
+          "start": 23.02,
+          "end": 23.18
+        },
+        {
+          "word": "lo",
+          "start": 23.18,
+          "end": 23.3
+        },
+        {
+          "word": "que",
+          "start": 23.3,
+          "end": 23.4
+        },
+        {
+          "word": "compra.",
+          "start": 23.4,
+          "end": 23.66
+        },
+        {
+          "word": "Salesforce",
+          "start": 24.24,
+          "end": 24.7
+        },
+        {
+          "word": "dice",
+          "start": 24.7,
+          "end": 24.98
+        },
+        {
+          "word": "que",
+          "start": 24.98,
+          "end": 25.12
+        },
+        {
+          "word": "la",
+          "start": 25.12,
+          "end": 25.28
+        },
+        {
+          "word": "IA",
+          "start": 25.28,
+          "end": 25.7
+        },
+        {
+          "word": "influye",
+          "start": 25.7,
+          "end": 26.34
+        },
+        {
+          "word": "en",
+          "start": 26.34,
+          "end": 26.54
+        },
+        {
+          "word": "el",
+          "start": 26.54,
+          "end": 26.66
+        },
+        {
+          "word": "veintiuno",
+          "start": 26.66,
+          "end": 26.98
+        },
+        {
+          "word": "por",
+          "start": 26.98,
+          "end": 27.18
+        },
+        {
+          "word": "ciento",
+          "start": 27.18,
+          "end": 27.38
+        },
+        {
+          "word": "de",
+          "start": 27.38,
+          "end": 27.6
+        },
+        {
+          "word": "las",
+          "start": 27.6,
+          "end": 27.74
+        },
+        {
+          "word": "ventas.",
+          "start": 27.74,
+          "end": 28.12
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Del valor total, solo dos décimas por ciento. Y los asistentes de IA son menos del uno por ciento del tráfico de las tiendas.",
+      "start": 28.54,
+      "end": 35.72,
+      "words": [
+        {
+          "word": "Del",
+          "start": 28.54,
+          "end": 28.86
+        },
+        {
+          "word": "valor",
+          "start": 28.86,
+          "end": 29.1
+        },
+        {
+          "word": "total,",
+          "start": 29.1,
+          "end": 29.42
+        },
+        {
+          "word": "solo",
+          "start": 29.84,
+          "end": 30.06
+        },
+        {
+          "word": "dos",
+          "start": 30.06,
+          "end": 30.32
+        },
+        {
+          "word": "décimas",
+          "start": 30.32,
+          "end": 30.62
+        },
+        {
+          "word": "por",
+          "start": 30.62,
+          "end": 30.88
+        },
+        {
+          "word": "ciento.",
+          "start": 30.88,
+          "end": 31.08
+        },
+        {
+          "word": "Y",
+          "start": 31.58,
+          "end": 31.76
+        },
+        {
+          "word": "los",
+          "start": 31.76,
+          "end": 31.9
+        },
+        {
+          "word": "asistentes",
+          "start": 31.9,
+          "end": 32.34
+        },
+        {
+          "word": "de",
+          "start": 32.34,
+          "end": 32.54
+        },
+        {
+          "word": "IA",
+          "start": 32.54,
+          "end": 32.96
+        },
+        {
+          "word": "son",
+          "start": 32.96,
+          "end": 33.46
+        },
+        {
+          "word": "menos",
+          "start": 33.46,
+          "end": 33.68
+        },
+        {
+          "word": "del",
+          "start": 33.68,
+          "end": 33.86
+        },
+        {
+          "word": "uno",
+          "start": 33.86,
+          "end": 34.14
+        },
+        {
+          "word": "por",
+          "start": 34.14,
+          "end": 34.33
+        },
+        {
+          "word": "ciento",
+          "start": 34.33,
+          "end": 34.52
+        },
+        {
+          "word": "del",
+          "start": 34.52,
+          "end": 34.72
+        },
+        {
+          "word": "tráfico",
+          "start": 34.72,
+          "end": 35.12
+        },
+        {
+          "word": "de",
+          "start": 35.12,
+          "end": 35.2
+        },
+        {
+          "word": "las",
+          "start": 35.2,
+          "end": 35.34
+        },
+        {
+          "word": "tiendas.",
+          "start": 35.34,
+          "end": 35.72
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Uber lo midió en su semana más fuerte de octubre: de trescientos veinte millones de viajes y pedidos, los agentes solo hicieron quinientos cuatro. Solo cuatro viajes.",
+      "start": 36.24,
+      "end": 45.78,
+      "words": [
+        {
+          "word": "Uber",
+          "start": 36.24,
+          "end": 36.6
+        },
+        {
+          "word": "lo",
+          "start": 36.6,
+          "end": 36.78
+        },
+        {
+          "word": "midió",
+          "start": 36.78,
+          "end": 37.06
+        },
+        {
+          "word": "en",
+          "start": 37.06,
+          "end": 37.32
+        },
+        {
+          "word": "su",
+          "start": 37.32,
+          "end": 37.42
+        },
+        {
+          "word": "semana",
+          "start": 37.42,
+          "end": 37.7
+        },
+        {
+          "word": "más",
+          "start": 37.7,
+          "end": 37.92
+        },
+        {
+          "word": "fuerte",
+          "start": 37.92,
+          "end": 38.16
+        },
+        {
+          "word": "de",
+          "start": 38.16,
+          "end": 38.32
+        },
+        {
+          "word": "octubre.",
+          "start": 38.32,
+          "end": 38.66
+        },
+        {
+          "word": "De",
+          "start": 39.2,
+          "end": 39.32
+        },
+        {
+          "word": "trescientos",
+          "start": 39.32,
+          "end": 39.5
+        },
+        {
+          "word": "veinte",
+          "start": 39.5,
+          "end": 39.68
+        },
+        {
+          "word": "millones",
+          "start": 39.68,
+          "end": 40.32
+        },
+        {
+          "word": "de",
+          "start": 40.32,
+          "end": 40.56
+        },
+        {
+          "word": "viajes",
+          "start": 40.56,
+          "end": 40.82
+        },
+        {
+          "word": "y",
+          "start": 40.82,
+          "end": 41.0
+        },
+        {
+          "word": "pedidos,",
+          "start": 41.0,
+          "end": 41.34
+        },
+        {
+          "word": "los",
+          "start": 41.84,
+          "end": 41.94
+        },
+        {
+          "word": "agentes",
+          "start": 41.94,
+          "end": 42.26
+        },
+        {
+          "word": "solo",
+          "start": 42.26,
+          "end": 42.58
+        },
+        {
+          "word": "hicieron",
+          "start": 42.58,
+          "end": 42.88
+        },
+        {
+          "word": "quinientos",
+          "start": 42.88,
+          "end": 43.45
+        },
+        {
+          "word": "cuatro.",
+          "start": 43.45,
+          "end": 44.02
+        },
+        {
+          "word": "solo",
+          "start": 44.72,
+          "end": 45.16
+        },
+        {
+          "word": "cuatro",
+          "start": 45.16,
+          "end": 45.38
+        },
+        {
+          "word": "viajes.",
+          "start": 45.38,
+          "end": 45.78
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "La gente ya usa la IA para comprar, pero no le suelta la tarjeta. El cincuenta y cuatro por ciento ya usó la IA para alguna compra, y solo el veintitrés por ciento confía en que pague. En la prueba de Visa, el cuarenta y dos coma ocho por ciento de los intentos falló.",
+      "start": 46.48,
+      "end": 60.36,
+      "words": [
+        {
+          "word": "La",
+          "start": 46.48,
+          "end": 46.66
+        },
+        {
+          "word": "gente",
+          "start": 46.66,
+          "end": 46.86
+        },
+        {
+          "word": "ya",
+          "start": 46.86,
+          "end": 47.08
+        },
+        {
+          "word": "usa",
+          "start": 47.08,
+          "end": 47.26
+        },
+        {
+          "word": "la",
+          "start": 47.26,
+          "end": 47.4
+        },
+        {
+          "word": "IA",
+          "start": 47.4,
+          "end": 47.66
+        },
+        {
+          "word": "para",
+          "start": 47.66,
+          "end": 47.82
+        },
+        {
+          "word": "comprar,",
+          "start": 47.82,
+          "end": 48.16
+        },
+        {
+          "word": "pero",
+          "start": 48.64,
+          "end": 48.86
+        },
+        {
+          "word": "no",
+          "start": 48.86,
+          "end": 49.04
+        },
+        {
+          "word": "le",
+          "start": 49.04,
+          "end": 49.16
+        },
+        {
+          "word": "suelta",
+          "start": 49.16,
+          "end": 49.42
+        },
+        {
+          "word": "la",
+          "start": 49.42,
+          "end": 49.54
+        },
+        {
+          "word": "tarjeta.",
+          "start": 49.54,
+          "end": 49.96
+        },
+        {
+          "word": "El",
+          "start": 49.96,
+          "end": 50.74
+        },
+        {
+          "word": "cincuenta",
+          "start": 50.74,
+          "end": 50.887
+        },
+        {
+          "word": "y",
+          "start": 50.887,
+          "end": 51.033
+        },
+        {
+          "word": "cuatro",
+          "start": 51.033,
+          "end": 51.18
+        },
+        {
+          "word": "por",
+          "start": 51.18,
+          "end": 51.47
+        },
+        {
+          "word": "ciento",
+          "start": 51.47,
+          "end": 51.76
+        },
+        {
+          "word": "ya",
+          "start": 51.76,
+          "end": 52.02
+        },
+        {
+          "word": "usó",
+          "start": 52.02,
+          "end": 52.24
+        },
+        {
+          "word": "la",
+          "start": 52.24,
+          "end": 52.38
+        },
+        {
+          "word": "IA",
+          "start": 52.38,
+          "end": 52.6
+        },
+        {
+          "word": "para",
+          "start": 52.6,
+          "end": 52.78
+        },
+        {
+          "word": "alguna",
+          "start": 52.78,
+          "end": 53.02
+        },
+        {
+          "word": "compra.",
+          "start": 53.02,
+          "end": 53.34
+        },
+        {
+          "word": "Y",
+          "start": 53.86,
+          "end": 54.02
+        },
+        {
+          "word": "solo",
+          "start": 54.02,
+          "end": 54.2
+        },
+        {
+          "word": "el",
+          "start": 54.2,
+          "end": 54.32
+        },
+        {
+          "word": "veintitrés",
+          "start": 54.32,
+          "end": 54.68
+        },
+        {
+          "word": "por",
+          "start": 54.68,
+          "end": 54.9
+        },
+        {
+          "word": "ciento",
+          "start": 54.9,
+          "end": 55.12
+        },
+        {
+          "word": "confía",
+          "start": 55.12,
+          "end": 55.5
+        },
+        {
+          "word": "en",
+          "start": 55.5,
+          "end": 55.6
+        },
+        {
+          "word": "que",
+          "start": 55.6,
+          "end": 55.7
+        },
+        {
+          "word": "pague.",
+          "start": 55.7,
+          "end": 55.98
+        },
+        {
+          "word": "En",
+          "start": 56.64,
+          "end": 56.82
+        },
+        {
+          "word": "la",
+          "start": 56.82,
+          "end": 56.92
+        },
+        {
+          "word": "prueba",
+          "start": 56.92,
+          "end": 57.12
+        },
+        {
+          "word": "de",
+          "start": 57.12,
+          "end": 57.3
+        },
+        {
+          "word": "visa,",
+          "start": 57.3,
+          "end": 57.48
+        },
+        {
+          "word": "el",
+          "start": 57.96,
+          "end": 58.08
+        },
+        {
+          "word": "cuarenta",
+          "start": 58.08,
+          "end": 58.207
+        },
+        {
+          "word": "y",
+          "start": 58.207,
+          "end": 58.333
+        },
+        {
+          "word": "dos",
+          "start": 58.333,
+          "end": 58.46
+        },
+        {
+          "word": "coma",
+          "start": 58.46,
+          "end": 58.72
+        },
+        {
+          "word": "ocho",
+          "start": 58.72,
+          "end": 58.98
+        },
+        {
+          "word": "por",
+          "start": 58.98,
+          "end": 59.17
+        },
+        {
+          "word": "ciento",
+          "start": 59.17,
+          "end": 59.36
+        },
+        {
+          "word": "de",
+          "start": 59.36,
+          "end": 59.5
+        },
+        {
+          "word": "los",
+          "start": 59.5,
+          "end": 59.6
+        },
+        {
+          "word": "intentos",
+          "start": 59.6,
+          "end": 60.04
+        },
+        {
+          "word": "falló.",
+          "start": 60.04,
+          "end": 60.36
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Y las tiendas tampoco lo ponen fácil: cerca de la mitad de los grandes comercios no deja comprar a los agentes, y Amazon sigue bloqueando a Muse. Lo que sí crece es la pregunta: el tráfico de IA subió ciento sesenta y dos por ciento en Acción de Gracias.",
+      "start": 61.02,
+      "end": 74.8,
+      "words": [
+        {
+          "word": "Y",
+          "start": 61.02,
+          "end": 61.14
+        },
+        {
+          "word": "las",
+          "start": 61.14,
+          "end": 61.3
+        },
+        {
+          "word": "tiendas",
+          "start": 61.3,
+          "end": 61.56
+        },
+        {
+          "word": "tampoco",
+          "start": 61.56,
+          "end": 61.78
+        },
+        {
+          "word": "lo",
+          "start": 61.78,
+          "end": 62.0
+        },
+        {
+          "word": "ponen",
+          "start": 62.0,
+          "end": 62.24
+        },
+        {
+          "word": "fácil.",
+          "start": 62.24,
+          "end": 62.52
+        },
+        {
+          "word": "Cerca",
+          "start": 63.1,
+          "end": 63.44
+        },
+        {
+          "word": "de",
+          "start": 63.44,
+          "end": 63.58
+        },
+        {
+          "word": "la",
+          "start": 63.58,
+          "end": 63.64
+        },
+        {
+          "word": "mitad",
+          "start": 63.64,
+          "end": 63.82
+        },
+        {
+          "word": "de",
+          "start": 63.82,
+          "end": 63.98
+        },
+        {
+          "word": "los",
+          "start": 63.98,
+          "end": 64.08
+        },
+        {
+          "word": "grandes",
+          "start": 64.08,
+          "end": 64.28
+        },
+        {
+          "word": "comercios",
+          "start": 64.28,
+          "end": 64.74
+        },
+        {
+          "word": "no",
+          "start": 64.74,
+          "end": 64.98
+        },
+        {
+          "word": "deja",
+          "start": 64.98,
+          "end": 65.16
+        },
+        {
+          "word": "comprar",
+          "start": 65.16,
+          "end": 65.46
+        },
+        {
+          "word": "a",
+          "start": 65.46,
+          "end": 65.62
+        },
+        {
+          "word": "los",
+          "start": 65.62,
+          "end": 65.76
+        },
+        {
+          "word": "agentes.",
+          "start": 65.76,
+          "end": 66.12
+        },
+        {
+          "word": "Y",
+          "start": 66.62,
+          "end": 66.88
+        },
+        {
+          "word": "Amazon",
+          "start": 66.88,
+          "end": 67.18
+        },
+        {
+          "word": "sigue",
+          "start": 67.18,
+          "end": 67.58
+        },
+        {
+          "word": "bloqueando",
+          "start": 67.58,
+          "end": 68.0
+        },
+        {
+          "word": "a",
+          "start": 68.0,
+          "end": 68.14
+        },
+        {
+          "word": "Muse.",
+          "start": 68.14,
+          "end": 68.24
+        },
+        {
+          "word": "Lo",
+          "start": 69.26,
+          "end": 69.5
+        },
+        {
+          "word": "que",
+          "start": 69.5,
+          "end": 69.62
+        },
+        {
+          "word": "sí",
+          "start": 69.62,
+          "end": 69.78
+        },
+        {
+          "word": "crece",
+          "start": 69.78,
+          "end": 70.12
+        },
+        {
+          "word": "es",
+          "start": 70.12,
+          "end": 70.36
+        },
+        {
+          "word": "la",
+          "start": 70.36,
+          "end": 70.48
+        },
+        {
+          "word": "pregunta.",
+          "start": 70.48,
+          "end": 70.78
+        },
+        {
+          "word": "El",
+          "start": 71.3,
+          "end": 71.46
+        },
+        {
+          "word": "tráfico",
+          "start": 71.46,
+          "end": 71.86
+        },
+        {
+          "word": "de",
+          "start": 71.86,
+          "end": 71.96
+        },
+        {
+          "word": "IA",
+          "start": 71.96,
+          "end": 72.22
+        },
+        {
+          "word": "subió",
+          "start": 72.22,
+          "end": 72.62
+        },
+        {
+          "word": "ciento",
+          "start": 72.62,
+          "end": 72.865
+        },
+        {
+          "word": "sesenta",
+          "start": 72.865,
+          "end": 73.11
+        },
+        {
+          "word": "y",
+          "start": 73.11,
+          "end": 73.355
+        },
+        {
+          "word": "dos",
+          "start": 73.355,
+          "end": 73.6
+        },
+        {
+          "word": "por",
+          "start": 73.6,
+          "end": 73.74
+        },
+        {
+          "word": "ciento",
+          "start": 73.74,
+          "end": 73.88
+        },
+        {
+          "word": "en",
+          "start": 73.88,
+          "end": 74.18
+        },
+        {
+          "word": "acción",
+          "start": 74.18,
+          "end": 74.46
+        },
+        {
+          "word": "de",
+          "start": 74.46,
+          "end": 74.58
+        },
+        {
+          "word": "gracias.",
+          "start": 74.58,
+          "end": 74.8
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Hoy, en el Black Friday, se esperan casi trece mil millones de dólares en línea, solo en Estados Unidos. La IA te ayuda a elegir. Pagar, pagas tú. ¿Dejarías que una IA pagara por ti?",
+      "start": 74.8,
+      "end": 86.26,
+      "words": [
+        {
+          "word": "Hoy,",
+          "start": 74.8,
+          "end": 75.68
+        },
+        {
+          "word": "en",
+          "start": 75.82,
+          "end": 75.96
+        },
+        {
+          "word": "el",
+          "start": 75.96,
+          "end": 76.04
+        },
+        {
+          "word": "Black",
+          "start": 76.04,
+          "end": 76.22
+        },
+        {
+          "word": "Friday,",
+          "start": 76.22,
+          "end": 76.6
+        },
+        {
+          "word": "se",
+          "start": 76.96,
+          "end": 77.06
+        },
+        {
+          "word": "esperan",
+          "start": 77.06,
+          "end": 77.42
+        },
+        {
+          "word": "casi",
+          "start": 77.42,
+          "end": 77.56
+        },
+        {
+          "word": "trece",
+          "start": 77.56,
+          "end": 77.9
+        },
+        {
+          "word": "mil",
+          "start": 77.9,
+          "end": 78.28
+        },
+        {
+          "word": "millones",
+          "start": 78.28,
+          "end": 78.56
+        },
+        {
+          "word": "de",
+          "start": 78.56,
+          "end": 78.74
+        },
+        {
+          "word": "dólares",
+          "start": 78.74,
+          "end": 78.98
+        },
+        {
+          "word": "en",
+          "start": 78.98,
+          "end": 79.3
+        },
+        {
+          "word": "línea,",
+          "start": 79.3,
+          "end": 79.6
+        },
+        {
+          "word": "solo",
+          "start": 79.84,
+          "end": 80.26
+        },
+        {
+          "word": "en",
+          "start": 80.26,
+          "end": 80.54
+        },
+        {
+          "word": "Estados",
+          "start": 80.54,
+          "end": 80.76
+        },
+        {
+          "word": "Unidos.",
+          "start": 80.76,
+          "end": 81.14
+        },
+        {
+          "word": "La",
+          "start": 81.72,
+          "end": 81.88
+        },
+        {
+          "word": "IA",
+          "start": 81.88,
+          "end": 82.1
+        },
+        {
+          "word": "te",
+          "start": 82.1,
+          "end": 82.22
+        },
+        {
+          "word": "ayuda",
+          "start": 82.22,
+          "end": 82.4
+        },
+        {
+          "word": "a",
+          "start": 82.4,
+          "end": 82.52
+        },
+        {
+          "word": "elegir.",
+          "start": 82.52,
+          "end": 82.86
+        },
+        {
+          "word": "Pagar,",
+          "start": 83.2,
+          "end": 83.54
+        },
+        {
+          "word": "pagas",
+          "start": 83.78,
+          "end": 84.1
+        },
+        {
+          "word": "tú.",
+          "start": 84.1,
+          "end": 84.22
+        },
+        {
+          "word": "¿Dejarías",
+          "start": 84.74,
+          "end": 85.12
+        },
+        {
+          "word": "que",
+          "start": 85.12,
+          "end": 85.24
+        },
+        {
+          "word": "una",
+          "start": 85.24,
+          "end": 85.42
+        },
+        {
+          "word": "IA",
+          "start": 85.42,
+          "end": 85.64
+        },
+        {
+          "word": "pagara",
+          "start": 85.64,
+          "end": 85.98
+        },
+        {
+          "word": "por",
+          "start": 85.98,
+          "end": 86.12
+        },
+        {
+          "word": "ti?",
+          "start": 86.12,
+          "end": 86.26
+        }
+      ]
+    }
+  ]
+}
