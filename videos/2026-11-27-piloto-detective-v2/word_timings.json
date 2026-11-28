@@ -1,0 +1,1871 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Una",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": "imagen",
+      "start": 0.16,
+      "end": 0.44
+    },
+    {
+      "word": "puede",
+      "start": 0.44,
+      "end": 0.7
+    },
+    {
+      "word": "ser",
+      "start": 0.7,
+      "end": 0.92
+    },
+    {
+      "word": "creada",
+      "start": 0.92,
+      "end": 1.22
+    },
+    {
+      "word": "por",
+      "start": 1.22,
+      "end": 1.44
+    },
+    {
+      "word": "IA…",
+      "start": 1.44,
+      "end": 1.6
+    },
+    {
+      "word": "y",
+      "start": 1.6,
+      "end": 2.18
+    },
+    {
+      "word": "este",
+      "start": 2.18,
+      "end": 2.38
+    },
+    {
+      "word": "detector",
+      "start": 2.38,
+      "end": 2.72
+    },
+    {
+      "word": "no",
+      "start": 2.72,
+      "end": 3.12
+    },
+    {
+      "word": "saberlo.",
+      "start": 3.12,
+      "end": 3.6
+    },
+    {
+      "word": "Se",
+      "start": 3.92,
+      "end": 4.18
+    },
+    {
+      "word": "llama",
+      "start": 4.18,
+      "end": 4.44
+    },
+    {
+      "word": "SynthID",
+      "start": 4.44,
+      "end": 5.34
+    },
+    {
+      "word": "Detector.",
+      "start": 5.34,
+      "end": 6.04
+    },
+    {
+      "word": "Google",
+      "start": 6.48,
+      "end": 6.8
+    },
+    {
+      "word": "lo",
+      "start": 6.8,
+      "end": 6.98
+    },
+    {
+      "word": "abrió",
+      "start": 6.98,
+      "end": 7.18
+    },
+    {
+      "word": "en",
+      "start": 7.18,
+      "end": 7.28
+    },
+    {
+      "word": "octubre.",
+      "start": 7.28,
+      "end": 7.64
+    },
+    {
+      "word": "Subes",
+      "start": 8.28,
+      "end": 8.5
+    },
+    {
+      "word": "una",
+      "start": 8.5,
+      "end": 8.64
+    },
+    {
+      "word": "foto,",
+      "start": 8.64,
+      "end": 8.9
+    },
+    {
+      "word": "un",
+      "start": 9.2,
+      "end": 9.26
+    },
+    {
+      "word": "video",
+      "start": 9.26,
+      "end": 9.52
+    },
+    {
+      "word": "o",
+      "start": 9.52,
+      "end": 9.88
+    },
+    {
+      "word": "un",
+      "start": 9.88,
+      "end": 10.04
+    },
+    {
+      "word": "audio,",
+      "start": 10.04,
+      "end": 10.26
+    },
+    {
+      "word": "y",
+      "start": 10.26,
+      "end": 10.8
+    },
+    {
+      "word": "busca",
+      "start": 10.8,
+      "end": 11.06
+    },
+    {
+      "word": "una",
+      "start": 11.06,
+      "end": 11.28
+    },
+    {
+      "word": "marca",
+      "start": 11.28,
+      "end": 11.56
+    },
+    {
+      "word": "invisible",
+      "start": 11.56,
+      "end": 11.94
+    },
+    {
+      "word": "que",
+      "start": 11.94,
+      "end": 12.2
+    },
+    {
+      "word": "la",
+      "start": 12.2,
+      "end": 12.34
+    },
+    {
+      "word": "IA",
+      "start": 12.34,
+      "end": 12.6
+    },
+    {
+      "word": "deja",
+      "start": 12.6,
+      "end": 12.9
+    },
+    {
+      "word": "escondida.",
+      "start": 12.9,
+      "end": 13.4
+    },
+    {
+      "word": "Te",
+      "start": 13.9,
+      "end": 14.1
+    },
+    {
+      "word": "muestro",
+      "start": 14.1,
+      "end": 14.36
+    },
+    {
+      "word": "cómo",
+      "start": 14.36,
+      "end": 14.58
+    },
+    {
+      "word": "se",
+      "start": 14.58,
+      "end": 14.74
+    },
+    {
+      "word": "vería.",
+      "start": 14.74,
+      "end": 15.02
+    },
+    {
+      "word": "Subes",
+      "start": 15.56,
+      "end": 15.94
+    },
+    {
+      "word": "la",
+      "start": 15.94,
+      "end": 16.04
+    },
+    {
+      "word": "foto",
+      "start": 16.04,
+      "end": 16.3
+    },
+    {
+      "word": "y",
+      "start": 16.3,
+      "end": 16.7
+    },
+    {
+      "word": "el",
+      "start": 16.7,
+      "end": 16.8
+    },
+    {
+      "word": "portal",
+      "start": 16.8,
+      "end": 17.08
+    },
+    {
+      "word": "busca",
+      "start": 17.08,
+      "end": 17.36
+    },
+    {
+      "word": "la",
+      "start": 17.36,
+      "end": 17.54
+    },
+    {
+      "word": "marca.",
+      "start": 17.54,
+      "end": 17.8
+    },
+    {
+      "word": "Si",
+      "start": 18.34,
+      "end": 18.54
+    },
+    {
+      "word": "esa",
+      "start": 18.54,
+      "end": 18.78
+    },
+    {
+      "word": "imagen",
+      "start": 18.78,
+      "end": 19.06
+    },
+    {
+      "word": "llevara",
+      "start": 19.06,
+      "end": 19.44
+    },
+    {
+      "word": "una",
+      "start": 19.44,
+      "end": 19.62
+    },
+    {
+      "word": "marca",
+      "start": 19.62,
+      "end": 19.9
+    },
+    {
+      "word": "SynthID,",
+      "start": 19.9,
+      "end": 20.62
+    },
+    {
+      "word": "verías",
+      "start": 21.04,
+      "end": 21.4
+    },
+    {
+      "word": "esto:",
+      "start": 21.4,
+      "end": 21.68
+    },
+    {
+      "word": "marca",
+      "start": 22.3,
+      "end": 22.48
+    },
+    {
+      "word": "encontrada.",
+      "start": 22.48,
+      "end": 23.08
+    },
+    {
+      "word": "Si",
+      "start": 23.58,
+      "end": 23.82
+    },
+    {
+      "word": "el",
+      "start": 23.82,
+      "end": 23.94
+    },
+    {
+      "word": "archivo",
+      "start": 23.94,
+      "end": 24.26
+    },
+    {
+      "word": "no",
+      "start": 24.26,
+      "end": 24.4
+    },
+    {
+      "word": "lleva",
+      "start": 24.4,
+      "end": 24.6
+    },
+    {
+      "word": "SynthID,",
+      "start": 24.6,
+      "end": 25.14
+    },
+    {
+      "word": "el",
+      "start": 25.58,
+      "end": 25.68
+    },
+    {
+      "word": "resultado",
+      "start": 25.68,
+      "end": 26.08
+    },
+    {
+      "word": "sería:",
+      "start": 26.08,
+      "end": 26.42
+    },
+    {
+      "word": "sin",
+      "start": 26.42,
+      "end": 26.627
+    },
+    {
+      "word": "marca.",
+      "start": 26.627,
+      "end": 27.04
+    },
+    {
+      "word": "Pero",
+      "start": 27.8,
+      "end": 28.08
+    },
+    {
+      "word": "aquí",
+      "start": 28.08,
+      "end": 28.32
+    },
+    {
+      "word": "está",
+      "start": 28.32,
+      "end": 28.54
+    },
+    {
+      "word": "el",
+      "start": 28.54,
+      "end": 28.62
+    },
+    {
+      "word": "problema.",
+      "start": 28.62,
+      "end": 28.98
+    },
+    {
+      "word": "Imagina",
+      "start": 29.62,
+      "end": 30.16
+    },
+    {
+      "word": "otra",
+      "start": 30.16,
+      "end": 30.34
+    },
+    {
+      "word": "imagen,",
+      "start": 30.34,
+      "end": 30.66
+    },
+    {
+      "word": "también",
+      "start": 31.04,
+      "end": 31.34
+    },
+    {
+      "word": "hecha",
+      "start": 31.34,
+      "end": 31.58
+    },
+    {
+      "word": "por",
+      "start": 31.58,
+      "end": 31.78
+    },
+    {
+      "word": "IA,",
+      "start": 31.78,
+      "end": 31.96
+    },
+    {
+      "word": "pero",
+      "start": 32.52,
+      "end": 32.68
+    },
+    {
+      "word": "de",
+      "start": 32.68,
+      "end": 32.82
+    },
+    {
+      "word": "una",
+      "start": 32.82,
+      "end": 32.96
+    },
+    {
+      "word": "empresa",
+      "start": 32.96,
+      "end": 33.26
+    },
+    {
+      "word": "que",
+      "start": 33.26,
+      "end": 33.48
+    },
+    {
+      "word": "no",
+      "start": 33.48,
+      "end": 33.66
+    },
+    {
+      "word": "marca",
+      "start": 33.66,
+      "end": 33.92
+    },
+    {
+      "word": "sus",
+      "start": 33.92,
+      "end": 34.12
+    },
+    {
+      "word": "imágenes.",
+      "start": 34.12,
+      "end": 34.5
+    },
+    {
+      "word": "El",
+      "start": 35.16,
+      "end": 35.34
+    },
+    {
+      "word": "portal",
+      "start": 35.34,
+      "end": 35.62
+    },
+    {
+      "word": "diría",
+      "start": 35.62,
+      "end": 35.9
+    },
+    {
+      "word": "lo",
+      "start": 35.9,
+      "end": 36.02
+    },
+    {
+      "word": "mismo:",
+      "start": 36.02,
+      "end": 36.24
+    },
+    {
+      "word": "sin",
+      "start": 36.64,
+      "end": 36.733
+    },
+    {
+      "word": "marca.",
+      "start": 36.733,
+      "end": 36.92
+    },
+    {
+      "word": "Google",
+      "start": 37.66,
+      "end": 38.22
+    },
+    {
+      "word": "ya",
+      "start": 38.22,
+      "end": 38.4
+    },
+    {
+      "word": "marcó",
+      "start": 38.4,
+      "end": 38.68
+    },
+    {
+      "word": "más",
+      "start": 38.68,
+      "end": 38.84
+    },
+    {
+      "word": "de",
+      "start": 38.84,
+      "end": 38.98
+    },
+    {
+      "word": "ciento",
+      "start": 38.98,
+      "end": 39.165
+    },
+    {
+      "word": "ochenta",
+      "start": 39.165,
+      "end": 39.38
+    },
+    {
+      "word": "mil",
+      "start": 39.38,
+      "end": 39.9
+    },
+    {
+      "word": "millones",
+      "start": 39.9,
+      "end": 40.32
+    },
+    {
+      "word": "de",
+      "start": 40.32,
+      "end": 40.4
+    },
+    {
+      "word": "imágenes",
+      "start": 40.4,
+      "end": 40.78
+    },
+    {
+      "word": "y",
+      "start": 40.78,
+      "end": 41.08
+    },
+    {
+      "word": "videos.",
+      "start": 41.08,
+      "end": 41.36
+    },
+    {
+      "word": "También",
+      "start": 41.94,
+      "end": 42.34
+    },
+    {
+      "word": "lee",
+      "start": 42.34,
+      "end": 42.5
+    },
+    {
+      "word": "marcas",
+      "start": 42.5,
+      "end": 42.82
+    },
+    {
+      "word": "de",
+      "start": 42.82,
+      "end": 42.98
+    },
+    {
+      "word": "OpenAI,",
+      "start": 42.98,
+      "end": 43.56
+    },
+    {
+      "word": "Nvidia",
+      "start": 44.08,
+      "end": 44.54
+    },
+    {
+      "word": "y",
+      "start": 44.54,
+      "end": 44.86
+    },
+    {
+      "word": "Kakao.",
+      "start": 44.86,
+      "end": 45.32
+    },
+    {
+      "word": "Pero",
+      "start": 45.94,
+      "end": 46.16
+    },
+    {
+      "word": "ojo:",
+      "start": 46.16,
+      "end": 46.44
+    },
+    {
+      "word": "no",
+      "start": 46.86,
+      "end": 46.94
+    },
+    {
+      "word": "es",
+      "start": 46.94,
+      "end": 47.04
+    },
+    {
+      "word": "un",
+      "start": 47.04,
+      "end": 47.12
+    },
+    {
+      "word": "detector",
+      "start": 47.12,
+      "end": 47.4
+    },
+    {
+      "word": "de",
+      "start": 47.4,
+      "end": 47.58
+    },
+    {
+      "word": "mentiras.",
+      "start": 47.58,
+      "end": 47.92
+    },
+    {
+      "word": "Solo",
+      "start": 48.38,
+      "end": 48.66
+    },
+    {
+      "word": "encuentra",
+      "start": 48.66,
+      "end": 49.04
+    },
+    {
+      "word": "la",
+      "start": 49.04,
+      "end": 49.2
+    },
+    {
+      "word": "marca.",
+      "start": 49.2,
+      "end": 49.48
+    },
+    {
+      "word": "Si",
+      "start": 49.96,
+      "end": 50.2
+    },
+    {
+      "word": "no",
+      "start": 50.2,
+      "end": 50.32
+    },
+    {
+      "word": "hay",
+      "start": 50.32,
+      "end": 50.42
+    },
+    {
+      "word": "marca,",
+      "start": 50.42,
+      "end": 50.66
+    },
+    {
+      "word": "no",
+      "start": 50.96,
+      "end": 51.06
+    },
+    {
+      "word": "prueba",
+      "start": 51.06,
+      "end": 51.34
+    },
+    {
+      "word": "que",
+      "start": 51.34,
+      "end": 51.52
+    },
+    {
+      "word": "sea",
+      "start": 51.52,
+      "end": 51.7
+    },
+    {
+      "word": "real.",
+      "start": 51.7,
+      "end": 51.98
+    },
+    {
+      "word": "También",
+      "start": 52.6,
+      "end": 53.0
+    },
+    {
+      "word": "vive",
+      "start": 53.0,
+      "end": 53.2
+    },
+    {
+      "word": "en",
+      "start": 53.2,
+      "end": 53.36
+    },
+    {
+      "word": "la",
+      "start": 53.36,
+      "end": 53.46
+    },
+    {
+      "word": "búsqueda",
+      "start": 53.46,
+      "end": 53.78
+    },
+    {
+      "word": "de",
+      "start": 53.78,
+      "end": 53.92
+    },
+    {
+      "word": "Google,",
+      "start": 53.92,
+      "end": 54.12
+    },
+    {
+      "word": "en",
+      "start": 54.48,
+      "end": 54.64
+    },
+    {
+      "word": "Chrome",
+      "start": 54.64,
+      "end": 54.88
+    },
+    {
+      "word": "y",
+      "start": 54.88,
+      "end": 55.28
+    },
+    {
+      "word": "en",
+      "start": 55.28,
+      "end": 55.38
+    },
+    {
+      "word": "Gemini.",
+      "start": 55.38,
+      "end": 55.76
+    },
+    {
+      "word": "Entonces,",
+      "start": 55.76,
+      "end": 56.58
+    },
+    {
+      "word": "la",
+      "start": 57.0,
+      "end": 57.1
+    },
+    {
+      "word": "próxima",
+      "start": 57.1,
+      "end": 57.3
+    },
+    {
+      "word": "vez",
+      "start": 57.3,
+      "end": 57.58
+    },
+    {
+      "word": "que",
+      "start": 57.58,
+      "end": 57.72
+    },
+    {
+      "word": "veas",
+      "start": 57.72,
+      "end": 57.92
+    },
+    {
+      "word": "una",
+      "start": 57.92,
+      "end": 58.04
+    },
+    {
+      "word": "foto",
+      "start": 58.04,
+      "end": 58.24
+    },
+    {
+      "word": "perfecta,",
+      "start": 58.24,
+      "end": 58.86
+    },
+    {
+      "word": "ya",
+      "start": 59.32,
+      "end": 59.42
+    },
+    {
+      "word": "sabes",
+      "start": 59.42,
+      "end": 59.7
+    },
+    {
+      "word": "dónde",
+      "start": 59.7,
+      "end": 59.88
+    },
+    {
+      "word": "comprobarla.",
+      "start": 59.88,
+      "end": 60.54
+    },
+    {
+      "word": "Si",
+      "start": 61.04,
+      "end": 61.24
+    },
+    {
+      "word": "no",
+      "start": 61.24,
+      "end": 61.36
+    },
+    {
+      "word": "encuentra",
+      "start": 61.36,
+      "end": 61.66
+    },
+    {
+      "word": "una",
+      "start": 61.66,
+      "end": 61.84
+    },
+    {
+      "word": "marca,",
+      "start": 61.84,
+      "end": 62.14
+    },
+    {
+      "word": "¿tú",
+      "start": 62.54,
+      "end": 62.64
+    },
+    {
+      "word": "confiarías",
+      "start": 62.64,
+      "end": 63.16
+    },
+    {
+      "word": "en",
+      "start": 63.16,
+      "end": 63.3
+    },
+    {
+      "word": "esa",
+      "start": 63.3,
+      "end": 63.44
+    },
+    {
+      "word": "imagen?",
+      "start": 63.44,
+      "end": 63.74
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Una imagen puede ser creada por IA… y este detector no saberlo.",
+      "start": 0.0,
+      "end": 3.6,
+      "words": [
+        {
+          "word": "Una",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "imagen",
+          "start": 0.16,
+          "end": 0.44
+        },
+        {
+          "word": "puede",
+          "start": 0.44,
+          "end": 0.7
+        },
+        {
+          "word": "ser",
+          "start": 0.7,
+          "end": 0.92
+        },
+        {
+          "word": "creada",
+          "start": 0.92,
+          "end": 1.22
+        },
+        {
+          "word": "por",
+          "start": 1.22,
+          "end": 1.44
+        },
+        {
+          "word": "IA…",
+          "start": 1.44,
+          "end": 1.6
+        },
+        {
+          "word": "y",
+          "start": 1.6,
+          "end": 2.18
+        },
+        {
+          "word": "este",
+          "start": 2.18,
+          "end": 2.38
+        },
+        {
+          "word": "detector",
+          "start": 2.38,
+          "end": 2.72
+        },
+        {
+          "word": "no",
+          "start": 2.72,
+          "end": 3.12
+        },
+        {
+          "word": "saberlo.",
+          "start": 3.12,
+          "end": 3.6
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Se llama SynthID Detector. Google lo abrió en octubre. Subes una foto, un video o un audio, y busca una marca invisible que la IA deja escondida.",
+      "start": 3.92,
+      "end": 13.4,
+      "words": [
+        {
+          "word": "Se",
+          "start": 3.92,
+          "end": 4.18
+        },
+        {
+          "word": "llama",
+          "start": 4.18,
+          "end": 4.44
+        },
+        {
+          "word": "SynthID",
+          "start": 4.44,
+          "end": 5.34
+        },
+        {
+          "word": "Detector.",
+          "start": 5.34,
+          "end": 6.04
+        },
+        {
+          "word": "Google",
+          "start": 6.48,
+          "end": 6.8
+        },
+        {
+          "word": "lo",
+          "start": 6.8,
+          "end": 6.98
+        },
+        {
+          "word": "abrió",
+          "start": 6.98,
+          "end": 7.18
+        },
+        {
+          "word": "en",
+          "start": 7.18,
+          "end": 7.28
+        },
+        {
+          "word": "octubre.",
+          "start": 7.28,
+          "end": 7.64
+        },
+        {
+          "word": "Subes",
+          "start": 8.28,
+          "end": 8.5
+        },
+        {
+          "word": "una",
+          "start": 8.5,
+          "end": 8.64
+        },
+        {
+          "word": "foto,",
+          "start": 8.64,
+          "end": 8.9
+        },
+        {
+          "word": "un",
+          "start": 9.2,
+          "end": 9.26
+        },
+        {
+          "word": "video",
+          "start": 9.26,
+          "end": 9.52
+        },
+        {
+          "word": "o",
+          "start": 9.52,
+          "end": 9.88
+        },
+        {
+          "word": "un",
+          "start": 9.88,
+          "end": 10.04
+        },
+        {
+          "word": "audio,",
+          "start": 10.04,
+          "end": 10.26
+        },
+        {
+          "word": "y",
+          "start": 10.26,
+          "end": 10.8
+        },
+        {
+          "word": "busca",
+          "start": 10.8,
+          "end": 11.06
+        },
+        {
+          "word": "una",
+          "start": 11.06,
+          "end": 11.28
+        },
+        {
+          "word": "marca",
+          "start": 11.28,
+          "end": 11.56
+        },
+        {
+          "word": "invisible",
+          "start": 11.56,
+          "end": 11.94
+        },
+        {
+          "word": "que",
+          "start": 11.94,
+          "end": 12.2
+        },
+        {
+          "word": "la",
+          "start": 12.2,
+          "end": 12.34
+        },
+        {
+          "word": "IA",
+          "start": 12.34,
+          "end": 12.6
+        },
+        {
+          "word": "deja",
+          "start": 12.6,
+          "end": 12.9
+        },
+        {
+          "word": "escondida.",
+          "start": 12.9,
+          "end": 13.4
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Te muestro cómo se vería. Subes la foto y el portal busca la marca. Si esa imagen llevara una marca SynthID, verías esto: marca encontrada. Si el archivo no lleva SynthID, el resultado sería: sin marca.",
+      "start": 13.9,
+      "end": 27.04,
+      "words": [
+        {
+          "word": "Te",
+          "start": 13.9,
+          "end": 14.1
+        },
+        {
+          "word": "muestro",
+          "start": 14.1,
+          "end": 14.36
+        },
+        {
+          "word": "cómo",
+          "start": 14.36,
+          "end": 14.58
+        },
+        {
+          "word": "se",
+          "start": 14.58,
+          "end": 14.74
+        },
+        {
+          "word": "vería.",
+          "start": 14.74,
+          "end": 15.02
+        },
+        {
+          "word": "Subes",
+          "start": 15.56,
+          "end": 15.94
+        },
+        {
+          "word": "la",
+          "start": 15.94,
+          "end": 16.04
+        },
+        {
+          "word": "foto",
+          "start": 16.04,
+          "end": 16.3
+        },
+        {
+          "word": "y",
+          "start": 16.3,
+          "end": 16.7
+        },
+        {
+          "word": "el",
+          "start": 16.7,
+          "end": 16.8
+        },
+        {
+          "word": "portal",
+          "start": 16.8,
+          "end": 17.08
+        },
+        {
+          "word": "busca",
+          "start": 17.08,
+          "end": 17.36
+        },
+        {
+          "word": "la",
+          "start": 17.36,
+          "end": 17.54
+        },
+        {
+          "word": "marca.",
+          "start": 17.54,
+          "end": 17.8
+        },
+        {
+          "word": "Si",
+          "start": 18.34,
+          "end": 18.54
+        },
+        {
+          "word": "esa",
+          "start": 18.54,
+          "end": 18.78
+        },
+        {
+          "word": "imagen",
+          "start": 18.78,
+          "end": 19.06
+        },
+        {
+          "word": "llevara",
+          "start": 19.06,
+          "end": 19.44
+        },
+        {
+          "word": "una",
+          "start": 19.44,
+          "end": 19.62
+        },
+        {
+          "word": "marca",
+          "start": 19.62,
+          "end": 19.9
+        },
+        {
+          "word": "SynthID,",
+          "start": 19.9,
+          "end": 20.62
+        },
+        {
+          "word": "verías",
+          "start": 21.04,
+          "end": 21.4
+        },
+        {
+          "word": "esto:",
+          "start": 21.4,
+          "end": 21.68
+        },
+        {
+          "word": "marca",
+          "start": 22.3,
+          "end": 22.48
+        },
+        {
+          "word": "encontrada.",
+          "start": 22.48,
+          "end": 23.08
+        },
+        {
+          "word": "Si",
+          "start": 23.58,
+          "end": 23.82
+        },
+        {
+          "word": "el",
+          "start": 23.82,
+          "end": 23.94
+        },
+        {
+          "word": "archivo",
+          "start": 23.94,
+          "end": 24.26
+        },
+        {
+          "word": "no",
+          "start": 24.26,
+          "end": 24.4
+        },
+        {
+          "word": "lleva",
+          "start": 24.4,
+          "end": 24.6
+        },
+        {
+          "word": "SynthID,",
+          "start": 24.6,
+          "end": 25.14
+        },
+        {
+          "word": "el",
+          "start": 25.58,
+          "end": 25.68
+        },
+        {
+          "word": "resultado",
+          "start": 25.68,
+          "end": 26.08
+        },
+        {
+          "word": "sería:",
+          "start": 26.08,
+          "end": 26.42
+        },
+        {
+          "word": "sin",
+          "start": 26.42,
+          "end": 26.627
+        },
+        {
+          "word": "marca.",
+          "start": 26.627,
+          "end": 27.04
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Pero aquí está el problema. Imagina otra imagen, también hecha por IA, pero de una empresa que no marca sus imágenes. El portal diría lo mismo: sin marca.",
+      "start": 27.8,
+      "end": 36.92,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 27.8,
+          "end": 28.08
+        },
+        {
+          "word": "aquí",
+          "start": 28.08,
+          "end": 28.32
+        },
+        {
+          "word": "está",
+          "start": 28.32,
+          "end": 28.54
+        },
+        {
+          "word": "el",
+          "start": 28.54,
+          "end": 28.62
+        },
+        {
+          "word": "problema.",
+          "start": 28.62,
+          "end": 28.98
+        },
+        {
+          "word": "Imagina",
+          "start": 29.62,
+          "end": 30.16
+        },
+        {
+          "word": "otra",
+          "start": 30.16,
+          "end": 30.34
+        },
+        {
+          "word": "imagen,",
+          "start": 30.34,
+          "end": 30.66
+        },
+        {
+          "word": "también",
+          "start": 31.04,
+          "end": 31.34
+        },
+        {
+          "word": "hecha",
+          "start": 31.34,
+          "end": 31.58
+        },
+        {
+          "word": "por",
+          "start": 31.58,
+          "end": 31.78
+        },
+        {
+          "word": "IA,",
+          "start": 31.78,
+          "end": 31.96
+        },
+        {
+          "word": "pero",
+          "start": 32.52,
+          "end": 32.68
+        },
+        {
+          "word": "de",
+          "start": 32.68,
+          "end": 32.82
+        },
+        {
+          "word": "una",
+          "start": 32.82,
+          "end": 32.96
+        },
+        {
+          "word": "empresa",
+          "start": 32.96,
+          "end": 33.26
+        },
+        {
+          "word": "que",
+          "start": 33.26,
+          "end": 33.48
+        },
+        {
+          "word": "no",
+          "start": 33.48,
+          "end": 33.66
+        },
+        {
+          "word": "marca",
+          "start": 33.66,
+          "end": 33.92
+        },
+        {
+          "word": "sus",
+          "start": 33.92,
+          "end": 34.12
+        },
+        {
+          "word": "imágenes.",
+          "start": 34.12,
+          "end": 34.5
+        },
+        {
+          "word": "El",
+          "start": 35.16,
+          "end": 35.34
+        },
+        {
+          "word": "portal",
+          "start": 35.34,
+          "end": 35.62
+        },
+        {
+          "word": "diría",
+          "start": 35.62,
+          "end": 35.9
+        },
+        {
+          "word": "lo",
+          "start": 35.9,
+          "end": 36.02
+        },
+        {
+          "word": "mismo:",
+          "start": 36.02,
+          "end": 36.24
+        },
+        {
+          "word": "sin",
+          "start": 36.64,
+          "end": 36.733
+        },
+        {
+          "word": "marca.",
+          "start": 36.733,
+          "end": 36.92
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Google ya marcó más de ciento ochenta mil millones de imágenes y videos. También lee marcas de OpenAI, Nvidia y Kakao.",
+      "start": 37.66,
+      "end": 45.32,
+      "words": [
+        {
+          "word": "Google",
+          "start": 37.66,
+          "end": 38.22
+        },
+        {
+          "word": "ya",
+          "start": 38.22,
+          "end": 38.4
+        },
+        {
+          "word": "marcó",
+          "start": 38.4,
+          "end": 38.68
+        },
+        {
+          "word": "más",
+          "start": 38.68,
+          "end": 38.84
+        },
+        {
+          "word": "de",
+          "start": 38.84,
+          "end": 38.98
+        },
+        {
+          "word": "ciento",
+          "start": 38.98,
+          "end": 39.165
+        },
+        {
+          "word": "ochenta",
+          "start": 39.165,
+          "end": 39.38
+        },
+        {
+          "word": "mil",
+          "start": 39.38,
+          "end": 39.9
+        },
+        {
+          "word": "millones",
+          "start": 39.9,
+          "end": 40.32
+        },
+        {
+          "word": "de",
+          "start": 40.32,
+          "end": 40.4
+        },
+        {
+          "word": "imágenes",
+          "start": 40.4,
+          "end": 40.78
+        },
+        {
+          "word": "y",
+          "start": 40.78,
+          "end": 41.08
+        },
+        {
+          "word": "videos.",
+          "start": 41.08,
+          "end": 41.36
+        },
+        {
+          "word": "También",
+          "start": 41.94,
+          "end": 42.34
+        },
+        {
+          "word": "lee",
+          "start": 42.34,
+          "end": 42.5
+        },
+        {
+          "word": "marcas",
+          "start": 42.5,
+          "end": 42.82
+        },
+        {
+          "word": "de",
+          "start": 42.82,
+          "end": 42.98
+        },
+        {
+          "word": "OpenAI,",
+          "start": 42.98,
+          "end": 43.56
+        },
+        {
+          "word": "Nvidia",
+          "start": 44.08,
+          "end": 44.54
+        },
+        {
+          "word": "y",
+          "start": 44.54,
+          "end": 44.86
+        },
+        {
+          "word": "Kakao.",
+          "start": 44.86,
+          "end": 45.32
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Pero ojo: no es un detector de mentiras. Solo encuentra la marca. Si no hay marca, no prueba que sea real.",
+      "start": 45.94,
+      "end": 51.98,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 45.94,
+          "end": 46.16
+        },
+        {
+          "word": "ojo:",
+          "start": 46.16,
+          "end": 46.44
+        },
+        {
+          "word": "no",
+          "start": 46.86,
+          "end": 46.94
+        },
+        {
+          "word": "es",
+          "start": 46.94,
+          "end": 47.04
+        },
+        {
+          "word": "un",
+          "start": 47.04,
+          "end": 47.12
+        },
+        {
+          "word": "detector",
+          "start": 47.12,
+          "end": 47.4
+        },
+        {
+          "word": "de",
+          "start": 47.4,
+          "end": 47.58
+        },
+        {
+          "word": "mentiras.",
+          "start": 47.58,
+          "end": 47.92
+        },
+        {
+          "word": "Solo",
+          "start": 48.38,
+          "end": 48.66
+        },
+        {
+          "word": "encuentra",
+          "start": 48.66,
+          "end": 49.04
+        },
+        {
+          "word": "la",
+          "start": 49.04,
+          "end": 49.2
+        },
+        {
+          "word": "marca.",
+          "start": 49.2,
+          "end": 49.48
+        },
+        {
+          "word": "Si",
+          "start": 49.96,
+          "end": 50.2
+        },
+        {
+          "word": "no",
+          "start": 50.2,
+          "end": 50.32
+        },
+        {
+          "word": "hay",
+          "start": 50.32,
+          "end": 50.42
+        },
+        {
+          "word": "marca,",
+          "start": 50.42,
+          "end": 50.66
+        },
+        {
+          "word": "no",
+          "start": 50.96,
+          "end": 51.06
+        },
+        {
+          "word": "prueba",
+          "start": 51.06,
+          "end": 51.34
+        },
+        {
+          "word": "que",
+          "start": 51.34,
+          "end": 51.52
+        },
+        {
+          "word": "sea",
+          "start": 51.52,
+          "end": 51.7
+        },
+        {
+          "word": "real.",
+          "start": 51.7,
+          "end": 51.98
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "También vive en la búsqueda de Google, en Chrome y en Gemini.",
+      "start": 52.6,
+      "end": 55.76,
+      "words": [
+        {
+          "word": "También",
+          "start": 52.6,
+          "end": 53.0
+        },
+        {
+          "word": "vive",
+          "start": 53.0,
+          "end": 53.2
+        },
+        {
+          "word": "en",
+          "start": 53.2,
+          "end": 53.36
+        },
+        {
+          "word": "la",
+          "start": 53.36,
+          "end": 53.46
+        },
+        {
+          "word": "búsqueda",
+          "start": 53.46,
+          "end": 53.78
+        },
+        {
+          "word": "de",
+          "start": 53.78,
+          "end": 53.92
+        },
+        {
+          "word": "Google,",
+          "start": 53.92,
+          "end": 54.12
+        },
+        {
+          "word": "en",
+          "start": 54.48,
+          "end": 54.64
+        },
+        {
+          "word": "Chrome",
+          "start": 54.64,
+          "end": 54.88
+        },
+        {
+          "word": "y",
+          "start": 54.88,
+          "end": 55.28
+        },
+        {
+          "word": "en",
+          "start": 55.28,
+          "end": 55.38
+        },
+        {
+          "word": "Gemini.",
+          "start": 55.38,
+          "end": 55.76
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Entonces, la próxima vez que veas una foto perfecta, ya sabes dónde comprobarla. Si no encuentra una marca, ¿tú confiarías en esa imagen?",
+      "start": 55.76,
+      "end": 63.74,
+      "words": [
+        {
+          "word": "Entonces,",
+          "start": 55.76,
+          "end": 56.58
+        },
+        {
+          "word": "la",
+          "start": 57.0,
+          "end": 57.1
+        },
+        {
+          "word": "próxima",
+          "start": 57.1,
+          "end": 57.3
+        },
+        {
+          "word": "vez",
+          "start": 57.3,
+          "end": 57.58
+        },
+        {
+          "word": "que",
+          "start": 57.58,
+          "end": 57.72
+        },
+        {
+          "word": "veas",
+          "start": 57.72,
+          "end": 57.92
+        },
+        {
+          "word": "una",
+          "start": 57.92,
+          "end": 58.04
+        },
+        {
+          "word": "foto",
+          "start": 58.04,
+          "end": 58.24
+        },
+        {
+          "word": "perfecta,",
+          "start": 58.24,
+          "end": 58.86
+        },
+        {
+          "word": "ya",
+          "start": 59.32,
+          "end": 59.42
+        },
+        {
+          "word": "sabes",
+          "start": 59.42,
+          "end": 59.7
+        },
+        {
+          "word": "dónde",
+          "start": 59.7,
+          "end": 59.88
+        },
+        {
+          "word": "comprobarla.",
+          "start": 59.88,
+          "end": 60.54
+        },
+        {
+          "word": "Si",
+          "start": 61.04,
+          "end": 61.24
+        },
+        {
+          "word": "no",
+          "start": 61.24,
+          "end": 61.36
+        },
+        {
+          "word": "encuentra",
+          "start": 61.36,
+          "end": 61.66
+        },
+        {
+          "word": "una",
+          "start": 61.66,
+          "end": 61.84
+        },
+        {
+          "word": "marca,",
+          "start": 61.84,
+          "end": 62.14
+        },
+        {
+          "word": "¿tú",
+          "start": 62.54,
+          "end": 62.64
+        },
+        {
+          "word": "confiarías",
+          "start": 62.64,
+          "end": 63.16
+        },
+        {
+          "word": "en",
+          "start": 63.16,
+          "end": 63.3
+        },
+        {
+          "word": "esa",
+          "start": 63.3,
+          "end": 63.44
+        },
+        {
+          "word": "imagen?",
+          "start": 63.44,
+          "end": 63.74
+        }
+      ]
+    }
+  ]
+}
