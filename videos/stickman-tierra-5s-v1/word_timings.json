@@ -1,0 +1,1433 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "La",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": "Tierra",
+      "start": 0.1,
+      "end": 0.3
+    },
+    {
+      "word": "se",
+      "start": 0.3,
+      "end": 0.48
+    },
+    {
+      "word": "detuvo.",
+      "start": 0.48,
+      "end": 0.78
+    },
+    {
+      "word": "Tú,",
+      "start": 1.2,
+      "end": 1.4
+    },
+    {
+      "word": "no.",
+      "start": 1.78,
+      "end": 1.98
+    },
+    {
+      "word": "Y",
+      "start": 2.6,
+      "end": 2.8
+    },
+    {
+      "word": "escucha:",
+      "start": 2.8,
+      "end": 3.22
+    },
+    {
+      "word": "donde",
+      "start": 3.62,
+      "end": 3.86
+    },
+    {
+      "word": "vives,",
+      "start": 3.86,
+      "end": 4.2
+    },
+    {
+      "word": "cambia",
+      "start": 4.62,
+      "end": 4.9
+    },
+    {
+      "word": "todo.",
+      "start": 4.9,
+      "end": 5.12
+    },
+    {
+      "word": "Stickman",
+      "start": 5.7,
+      "end": 6.12
+    },
+    {
+      "word": "cruza",
+      "start": 6.12,
+      "end": 6.4
+    },
+    {
+      "word": "la",
+      "start": 6.4,
+      "end": 6.52
+    },
+    {
+      "word": "calle",
+      "start": 6.52,
+      "end": 6.74
+    },
+    {
+      "word": "con",
+      "start": 6.74,
+      "end": 6.92
+    },
+    {
+      "word": "su",
+      "start": 6.92,
+      "end": 7.04
+    },
+    {
+      "word": "café.",
+      "start": 7.04,
+      "end": 7.26
+    },
+    {
+      "word": "De",
+      "start": 7.88,
+      "end": 8.0
+    },
+    {
+      "word": "pronto,",
+      "start": 8.0,
+      "end": 8.26
+    },
+    {
+      "word": "el",
+      "start": 8.82,
+      "end": 8.94
+    },
+    {
+      "word": "suelo",
+      "start": 8.94,
+      "end": 9.14
+    },
+    {
+      "word": "se",
+      "start": 9.14,
+      "end": 9.3
+    },
+    {
+      "word": "frena",
+      "start": 9.3,
+      "end": 9.54
+    },
+    {
+      "word": "en",
+      "start": 9.54,
+      "end": 9.66
+    },
+    {
+      "word": "seco,",
+      "start": 9.66,
+      "end": 10.02
+    },
+    {
+      "word": "pero",
+      "start": 10.32,
+      "end": 10.58
+    },
+    {
+      "word": "su",
+      "start": 10.58,
+      "end": 10.72
+    },
+    {
+      "word": "cuerpo",
+      "start": 10.72,
+      "end": 10.92
+    },
+    {
+      "word": "sigue",
+      "start": 10.92,
+      "end": 11.16
+    },
+    {
+      "word": "volando",
+      "start": 11.16,
+      "end": 11.52
+    },
+    {
+      "word": "a",
+      "start": 11.52,
+      "end": 11.64
+    },
+    {
+      "word": "mil",
+      "start": 11.64,
+      "end": 11.766
+    },
+    {
+      "word": "seiscientos",
+      "start": 11.766,
+      "end": 12.227
+    },
+    {
+      "word": "setenta",
+      "start": 12.227,
+      "end": 12.521
+    },
+    {
+      "word": "kilómetros",
+      "start": 12.521,
+      "end": 12.94
+    },
+    {
+      "word": "por",
+      "start": 12.94,
+      "end": 13.42
+    },
+    {
+      "word": "hora.",
+      "start": 13.42,
+      "end": 13.56
+    },
+    {
+      "word": "Personas,",
+      "start": 14.26,
+      "end": 14.76
+    },
+    {
+      "word": "autos",
+      "start": 14.98,
+      "end": 15.28
+    },
+    {
+      "word": "y",
+      "start": 15.28,
+      "end": 15.4
+    },
+    {
+      "word": "árboles",
+      "start": 15.4,
+      "end": 15.68
+    },
+    {
+      "word": "salen",
+      "start": 15.68,
+      "end": 16.2
+    },
+    {
+      "word": "disparados.",
+      "start": 16.2,
+      "end": 16.66
+    },
+    {
+      "word": "Los",
+      "start": 17.28,
+      "end": 17.42
+    },
+    {
+      "word": "edificios",
+      "start": 17.42,
+      "end": 17.88
+    },
+    {
+      "word": "se",
+      "start": 17.88,
+      "end": 18.0
+    },
+    {
+      "word": "agrietan",
+      "start": 18.0,
+      "end": 18.4
+    },
+    {
+      "word": "y",
+      "start": 18.4,
+      "end": 18.86
+    },
+    {
+      "word": "el",
+      "start": 18.86,
+      "end": 18.98
+    },
+    {
+      "word": "viento",
+      "start": 18.98,
+      "end": 19.18
+    },
+    {
+      "word": "se",
+      "start": 19.18,
+      "end": 19.36
+    },
+    {
+      "word": "vuelve",
+      "start": 19.36,
+      "end": 19.58
+    },
+    {
+      "word": "un",
+      "start": 19.58,
+      "end": 19.68
+    },
+    {
+      "word": "huracán",
+      "start": 19.68,
+      "end": 19.98
+    },
+    {
+      "word": "de",
+      "start": 19.98,
+      "end": 20.12
+    },
+    {
+      "word": "mil",
+      "start": 20.12,
+      "end": 20.248
+    },
+    {
+      "word": "seiscientos",
+      "start": 20.248,
+      "end": 20.715
+    },
+    {
+      "word": "kilómetros",
+      "start": 20.715,
+      "end": 21.14
+    },
+    {
+      "word": "por",
+      "start": 21.14,
+      "end": 21.62
+    },
+    {
+      "word": "hora.",
+      "start": 21.62,
+      "end": 21.8
+    },
+    {
+      "word": "Y",
+      "start": 22.22,
+      "end": 22.6
+    },
+    {
+      "word": "cuando",
+      "start": 22.6,
+      "end": 22.82
+    },
+    {
+      "word": "parece",
+      "start": 22.82,
+      "end": 23.16
+    },
+    {
+      "word": "que",
+      "start": 23.16,
+      "end": 23.34
+    },
+    {
+      "word": "ya",
+      "start": 23.34,
+      "end": 23.52
+    },
+    {
+      "word": "pasó",
+      "start": 23.52,
+      "end": 23.74
+    },
+    {
+      "word": "lo",
+      "start": 23.74,
+      "end": 23.88
+    },
+    {
+      "word": "peor,",
+      "start": 23.88,
+      "end": 24.2
+    },
+    {
+      "word": "el",
+      "start": 24.58,
+      "end": 24.7
+    },
+    {
+      "word": "mar",
+      "start": 24.7,
+      "end": 24.84
+    },
+    {
+      "word": "se",
+      "start": 24.84,
+      "end": 25.0
+    },
+    {
+      "word": "levanta",
+      "start": 25.0,
+      "end": 25.36
+    },
+    {
+      "word": "en",
+      "start": 25.36,
+      "end": 25.44
+    },
+    {
+      "word": "una",
+      "start": 25.44,
+      "end": 25.54
+    },
+    {
+      "word": "pared",
+      "start": 25.54,
+      "end": 25.82
+    },
+    {
+      "word": "gigante.",
+      "start": 25.82,
+      "end": 26.4
+    },
+    {
+      "word": "Pero",
+      "start": 26.82,
+      "end": 27.16
+    },
+    {
+      "word": "no",
+      "start": 27.16,
+      "end": 27.32
+    },
+    {
+      "word": "todos",
+      "start": 27.32,
+      "end": 27.6
+    },
+    {
+      "word": "vuelan",
+      "start": 27.6,
+      "end": 27.9
+    },
+    {
+      "word": "igual.",
+      "start": 27.9,
+      "end": 28.1
+    },
+    {
+      "word": "En",
+      "start": 28.1,
+      "end": 28.82
+    },
+    {
+      "word": "el",
+      "start": 28.82,
+      "end": 28.94
+    },
+    {
+      "word": "ecuador",
+      "start": 28.94,
+      "end": 29.3
+    },
+    {
+      "word": "volarías",
+      "start": 29.62,
+      "end": 30.02
+    },
+    {
+      "word": "más",
+      "start": 30.02,
+      "end": 30.22
+    },
+    {
+      "word": "de",
+      "start": 30.22,
+      "end": 30.38
+    },
+    {
+      "word": "dos",
+      "start": 30.38,
+      "end": 30.6
+    },
+    {
+      "word": "kilómetros.",
+      "start": 30.6,
+      "end": 30.94
+    },
+    {
+      "word": "Cerca",
+      "start": 31.66,
+      "end": 32.0
+    },
+    {
+      "word": "de",
+      "start": 32.0,
+      "end": 32.1
+    },
+    {
+      "word": "los",
+      "start": 32.1,
+      "end": 32.22
+    },
+    {
+      "word": "polos,",
+      "start": 32.22,
+      "end": 32.6
+    },
+    {
+      "word": "casi",
+      "start": 32.74,
+      "end": 32.88
+    },
+    {
+      "word": "nada.",
+      "start": 32.88,
+      "end": 33.26
+    },
+    {
+      "word": "Tu",
+      "start": 33.86,
+      "end": 33.98
+    },
+    {
+      "word": "suerte",
+      "start": 33.98,
+      "end": 34.3
+    },
+    {
+      "word": "depende",
+      "start": 34.3,
+      "end": 34.62
+    },
+    {
+      "word": "de",
+      "start": 34.62,
+      "end": 34.86
+    },
+    {
+      "word": "tu",
+      "start": 34.86,
+      "end": 34.96
+    },
+    {
+      "word": "latitud.",
+      "start": 34.96,
+      "end": 35.38
+    },
+    {
+      "word": "A",
+      "start": 35.88,
+      "end": 36.0
+    },
+    {
+      "word": "los",
+      "start": 36.0,
+      "end": 36.14
+    },
+    {
+      "word": "cinco",
+      "start": 36.14,
+      "end": 36.4
+    },
+    {
+      "word": "segundos,",
+      "start": 36.4,
+      "end": 36.82
+    },
+    {
+      "word": "la",
+      "start": 37.22,
+      "end": 37.38
+    },
+    {
+      "word": "Tierra",
+      "start": 37.38,
+      "end": 37.62
+    },
+    {
+      "word": "vuelve",
+      "start": 37.62,
+      "end": 37.98
+    },
+    {
+      "word": "a",
+      "start": 37.98,
+      "end": 38.06
+    },
+    {
+      "word": "girar.",
+      "start": 38.06,
+      "end": 38.36
+    },
+    {
+      "word": "Y",
+      "start": 38.78,
+      "end": 38.84
+    },
+    {
+      "word": "todo",
+      "start": 38.84,
+      "end": 39.06
+    },
+    {
+      "word": "lo",
+      "start": 39.06,
+      "end": 39.24
+    },
+    {
+      "word": "que",
+      "start": 39.24,
+      "end": 39.36
+    },
+    {
+      "word": "volaba",
+      "start": 39.36,
+      "end": 39.72
+    },
+    {
+      "word": "choca",
+      "start": 40.06,
+      "end": 40.32
+    },
+    {
+      "word": "contra",
+      "start": 40.32,
+      "end": 40.56
+    },
+    {
+      "word": "el",
+      "start": 40.56,
+      "end": 40.7
+    },
+    {
+      "word": "suelo",
+      "start": 40.7,
+      "end": 40.94
+    },
+    {
+      "word": "que",
+      "start": 40.94,
+      "end": 41.1
+    },
+    {
+      "word": "otra",
+      "start": 41.1,
+      "end": 41.3
+    },
+    {
+      "word": "vez",
+      "start": 41.3,
+      "end": 41.58
+    },
+    {
+      "word": "se",
+      "start": 41.58,
+      "end": 41.74
+    },
+    {
+      "word": "mueve.",
+      "start": 41.74,
+      "end": 42.04
+    },
+    {
+      "word": "Cinco",
+      "start": 42.56,
+      "end": 42.92
+    },
+    {
+      "word": "segundos",
+      "start": 42.92,
+      "end": 43.32
+    },
+    {
+      "word": "bastaron",
+      "start": 43.32,
+      "end": 43.8
+    },
+    {
+      "word": "para",
+      "start": 43.8,
+      "end": 44.02
+    },
+    {
+      "word": "borrar",
+      "start": 44.02,
+      "end": 44.42
+    },
+    {
+      "word": "una",
+      "start": 44.42,
+      "end": 44.72
+    },
+    {
+      "word": "ciudad.",
+      "start": 44.72,
+      "end": 45.06
+    },
+    {
+      "word": "¿Sobrevivirías",
+      "start": 45.82,
+      "end": 46.42
+    },
+    {
+      "word": "donde",
+      "start": 46.42,
+      "end": 46.58
+    },
+    {
+      "word": "vives",
+      "start": 46.58,
+      "end": 46.9
+    },
+    {
+      "word": "ahora?",
+      "start": 46.9,
+      "end": 47.16
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "La Tierra se detuvo. Tú, no. Y escucha: donde vives, cambia todo.",
+      "start": 0.0,
+      "end": 5.12,
+      "words": [
+        {
+          "word": "La",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": "Tierra",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "word": "se",
+          "start": 0.3,
+          "end": 0.48
+        },
+        {
+          "word": "detuvo.",
+          "start": 0.48,
+          "end": 0.78
+        },
+        {
+          "word": "Tú,",
+          "start": 1.2,
+          "end": 1.4
+        },
+        {
+          "word": "no.",
+          "start": 1.78,
+          "end": 1.98
+        },
+        {
+          "word": "Y",
+          "start": 2.6,
+          "end": 2.8
+        },
+        {
+          "word": "escucha:",
+          "start": 2.8,
+          "end": 3.22
+        },
+        {
+          "word": "donde",
+          "start": 3.62,
+          "end": 3.86
+        },
+        {
+          "word": "vives,",
+          "start": 3.86,
+          "end": 4.2
+        },
+        {
+          "word": "cambia",
+          "start": 4.62,
+          "end": 4.9
+        },
+        {
+          "word": "todo.",
+          "start": 4.9,
+          "end": 5.12
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Stickman cruza la calle con su café. De pronto, el suelo se frena en seco, pero su cuerpo sigue volando a mil seiscientos setenta kilómetros por hora.",
+      "start": 5.7,
+      "end": 13.56,
+      "words": [
+        {
+          "word": "Stickman",
+          "start": 5.7,
+          "end": 6.12
+        },
+        {
+          "word": "cruza",
+          "start": 6.12,
+          "end": 6.4
+        },
+        {
+          "word": "la",
+          "start": 6.4,
+          "end": 6.52
+        },
+        {
+          "word": "calle",
+          "start": 6.52,
+          "end": 6.74
+        },
+        {
+          "word": "con",
+          "start": 6.74,
+          "end": 6.92
+        },
+        {
+          "word": "su",
+          "start": 6.92,
+          "end": 7.04
+        },
+        {
+          "word": "café.",
+          "start": 7.04,
+          "end": 7.26
+        },
+        {
+          "word": "De",
+          "start": 7.88,
+          "end": 8.0
+        },
+        {
+          "word": "pronto,",
+          "start": 8.0,
+          "end": 8.26
+        },
+        {
+          "word": "el",
+          "start": 8.82,
+          "end": 8.94
+        },
+        {
+          "word": "suelo",
+          "start": 8.94,
+          "end": 9.14
+        },
+        {
+          "word": "se",
+          "start": 9.14,
+          "end": 9.3
+        },
+        {
+          "word": "frena",
+          "start": 9.3,
+          "end": 9.54
+        },
+        {
+          "word": "en",
+          "start": 9.54,
+          "end": 9.66
+        },
+        {
+          "word": "seco,",
+          "start": 9.66,
+          "end": 10.02
+        },
+        {
+          "word": "pero",
+          "start": 10.32,
+          "end": 10.58
+        },
+        {
+          "word": "su",
+          "start": 10.58,
+          "end": 10.72
+        },
+        {
+          "word": "cuerpo",
+          "start": 10.72,
+          "end": 10.92
+        },
+        {
+          "word": "sigue",
+          "start": 10.92,
+          "end": 11.16
+        },
+        {
+          "word": "volando",
+          "start": 11.16,
+          "end": 11.52
+        },
+        {
+          "word": "a",
+          "start": 11.52,
+          "end": 11.64
+        },
+        {
+          "word": "mil",
+          "start": 11.64,
+          "end": 11.766
+        },
+        {
+          "word": "seiscientos",
+          "start": 11.766,
+          "end": 12.227
+        },
+        {
+          "word": "setenta",
+          "start": 12.227,
+          "end": 12.521
+        },
+        {
+          "word": "kilómetros",
+          "start": 12.521,
+          "end": 12.94
+        },
+        {
+          "word": "por",
+          "start": 12.94,
+          "end": 13.42
+        },
+        {
+          "word": "hora.",
+          "start": 13.42,
+          "end": 13.56
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Personas, autos y árboles salen disparados. Los edificios se agrietan y el viento se vuelve un huracán de mil seiscientos kilómetros por hora.",
+      "start": 14.26,
+      "end": 21.8,
+      "words": [
+        {
+          "word": "Personas,",
+          "start": 14.26,
+          "end": 14.76
+        },
+        {
+          "word": "autos",
+          "start": 14.98,
+          "end": 15.28
+        },
+        {
+          "word": "y",
+          "start": 15.28,
+          "end": 15.4
+        },
+        {
+          "word": "árboles",
+          "start": 15.4,
+          "end": 15.68
+        },
+        {
+          "word": "salen",
+          "start": 15.68,
+          "end": 16.2
+        },
+        {
+          "word": "disparados.",
+          "start": 16.2,
+          "end": 16.66
+        },
+        {
+          "word": "Los",
+          "start": 17.28,
+          "end": 17.42
+        },
+        {
+          "word": "edificios",
+          "start": 17.42,
+          "end": 17.88
+        },
+        {
+          "word": "se",
+          "start": 17.88,
+          "end": 18.0
+        },
+        {
+          "word": "agrietan",
+          "start": 18.0,
+          "end": 18.4
+        },
+        {
+          "word": "y",
+          "start": 18.4,
+          "end": 18.86
+        },
+        {
+          "word": "el",
+          "start": 18.86,
+          "end": 18.98
+        },
+        {
+          "word": "viento",
+          "start": 18.98,
+          "end": 19.18
+        },
+        {
+          "word": "se",
+          "start": 19.18,
+          "end": 19.36
+        },
+        {
+          "word": "vuelve",
+          "start": 19.36,
+          "end": 19.58
+        },
+        {
+          "word": "un",
+          "start": 19.58,
+          "end": 19.68
+        },
+        {
+          "word": "huracán",
+          "start": 19.68,
+          "end": 19.98
+        },
+        {
+          "word": "de",
+          "start": 19.98,
+          "end": 20.12
+        },
+        {
+          "word": "mil",
+          "start": 20.12,
+          "end": 20.248
+        },
+        {
+          "word": "seiscientos",
+          "start": 20.248,
+          "end": 20.715
+        },
+        {
+          "word": "kilómetros",
+          "start": 20.715,
+          "end": 21.14
+        },
+        {
+          "word": "por",
+          "start": 21.14,
+          "end": 21.62
+        },
+        {
+          "word": "hora.",
+          "start": 21.62,
+          "end": 21.8
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Y cuando parece que ya pasó lo peor, el mar se levanta en una pared gigante. Pero no todos vuelan igual.",
+      "start": 22.22,
+      "end": 28.1,
+      "words": [
+        {
+          "word": "Y",
+          "start": 22.22,
+          "end": 22.6
+        },
+        {
+          "word": "cuando",
+          "start": 22.6,
+          "end": 22.82
+        },
+        {
+          "word": "parece",
+          "start": 22.82,
+          "end": 23.16
+        },
+        {
+          "word": "que",
+          "start": 23.16,
+          "end": 23.34
+        },
+        {
+          "word": "ya",
+          "start": 23.34,
+          "end": 23.52
+        },
+        {
+          "word": "pasó",
+          "start": 23.52,
+          "end": 23.74
+        },
+        {
+          "word": "lo",
+          "start": 23.74,
+          "end": 23.88
+        },
+        {
+          "word": "peor,",
+          "start": 23.88,
+          "end": 24.2
+        },
+        {
+          "word": "el",
+          "start": 24.58,
+          "end": 24.7
+        },
+        {
+          "word": "mar",
+          "start": 24.7,
+          "end": 24.84
+        },
+        {
+          "word": "se",
+          "start": 24.84,
+          "end": 25.0
+        },
+        {
+          "word": "levanta",
+          "start": 25.0,
+          "end": 25.36
+        },
+        {
+          "word": "en",
+          "start": 25.36,
+          "end": 25.44
+        },
+        {
+          "word": "una",
+          "start": 25.44,
+          "end": 25.54
+        },
+        {
+          "word": "pared",
+          "start": 25.54,
+          "end": 25.82
+        },
+        {
+          "word": "gigante.",
+          "start": 25.82,
+          "end": 26.4
+        },
+        {
+          "word": "Pero",
+          "start": 26.82,
+          "end": 27.16
+        },
+        {
+          "word": "no",
+          "start": 27.16,
+          "end": 27.32
+        },
+        {
+          "word": "todos",
+          "start": 27.32,
+          "end": 27.6
+        },
+        {
+          "word": "vuelan",
+          "start": 27.6,
+          "end": 27.9
+        },
+        {
+          "word": "igual.",
+          "start": 27.9,
+          "end": 28.1
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "En el ecuador volarías más de dos kilómetros. Cerca de los polos, casi nada. Tu suerte depende de tu latitud.",
+      "start": 28.1,
+      "end": 35.38,
+      "words": [
+        {
+          "word": "En",
+          "start": 28.1,
+          "end": 28.82
+        },
+        {
+          "word": "el",
+          "start": 28.82,
+          "end": 28.94
+        },
+        {
+          "word": "ecuador",
+          "start": 28.94,
+          "end": 29.3
+        },
+        {
+          "word": "volarías",
+          "start": 29.62,
+          "end": 30.02
+        },
+        {
+          "word": "más",
+          "start": 30.02,
+          "end": 30.22
+        },
+        {
+          "word": "de",
+          "start": 30.22,
+          "end": 30.38
+        },
+        {
+          "word": "dos",
+          "start": 30.38,
+          "end": 30.6
+        },
+        {
+          "word": "kilómetros.",
+          "start": 30.6,
+          "end": 30.94
+        },
+        {
+          "word": "Cerca",
+          "start": 31.66,
+          "end": 32.0
+        },
+        {
+          "word": "de",
+          "start": 32.0,
+          "end": 32.1
+        },
+        {
+          "word": "los",
+          "start": 32.1,
+          "end": 32.22
+        },
+        {
+          "word": "polos,",
+          "start": 32.22,
+          "end": 32.6
+        },
+        {
+          "word": "casi",
+          "start": 32.74,
+          "end": 32.88
+        },
+        {
+          "word": "nada.",
+          "start": 32.88,
+          "end": 33.26
+        },
+        {
+          "word": "Tu",
+          "start": 33.86,
+          "end": 33.98
+        },
+        {
+          "word": "suerte",
+          "start": 33.98,
+          "end": 34.3
+        },
+        {
+          "word": "depende",
+          "start": 34.3,
+          "end": 34.62
+        },
+        {
+          "word": "de",
+          "start": 34.62,
+          "end": 34.86
+        },
+        {
+          "word": "tu",
+          "start": 34.86,
+          "end": 34.96
+        },
+        {
+          "word": "latitud.",
+          "start": 34.96,
+          "end": 35.38
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "A los cinco segundos, la Tierra vuelve a girar. Y todo lo que volaba choca contra el suelo que otra vez se mueve.",
+      "start": 35.88,
+      "end": 42.04,
+      "words": [
+        {
+          "word": "A",
+          "start": 35.88,
+          "end": 36.0
+        },
+        {
+          "word": "los",
+          "start": 36.0,
+          "end": 36.14
+        },
+        {
+          "word": "cinco",
+          "start": 36.14,
+          "end": 36.4
+        },
+        {
+          "word": "segundos,",
+          "start": 36.4,
+          "end": 36.82
+        },
+        {
+          "word": "la",
+          "start": 37.22,
+          "end": 37.38
+        },
+        {
+          "word": "Tierra",
+          "start": 37.38,
+          "end": 37.62
+        },
+        {
+          "word": "vuelve",
+          "start": 37.62,
+          "end": 37.98
+        },
+        {
+          "word": "a",
+          "start": 37.98,
+          "end": 38.06
+        },
+        {
+          "word": "girar.",
+          "start": 38.06,
+          "end": 38.36
+        },
+        {
+          "word": "Y",
+          "start": 38.78,
+          "end": 38.84
+        },
+        {
+          "word": "todo",
+          "start": 38.84,
+          "end": 39.06
+        },
+        {
+          "word": "lo",
+          "start": 39.06,
+          "end": 39.24
+        },
+        {
+          "word": "que",
+          "start": 39.24,
+          "end": 39.36
+        },
+        {
+          "word": "volaba",
+          "start": 39.36,
+          "end": 39.72
+        },
+        {
+          "word": "choca",
+          "start": 40.06,
+          "end": 40.32
+        },
+        {
+          "word": "contra",
+          "start": 40.32,
+          "end": 40.56
+        },
+        {
+          "word": "el",
+          "start": 40.56,
+          "end": 40.7
+        },
+        {
+          "word": "suelo",
+          "start": 40.7,
+          "end": 40.94
+        },
+        {
+          "word": "que",
+          "start": 40.94,
+          "end": 41.1
+        },
+        {
+          "word": "otra",
+          "start": 41.1,
+          "end": 41.3
+        },
+        {
+          "word": "vez",
+          "start": 41.3,
+          "end": 41.58
+        },
+        {
+          "word": "se",
+          "start": 41.58,
+          "end": 41.74
+        },
+        {
+          "word": "mueve.",
+          "start": 41.74,
+          "end": 42.04
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Cinco segundos bastaron para borrar una ciudad. ¿Sobrevivirías donde vives ahora?",
+      "start": 42.56,
+      "end": 47.16,
+      "words": [
+        {
+          "word": "Cinco",
+          "start": 42.56,
+          "end": 42.92
+        },
+        {
+          "word": "segundos",
+          "start": 42.92,
+          "end": 43.32
+        },
+        {
+          "word": "bastaron",
+          "start": 43.32,
+          "end": 43.8
+        },
+        {
+          "word": "para",
+          "start": 43.8,
+          "end": 44.02
+        },
+        {
+          "word": "borrar",
+          "start": 44.02,
+          "end": 44.42
+        },
+        {
+          "word": "una",
+          "start": 44.42,
+          "end": 44.72
+        },
+        {
+          "word": "ciudad.",
+          "start": 44.72,
+          "end": 45.06
+        },
+        {
+          "word": "¿Sobrevivirías",
+          "start": 45.82,
+          "end": 46.42
+        },
+        {
+          "word": "donde",
+          "start": 46.42,
+          "end": 46.58
+        },
+        {
+          "word": "vives",
+          "start": 46.58,
+          "end": 46.9
+        },
+        {
+          "word": "ahora?",
+          "start": 46.9,
+          "end": 47.16
+        }
+      ]
+    }
+  ]
+}
