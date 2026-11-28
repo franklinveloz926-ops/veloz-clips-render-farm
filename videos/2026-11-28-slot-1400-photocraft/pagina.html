@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>PHOTOCRAFT — El Photoshop gratis que la IA construyó sola (Dirección C)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0E14}
+body{font-family:'PilotCond','Noto Sans','Liberation Sans',sans-serif;color:#F5F2EA}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0E0E14}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.cond{font-family:'PilotCond','Noto Sans','Liberation Sans',sans-serif;font-stretch:condensed;font-weight:800}
+@font-face{font-family:'PilotCond';src:url(data:font/woff2;base64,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) format('woff2');font-weight:800;font-stretch:condensed;font-display:block}
+.mono{font-family:'DejaVu Sans Mono','Liberation Mono',monospace}
+.red{color:#EA4335}.gold{color:#F2C94C}.green{color:#3FB950}.grey{color:#8FA0B5}
+.kicker{position:absolute;left:60px;top:196px;width:960px;text-align:center;font-size:30px;letter-spacing:4px;color:#8FA0B5}
+.hline{position:absolute;left:60px;width:960px;text-align:center;line-height:1.02}
+.stamp{position:absolute;left:50%;transform:translateX(-50%) rotate(-6deg);
+ border:8px solid #EA4335;color:#EA4335;background:rgba(234,67,53,.08);
+ padding:18px 44px;border-radius:16px;white-space:nowrap}
+.card{position:absolute;left:110px;width:860px;background:#17171F;border:3px solid #2A2A3A;
+ border-radius:26px;text-align:center}
+.chip{position:absolute;left:110px;width:860px;background:#17171F;border:3px solid #2A2A3A;
+ border-radius:20px;text-align:center}
+.attr{position:absolute;left:60px;width:960px;text-align:center;font-size:26px;letter-spacing:2px;color:#8FA0B5}
+.cta{position:absolute;left:110px;width:860px;background:#1D6CE0;border-radius:20px;text-align:center;color:#fff}
+/* --- E2 ventana del editor --- */
+.win{position:absolute;left:110px;width:860px;background:#17171F;border:3px solid #2A2A3A;border-radius:22px;overflow:hidden}
+.winbar{height:64px;background:#1E1E28;border-bottom:3px solid #2A2A3A;position:relative}
+.dot{position:absolute;top:22px;width:20px;height:20px;border-radius:50%}
+.tool{position:absolute;top:88px;height:56px;border-radius:12px;background:#23232F;text-align:center;line-height:56px;font-size:24px;color:#8FA0B5;white-space:nowrap;overflow:hidden}
+/* --- E4 tiles de apps --- */
+.tile{position:absolute;width:420px;height:250px;background:#17171F;border:3px solid #2A2A3A;border-radius:24px;text-align:center}
+.tile .ic{font-size:96px;line-height:1;margin-top:44px}
+.tile .nm{font-size:44px;margin-top:14px}
+/* --- E6 tarjetas de la polémica --- */
+.qcard{position:absolute;left:110px;width:860px;border-radius:26px;text-align:center}
+</style></head><body>
+<div id="stage">
+
+<!-- ============ E1 · gancho 0–5.26 ============ -->
+<div class="scene" id="s1"><div class="cam" id="c1">
+  <div class="kicker mono" id="e1kick">GITHUB · REPO CREADO 30 SEP 2026</div>
+  <div class="hline cond" style="top:330px;font-size:44px;letter-spacing:6px;color:#8FA0B5">EL PHOTOSHOP GRATIS DE LA IA</div>
+  <div class="hline cond" id="e1num" style="top:470px;font-size:300px;color:#F2C94C"><span id="cnt1">0</span></div>
+  <div class="hline cond" id="e1star" style="top:830px;font-size:120px;color:#3FB950;opacity:0">★ ★ ★</div>
+  <div class="hline cond" id="e1lab" style="top:1000px;font-size:110px;color:#F5F2EA;opacity:0">ESTRELLAS</div>
+  <div class="hline cond" id="e1lab2" style="top:1150px;font-size:90px;color:#3FB950;opacity:0">EN 11 DÍAS</div>
+  <div class="attr mono" id="e1attr" style="top:1420px;opacity:0">VERIFICADO VÍA API DE GITHUB · 11 OCT 2026</div>
+</div></div>
+
+<!-- ============ E2 · qué es 5.26–15.16 ============ -->
+<div class="scene" id="s2"><div class="cam" id="c2">
+  <div class="hline cond" id="e2title" style="top:280px;font-size:130px;color:#F5F2EA;opacity:0">PHOTOCRAFT</div>
+  <div class="win" id="e2win" style="top:470px;height:560px;opacity:0">
+    <div class="winbar">
+      <div class="dot" style="left:26px;background:#EA4335"></div>
+      <div class="dot" style="left:58px;background:#F2C94C"></div>
+      <div class="dot" style="left:90px;background:#3FB950"></div>
+      <div class="mono" style="position:absolute;left:0;top:0;width:860px;text-align:center;line-height:64px;font-size:26px;color:#8FA0B5">PHOTOCRAFT — EDITOR · EN EL NAVEGADOR</div>
+    </div>
+    <div class="tool cond" style="left:24px;width:185px">✂ RECORTAR</div>
+    <div class="tool cond" style="left:221px;width:185px">◐ CAPAS</div>
+    <div class="tool cond" style="left:418px;width:185px">A TEXTO</div>
+    <div class="tool cond" style="left:615px;width:185px">✦ EFECTOS</div>
+    <div style="position:absolute;left:24px;top:168px;width:520px;height:280px;border-radius:14px;background:#0E0E14;border:3px solid #2A2A3A;overflow:hidden">
+      <svg width="520" height="280" viewBox="0 0 520 280">
+        <rect width="520" height="280" fill="#12233D"/>
+        <polygon points="0,280 150,90 300,280" fill="#1D4A6B"/>
+        <polygon points="180,280 340,60 520,280" fill="#2A6B8A"/>
+        <circle cx="420" cy="70" r="34" fill="#F2C94C"/>
+        <rect x="0" y="230" width="520" height="50" fill="#0E2A1A"/>
+      </svg>
+    </div>
+    <div style="position:absolute;left:568px;top:168px;width:268px;height:280px;border-radius:14px;background:#0E0E14;border:3px solid #2A2A3A">
+      <div class="mono" style="font-size:24px;color:#8FA0B5;padding:18px 0 0 20px">CAPAS</div>
+      <div class="cond" style="font-size:30px;color:#F5F2EA;padding:14px 0 0 20px">▣ FONDO</div>
+      <div class="cond" style="font-size:30px;color:#F5F2EA;padding:10px 0 0 20px">▣ CAPA 1</div>
+      <div class="cond" style="font-size:30px;color:#3FB950;padding:10px 0 0 20px">▣ TEXTO ✓</div>
+    </div>
+    <div class="mono" id="e2foot" style="position:absolute;left:0;bottom:0;width:860px;text-align:center;line-height:56px;font-size:24px;color:#3FB950;background:#1E1E28;border-top:3px solid #2A2A3A;opacity:0">SIN INSTALAR NADA · 13,7 MB · WEBASSEMBLY</div>
+  </div>
+  <div class="chip cond" id="e2chip1" style="top:1100px;height:110px;font-size:52px;line-height:110px;opacity:0">CLON DE PHOTOSHOP</div>
+  <div class="chip cond" id="e2chip2" style="top:1240px;height:110px;font-size:52px;line-height:110px;opacity:0">GRATIS · CÓDIGO ABIERTO</div>
+  <div class="chip cond" id="e2chip3" style="top:1380px;height:110px;font-size:52px;line-height:110px;color:#F2C94C;opacity:0">RUST PURO · SIN ELECTRON</div>
+</div></div>
+
+<!-- ============ E3 · quién lo hizo 15.16–24.18 ============ -->
+<div class="scene" id="s3"><div class="cam" id="c3">
+  <div class="kicker mono" id="e3kick" style="opacity:0">LO HIZO UN VETERANO DE ATLANTA</div>
+  <div class="hline cond" id="e3name" style="top:290px;font-size:130px;color:#F5F2EA;opacity:0">BRANDON</div>
+  <div class="hline cond" id="e3name2" style="top:430px;font-size:130px;color:#F5F2EA;opacity:0">THOMAS</div>
+  <div class="hline cond" id="e3opus" style="top:600px;font-size:76px;color:#F2C94C;opacity:0">CON CLAUDE OPUS 5.5</div>
+  <div class="hline cond" id="e3ia" style="top:720px;font-size:52px;color:#8FA0B5;opacity:0">ESCRITO POR LA INTELIGENCIA ARTIFICIAL</div>
+  <div class="hline cond" id="e3num" style="top:900px;font-size:280px;color:#3FB950;opacity:0"><span id="cnt3">0</span></div>
+  <div class="hline cond" id="e3lab" style="top:1220px;font-size:72px;color:#F5F2EA;opacity:0">PULL REQUESTS FUSIONADOS</div>
+  <div class="attr mono" id="e3attr" style="top:1440px;opacity:0">76 DE LOS ÚLTIMOS 100 COMMITS: CO-AUTHORED-BY CLAUDE</div>
+</div></div>
+
+<!-- ============ E4 · 16 apps + agente 24.18–34.42 ============ -->
+<div class="scene" id="s4"><div class="cam" id="c4">
+  <div class="hline cond" id="e4num" style="top:280px;font-size:170px;color:#F2C94C;opacity:0"><span id="cnt4">0</span></div>
+  <div class="hline cond" id="e4lab" style="top:470px;font-size:64px;color:#F5F2EA;opacity:0">APLICACIONES</div>
+  <div class="tile" id="e4t1" style="left:110px;top:590px;opacity:0"><div class="ic">▦</div><div class="nm cond">PHOTOSHOP</div></div>
+  <div class="tile" id="e4t2" style="left:550px;top:590px;opacity:0"><div class="ic">▶</div><div class="nm cond">PREMIERE</div></div>
+  <div class="tile" id="e4t3" style="left:110px;top:880px;opacity:0"><div class="ic">✒</div><div class="nm cond">ILLUSTRATOR</div></div>
+  <div class="tile" id="e4t4" style="left:550px;top:880px;opacity:0"><div class="ic">◐</div><div class="nm cond">LIGHTROOM</div></div>
+  <div class="card" id="e4term" style="top:1210px;height:130px;opacity:0">
+    <div class="mono" style="font-size:40px;color:#3FB950;margin-top:38px">$ photocraft --mcp claude-code</div>
+  </div>
+  <div class="hline cond" id="e4agent" style="top:1390px;font-size:52px;color:#F5F2EA;opacity:0">UN AGENTE LA MANEJA CON UN CLIC</div>
+  <div class="cta cond" id="e4cta" style="top:1500px;height:90px;font-size:48px;line-height:90px;opacity:0">SÍGUEME PARA MÁS IA</div>
+</div></div>
+
+<!-- ============ E5 · el matiz de alfa 34.42–41.86 ============ -->
+<div class="scene" id="s5"><div class="cam" id="c5">
+  <div class="stamp cond" id="e5stamp" style="top:330px;font-size:110px;opacity:0">ALFA</div>
+  <div class="hline cond" id="e5pct" style="top:560px;font-size:340px;color:#EA4335;opacity:0">45%</div>
+  <div class="hline cond" id="e5lab" style="top:950px;font-size:72px;color:#F5F2EA;opacity:0">SIRVE PARA TRABAJO REAL</div>
+  <div class="card" id="e5psd" style="top:1130px;height:220px;opacity:0">
+    <div class="cond" style="font-size:64px;color:#EA4335;margin-top:36px">PSD: PHOTOSHOP AÚN NO LOS ACEPTA</div>
+    <div class="mono" style="font-size:30px;color:#8FA0B5;margin-top:18px">DE FORMA FIABLE · 579 PROBLEMAS ABIERTOS</div>
+  </div>
+  <div class="attr mono" id="e5attr" style="top:1420px;opacity:0">SEGÚN SU PROPIO ROADMAP · ~76% DE FUNCIONES EXISTEN</div>
+</div></div>
+
+<!-- ============ E6 · la polémica 41.86–52.44 ============ -->
+<div class="scene" id="s6"><div class="cam" id="c6">
+  <div class="hline cond" id="e6name" style="top:270px;font-size:64px;color:#F5F2EA;opacity:0">CHAMATH PALIHAPITIYA</div>
+  <div class="attr mono" id="e6pod" style="top:355px;opacity:0">PODCAST ALL-IN · DIJO</div>
+  <div class="qcard" id="e6q1" style="top:430px;height:400px;background:#2A1214;border:3px solid #EA4335;opacity:0">
+    <div class="cond" style="font-size:64px;color:#EA4335;margin-top:44px;line-height:1.15">«DECOMPILÓ LOS PRODUCTOS<br>DE ADOBE»</div>
+    <div class="mono" style="font-size:28px;color:#8FA0B5;margin-top:28px">SU PROPIEDAD INTELECTUAL QUEDÓ SIN VALOR</div>
+  </div>
+  <div class="hline cond" id="e6vs" style="top:870px;font-size:64px;color:#8FA0B5;opacity:0">EL PROYECTO RESPONDE</div>
+  <div class="qcard" id="e6q2" style="top:970px;height:330px;background:#0E2A1A;border:3px solid #3FB950;opacity:0">
+    <div class="cond" style="font-size:84px;color:#3FB950;margin-top:52px">CONSTRUCCIÓN LIMPIA</div>
+    <div class="mono" style="font-size:30px;color:#8FA0B5;margin-top:24px">NUNCA COPIARON EL CÓDIGO · CLEAN-ROOM</div>
+  </div>
+  <div class="attr mono" id="e6attr" style="top:1420px;opacity:0">LA POLÉMICA: COPIA O CONSTRUCCIÓN LIMPIA</div>
+</div></div>
+
+<!-- ============ E7 · cierre 52.44–59.4 ============ -->
+<div class="scene" id="s7"><div class="cam" id="c7">
+  <div class="hline cond" id="e7num" style="top:300px;font-size:240px;color:#F2C94C;opacity:0">80.000+</div>
+  <div class="hline cond" id="e7lab" style="top:580px;font-size:80px;color:#F5F2EA;opacity:0">ESTRELLAS</div>
+  <div class="attr mono" id="e7attr" style="top:700px;opacity:0">SEGÚN BETABRIEFING · HOY 28 NOV 2026</div>
+  <div class="hline cond" id="e7but" style="top:830px;font-size:72px;color:#EA4335;opacity:0">PERO EL 45% TAMPOCO MIENTE</div>
+  <div class="hline cond" id="e7q" style="top:1030px;font-size:118px;line-height:1.1;color:#fff;opacity:0">¿PHOTOSHOP<br>O PHOTOCRAFT?</div>
+  <div class="cta cond" id="e7cta" style="top:1450px;height:90px;font-size:48px;line-height:90px;opacity:0">SÍGUEME PARA MÁS IA</div>
+</div></div>
+
+</div>
+<script>
+const TIMINGS = {
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Cuarenta",
+      "start": 0.0,
+      "end": 0.569
+    },
+    {
+      "word": "y",
+      "start": 0.569,
+      "end": 0.64
+    },
+    {
+      "word": "cuatro",
+      "start": 0.64,
+      "end": 1.067
+    },
+    {
+      "word": "mil",
+      "start": 1.067,
+      "end": 1.281
+    },
+    {
+      "word": "seiscientos",
+      "start": 1.281,
+      "end": 2.063
+    },
+    {
+      "word": "cuarenta",
+      "start": 2.063,
+      "end": 2.633
+    },
+    {
+      "word": "y",
+      "start": 2.633,
+      "end": 2.704
+    },
+    {
+      "word": "nueve",
+      "start": 2.704,
+      "end": 3.06
+    },
+    {
+      "word": "estrellas",
+      "start": 3.06,
+      "end": 3.7
+    },
+    {
+      "word": "en",
+      "start": 3.7,
+      "end": 4.0
+    },
+    {
+      "word": "once",
+      "start": 4.0,
+      "end": 4.26
+    },
+    {
+      "word": "días.",
+      "start": 4.26,
+      "end": 4.62
+    },
+    {
+      "word": "Se",
+      "start": 5.26,
+      "end": 5.62
+    },
+    {
+      "word": "llama",
+      "start": 5.62,
+      "end": 5.86
+    },
+    {
+      "word": "PhotoCraft:",
+      "start": 5.86,
+      "end": 6.7
+    },
+    {
+      "word": "un",
+      "start": 7.16,
+      "end": 7.42
+    },
+    {
+      "word": "clon",
+      "start": 7.42,
+      "end": 7.68
+    },
+    {
+      "word": "de",
+      "start": 7.68,
+      "end": 7.86
+    },
+    {
+      "word": "Photoshop,",
+      "start": 7.86,
+      "end": 8.26
+    },
+    {
+      "word": "gratis,",
+      "start": 8.26,
+      "end": 9.3
+    },
+    {
+      "word": "de",
+      "start": 9.3,
+      "end": 9.74
+    },
+    {
+      "word": "código",
+      "start": 9.74,
+      "end": 10.0
+    },
+    {
+      "word": "abierto",
+      "start": 10.0,
+      "end": 10.4
+    },
+    {
+      "word": "y",
+      "start": 10.4,
+      "end": 10.8
+    },
+    {
+      "word": "en",
+      "start": 10.8,
+      "end": 10.96
+    },
+    {
+      "word": "Rust",
+      "start": 10.96,
+      "end": 11.28
+    },
+    {
+      "word": "puro.",
+      "start": 11.28,
+      "end": 11.78
+    },
+    {
+      "word": "Corre",
+      "start": 12.24,
+      "end": 12.68
+    },
+    {
+      "word": "en",
+      "start": 12.68,
+      "end": 12.78
+    },
+    {
+      "word": "tu",
+      "start": 12.78,
+      "end": 12.84
+    },
+    {
+      "word": "navegador,",
+      "start": 12.84,
+      "end": 13.26
+    },
+    {
+      "word": "sin",
+      "start": 13.26,
+      "end": 13.7
+    },
+    {
+      "word": "instalar",
+      "start": 13.7,
+      "end": 14.16
+    },
+    {
+      "word": "nada.",
+      "start": 14.16,
+      "end": 14.54
+    },
+    {
+      "word": "Lo",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "hizo",
+      "start": 15.44,
+      "end": 15.64
+    },
+    {
+      "word": "Brandon",
+      "start": 15.64,
+      "end": 16.0
+    },
+    {
+      "word": "Thomas",
+      "start": 16.0,
+      "end": 16.38
+    },
+    {
+      "word": "con",
+      "start": 16.38,
+      "end": 16.7
+    },
+    {
+      "word": "Claude",
+      "start": 16.7,
+      "end": 16.98
+    },
+    {
+      "word": "Opus",
+      "start": 16.98,
+      "end": 17.48
+    },
+    {
+      "word": "cinco",
+      "start": 17.48,
+      "end": 17.92
+    },
+    {
+      "word": "punto",
+      "start": 17.92,
+      "end": 18.229
+    },
+    {
+      "word": "cinco.",
+      "start": 18.229,
+      "end": 18.6
+    },
+    {
+      "word": "Escrito",
+      "start": 19.06,
+      "end": 19.48
+    },
+    {
+      "word": "por",
+      "start": 19.48,
+      "end": 19.78
+    },
+    {
+      "word": "la",
+      "start": 19.78,
+      "end": 19.9
+    },
+    {
+      "word": "inteligencia",
+      "start": 19.9,
+      "end": 20.4
+    },
+    {
+      "word": "artificial,",
+      "start": 20.4,
+      "end": 20.88
+    },
+    {
+      "word": "con",
+      "start": 20.88,
+      "end": 21.54
+    },
+    {
+      "word": "mil",
+      "start": 21.54,
+      "end": 21.743
+    },
+    {
+      "word": "cuatro",
+      "start": 21.743,
+      "end": 22.149
+    },
+    {
+      "word": "pull",
+      "start": 22.149,
+      "end": 22.42
+    },
+    {
+      "word": "requests",
+      "start": 22.42,
+      "end": 22.82
+    },
+    {
+      "word": "fusionados.",
+      "start": 22.82,
+      "end": 23.74
+    },
+    {
+      "word": "Son",
+      "start": 24.18,
+      "end": 24.7
+    },
+    {
+      "word": "dieciséis",
+      "start": 24.7,
+      "end": 25.22
+    },
+    {
+      "word": "aplicaciones:",
+      "start": 25.22,
+      "end": 25.92
+    },
+    {
+      "word": "Photoshop,",
+      "start": 26.5,
+      "end": 26.86
+    },
+    {
+      "word": "Premiere,",
+      "start": 27.48,
+      "end": 27.72
+    },
+    {
+      "word": "Illustrator,",
+      "start": 28.34,
+      "end": 28.84
+    },
+    {
+      "word": "Lightroom.",
+      "start": 29.46,
+      "end": 29.84
+    },
+    {
+      "word": "Cada",
+      "start": 30.3,
+      "end": 30.74
+    },
+    {
+      "word": "una",
+      "start": 30.74,
+      "end": 30.94
+    },
+    {
+      "word": "se",
+      "start": 30.94,
+      "end": 31.06
+    },
+    {
+      "word": "conecta",
+      "start": 31.06,
+      "end": 31.42
+    },
+    {
+      "word": "a",
+      "start": 31.42,
+      "end": 31.5
+    },
+    {
+      "word": "Claude",
+      "start": 31.5,
+      "end": 31.7
+    },
+    {
+      "word": "Code,",
+      "start": 31.7,
+      "end": 32.04
+    },
+    {
+      "word": "y",
+      "start": 32.04,
+      "end": 32.58
+    },
+    {
+      "word": "un",
+      "start": 32.58,
+      "end": 32.74
+    },
+    {
+      "word": "agente",
+      "start": 32.74,
+      "end": 32.96
+    },
+    {
+      "word": "la",
+      "start": 32.96,
+      "end": 33.12
+    },
+    {
+      "word": "maneja",
+      "start": 33.12,
+      "end": 33.42
+    },
+    {
+      "word": "con",
+      "start": 33.42,
+      "end": 33.58
+    },
+    {
+      "word": "un",
+      "start": 33.58,
+      "end": 33.68
+    },
+    {
+      "word": "clic.",
+      "start": 33.68,
+      "end": 33.88
+    },
+    {
+      "word": "Pero",
+      "start": 34.42,
+      "end": 34.68
+    },
+    {
+      "word": "es",
+      "start": 34.68,
+      "end": 34.82
+    },
+    {
+      "word": "alfa",
+      "start": 34.82,
+      "end": 35.06
+    },
+    {
+      "word": "temprana.",
+      "start": 35.06,
+      "end": 35.48
+    },
+    {
+      "word": "Solo",
+      "start": 35.9,
+      "end": 36.12
+    },
+    {
+      "word": "el",
+      "start": 36.12,
+      "end": 36.24
+    },
+    {
+      "word": "cuarenta",
+      "start": 36.24,
+      "end": 36.491
+    },
+    {
+      "word": "y",
+      "start": 36.491,
+      "end": 36.523
+    },
+    {
+      "word": "cinco",
+      "start": 36.523,
+      "end": 36.68
+    },
+    {
+      "word": "por",
+      "start": 36.68,
+      "end": 36.773
+    },
+    {
+      "word": "ciento",
+      "start": 36.773,
+      "end": 36.96
+    },
+    {
+      "word": "sirve",
+      "start": 36.96,
+      "end": 37.42
+    },
+    {
+      "word": "para",
+      "start": 37.42,
+      "end": 37.6
+    },
+    {
+      "word": "trabajo",
+      "start": 37.6,
+      "end": 37.92
+    },
+    {
+      "word": "real,",
+      "start": 37.92,
+      "end": 38.18
+    },
+    {
+      "word": "y",
+      "start": 38.18,
+      "end": 38.72
+    },
+    {
+      "word": "sus",
+      "start": 38.72,
+      "end": 38.86
+    },
+    {
+      "word": "PSD",
+      "start": 38.86,
+      "end": 39.36
+    },
+    {
+      "word": "aún",
+      "start": 39.36,
+      "end": 39.66
+    },
+    {
+      "word": "no",
+      "start": 39.66,
+      "end": 39.86
+    },
+    {
+      "word": "los",
+      "start": 39.86,
+      "end": 39.98
+    },
+    {
+      "word": "acepta",
+      "start": 39.98,
+      "end": 40.3
+    },
+    {
+      "word": "Photoshop",
+      "start": 40.3,
+      "end": 40.68
+    },
+    {
+      "word": "de",
+      "start": 40.68,
+      "end": 40.82
+    },
+    {
+      "word": "forma",
+      "start": 40.82,
+      "end": 41.02
+    },
+    {
+      "word": "fiable.",
+      "start": 41.02,
+      "end": 41.38
+    },
+    {
+      "word": "Chamath",
+      "start": 41.86,
+      "end": 42.324
+    },
+    {
+      "word": "Palihapitiya",
+      "start": 42.324,
+      "end": 43.12
+    },
+    {
+      "word": "dijo",
+      "start": 43.12,
+      "end": 43.7
+    },
+    {
+      "word": "que",
+      "start": 43.7,
+      "end": 43.84
+    },
+    {
+      "word": "la",
+      "start": 43.84,
+      "end": 43.94
+    },
+    {
+      "word": "gente",
+      "start": 43.94,
+      "end": 44.14
+    },
+    {
+      "word": "decompiló",
+      "start": 44.14,
+      "end": 44.68
+    },
+    {
+      "word": "los",
+      "start": 44.68,
+      "end": 44.82
+    },
+    {
+      "word": "productos",
+      "start": 44.82,
+      "end": 45.12
+    },
+    {
+      "word": "de",
+      "start": 45.12,
+      "end": 45.36
+    },
+    {
+      "word": "Adobe,",
+      "start": 45.36,
+      "end": 45.6
+    },
+    {
+      "word": "y",
+      "start": 45.6,
+      "end": 46.1
+    },
+    {
+      "word": "que",
+      "start": 46.1,
+      "end": 46.2
+    },
+    {
+      "word": "su",
+      "start": 46.2,
+      "end": 46.34
+    },
+    {
+      "word": "propiedad",
+      "start": 46.34,
+      "end": 46.7
+    },
+    {
+      "word": "intelectual",
+      "start": 46.7,
+      "end": 47.2
+    },
+    {
+      "word": "quedó",
+      "start": 47.2,
+      "end": 47.72
+    },
+    {
+      "word": "sin",
+      "start": 47.72,
+      "end": 47.88
+    },
+    {
+      "word": "valor.",
+      "start": 47.88,
+      "end": 48.16
+    },
+    {
+      "word": "El",
+      "start": 48.84,
+      "end": 49.06
+    },
+    {
+      "word": "proyecto",
+      "start": 49.06,
+      "end": 49.28
+    },
+    {
+      "word": "responde:",
+      "start": 49.28,
+      "end": 49.88
+    },
+    {
+      "word": "construcción",
+      "start": 50.08,
+      "end": 50.52
+    },
+    {
+      "word": "limpia,",
+      "start": 50.52,
+      "end": 50.92
+    },
+    {
+      "word": "nunca",
+      "start": 50.92,
+      "end": 51.28
+    },
+    {
+      "word": "copiaron",
+      "start": 51.28,
+      "end": 51.7
+    },
+    {
+      "word": "el",
+      "start": 51.7,
+      "end": 51.82
+    },
+    {
+      "word": "código.",
+      "start": 51.82,
+      "end": 52.04
+    },
+    {
+      "word": "Ochenta",
+      "start": 52.44,
+      "end": 52.875
+    },
+    {
+      "word": "mil",
+      "start": 52.875,
+      "end": 53.061
+    },
+    {
+      "word": "estrellas",
+      "start": 53.061,
+      "end": 53.62
+    },
+    {
+      "word": "no",
+      "start": 53.62,
+      "end": 53.86
+    },
+    {
+      "word": "mienten,",
+      "start": 53.86,
+      "end": 54.26
+    },
+    {
+      "word": "pero",
+      "start": 54.42,
+      "end": 54.58
+    },
+    {
+      "word": "el",
+      "start": 54.58,
+      "end": 54.68
+    },
+    {
+      "word": "cuarenta",
+      "start": 54.68,
+      "end": 54.966
+    },
+    {
+      "word": "y",
+      "start": 54.966,
+      "end": 55.001
+    },
+    {
+      "word": "cinco",
+      "start": 55.001,
+      "end": 55.18
+    },
+    {
+      "word": "por",
+      "start": 55.18,
+      "end": 55.273
+    },
+    {
+      "word": "ciento",
+      "start": 55.273,
+      "end": 55.46
+    },
+    {
+      "word": "tampoco.",
+      "start": 55.46,
+      "end": 55.9
+    },
+    {
+      "word": "¿Photoshop",
+      "start": 56.34,
+      "end": 56.76
+    },
+    {
+      "word": "o",
+      "start": 56.76,
+      "end": 57.14
+    },
+    {
+      "word": "PhotoCraft?",
+      "start": 57.14,
+      "end": 57.62
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Cuarenta y cuatro mil seiscientos cuarenta y nueve estrellas en once días.",
+      "start": 0.0,
+      "end": 4.62,
+      "words": [
+        {
+          "word": "Cuarenta",
+          "start": 0.0,
+          "end": 0.569
+        },
+        {
+          "word": "y",
+          "start": 0.569,
+          "end": 0.64
+        },
+        {
+          "word": "cuatro",
+          "start": 0.64,
+          "end": 1.067
+        },
+        {
+          "word": "mil",
+          "start": 1.067,
+          "end": 1.281
+        },
+        {
+          "word": "seiscientos",
+          "start": 1.281,
+          "end": 2.063
+        },
+        {
+          "word": "cuarenta",
+          "start": 2.063,
+          "end": 2.633
+        },
+        {
+          "word": "y",
+          "start": 2.633,
+          "end": 2.704
+        },
+        {
+          "word": "nueve",
+          "start": 2.704,
+          "end": 3.06
+        },
+        {
+          "word": "estrellas",
+          "start": 3.06,
+          "end": 3.7
+        },
+        {
+          "word": "en",
+          "start": 3.7,
+          "end": 4.0
+        },
+        {
+          "word": "once",
+          "start": 4.0,
+          "end": 4.26
+        },
+        {
+          "word": "días.",
+          "start": 4.26,
+          "end": 4.62
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Se llama PhotoCraft: un clon de Photoshop, gratis, de código abierto y en Rust puro. Corre en tu navegador, sin instalar nada.",
+      "start": 5.26,
+      "end": 14.54,
+      "words": [
+        {
+          "word": "Se",
+          "start": 5.26,
+          "end": 5.62
+        },
+        {
+          "word": "llama",
+          "start": 5.62,
+          "end": 5.86
+        },
+        {
+          "word": "PhotoCraft:",
+          "start": 5.86,
+          "end": 6.7
+        },
+        {
+          "word": "un",
+          "start": 7.16,
+          "end": 7.42
+        },
+        {
+          "word": "clon",
+          "start": 7.42,
+          "end": 7.68
+        },
+        {
+          "word": "de",
+          "start": 7.68,
+          "end": 7.86
+        },
+        {
+          "word": "Photoshop,",
+          "start": 7.86,
+          "end": 8.26
+        },
+        {
+          "word": "gratis,",
+          "start": 8.26,
+          "end": 9.3
+        },
+        {
+          "word": "de",
+          "start": 9.3,
+          "end": 9.74
+        },
+        {
+          "word": "código",
+          "start": 9.74,
+          "end": 10.0
+        },
+        {
+          "word": "abierto",
+          "start": 10.0,
+          "end": 10.4
+        },
+        {
+          "word": "y",
+          "start": 10.4,
+          "end": 10.8
+        },
+        {
+          "word": "en",
+          "start": 10.8,
+          "end": 10.96
+        },
+        {
+          "word": "Rust",
+          "start": 10.96,
+          "end": 11.28
+        },
+        {
+          "word": "puro.",
+          "start": 11.28,
+          "end": 11.78
+        },
+        {
+          "word": "Corre",
+          "start": 12.24,
+          "end": 12.68
+        },
+        {
+          "word": "en",
+          "start": 12.68,
+          "end": 12.78
+        },
+        {
+          "word": "tu",
+          "start": 12.78,
+          "end": 12.84
+        },
+        {
+          "word": "navegador,",
+          "start": 12.84,
+          "end": 13.26
+        },
+        {
+          "word": "sin",
+          "start": 13.26,
+          "end": 13.7
+        },
+        {
+          "word": "instalar",
+          "start": 13.7,
+          "end": 14.16
+        },
+        {
+          "word": "nada.",
+          "start": 14.16,
+          "end": 14.54
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Lo hizo Brandon Thomas con Claude Opus cinco punto cinco. Escrito por la inteligencia artificial, con mil cuatro pull requests fusionados.",
+      "start": 15.16,
+      "end": 23.74,
+      "words": [
+        {
+          "word": "Lo",
+          "start": 15.16,
+          "end": 15.44
+        },
+        {
+          "word": "hizo",
+          "start": 15.44,
+          "end": 15.64
+        },
+        {
+          "word": "Brandon",
+          "start": 15.64,
+          "end": 16.0
+        },
+        {
+          "word": "Thomas",
+          "start": 16.0,
+          "end": 16.38
+        },
+        {
+          "word": "con",
+          "start": 16.38,
+          "end": 16.7
+        },
+        {
+          "word": "Claude",
+          "start": 16.7,
+          "end": 16.98
+        },
+        {
+          "word": "Opus",
+          "start": 16.98,
+          "end": 17.48
+        },
+        {
+          "word": "cinco",
+          "start": 17.48,
+          "end": 17.92
+        },
+        {
+          "word": "punto",
+          "start": 17.92,
+          "end": 18.229
+        },
+        {
+          "word": "cinco.",
+          "start": 18.229,
+          "end": 18.6
+        },
+        {
+          "word": "Escrito",
+          "start": 19.06,
+          "end": 19.48
+        },
+        {
+          "word": "por",
+          "start": 19.48,
+          "end": 19.78
+        },
+        {
+          "word": "la",
+          "start": 19.78,
+          "end": 19.9
+        },
+        {
+          "word": "inteligencia",
+          "start": 19.9,
+          "end": 20.4
+        },
+        {
+          "word": "artificial,",
+          "start": 20.4,
+          "end": 20.88
+        },
+        {
+          "word": "con",
+          "start": 20.88,
+          "end": 21.54
+        },
+        {
+          "word": "mil",
+          "start": 21.54,
+          "end": 21.743
+        },
+        {
+          "word": "cuatro",
+          "start": 21.743,
+          "end": 22.149
+        },
+        {
+          "word": "pull",
+          "start": 22.149,
+          "end": 22.42
+        },
+        {
+          "word": "requests",
+          "start": 22.42,
+          "end": 22.82
+        },
+        {
+          "word": "fusionados.",
+          "start": 22.82,
+          "end": 23.74
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Son dieciséis aplicaciones: Photoshop, Premiere, Illustrator, Lightroom. Cada una se conecta a Claude Code, y un agente la maneja con un clic.",
+      "start": 24.18,
+      "end": 33.88,
+      "words": [
+        {
+          "word": "Son",
+          "start": 24.18,
+          "end": 24.7
+        },
+        {
+          "word": "dieciséis",
+          "start": 24.7,
+          "end": 25.22
+        },
+        {
+          "word": "aplicaciones:",
+          "start": 25.22,
+          "end": 25.92
+        },
+        {
+          "word": "Photoshop,",
+          "start": 26.5,
+          "end": 26.86
+        },
+        {
+          "word": "Premiere,",
+          "start": 27.48,
+          "end": 27.72
+        },
+        {
+          "word": "Illustrator,",
+          "start": 28.34,
+          "end": 28.84
+        },
+        {
+          "word": "Lightroom.",
+          "start": 29.46,
+          "end": 29.84
+        },
+        {
+          "word": "Cada",
+          "start": 30.3,
+          "end": 30.74
+        },
+        {
+          "word": "una",
+          "start": 30.74,
+          "end": 30.94
+        },
+        {
+          "word": "se",
+          "start": 30.94,
+          "end": 31.06
+        },
+        {
+          "word": "conecta",
+          "start": 31.06,
+          "end": 31.42
+        },
+        {
+          "word": "a",
+          "start": 31.42,
+          "end": 31.5
+        },
+        {
+          "word": "Claude",
+          "start": 31.5,
+          "end": 31.7
+        },
+        {
+          "word": "Code,",
+          "start": 31.7,
+          "end": 32.04
+        },
+        {
+          "word": "y",
+          "start": 32.04,
+          "end": 32.58
+        },
+        {
+          "word": "un",
+          "start": 32.58,
+          "end": 32.74
+        },
+        {
+          "word": "agente",
+          "start": 32.74,
+          "end": 32.96
+        },
+        {
+          "word": "la",
+          "start": 32.96,
+          "end": 33.12
+        },
+        {
+          "word": "maneja",
+          "start": 33.12,
+          "end": 33.42
+        },
+        {
+          "word": "con",
+          "start": 33.42,
+          "end": 33.58
+        },
+        {
+          "word": "un",
+          "start": 33.58,
+          "end": 33.68
+        },
+        {
+          "word": "clic.",
+          "start": 33.68,
+          "end": 33.88
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Pero es alfa temprana. Solo el cuarenta y cinco por ciento sirve para trabajo real, y sus PSD aún no los acepta Photoshop de forma fiable.",
+      "start": 34.42,
+      "end": 41.38,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 34.42,
+          "end": 34.68
+        },
+        {
+          "word": "es",
+          "start": 34.68,
+          "end": 34.82
+        },
+        {
+          "word": "alfa",
+          "start": 34.82,
+          "end": 35.06
+        },
+        {
+          "word": "temprana.",
+          "start": 35.06,
+          "end": 35.48
+        },
+        {
+          "word": "Solo",
+          "start": 35.9,
+          "end": 36.12
+        },
+        {
+          "word": "el",
+          "start": 36.12,
+          "end": 36.24
+        },
+        {
+          "word": "cuarenta",
+          "start": 36.24,
+          "end": 36.491
+        },
+        {
+          "word": "y",
+          "start": 36.491,
+          "end": 36.523
+        },
+        {
+          "word": "cinco",
+          "start": 36.523,
+          "end": 36.68
+        },
+        {
+          "word": "por",
+          "start": 36.68,
+          "end": 36.773
+        },
+        {
+          "word": "ciento",
+          "start": 36.773,
+          "end": 36.96
+        },
+        {
+          "word": "sirve",
+          "start": 36.96,
+          "end": 37.42
+        },
+        {
+          "word": "para",
+          "start": 37.42,
+          "end": 37.6
+        },
+        {
+          "word": "trabajo",
+          "start": 37.6,
+          "end": 37.92
+        },
+        {
+          "word": "real,",
+          "start": 37.92,
+          "end": 38.18
+        },
+        {
+          "word": "y",
+          "start": 38.18,
+          "end": 38.72
+        },
+        {
+          "word": "sus",
+          "start": 38.72,
+          "end": 38.86
+        },
+        {
+          "word": "PSD",
+          "start": 38.86,
+          "end": 39.36
+        },
+        {
+          "word": "aún",
+          "start": 39.36,
+          "end": 39.66
+        },
+        {
+          "word": "no",
+          "start": 39.66,
+          "end": 39.86
+        },
+        {
+          "word": "los",
+          "start": 39.86,
+          "end": 39.98
+        },
+        {
+          "word": "acepta",
+          "start": 39.98,
+          "end": 40.3
+        },
+        {
+          "word": "Photoshop",
+          "start": 40.3,
+          "end": 40.68
+        },
+        {
+          "word": "de",
+          "start": 40.68,
+          "end": 40.82
+        },
+        {
+          "word": "forma",
+          "start": 40.82,
+          "end": 41.02
+        },
+        {
+          "word": "fiable.",
+          "start": 41.02,
+          "end": 41.38
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Chamath Palihapitiya dijo que la gente decompiló los productos de Adobe, y que su propiedad intelectual quedó sin valor. El proyecto responde: construcción limpia, nunca copiaron el código.",
+      "start": 41.86,
+      "end": 52.04,
+      "words": [
+        {
+          "word": "Chamath",
+          "start": 41.86,
+          "end": 42.324
+        },
+        {
+          "word": "Palihapitiya",
+          "start": 42.324,
+          "end": 43.12
+        },
+        {
+          "word": "dijo",
+          "start": 43.12,
+          "end": 43.7
+        },
+        {
+          "word": "que",
+          "start": 43.7,
+          "end": 43.84
+        },
+        {
+          "word": "la",
+          "start": 43.84,
+          "end": 43.94
+        },
+        {
+          "word": "gente",
+          "start": 43.94,
+          "end": 44.14
+        },
+        {
+          "word": "decompiló",
+          "start": 44.14,
+          "end": 44.68
+        },
+        {
+          "word": "los",
+          "start": 44.68,
+          "end": 44.82
+        },
+        {
+          "word": "productos",
+          "start": 44.82,
+          "end": 45.12
+        },
+        {
+          "word": "de",
+          "start": 45.12,
+          "end": 45.36
+        },
+        {
+          "word": "Adobe,",
+          "start": 45.36,
+          "end": 45.6
+        },
+        {
+          "word": "y",
+          "start": 45.6,
+          "end": 46.1
+        },
+        {
+          "word": "que",
+          "start": 46.1,
+          "end": 46.2
+        },
+        {
+          "word": "su",
+          "start": 46.2,
+          "end": 46.34
+        },
+        {
+          "word": "propiedad",
+          "start": 46.34,
+          "end": 46.7
+        },
+        {
+          "word": "intelectual",
+          "start": 46.7,
+          "end": 47.2
+        },
+        {
+          "word": "quedó",
+          "start": 47.2,
+          "end": 47.72
+        },
+        {
+          "word": "sin",
+          "start": 47.72,
+          "end": 47.88
+        },
+        {
+          "word": "valor.",
+          "start": 47.88,
+          "end": 48.16
+        },
+        {
+          "word": "El",
+          "start": 48.84,
+          "end": 49.06
+        },
+        {
+          "word": "proyecto",
+          "start": 49.06,
+          "end": 49.28
+        },
+        {
+          "word": "responde:",
+          "start": 49.28,
+          "end": 49.88
+        },
+        {
+          "word": "construcción",
+          "start": 50.08,
+          "end": 50.52
+        },
+        {
+          "word": "limpia,",
+          "start": 50.52,
+          "end": 50.92
+        },
+        {
+          "word": "nunca",
+          "start": 50.92,
+          "end": 51.28
+        },
+        {
+          "word": "copiaron",
+          "start": 51.28,
+          "end": 51.7
+        },
+        {
+          "word": "el",
+          "start": 51.7,
+          "end": 51.82
+        },
+        {
+          "word": "código.",
+          "start": 51.82,
+          "end": 52.04
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Ochenta mil estrellas no mienten, pero el cuarenta y cinco por ciento tampoco. ¿Photoshop o PhotoCraft?",
+      "start": 52.44,
+      "end": 57.62,
+      "words": [
+        {
+          "word": "Ochenta",
+          "start": 52.44,
+          "end": 52.875
+        },
+        {
+          "word": "mil",
+          "start": 52.875,
+          "end": 53.061
+        },
+        {
+          "word": "estrellas",
+          "start": 53.061,
+          "end": 53.62
+        },
+        {
+          "word": "no",
+          "start": 53.62,
+          "end": 53.86
+        },
+        {
+          "word": "mienten,",
+          "start": 53.86,
+          "end": 54.26
+        },
+        {
+          "word": "pero",
+          "start": 54.42,
+          "end": 54.58
+        },
+        {
+          "word": "el",
+          "start": 54.58,
+          "end": 54.68
+        },
+        {
+          "word": "cuarenta",
+          "start": 54.68,
+          "end": 54.966
+        },
+        {
+          "word": "y",
+          "start": 54.966,
+          "end": 55.001
+        },
+        {
+          "word": "cinco",
+          "start": 55.001,
+          "end": 55.18
+        },
+        {
+          "word": "por",
+          "start": 55.18,
+          "end": 55.273
+        },
+        {
+          "word": "ciento",
+          "start": 55.273,
+          "end": 55.46
+        },
+        {
+          "word": "tampoco.",
+          "start": 55.46,
+          "end": 55.9
+        },
+        {
+          "word": "¿Photoshop",
+          "start": 56.34,
+          "end": 56.76
+        },
+        {
+          "word": "o",
+          "start": 56.76,
+          "end": 57.14
+        },
+        {
+          "word": "PhotoCraft?",
+          "start": 57.14,
+          "end": 57.62
+        }
+      ]
+    }
+  ]
+};
+const TOTAL = 59.4;
+const WORDS = TIMINGS.words;
+function clamp(u){return u<0?0:u>1?1:u;}
+function ss(a,b,t){const u=clamp((t-a)/(b-a));return u*u*(3-2*u);}
+function lerp(a,b,u){return a+(b-a)*u;}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+const $=id=>document.getElementById(id);
+const S={s1:$('s1'),s2:$('s2'),s3:$('s3'),s4:$('s4'),s5:$('s5'),s6:$('s6'),s7:$('s7')};
+const C={c1:$('c1'),c2:$('c2'),c3:$('c3'),c4:$('c4'),c5:$('c5'),c6:$('c6'),c7:$('c7')};
+function showScene(el,t,w0,w1){
+  let op = w0<=0 ? 1 : ss(w0,w0+0.3,t);
+  op *= 1-ss(w1-0.3,w1,t);
+  if(op<=0.001){el.style.display='none';return 0;}
+  el.style.display='block'; el.style.opacity=op.toFixed(3); return op;
+}
+function cam(el,tx,ty,s){el.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+s.toFixed(3)+')';}
+function setTime(t){
+  t=Math.max(0,Math.min(TOTAL,t));
+  showScene(S.s1,t,0,5.26);
+  showScene(S.s2,t,5.26,15.16);
+  showScene(S.s3,t,15.16,24.18);
+  showScene(S.s4,t,24.18,34.42);
+  showScene(S.s5,t,34.42,41.86);
+  showScene(S.s6,t,41.86,52.44);
+  showScene(S.s7,t,52.44,59.4);
+  /* ---------- E1 ---------- */
+  cam(C.c1,0,0,1+0.04*ss(0,2,t));
+  $('cnt1').textContent=fmt(44649*easeOutCubic(clamp((t-0)/3.06)));
+  $('e1star').style.opacity=ss(3.06,3.2,t).toFixed(2);
+  $('e1lab').style.opacity=ss(3.06,3.25,t).toFixed(2);
+  $('e1lab2').style.opacity=ss(4.0,4.2,t).toFixed(2);
+  $('e1attr').style.opacity=ss(4.26,4.5,t).toFixed(2);
+  /* ---------- E2 ---------- */
+  cam(C.c2,lerp(20,-20,ss(5.26,15.16,t)),0,1);
+  $('e2title').style.opacity=ss(5.86,6.05,t).toFixed(2);
+  $('e2win').style.opacity=ss(5.86,6.1,t).toFixed(2);
+  $('e2win').style.transform='translateY('+((1-ss(5.86,6.1,t))*30).toFixed(0)+'px)';
+  $('e2chip1').style.opacity=ss(7.42,7.62,t).toFixed(2);
+  $('e2chip2').style.opacity=ss(8.26,8.45,t).toFixed(2);
+  $('e2chip3').style.opacity=ss(10.96,11.15,t).toFixed(2);
+  $('e2foot').style.opacity=ss(12.84,13.0,t).toFixed(2);
+  /* ---------- E3 ---------- */
+  cam(C.c3,lerp(20,-20,ss(15.16,24.18,t)),0,1);
+  $('e3kick').style.opacity=ss(15.16,15.4,t).toFixed(2);
+  $('e3name').style.opacity=ss(15.64,15.85,t).toFixed(2);
+  $('e3name2').style.opacity=ss(16.0,16.2,t).toFixed(2);
+  $('e3opus').style.opacity=ss(16.7,16.9,t).toFixed(2);
+  $('e3ia').style.opacity=ss(19.06,19.3,t).toFixed(2);
+  const n3=$('e3num');
+  if(t>=21.54){
+    n3.style.opacity=ss(21.54,21.7,t).toFixed(2);
+    $('cnt3').textContent=fmt(1004*easeOutCubic(clamp((t-21.54)/1.28)));
+  } else n3.style.opacity='0';
+  $('e3lab').style.opacity=ss(22.15,22.35,t).toFixed(2);
+  $('e3attr').style.opacity=ss(22.82,23.05,t).toFixed(2);
+  /* ---------- E4 ---------- */
+  cam(C.c4,lerp(-20,20,ss(24.18,34.42,t)),0,1);
+  const n4=$('e4num');
+  if(t>=24.7){
+    n4.style.opacity=ss(24.7,24.85,t).toFixed(2);
+    $('cnt4').textContent=Math.round(16*easeOutCubic(clamp((t-24.7)/0.6)));
+  } else n4.style.opacity='0';
+  $('e4lab').style.opacity=ss(24.7,24.9,t).toFixed(2);
+  $('e4t1').style.opacity=ss(26.5,26.7,t).toFixed(2);
+  $('e4t2').style.opacity=ss(27.48,27.68,t).toFixed(2);
+  $('e4t3').style.opacity=ss(28.34,28.54,t).toFixed(2);
+  $('e4t4').style.opacity=ss(29.46,29.66,t).toFixed(2);
+  $('e4term').style.opacity=ss(31.06,31.25,t).toFixed(2);
+  $('e4agent').style.opacity=ss(32.74,32.95,t).toFixed(2);
+  $('e4cta').style.opacity=ss(30.3,30.55,t).toFixed(2);
+  /* ---------- E5 ---------- */
+  cam(C.c5,0,0,1+0.05*ss(34.82,36.24,t));
+  const st5=$('e5stamp');
+  if(t>=34.82){
+    st5.style.opacity=ss(34.82,34.86,t).toFixed(2);
+    const sc=lerp(2.4,1,easeOutCubic(ss(34.82,34.96,t)));
+    let dx=0,dy=0;
+    if(t<35.35){dx=9*Math.sin((t-34.82)*70)*Math.exp(-(t-34.82)*14);dy=7*Math.sin((t-34.82)*63+1)*Math.exp(-(t-34.82)*14);}
+    st5.style.transform='translateX(-50%) rotate(-6deg) scale('+sc.toFixed(3)+') translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+  } else st5.style.opacity='0';
+  $('e5pct').style.opacity=ss(36.24,36.45,t).toFixed(2);
+  $('e5lab').style.opacity=ss(36.96,37.2,t).toFixed(2);
+  $('e5psd').style.opacity=ss(38.86,39.1,t).toFixed(2);
+  $('e5psd').style.transform='translateY('+((1-ss(38.86,39.1,t))*30).toFixed(0)+'px)';
+  $('e5attr').style.opacity=ss(40.3,40.55,t).toFixed(2);
+  /* ---------- E6 ---------- */
+  cam(C.c6,lerp(20,-20,ss(41.86,52.44,t)),0,1);
+  $('e6name').style.opacity=ss(41.86,42.1,t).toFixed(2);
+  $('e6pod').style.opacity=ss(43.12,43.35,t).toFixed(2);
+  $('e6q1').style.opacity=ss(44.14,44.35,t).toFixed(2);
+  $('e6q1').style.transform='translateY('+((1-ss(44.14,44.35,t))*30).toFixed(0)+'px)';
+  $('e6vs').style.opacity=ss(49.28,49.5,t).toFixed(2);
+  $('e6q2').style.opacity=ss(50.08,50.3,t).toFixed(2);
+  $('e6q2').style.transform='translateY('+((1-ss(50.08,50.3,t))*30).toFixed(0)+'px)';
+  $('e6attr').style.opacity=ss(51.28,51.5,t).toFixed(2);
+  /* ---------- E7 ---------- */
+  cam(C.c7,0,0,lerp(1.06,1.0,ss(52.44,57.14,t)));
+  $('e7num').style.opacity=ss(52.44,52.65,t).toFixed(2);
+  $('e7lab').style.opacity=ss(53.06,53.25,t).toFixed(2);
+  $('e7attr').style.opacity=ss(53.06,53.3,t).toFixed(2);
+  $('e7but').style.opacity=ss(54.68,54.9,t).toFixed(2);
+  const q7=$('e7q');
+  if(t>=56.34){
+    q7.style.opacity=ss(56.34,56.5,t).toFixed(2);
+    q7.style.transform='scale('+(0.92+0.08*easeOutBack(ss(56.34,56.65,t))).toFixed(3)+')';
+  } else q7.style.opacity='0';
+  $('e7cta').style.opacity=ss(57.14,57.35,t).toFixed(2);
+}
+window.setTime=setTime;
+(function(){
+  const m=location.hash.match(/t=([\d.]+)/);
+  setTime(m?parseFloat(m[1]):0);
+})();
+</script></body></html>

@@ -1,0 +1,1533 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Cuarenta",
+      "start": 0.0,
+      "end": 0.569
+    },
+    {
+      "word": "y",
+      "start": 0.569,
+      "end": 0.64
+    },
+    {
+      "word": "cuatro",
+      "start": 0.64,
+      "end": 1.067
+    },
+    {
+      "word": "mil",
+      "start": 1.067,
+      "end": 1.281
+    },
+    {
+      "word": "seiscientos",
+      "start": 1.281,
+      "end": 2.063
+    },
+    {
+      "word": "cuarenta",
+      "start": 2.063,
+      "end": 2.633
+    },
+    {
+      "word": "y",
+      "start": 2.633,
+      "end": 2.704
+    },
+    {
+      "word": "nueve",
+      "start": 2.704,
+      "end": 3.06
+    },
+    {
+      "word": "estrellas",
+      "start": 3.06,
+      "end": 3.7
+    },
+    {
+      "word": "en",
+      "start": 3.7,
+      "end": 4.0
+    },
+    {
+      "word": "once",
+      "start": 4.0,
+      "end": 4.26
+    },
+    {
+      "word": "días.",
+      "start": 4.26,
+      "end": 4.62
+    },
+    {
+      "word": "Se",
+      "start": 5.26,
+      "end": 5.62
+    },
+    {
+      "word": "llama",
+      "start": 5.62,
+      "end": 5.86
+    },
+    {
+      "word": "PhotoCraft:",
+      "start": 5.86,
+      "end": 6.7
+    },
+    {
+      "word": "un",
+      "start": 7.16,
+      "end": 7.42
+    },
+    {
+      "word": "clon",
+      "start": 7.42,
+      "end": 7.68
+    },
+    {
+      "word": "de",
+      "start": 7.68,
+      "end": 7.86
+    },
+    {
+      "word": "Photoshop,",
+      "start": 7.86,
+      "end": 8.26
+    },
+    {
+      "word": "gratis,",
+      "start": 8.26,
+      "end": 9.3
+    },
+    {
+      "word": "de",
+      "start": 9.3,
+      "end": 9.74
+    },
+    {
+      "word": "código",
+      "start": 9.74,
+      "end": 10.0
+    },
+    {
+      "word": "abierto",
+      "start": 10.0,
+      "end": 10.4
+    },
+    {
+      "word": "y",
+      "start": 10.4,
+      "end": 10.8
+    },
+    {
+      "word": "en",
+      "start": 10.8,
+      "end": 10.96
+    },
+    {
+      "word": "Rust",
+      "start": 10.96,
+      "end": 11.28
+    },
+    {
+      "word": "puro.",
+      "start": 11.28,
+      "end": 11.78
+    },
+    {
+      "word": "Corre",
+      "start": 12.24,
+      "end": 12.68
+    },
+    {
+      "word": "en",
+      "start": 12.68,
+      "end": 12.78
+    },
+    {
+      "word": "tu",
+      "start": 12.78,
+      "end": 12.84
+    },
+    {
+      "word": "navegador,",
+      "start": 12.84,
+      "end": 13.26
+    },
+    {
+      "word": "sin",
+      "start": 13.26,
+      "end": 13.7
+    },
+    {
+      "word": "instalar",
+      "start": 13.7,
+      "end": 14.16
+    },
+    {
+      "word": "nada.",
+      "start": 14.16,
+      "end": 14.54
+    },
+    {
+      "word": "Lo",
+      "start": 15.16,
+      "end": 15.44
+    },
+    {
+      "word": "hizo",
+      "start": 15.44,
+      "end": 15.64
+    },
+    {
+      "word": "Brandon",
+      "start": 15.64,
+      "end": 16.0
+    },
+    {
+      "word": "Thomas",
+      "start": 16.0,
+      "end": 16.38
+    },
+    {
+      "word": "con",
+      "start": 16.38,
+      "end": 16.7
+    },
+    {
+      "word": "Claude",
+      "start": 16.7,
+      "end": 16.98
+    },
+    {
+      "word": "Opus",
+      "start": 16.98,
+      "end": 17.48
+    },
+    {
+      "word": "cinco",
+      "start": 17.48,
+      "end": 17.92
+    },
+    {
+      "word": "punto",
+      "start": 17.92,
+      "end": 18.229
+    },
+    {
+      "word": "cinco.",
+      "start": 18.229,
+      "end": 18.6
+    },
+    {
+      "word": "Escrito",
+      "start": 19.06,
+      "end": 19.48
+    },
+    {
+      "word": "por",
+      "start": 19.48,
+      "end": 19.78
+    },
+    {
+      "word": "la",
+      "start": 19.78,
+      "end": 19.9
+    },
+    {
+      "word": "inteligencia",
+      "start": 19.9,
+      "end": 20.4
+    },
+    {
+      "word": "artificial,",
+      "start": 20.4,
+      "end": 20.88
+    },
+    {
+      "word": "con",
+      "start": 20.88,
+      "end": 21.54
+    },
+    {
+      "word": "mil",
+      "start": 21.54,
+      "end": 21.743
+    },
+    {
+      "word": "cuatro",
+      "start": 21.743,
+      "end": 22.149
+    },
+    {
+      "word": "pull",
+      "start": 22.149,
+      "end": 22.42
+    },
+    {
+      "word": "requests",
+      "start": 22.42,
+      "end": 22.82
+    },
+    {
+      "word": "fusionados.",
+      "start": 22.82,
+      "end": 23.74
+    },
+    {
+      "word": "Son",
+      "start": 24.18,
+      "end": 24.7
+    },
+    {
+      "word": "dieciséis",
+      "start": 24.7,
+      "end": 25.22
+    },
+    {
+      "word": "aplicaciones:",
+      "start": 25.22,
+      "end": 25.92
+    },
+    {
+      "word": "Photoshop,",
+      "start": 26.5,
+      "end": 26.86
+    },
+    {
+      "word": "Premiere,",
+      "start": 27.48,
+      "end": 27.72
+    },
+    {
+      "word": "Illustrator,",
+      "start": 28.34,
+      "end": 28.84
+    },
+    {
+      "word": "Lightroom.",
+      "start": 29.46,
+      "end": 29.84
+    },
+    {
+      "word": "Cada",
+      "start": 30.3,
+      "end": 30.74
+    },
+    {
+      "word": "una",
+      "start": 30.74,
+      "end": 30.94
+    },
+    {
+      "word": "se",
+      "start": 30.94,
+      "end": 31.06
+    },
+    {
+      "word": "conecta",
+      "start": 31.06,
+      "end": 31.42
+    },
+    {
+      "word": "a",
+      "start": 31.42,
+      "end": 31.5
+    },
+    {
+      "word": "Claude",
+      "start": 31.5,
+      "end": 31.7
+    },
+    {
+      "word": "Code,",
+      "start": 31.7,
+      "end": 32.04
+    },
+    {
+      "word": "y",
+      "start": 32.04,
+      "end": 32.58
+    },
+    {
+      "word": "un",
+      "start": 32.58,
+      "end": 32.74
+    },
+    {
+      "word": "agente",
+      "start": 32.74,
+      "end": 32.96
+    },
+    {
+      "word": "la",
+      "start": 32.96,
+      "end": 33.12
+    },
+    {
+      "word": "maneja",
+      "start": 33.12,
+      "end": 33.42
+    },
+    {
+      "word": "con",
+      "start": 33.42,
+      "end": 33.58
+    },
+    {
+      "word": "un",
+      "start": 33.58,
+      "end": 33.68
+    },
+    {
+      "word": "clic.",
+      "start": 33.68,
+      "end": 33.88
+    },
+    {
+      "word": "Pero",
+      "start": 34.42,
+      "end": 34.68
+    },
+    {
+      "word": "es",
+      "start": 34.68,
+      "end": 34.82
+    },
+    {
+      "word": "alfa",
+      "start": 34.82,
+      "end": 35.06
+    },
+    {
+      "word": "temprana.",
+      "start": 35.06,
+      "end": 35.48
+    },
+    {
+      "word": "Solo",
+      "start": 35.9,
+      "end": 36.12
+    },
+    {
+      "word": "el",
+      "start": 36.12,
+      "end": 36.24
+    },
+    {
+      "word": "cuarenta",
+      "start": 36.24,
+      "end": 36.491
+    },
+    {
+      "word": "y",
+      "start": 36.491,
+      "end": 36.523
+    },
+    {
+      "word": "cinco",
+      "start": 36.523,
+      "end": 36.68
+    },
+    {
+      "word": "por",
+      "start": 36.68,
+      "end": 36.773
+    },
+    {
+      "word": "ciento",
+      "start": 36.773,
+      "end": 36.96
+    },
+    {
+      "word": "sirve",
+      "start": 36.96,
+      "end": 37.42
+    },
+    {
+      "word": "para",
+      "start": 37.42,
+      "end": 37.6
+    },
+    {
+      "word": "trabajo",
+      "start": 37.6,
+      "end": 37.92
+    },
+    {
+      "word": "real,",
+      "start": 37.92,
+      "end": 38.18
+    },
+    {
+      "word": "y",
+      "start": 38.18,
+      "end": 38.72
+    },
+    {
+      "word": "sus",
+      "start": 38.72,
+      "end": 38.86
+    },
+    {
+      "word": "PSD",
+      "start": 38.86,
+      "end": 39.36
+    },
+    {
+      "word": "aún",
+      "start": 39.36,
+      "end": 39.66
+    },
+    {
+      "word": "no",
+      "start": 39.66,
+      "end": 39.86
+    },
+    {
+      "word": "los",
+      "start": 39.86,
+      "end": 39.98
+    },
+    {
+      "word": "acepta",
+      "start": 39.98,
+      "end": 40.3
+    },
+    {
+      "word": "Photoshop",
+      "start": 40.3,
+      "end": 40.68
+    },
+    {
+      "word": "de",
+      "start": 40.68,
+      "end": 40.82
+    },
+    {
+      "word": "forma",
+      "start": 40.82,
+      "end": 41.02
+    },
+    {
+      "word": "fiable.",
+      "start": 41.02,
+      "end": 41.38
+    },
+    {
+      "word": "Chamath",
+      "start": 41.86,
+      "end": 42.324
+    },
+    {
+      "word": "Palihapitiya",
+      "start": 42.324,
+      "end": 43.12
+    },
+    {
+      "word": "dijo",
+      "start": 43.12,
+      "end": 43.7
+    },
+    {
+      "word": "que",
+      "start": 43.7,
+      "end": 43.84
+    },
+    {
+      "word": "la",
+      "start": 43.84,
+      "end": 43.94
+    },
+    {
+      "word": "gente",
+      "start": 43.94,
+      "end": 44.14
+    },
+    {
+      "word": "decompiló",
+      "start": 44.14,
+      "end": 44.68
+    },
+    {
+      "word": "los",
+      "start": 44.68,
+      "end": 44.82
+    },
+    {
+      "word": "productos",
+      "start": 44.82,
+      "end": 45.12
+    },
+    {
+      "word": "de",
+      "start": 45.12,
+      "end": 45.36
+    },
+    {
+      "word": "Adobe,",
+      "start": 45.36,
+      "end": 45.6
+    },
+    {
+      "word": "y",
+      "start": 45.6,
+      "end": 46.1
+    },
+    {
+      "word": "que",
+      "start": 46.1,
+      "end": 46.2
+    },
+    {
+      "word": "su",
+      "start": 46.2,
+      "end": 46.34
+    },
+    {
+      "word": "propiedad",
+      "start": 46.34,
+      "end": 46.7
+    },
+    {
+      "word": "intelectual",
+      "start": 46.7,
+      "end": 47.2
+    },
+    {
+      "word": "quedó",
+      "start": 47.2,
+      "end": 47.72
+    },
+    {
+      "word": "sin",
+      "start": 47.72,
+      "end": 47.88
+    },
+    {
+      "word": "valor.",
+      "start": 47.88,
+      "end": 48.16
+    },
+    {
+      "word": "El",
+      "start": 48.84,
+      "end": 49.06
+    },
+    {
+      "word": "proyecto",
+      "start": 49.06,
+      "end": 49.28
+    },
+    {
+      "word": "responde:",
+      "start": 49.28,
+      "end": 49.88
+    },
+    {
+      "word": "construcción",
+      "start": 50.08,
+      "end": 50.52
+    },
+    {
+      "word": "limpia,",
+      "start": 50.52,
+      "end": 50.92
+    },
+    {
+      "word": "nunca",
+      "start": 50.92,
+      "end": 51.28
+    },
+    {
+      "word": "copiaron",
+      "start": 51.28,
+      "end": 51.7
+    },
+    {
+      "word": "el",
+      "start": 51.7,
+      "end": 51.82
+    },
+    {
+      "word": "código.",
+      "start": 51.82,
+      "end": 52.04
+    },
+    {
+      "word": "Ochenta",
+      "start": 52.44,
+      "end": 52.875
+    },
+    {
+      "word": "mil",
+      "start": 52.875,
+      "end": 53.061
+    },
+    {
+      "word": "estrellas",
+      "start": 53.061,
+      "end": 53.62
+    },
+    {
+      "word": "no",
+      "start": 53.62,
+      "end": 53.86
+    },
+    {
+      "word": "mienten,",
+      "start": 53.86,
+      "end": 54.26
+    },
+    {
+      "word": "pero",
+      "start": 54.42,
+      "end": 54.58
+    },
+    {
+      "word": "el",
+      "start": 54.58,
+      "end": 54.68
+    },
+    {
+      "word": "cuarenta",
+      "start": 54.68,
+      "end": 54.966
+    },
+    {
+      "word": "y",
+      "start": 54.966,
+      "end": 55.001
+    },
+    {
+      "word": "cinco",
+      "start": 55.001,
+      "end": 55.18
+    },
+    {
+      "word": "por",
+      "start": 55.18,
+      "end": 55.273
+    },
+    {
+      "word": "ciento",
+      "start": 55.273,
+      "end": 55.46
+    },
+    {
+      "word": "tampoco.",
+      "start": 55.46,
+      "end": 55.9
+    },
+    {
+      "word": "¿Photoshop",
+      "start": 56.34,
+      "end": 56.76
+    },
+    {
+      "word": "o",
+      "start": 56.76,
+      "end": 57.14
+    },
+    {
+      "word": "PhotoCraft?",
+      "start": 57.14,
+      "end": 57.62
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Cuarenta y cuatro mil seiscientos cuarenta y nueve estrellas en once días.",
+      "start": 0.0,
+      "end": 4.62,
+      "words": [
+        {
+          "word": "Cuarenta",
+          "start": 0.0,
+          "end": 0.569
+        },
+        {
+          "word": "y",
+          "start": 0.569,
+          "end": 0.64
+        },
+        {
+          "word": "cuatro",
+          "start": 0.64,
+          "end": 1.067
+        },
+        {
+          "word": "mil",
+          "start": 1.067,
+          "end": 1.281
+        },
+        {
+          "word": "seiscientos",
+          "start": 1.281,
+          "end": 2.063
+        },
+        {
+          "word": "cuarenta",
+          "start": 2.063,
+          "end": 2.633
+        },
+        {
+          "word": "y",
+          "start": 2.633,
+          "end": 2.704
+        },
+        {
+          "word": "nueve",
+          "start": 2.704,
+          "end": 3.06
+        },
+        {
+          "word": "estrellas",
+          "start": 3.06,
+          "end": 3.7
+        },
+        {
+          "word": "en",
+          "start": 3.7,
+          "end": 4.0
+        },
+        {
+          "word": "once",
+          "start": 4.0,
+          "end": 4.26
+        },
+        {
+          "word": "días.",
+          "start": 4.26,
+          "end": 4.62
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Se llama PhotoCraft: un clon de Photoshop, gratis, de código abierto y en Rust puro. Corre en tu navegador, sin instalar nada.",
+      "start": 5.26,
+      "end": 14.54,
+      "words": [
+        {
+          "word": "Se",
+          "start": 5.26,
+          "end": 5.62
+        },
+        {
+          "word": "llama",
+          "start": 5.62,
+          "end": 5.86
+        },
+        {
+          "word": "PhotoCraft:",
+          "start": 5.86,
+          "end": 6.7
+        },
+        {
+          "word": "un",
+          "start": 7.16,
+          "end": 7.42
+        },
+        {
+          "word": "clon",
+          "start": 7.42,
+          "end": 7.68
+        },
+        {
+          "word": "de",
+          "start": 7.68,
+          "end": 7.86
+        },
+        {
+          "word": "Photoshop,",
+          "start": 7.86,
+          "end": 8.26
+        },
+        {
+          "word": "gratis,",
+          "start": 8.26,
+          "end": 9.3
+        },
+        {
+          "word": "de",
+          "start": 9.3,
+          "end": 9.74
+        },
+        {
+          "word": "código",
+          "start": 9.74,
+          "end": 10.0
+        },
+        {
+          "word": "abierto",
+          "start": 10.0,
+          "end": 10.4
+        },
+        {
+          "word": "y",
+          "start": 10.4,
+          "end": 10.8
+        },
+        {
+          "word": "en",
+          "start": 10.8,
+          "end": 10.96
+        },
+        {
+          "word": "Rust",
+          "start": 10.96,
+          "end": 11.28
+        },
+        {
+          "word": "puro.",
+          "start": 11.28,
+          "end": 11.78
+        },
+        {
+          "word": "Corre",
+          "start": 12.24,
+          "end": 12.68
+        },
+        {
+          "word": "en",
+          "start": 12.68,
+          "end": 12.78
+        },
+        {
+          "word": "tu",
+          "start": 12.78,
+          "end": 12.84
+        },
+        {
+          "word": "navegador,",
+          "start": 12.84,
+          "end": 13.26
+        },
+        {
+          "word": "sin",
+          "start": 13.26,
+          "end": 13.7
+        },
+        {
+          "word": "instalar",
+          "start": 13.7,
+          "end": 14.16
+        },
+        {
+          "word": "nada.",
+          "start": 14.16,
+          "end": 14.54
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Lo hizo Brandon Thomas con Claude Opus cinco punto cinco. Escrito por la inteligencia artificial, con mil cuatro pull requests fusionados.",
+      "start": 15.16,
+      "end": 23.74,
+      "words": [
+        {
+          "word": "Lo",
+          "start": 15.16,
+          "end": 15.44
+        },
+        {
+          "word": "hizo",
+          "start": 15.44,
+          "end": 15.64
+        },
+        {
+          "word": "Brandon",
+          "start": 15.64,
+          "end": 16.0
+        },
+        {
+          "word": "Thomas",
+          "start": 16.0,
+          "end": 16.38
+        },
+        {
+          "word": "con",
+          "start": 16.38,
+          "end": 16.7
+        },
+        {
+          "word": "Claude",
+          "start": 16.7,
+          "end": 16.98
+        },
+        {
+          "word": "Opus",
+          "start": 16.98,
+          "end": 17.48
+        },
+        {
+          "word": "cinco",
+          "start": 17.48,
+          "end": 17.92
+        },
+        {
+          "word": "punto",
+          "start": 17.92,
+          "end": 18.229
+        },
+        {
+          "word": "cinco.",
+          "start": 18.229,
+          "end": 18.6
+        },
+        {
+          "word": "Escrito",
+          "start": 19.06,
+          "end": 19.48
+        },
+        {
+          "word": "por",
+          "start": 19.48,
+          "end": 19.78
+        },
+        {
+          "word": "la",
+          "start": 19.78,
+          "end": 19.9
+        },
+        {
+          "word": "inteligencia",
+          "start": 19.9,
+          "end": 20.4
+        },
+        {
+          "word": "artificial,",
+          "start": 20.4,
+          "end": 20.88
+        },
+        {
+          "word": "con",
+          "start": 20.88,
+          "end": 21.54
+        },
+        {
+          "word": "mil",
+          "start": 21.54,
+          "end": 21.743
+        },
+        {
+          "word": "cuatro",
+          "start": 21.743,
+          "end": 22.149
+        },
+        {
+          "word": "pull",
+          "start": 22.149,
+          "end": 22.42
+        },
+        {
+          "word": "requests",
+          "start": 22.42,
+          "end": 22.82
+        },
+        {
+          "word": "fusionados.",
+          "start": 22.82,
+          "end": 23.74
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Son dieciséis aplicaciones: Photoshop, Premiere, Illustrator, Lightroom. Cada una se conecta a Claude Code, y un agente la maneja con un clic.",
+      "start": 24.18,
+      "end": 33.88,
+      "words": [
+        {
+          "word": "Son",
+          "start": 24.18,
+          "end": 24.7
+        },
+        {
+          "word": "dieciséis",
+          "start": 24.7,
+          "end": 25.22
+        },
+        {
+          "word": "aplicaciones:",
+          "start": 25.22,
+          "end": 25.92
+        },
+        {
+          "word": "Photoshop,",
+          "start": 26.5,
+          "end": 26.86
+        },
+        {
+          "word": "Premiere,",
+          "start": 27.48,
+          "end": 27.72
+        },
+        {
+          "word": "Illustrator,",
+          "start": 28.34,
+          "end": 28.84
+        },
+        {
+          "word": "Lightroom.",
+          "start": 29.46,
+          "end": 29.84
+        },
+        {
+          "word": "Cada",
+          "start": 30.3,
+          "end": 30.74
+        },
+        {
+          "word": "una",
+          "start": 30.74,
+          "end": 30.94
+        },
+        {
+          "word": "se",
+          "start": 30.94,
+          "end": 31.06
+        },
+        {
+          "word": "conecta",
+          "start": 31.06,
+          "end": 31.42
+        },
+        {
+          "word": "a",
+          "start": 31.42,
+          "end": 31.5
+        },
+        {
+          "word": "Claude",
+          "start": 31.5,
+          "end": 31.7
+        },
+        {
+          "word": "Code,",
+          "start": 31.7,
+          "end": 32.04
+        },
+        {
+          "word": "y",
+          "start": 32.04,
+          "end": 32.58
+        },
+        {
+          "word": "un",
+          "start": 32.58,
+          "end": 32.74
+        },
+        {
+          "word": "agente",
+          "start": 32.74,
+          "end": 32.96
+        },
+        {
+          "word": "la",
+          "start": 32.96,
+          "end": 33.12
+        },
+        {
+          "word": "maneja",
+          "start": 33.12,
+          "end": 33.42
+        },
+        {
+          "word": "con",
+          "start": 33.42,
+          "end": 33.58
+        },
+        {
+          "word": "un",
+          "start": 33.58,
+          "end": 33.68
+        },
+        {
+          "word": "clic.",
+          "start": 33.68,
+          "end": 33.88
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Pero es alfa temprana. Solo el cuarenta y cinco por ciento sirve para trabajo real, y sus PSD aún no los acepta Photoshop de forma fiable.",
+      "start": 34.42,
+      "end": 41.38,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 34.42,
+          "end": 34.68
+        },
+        {
+          "word": "es",
+          "start": 34.68,
+          "end": 34.82
+        },
+        {
+          "word": "alfa",
+          "start": 34.82,
+          "end": 35.06
+        },
+        {
+          "word": "temprana.",
+          "start": 35.06,
+          "end": 35.48
+        },
+        {
+          "word": "Solo",
+          "start": 35.9,
+          "end": 36.12
+        },
+        {
+          "word": "el",
+          "start": 36.12,
+          "end": 36.24
+        },
+        {
+          "word": "cuarenta",
+          "start": 36.24,
+          "end": 36.491
+        },
+        {
+          "word": "y",
+          "start": 36.491,
+          "end": 36.523
+        },
+        {
+          "word": "cinco",
+          "start": 36.523,
+          "end": 36.68
+        },
+        {
+          "word": "por",
+          "start": 36.68,
+          "end": 36.773
+        },
+        {
+          "word": "ciento",
+          "start": 36.773,
+          "end": 36.96
+        },
+        {
+          "word": "sirve",
+          "start": 36.96,
+          "end": 37.42
+        },
+        {
+          "word": "para",
+          "start": 37.42,
+          "end": 37.6
+        },
+        {
+          "word": "trabajo",
+          "start": 37.6,
+          "end": 37.92
+        },
+        {
+          "word": "real,",
+          "start": 37.92,
+          "end": 38.18
+        },
+        {
+          "word": "y",
+          "start": 38.18,
+          "end": 38.72
+        },
+        {
+          "word": "sus",
+          "start": 38.72,
+          "end": 38.86
+        },
+        {
+          "word": "PSD",
+          "start": 38.86,
+          "end": 39.36
+        },
+        {
+          "word": "aún",
+          "start": 39.36,
+          "end": 39.66
+        },
+        {
+          "word": "no",
+          "start": 39.66,
+          "end": 39.86
+        },
+        {
+          "word": "los",
+          "start": 39.86,
+          "end": 39.98
+        },
+        {
+          "word": "acepta",
+          "start": 39.98,
+          "end": 40.3
+        },
+        {
+          "word": "Photoshop",
+          "start": 40.3,
+          "end": 40.68
+        },
+        {
+          "word": "de",
+          "start": 40.68,
+          "end": 40.82
+        },
+        {
+          "word": "forma",
+          "start": 40.82,
+          "end": 41.02
+        },
+        {
+          "word": "fiable.",
+          "start": 41.02,
+          "end": 41.38
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Chamath Palihapitiya dijo que la gente decompiló los productos de Adobe, y que su propiedad intelectual quedó sin valor. El proyecto responde: construcción limpia, nunca copiaron el código.",
+      "start": 41.86,
+      "end": 52.04,
+      "words": [
+        {
+          "word": "Chamath",
+          "start": 41.86,
+          "end": 42.324
+        },
+        {
+          "word": "Palihapitiya",
+          "start": 42.324,
+          "end": 43.12
+        },
+        {
+          "word": "dijo",
+          "start": 43.12,
+          "end": 43.7
+        },
+        {
+          "word": "que",
+          "start": 43.7,
+          "end": 43.84
+        },
+        {
+          "word": "la",
+          "start": 43.84,
+          "end": 43.94
+        },
+        {
+          "word": "gente",
+          "start": 43.94,
+          "end": 44.14
+        },
+        {
+          "word": "decompiló",
+          "start": 44.14,
+          "end": 44.68
+        },
+        {
+          "word": "los",
+          "start": 44.68,
+          "end": 44.82
+        },
+        {
+          "word": "productos",
+          "start": 44.82,
+          "end": 45.12
+        },
+        {
+          "word": "de",
+          "start": 45.12,
+          "end": 45.36
+        },
+        {
+          "word": "Adobe,",
+          "start": 45.36,
+          "end": 45.6
+        },
+        {
+          "word": "y",
+          "start": 45.6,
+          "end": 46.1
+        },
+        {
+          "word": "que",
+          "start": 46.1,
+          "end": 46.2
+        },
+        {
+          "word": "su",
+          "start": 46.2,
+          "end": 46.34
+        },
+        {
+          "word": "propiedad",
+          "start": 46.34,
+          "end": 46.7
+        },
+        {
+          "word": "intelectual",
+          "start": 46.7,
+          "end": 47.2
+        },
+        {
+          "word": "quedó",
+          "start": 47.2,
+          "end": 47.72
+        },
+        {
+          "word": "sin",
+          "start": 47.72,
+          "end": 47.88
+        },
+        {
+          "word": "valor.",
+          "start": 47.88,
+          "end": 48.16
+        },
+        {
+          "word": "El",
+          "start": 48.84,
+          "end": 49.06
+        },
+        {
+          "word": "proyecto",
+          "start": 49.06,
+          "end": 49.28
+        },
+        {
+          "word": "responde:",
+          "start": 49.28,
+          "end": 49.88
+        },
+        {
+          "word": "construcción",
+          "start": 50.08,
+          "end": 50.52
+        },
+        {
+          "word": "limpia,",
+          "start": 50.52,
+          "end": 50.92
+        },
+        {
+          "word": "nunca",
+          "start": 50.92,
+          "end": 51.28
+        },
+        {
+          "word": "copiaron",
+          "start": 51.28,
+          "end": 51.7
+        },
+        {
+          "word": "el",
+          "start": 51.7,
+          "end": 51.82
+        },
+        {
+          "word": "código.",
+          "start": 51.82,
+          "end": 52.04
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Ochenta mil estrellas no mienten, pero el cuarenta y cinco por ciento tampoco. ¿Photoshop o PhotoCraft?",
+      "start": 52.44,
+      "end": 57.62,
+      "words": [
+        {
+          "word": "Ochenta",
+          "start": 52.44,
+          "end": 52.875
+        },
+        {
+          "word": "mil",
+          "start": 52.875,
+          "end": 53.061
+        },
+        {
+          "word": "estrellas",
+          "start": 53.061,
+          "end": 53.62
+        },
+        {
+          "word": "no",
+          "start": 53.62,
+          "end": 53.86
+        },
+        {
+          "word": "mienten,",
+          "start": 53.86,
+          "end": 54.26
+        },
+        {
+          "word": "pero",
+          "start": 54.42,
+          "end": 54.58
+        },
+        {
+          "word": "el",
+          "start": 54.58,
+          "end": 54.68
+        },
+        {
+          "word": "cuarenta",
+          "start": 54.68,
+          "end": 54.966
+        },
+        {
+          "word": "y",
+          "start": 54.966,
+          "end": 55.001
+        },
+        {
+          "word": "cinco",
+          "start": 55.001,
+          "end": 55.18
+        },
+        {
+          "word": "por",
+          "start": 55.18,
+          "end": 55.273
+        },
+        {
+          "word": "ciento",
+          "start": 55.273,
+          "end": 55.46
+        },
+        {
+          "word": "tampoco.",
+          "start": 55.46,
+          "end": 55.9
+        },
+        {
+          "word": "¿Photoshop",
+          "start": 56.34,
+          "end": 56.76
+        },
+        {
+          "word": "o",
+          "start": 56.76,
+          "end": 57.14
+        },
+        {
+          "word": "PhotoCraft?",
+          "start": 57.14,
+          "end": 57.62
+        }
+      ]
+    }
+  ]
+}
