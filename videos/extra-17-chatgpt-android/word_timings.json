@@ -1,0 +1,2661 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "ChatGPT",
+      "start": 0.0,
+      "end": 0.6
+    },
+    {
+      "word": "quiere",
+      "start": 0.6,
+      "end": 0.88
+    },
+    {
+      "word": "seis",
+      "start": 0.88,
+      "end": 1.18
+    },
+    {
+      "word": "permisos",
+      "start": 1.18,
+      "end": 1.62
+    },
+    {
+      "word": "en",
+      "start": 1.62,
+      "end": 1.74
+    },
+    {
+      "word": "tu",
+      "start": 1.74,
+      "end": 1.84
+    },
+    {
+      "word": "teléfono.",
+      "start": 1.84,
+      "end": 2.22
+    },
+    {
+      "word": "Llamar",
+      "start": 2.68,
+      "end": 3.1
+    },
+    {
+      "word": "por",
+      "start": 3.1,
+      "end": 3.28
+    },
+    {
+      "word": "ti,",
+      "start": 3.28,
+      "end": 3.46
+    },
+    {
+      "word": "leer",
+      "start": 3.86,
+      "end": 4.12
+    },
+    {
+      "word": "tus",
+      "start": 4.12,
+      "end": 4.34
+    },
+    {
+      "word": "mensajes",
+      "start": 4.34,
+      "end": 4.76
+    },
+    {
+      "word": "y",
+      "start": 4.76,
+      "end": 5.16
+    },
+    {
+      "word": "ver",
+      "start": 5.16,
+      "end": 5.32
+    },
+    {
+      "word": "tu",
+      "start": 5.32,
+      "end": 5.46
+    },
+    {
+      "word": "pantalla.",
+      "start": 5.46,
+      "end": 5.86
+    },
+    {
+      "word": "Y",
+      "start": 6.42,
+      "end": 6.66
+    },
+    {
+      "word": "no",
+      "start": 6.66,
+      "end": 6.8
+    },
+    {
+      "word": "es",
+      "start": 6.8,
+      "end": 6.92
+    },
+    {
+      "word": "un",
+      "start": 6.92,
+      "end": 7.02
+    },
+    {
+      "word": "rumor,",
+      "start": 7.02,
+      "end": 7.3
+    },
+    {
+      "word": "lo",
+      "start": 7.8,
+      "end": 7.9
+    },
+    {
+      "word": "encontraron",
+      "start": 7.9,
+      "end": 8.54
+    },
+    {
+      "word": "en",
+      "start": 8.54,
+      "end": 8.64
+    },
+    {
+      "word": "el",
+      "start": 8.64,
+      "end": 8.78
+    },
+    {
+      "word": "código",
+      "start": 8.78,
+      "end": 9.0
+    },
+    {
+      "word": "de",
+      "start": 9.0,
+      "end": 9.2
+    },
+    {
+      "word": "su",
+      "start": 9.2,
+      "end": 9.34
+    },
+    {
+      "word": "propia",
+      "start": 9.34,
+      "end": 9.64
+    },
+    {
+      "word": "app.",
+      "start": 9.64,
+      "end": 9.88
+    },
+    {
+      "word": "El",
+      "start": 10.4,
+      "end": 10.6
+    },
+    {
+      "word": "veintisiete",
+      "start": 10.6,
+      "end": 11.02
+    },
+    {
+      "word": "de",
+      "start": 11.02,
+      "end": 11.22
+    },
+    {
+      "word": "noviembre,",
+      "start": 11.22,
+      "end": 11.64
+    },
+    {
+      "word": "Android",
+      "start": 12.06,
+      "end": 12.32
+    },
+    {
+      "word": "Authority",
+      "start": 12.32,
+      "end": 12.72
+    },
+    {
+      "word": "revisó",
+      "start": 12.72,
+      "end": 13.48
+    },
+    {
+      "word": "el",
+      "start": 13.48,
+      "end": 13.56
+    },
+    {
+      "word": "código",
+      "start": 13.56,
+      "end": 13.74
+    },
+    {
+      "word": "de",
+      "start": 13.74,
+      "end": 13.94
+    },
+    {
+      "word": "la",
+      "start": 13.94,
+      "end": 14.04
+    },
+    {
+      "word": "app",
+      "start": 14.04,
+      "end": 14.2
+    },
+    {
+      "word": "de",
+      "start": 14.2,
+      "end": 14.3
+    },
+    {
+      "word": "ChatGPT",
+      "start": 14.3,
+      "end": 14.88
+    },
+    {
+      "word": "para",
+      "start": 14.88,
+      "end": 15.06
+    },
+    {
+      "word": "Android.",
+      "start": 15.06,
+      "end": 15.4
+    },
+    {
+      "word": "Ahí",
+      "start": 15.98,
+      "end": 16.2
+    },
+    {
+      "word": "estaban",
+      "start": 16.2,
+      "end": 16.56
+    },
+    {
+      "word": "las",
+      "start": 16.56,
+      "end": 16.72
+    },
+    {
+      "word": "pistas,",
+      "start": 16.72,
+      "end": 17.12
+    },
+    {
+      "word": "permisos",
+      "start": 17.52,
+      "end": 18.02
+    },
+    {
+      "word": "nuevos",
+      "start": 18.02,
+      "end": 18.24
+    },
+    {
+      "word": "que",
+      "start": 18.24,
+      "end": 18.54
+    },
+    {
+      "word": "la",
+      "start": 18.54,
+      "end": 18.7
+    },
+    {
+      "word": "app",
+      "start": 18.7,
+      "end": 18.9
+    },
+    {
+      "word": "todavía",
+      "start": 18.9,
+      "end": 19.2
+    },
+    {
+      "word": "no",
+      "start": 19.2,
+      "end": 19.52
+    },
+    {
+      "word": "usa.",
+      "start": 19.52,
+      "end": 19.74
+    },
+    {
+      "word": "¿Qué",
+      "start": 20.38,
+      "end": 20.48
+    },
+    {
+      "word": "podría",
+      "start": 20.48,
+      "end": 20.76
+    },
+    {
+      "word": "hacer?",
+      "start": 20.76,
+      "end": 21.04
+    },
+    {
+      "word": "Buscar",
+      "start": 21.76,
+      "end": 22.0
+    },
+    {
+      "word": "a",
+      "start": 22.0,
+      "end": 22.12
+    },
+    {
+      "word": "alguien",
+      "start": 22.12,
+      "end": 22.28
+    },
+    {
+      "word": "en",
+      "start": 22.28,
+      "end": 22.46
+    },
+    {
+      "word": "tus",
+      "start": 22.46,
+      "end": 22.54
+    },
+    {
+      "word": "contactos,",
+      "start": 22.54,
+      "end": 23.16
+    },
+    {
+      "word": "revisar",
+      "start": 23.48,
+      "end": 23.8
+    },
+    {
+      "word": "tus",
+      "start": 23.8,
+      "end": 23.92
+    },
+    {
+      "word": "llamadas",
+      "start": 23.92,
+      "end": 24.18
+    },
+    {
+      "word": "recientes,",
+      "start": 24.18,
+      "end": 24.66
+    },
+    {
+      "word": "llamar",
+      "start": 25.14,
+      "end": 25.52
+    },
+    {
+      "word": "cuando",
+      "start": 25.52,
+      "end": 25.66
+    },
+    {
+      "word": "se",
+      "start": 25.66,
+      "end": 25.84
+    },
+    {
+      "word": "lo",
+      "start": 25.84,
+      "end": 25.92
+    },
+    {
+      "word": "pidas,",
+      "start": 25.92,
+      "end": 26.18
+    },
+    {
+      "word": "leer",
+      "start": 26.7,
+      "end": 26.98
+    },
+    {
+      "word": "y",
+      "start": 26.98,
+      "end": 27.3
+    },
+    {
+      "word": "enviar",
+      "start": 27.3,
+      "end": 27.58
+    },
+    {
+      "word": "mensajes",
+      "start": 27.58,
+      "end": 27.94
+    },
+    {
+      "word": "de",
+      "start": 27.94,
+      "end": 28.12
+    },
+    {
+      "word": "texto.",
+      "start": 28.12,
+      "end": 28.38
+    },
+    {
+      "word": "Controlar",
+      "start": 28.38,
+      "end": 29.38
+    },
+    {
+      "word": "tu",
+      "start": 29.38,
+      "end": 29.5
+    },
+    {
+      "word": "música",
+      "start": 29.5,
+      "end": 29.88
+    },
+    {
+      "word": "y",
+      "start": 29.88,
+      "end": 30.3
+    },
+    {
+      "word": "ver",
+      "start": 30.3,
+      "end": 30.48
+    },
+    {
+      "word": "lo",
+      "start": 30.48,
+      "end": 30.6
+    },
+    {
+      "word": "que",
+      "start": 30.6,
+      "end": 30.72
+    },
+    {
+      "word": "hay",
+      "start": 30.72,
+      "end": 30.86
+    },
+    {
+      "word": "en",
+      "start": 30.86,
+      "end": 30.94
+    },
+    {
+      "word": "tu",
+      "start": 30.94,
+      "end": 31.04
+    },
+    {
+      "word": "pantalla.",
+      "start": 31.04,
+      "end": 31.34
+    },
+    {
+      "word": "Seis",
+      "start": 31.9,
+      "end": 32.22
+    },
+    {
+      "word": "funciones",
+      "start": 32.22,
+      "end": 32.62
+    },
+    {
+      "word": "en",
+      "start": 32.62,
+      "end": 32.76
+    },
+    {
+      "word": "total.",
+      "start": 32.76,
+      "end": 32.98
+    },
+    {
+      "word": "Esto",
+      "start": 33.7,
+      "end": 33.98
+    },
+    {
+      "word": "es",
+      "start": 33.98,
+      "end": 34.1
+    },
+    {
+      "word": "un",
+      "start": 34.1,
+      "end": 34.22
+    },
+    {
+      "word": "golpe",
+      "start": 34.22,
+      "end": 34.42
+    },
+    {
+      "word": "directo",
+      "start": 34.42,
+      "end": 34.86
+    },
+    {
+      "word": "a",
+      "start": 34.86,
+      "end": 34.94
+    },
+    {
+      "word": "Gemini,",
+      "start": 34.94,
+      "end": 35.26
+    },
+    {
+      "word": "que",
+      "start": 35.6,
+      "end": 35.78
+    },
+    {
+      "word": "hoy",
+      "start": 35.78,
+      "end": 35.94
+    },
+    {
+      "word": "es",
+      "start": 35.94,
+      "end": 36.22
+    },
+    {
+      "word": "el",
+      "start": 36.22,
+      "end": 36.32
+    },
+    {
+      "word": "asistente",
+      "start": 36.32,
+      "end": 36.66
+    },
+    {
+      "word": "que",
+      "start": 36.66,
+      "end": 36.86
+    },
+    {
+      "word": "sí",
+      "start": 36.86,
+      "end": 37.08
+    },
+    {
+      "word": "hace",
+      "start": 37.08,
+      "end": 37.24
+    },
+    {
+      "word": "todo",
+      "start": 37.24,
+      "end": 37.46
+    },
+    {
+      "word": "eso",
+      "start": 37.46,
+      "end": 37.68
+    },
+    {
+      "word": "en",
+      "start": 37.68,
+      "end": 37.84
+    },
+    {
+      "word": "Android.",
+      "start": 37.84,
+      "end": 38.1
+    },
+    {
+      "word": "ChatGPT",
+      "start": 38.78,
+      "end": 39.28
+    },
+    {
+      "word": "ya",
+      "start": 39.28,
+      "end": 39.44
+    },
+    {
+      "word": "se",
+      "start": 39.44,
+      "end": 39.54
+    },
+    {
+      "word": "puede",
+      "start": 39.54,
+      "end": 39.7
+    },
+    {
+      "word": "poner",
+      "start": 39.7,
+      "end": 39.94
+    },
+    {
+      "word": "como",
+      "start": 39.94,
+      "end": 40.16
+    },
+    {
+      "word": "asistente,",
+      "start": 40.16,
+      "end": 40.64
+    },
+    {
+      "word": "pero",
+      "start": 40.96,
+      "end": 41.22
+    },
+    {
+      "word": "solo",
+      "start": 41.22,
+      "end": 41.42
+    },
+    {
+      "word": "habla",
+      "start": 41.42,
+      "end": 41.72
+    },
+    {
+      "word": "y",
+      "start": 41.72,
+      "end": 41.98
+    },
+    {
+      "word": "escribe.",
+      "start": 41.98,
+      "end": 42.32
+    },
+    {
+      "word": "No",
+      "start": 42.74,
+      "end": 42.94
+    },
+    {
+      "word": "toca",
+      "start": 42.94,
+      "end": 43.16
+    },
+    {
+      "word": "tu",
+      "start": 43.16,
+      "end": 43.3
+    },
+    {
+      "word": "teléfono.",
+      "start": 43.3,
+      "end": 43.64
+    },
+    {
+      "word": "Y",
+      "start": 44.18,
+      "end": 44.42
+    },
+    {
+      "word": "hay",
+      "start": 44.42,
+      "end": 44.56
+    },
+    {
+      "word": "más.",
+      "start": 44.56,
+      "end": 44.74
+    },
+    {
+      "word": "El",
+      "start": 45.3,
+      "end": 45.5
+    },
+    {
+      "word": "código",
+      "start": 45.5,
+      "end": 45.76
+    },
+    {
+      "word": "habla",
+      "start": 45.76,
+      "end": 46.16
+    },
+    {
+      "word": "de",
+      "start": 46.16,
+      "end": 46.3
+    },
+    {
+      "word": "los",
+      "start": 46.3,
+      "end": 46.44
+    },
+    {
+      "word": "dots,",
+      "start": 46.44,
+      "end": 46.7
+    },
+    {
+      "word": "los",
+      "start": 47.24,
+      "end": 47.32
+    },
+    {
+      "word": "agentes",
+      "start": 47.32,
+      "end": 47.6
+    },
+    {
+      "word": "que",
+      "start": 47.6,
+      "end": 47.82
+    },
+    {
+      "word": "OpenAI",
+      "start": 47.82,
+      "end": 48.32
+    },
+    {
+      "word": "presentó",
+      "start": 48.32,
+      "end": 48.88
+    },
+    {
+      "word": "el",
+      "start": 48.88,
+      "end": 48.98
+    },
+    {
+      "word": "veintinueve",
+      "start": 48.98,
+      "end": 49.3
+    },
+    {
+      "word": "de",
+      "start": 49.3,
+      "end": 49.52
+    },
+    {
+      "word": "septiembre.",
+      "start": 49.52,
+      "end": 49.96
+    },
+    {
+      "word": "Trabajan",
+      "start": 50.42,
+      "end": 50.92
+    },
+    {
+      "word": "aunque",
+      "start": 50.92,
+      "end": 51.16
+    },
+    {
+      "word": "cierres",
+      "start": 51.16,
+      "end": 51.56
+    },
+    {
+      "word": "la",
+      "start": 51.56,
+      "end": 51.7
+    },
+    {
+      "word": "app",
+      "start": 51.7,
+      "end": 51.88
+    },
+    {
+      "word": "y",
+      "start": 51.88,
+      "end": 52.26
+    },
+    {
+      "word": "podrían",
+      "start": 52.26,
+      "end": 52.58
+    },
+    {
+      "word": "invocarse",
+      "start": 52.58,
+      "end": 53.06
+    },
+    {
+      "word": "hasta",
+      "start": 53.06,
+      "end": 53.34
+    },
+    {
+      "word": "con",
+      "start": 53.34,
+      "end": 53.54
+    },
+    {
+      "word": "el",
+      "start": 53.54,
+      "end": 53.64
+    },
+    {
+      "word": "teléfono",
+      "start": 53.64,
+      "end": 53.98
+    },
+    {
+      "word": "bloqueado.",
+      "start": 53.98,
+      "end": 54.44
+    },
+    {
+      "word": "Pero",
+      "start": 54.86,
+      "end": 55.14
+    },
+    {
+      "word": "ojo",
+      "start": 55.14,
+      "end": 55.38
+    },
+    {
+      "word": "con",
+      "start": 55.38,
+      "end": 55.54
+    },
+    {
+      "word": "el",
+      "start": 55.54,
+      "end": 55.64
+    },
+    {
+      "word": "entusiasmo.",
+      "start": 55.64,
+      "end": 56.14
+    },
+    {
+      "word": "OpenAI",
+      "start": 56.14,
+      "end": 57.1
+    },
+    {
+      "word": "no",
+      "start": 57.1,
+      "end": 57.48
+    },
+    {
+      "word": "ha",
+      "start": 57.48,
+      "end": 57.58
+    },
+    {
+      "word": "anunciado",
+      "start": 57.58,
+      "end": 57.94
+    },
+    {
+      "word": "nada.",
+      "start": 57.94,
+      "end": 58.18
+    },
+    {
+      "word": "No",
+      "start": 58.58,
+      "end": 58.78
+    },
+    {
+      "word": "hay",
+      "start": 58.78,
+      "end": 58.92
+    },
+    {
+      "word": "fecha",
+      "start": 58.92,
+      "end": 59.22
+    },
+    {
+      "word": "y",
+      "start": 59.22,
+      "end": 59.46
+    },
+    {
+      "word": "esto",
+      "start": 59.46,
+      "end": 59.66
+    },
+    {
+      "word": "puede",
+      "start": 59.66,
+      "end": 59.88
+    },
+    {
+      "word": "cambiar",
+      "start": 59.88,
+      "end": 60.22
+    },
+    {
+      "word": "o",
+      "start": 60.22,
+      "end": 60.52
+    },
+    {
+      "word": "no",
+      "start": 60.52,
+      "end": 60.64
+    },
+    {
+      "word": "salir",
+      "start": 60.64,
+      "end": 60.9
+    },
+    {
+      "word": "nunca.",
+      "start": 60.9,
+      "end": 61.26
+    },
+    {
+      "word": "Es",
+      "start": 61.68,
+      "end": 61.98
+    },
+    {
+      "word": "código",
+      "start": 61.98,
+      "end": 62.24
+    },
+    {
+      "word": "en",
+      "start": 62.24,
+      "end": 62.38
+    },
+    {
+      "word": "desarrollo,",
+      "start": 62.38,
+      "end": 62.68
+    },
+    {
+      "word": "no",
+      "start": 63.16,
+      "end": 63.36
+    },
+    {
+      "word": "una",
+      "start": 63.36,
+      "end": 63.52
+    },
+    {
+      "word": "función",
+      "start": 63.52,
+      "end": 63.74
+    },
+    {
+      "word": "que",
+      "start": 63.74,
+      "end": 64.02
+    },
+    {
+      "word": "puedas",
+      "start": 64.02,
+      "end": 64.36
+    },
+    {
+      "word": "usar",
+      "start": 64.36,
+      "end": 64.54
+    },
+    {
+      "word": "hoy.",
+      "start": 64.54,
+      "end": 64.72
+    },
+    {
+      "word": "Y",
+      "start": 65.38,
+      "end": 65.58
+    },
+    {
+      "word": "hay",
+      "start": 65.58,
+      "end": 65.7
+    },
+    {
+      "word": "un",
+      "start": 65.7,
+      "end": 65.82
+    },
+    {
+      "word": "detalle",
+      "start": 65.82,
+      "end": 66.1
+    },
+    {
+      "word": "que",
+      "start": 66.1,
+      "end": 66.28
+    },
+    {
+      "word": "importa.",
+      "start": 66.28,
+      "end": 66.6
+    },
+    {
+      "word": "Cada",
+      "start": 67.18,
+      "end": 67.32
+    },
+    {
+      "word": "función",
+      "start": 67.32,
+      "end": 67.6
+    },
+    {
+      "word": "pediría",
+      "start": 67.6,
+      "end": 68.08
+    },
+    {
+      "word": "tu",
+      "start": 68.08,
+      "end": 68.2
+    },
+    {
+      "word": "permiso",
+      "start": 68.2,
+      "end": 68.6
+    },
+    {
+      "word": "antes",
+      "start": 68.6,
+      "end": 68.8
+    },
+    {
+      "word": "de",
+      "start": 68.8,
+      "end": 68.96
+    },
+    {
+      "word": "tocar",
+      "start": 68.96,
+      "end": 69.14
+    },
+    {
+      "word": "tus",
+      "start": 69.14,
+      "end": 69.4
+    },
+    {
+      "word": "datos.",
+      "start": 69.4,
+      "end": 69.64
+    },
+    {
+      "word": "Llamadas,",
+      "start": 70.22,
+      "end": 70.6
+    },
+    {
+      "word": "mensajes,",
+      "start": 70.8,
+      "end": 71.18
+    },
+    {
+      "word": "contactos",
+      "start": 71.42,
+      "end": 71.86
+    },
+    {
+      "word": "y",
+      "start": 71.86,
+      "end": 71.98
+    },
+    {
+      "word": "pantalla",
+      "start": 71.98,
+      "end": 72.26
+    },
+    {
+      "word": "son",
+      "start": 72.26,
+      "end": 72.96
+    },
+    {
+      "word": "datos",
+      "start": 72.96,
+      "end": 73.24
+    },
+    {
+      "word": "sensibles",
+      "start": 73.24,
+      "end": 73.78
+    },
+    {
+      "word": "y",
+      "start": 73.78,
+      "end": 74.34
+    },
+    {
+      "word": "nada",
+      "start": 74.34,
+      "end": 74.58
+    },
+    {
+      "word": "de",
+      "start": 74.58,
+      "end": 74.76
+    },
+    {
+      "word": "esto",
+      "start": 74.76,
+      "end": 74.92
+    },
+    {
+      "word": "se",
+      "start": 74.92,
+      "end": 75.08
+    },
+    {
+      "word": "activa",
+      "start": 75.08,
+      "end": 75.4
+    },
+    {
+      "word": "solo.",
+      "start": 75.4,
+      "end": 75.62
+    },
+    {
+      "word": "Si",
+      "start": 76.22,
+      "end": 76.42
+    },
+    {
+      "word": "esto",
+      "start": 76.42,
+      "end": 76.62
+    },
+    {
+      "word": "sale,",
+      "start": 76.62,
+      "end": 76.9
+    },
+    {
+      "word": "tu",
+      "start": 77.16,
+      "end": 77.22
+    },
+    {
+      "word": "asistente",
+      "start": 77.22,
+      "end": 77.6
+    },
+    {
+      "word": "dejaría",
+      "start": 77.6,
+      "end": 77.98
+    },
+    {
+      "word": "de",
+      "start": 77.98,
+      "end": 78.08
+    },
+    {
+      "word": "ser",
+      "start": 78.08,
+      "end": 78.26
+    },
+    {
+      "word": "solo",
+      "start": 78.26,
+      "end": 78.5
+    },
+    {
+      "word": "un",
+      "start": 78.5,
+      "end": 78.64
+    },
+    {
+      "word": "chat",
+      "start": 78.64,
+      "end": 78.84
+    },
+    {
+      "word": "y",
+      "start": 78.84,
+      "end": 79.32
+    },
+    {
+      "word": "pasaría",
+      "start": 79.32,
+      "end": 79.72
+    },
+    {
+      "word": "a",
+      "start": 79.72,
+      "end": 79.84
+    },
+    {
+      "word": "ser",
+      "start": 79.84,
+      "end": 79.98
+    },
+    {
+      "word": "tu",
+      "start": 79.98,
+      "end": 80.18
+    },
+    {
+      "word": "teléfono.",
+      "start": 80.18,
+      "end": 80.62
+    },
+    {
+      "word": "La",
+      "start": 81.18,
+      "end": 81.44
+    },
+    {
+      "word": "pregunta",
+      "start": 81.44,
+      "end": 81.72
+    },
+    {
+      "word": "es,",
+      "start": 81.72,
+      "end": 82.04
+    },
+    {
+      "word": "le",
+      "start": 82.5,
+      "end": 82.6
+    },
+    {
+      "word": "darías",
+      "start": 82.6,
+      "end": 82.92
+    },
+    {
+      "word": "a",
+      "start": 82.92,
+      "end": 83.06
+    },
+    {
+      "word": "ChatGPT",
+      "start": 83.06,
+      "end": 83.64
+    },
+    {
+      "word": "el",
+      "start": 83.64,
+      "end": 83.74
+    },
+    {
+      "word": "control",
+      "start": 83.74,
+      "end": 84.02
+    },
+    {
+      "word": "de",
+      "start": 84.02,
+      "end": 84.2
+    },
+    {
+      "word": "tus",
+      "start": 84.2,
+      "end": 84.32
+    },
+    {
+      "word": "llamadas",
+      "start": 84.32,
+      "end": 84.72
+    },
+    {
+      "word": "y",
+      "start": 84.72,
+      "end": 84.86
+    },
+    {
+      "word": "tus",
+      "start": 84.86,
+      "end": 84.98
+    },
+    {
+      "word": "mensajes?",
+      "start": 84.98,
+      "end": 85.4
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "ChatGPT quiere seis permisos en tu teléfono. Llamar por ti, leer tus mensajes y ver tu pantalla. Y no es un rumor: lo encontraron en el código de su propia app.",
+      "start": 0.0,
+      "end": 9.88,
+      "words": [
+        {
+          "word": "ChatGPT",
+          "start": 0.0,
+          "end": 0.6
+        },
+        {
+          "word": "quiere",
+          "start": 0.6,
+          "end": 0.88
+        },
+        {
+          "word": "seis",
+          "start": 0.88,
+          "end": 1.18
+        },
+        {
+          "word": "permisos",
+          "start": 1.18,
+          "end": 1.62
+        },
+        {
+          "word": "en",
+          "start": 1.62,
+          "end": 1.74
+        },
+        {
+          "word": "tu",
+          "start": 1.74,
+          "end": 1.84
+        },
+        {
+          "word": "teléfono.",
+          "start": 1.84,
+          "end": 2.22
+        },
+        {
+          "word": "Llamar",
+          "start": 2.68,
+          "end": 3.1
+        },
+        {
+          "word": "por",
+          "start": 3.1,
+          "end": 3.28
+        },
+        {
+          "word": "ti,",
+          "start": 3.28,
+          "end": 3.46
+        },
+        {
+          "word": "leer",
+          "start": 3.86,
+          "end": 4.12
+        },
+        {
+          "word": "tus",
+          "start": 4.12,
+          "end": 4.34
+        },
+        {
+          "word": "mensajes",
+          "start": 4.34,
+          "end": 4.76
+        },
+        {
+          "word": "y",
+          "start": 4.76,
+          "end": 5.16
+        },
+        {
+          "word": "ver",
+          "start": 5.16,
+          "end": 5.32
+        },
+        {
+          "word": "tu",
+          "start": 5.32,
+          "end": 5.46
+        },
+        {
+          "word": "pantalla.",
+          "start": 5.46,
+          "end": 5.86
+        },
+        {
+          "word": "Y",
+          "start": 6.42,
+          "end": 6.66
+        },
+        {
+          "word": "no",
+          "start": 6.66,
+          "end": 6.8
+        },
+        {
+          "word": "es",
+          "start": 6.8,
+          "end": 6.92
+        },
+        {
+          "word": "un",
+          "start": 6.92,
+          "end": 7.02
+        },
+        {
+          "word": "rumor,",
+          "start": 7.02,
+          "end": 7.3
+        },
+        {
+          "word": "lo",
+          "start": 7.8,
+          "end": 7.9
+        },
+        {
+          "word": "encontraron",
+          "start": 7.9,
+          "end": 8.54
+        },
+        {
+          "word": "en",
+          "start": 8.54,
+          "end": 8.64
+        },
+        {
+          "word": "el",
+          "start": 8.64,
+          "end": 8.78
+        },
+        {
+          "word": "código",
+          "start": 8.78,
+          "end": 9.0
+        },
+        {
+          "word": "de",
+          "start": 9.0,
+          "end": 9.2
+        },
+        {
+          "word": "su",
+          "start": 9.2,
+          "end": 9.34
+        },
+        {
+          "word": "propia",
+          "start": 9.34,
+          "end": 9.64
+        },
+        {
+          "word": "app.",
+          "start": 9.64,
+          "end": 9.88
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "El veintisiete de noviembre, Android Authority revisó el código de la app de ChatGPT para Android. Ahí estaban las pistas: permisos nuevos que la app todavía no usa.",
+      "start": 10.4,
+      "end": 19.74,
+      "words": [
+        {
+          "word": "El",
+          "start": 10.4,
+          "end": 10.6
+        },
+        {
+          "word": "veintisiete",
+          "start": 10.6,
+          "end": 11.02
+        },
+        {
+          "word": "de",
+          "start": 11.02,
+          "end": 11.22
+        },
+        {
+          "word": "noviembre,",
+          "start": 11.22,
+          "end": 11.64
+        },
+        {
+          "word": "Android",
+          "start": 12.06,
+          "end": 12.32
+        },
+        {
+          "word": "Authority",
+          "start": 12.32,
+          "end": 12.72
+        },
+        {
+          "word": "revisó",
+          "start": 12.72,
+          "end": 13.48
+        },
+        {
+          "word": "el",
+          "start": 13.48,
+          "end": 13.56
+        },
+        {
+          "word": "código",
+          "start": 13.56,
+          "end": 13.74
+        },
+        {
+          "word": "de",
+          "start": 13.74,
+          "end": 13.94
+        },
+        {
+          "word": "la",
+          "start": 13.94,
+          "end": 14.04
+        },
+        {
+          "word": "app",
+          "start": 14.04,
+          "end": 14.2
+        },
+        {
+          "word": "de",
+          "start": 14.2,
+          "end": 14.3
+        },
+        {
+          "word": "ChatGPT",
+          "start": 14.3,
+          "end": 14.88
+        },
+        {
+          "word": "para",
+          "start": 14.88,
+          "end": 15.06
+        },
+        {
+          "word": "Android.",
+          "start": 15.06,
+          "end": 15.4
+        },
+        {
+          "word": "Ahí",
+          "start": 15.98,
+          "end": 16.2
+        },
+        {
+          "word": "estaban",
+          "start": 16.2,
+          "end": 16.56
+        },
+        {
+          "word": "las",
+          "start": 16.56,
+          "end": 16.72
+        },
+        {
+          "word": "pistas,",
+          "start": 16.72,
+          "end": 17.12
+        },
+        {
+          "word": "permisos",
+          "start": 17.52,
+          "end": 18.02
+        },
+        {
+          "word": "nuevos",
+          "start": 18.02,
+          "end": 18.24
+        },
+        {
+          "word": "que",
+          "start": 18.24,
+          "end": 18.54
+        },
+        {
+          "word": "la",
+          "start": 18.54,
+          "end": 18.7
+        },
+        {
+          "word": "app",
+          "start": 18.7,
+          "end": 18.9
+        },
+        {
+          "word": "todavía",
+          "start": 18.9,
+          "end": 19.2
+        },
+        {
+          "word": "no",
+          "start": 19.2,
+          "end": 19.52
+        },
+        {
+          "word": "usa.",
+          "start": 19.52,
+          "end": 19.74
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "¿Qué podría hacer? Buscar a alguien en tus contactos, revisar tus llamadas recientes, llamar cuando se lo pidas, leer y enviar mensajes de texto, controlar tu música y ver lo que hay en tu pantalla. Seis funciones en total.",
+      "start": 20.38,
+      "end": 32.98,
+      "words": [
+        {
+          "word": "¿Qué",
+          "start": 20.38,
+          "end": 20.48
+        },
+        {
+          "word": "podría",
+          "start": 20.48,
+          "end": 20.76
+        },
+        {
+          "word": "hacer?",
+          "start": 20.76,
+          "end": 21.04
+        },
+        {
+          "word": "Buscar",
+          "start": 21.76,
+          "end": 22.0
+        },
+        {
+          "word": "a",
+          "start": 22.0,
+          "end": 22.12
+        },
+        {
+          "word": "alguien",
+          "start": 22.12,
+          "end": 22.28
+        },
+        {
+          "word": "en",
+          "start": 22.28,
+          "end": 22.46
+        },
+        {
+          "word": "tus",
+          "start": 22.46,
+          "end": 22.54
+        },
+        {
+          "word": "contactos,",
+          "start": 22.54,
+          "end": 23.16
+        },
+        {
+          "word": "revisar",
+          "start": 23.48,
+          "end": 23.8
+        },
+        {
+          "word": "tus",
+          "start": 23.8,
+          "end": 23.92
+        },
+        {
+          "word": "llamadas",
+          "start": 23.92,
+          "end": 24.18
+        },
+        {
+          "word": "recientes,",
+          "start": 24.18,
+          "end": 24.66
+        },
+        {
+          "word": "llamar",
+          "start": 25.14,
+          "end": 25.52
+        },
+        {
+          "word": "cuando",
+          "start": 25.52,
+          "end": 25.66
+        },
+        {
+          "word": "se",
+          "start": 25.66,
+          "end": 25.84
+        },
+        {
+          "word": "lo",
+          "start": 25.84,
+          "end": 25.92
+        },
+        {
+          "word": "pidas,",
+          "start": 25.92,
+          "end": 26.18
+        },
+        {
+          "word": "leer",
+          "start": 26.7,
+          "end": 26.98
+        },
+        {
+          "word": "y",
+          "start": 26.98,
+          "end": 27.3
+        },
+        {
+          "word": "enviar",
+          "start": 27.3,
+          "end": 27.58
+        },
+        {
+          "word": "mensajes",
+          "start": 27.58,
+          "end": 27.94
+        },
+        {
+          "word": "de",
+          "start": 27.94,
+          "end": 28.12
+        },
+        {
+          "word": "texto.",
+          "start": 28.12,
+          "end": 28.38
+        },
+        {
+          "word": "Controlar",
+          "start": 28.38,
+          "end": 29.38
+        },
+        {
+          "word": "tu",
+          "start": 29.38,
+          "end": 29.5
+        },
+        {
+          "word": "música",
+          "start": 29.5,
+          "end": 29.88
+        },
+        {
+          "word": "y",
+          "start": 29.88,
+          "end": 30.3
+        },
+        {
+          "word": "ver",
+          "start": 30.3,
+          "end": 30.48
+        },
+        {
+          "word": "lo",
+          "start": 30.48,
+          "end": 30.6
+        },
+        {
+          "word": "que",
+          "start": 30.6,
+          "end": 30.72
+        },
+        {
+          "word": "hay",
+          "start": 30.72,
+          "end": 30.86
+        },
+        {
+          "word": "en",
+          "start": 30.86,
+          "end": 30.94
+        },
+        {
+          "word": "tu",
+          "start": 30.94,
+          "end": 31.04
+        },
+        {
+          "word": "pantalla.",
+          "start": 31.04,
+          "end": 31.34
+        },
+        {
+          "word": "Seis",
+          "start": 31.9,
+          "end": 32.22
+        },
+        {
+          "word": "funciones",
+          "start": 32.22,
+          "end": 32.62
+        },
+        {
+          "word": "en",
+          "start": 32.62,
+          "end": 32.76
+        },
+        {
+          "word": "total.",
+          "start": 32.76,
+          "end": 32.98
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Esto es un golpe directo a Gemini, que hoy es el asistente que sí hace todo eso en Android. ChatGPT ya se puede poner como asistente, pero solo habla y escribe: no toca tu teléfono.",
+      "start": 33.7,
+      "end": 43.64,
+      "words": [
+        {
+          "word": "Esto",
+          "start": 33.7,
+          "end": 33.98
+        },
+        {
+          "word": "es",
+          "start": 33.98,
+          "end": 34.1
+        },
+        {
+          "word": "un",
+          "start": 34.1,
+          "end": 34.22
+        },
+        {
+          "word": "golpe",
+          "start": 34.22,
+          "end": 34.42
+        },
+        {
+          "word": "directo",
+          "start": 34.42,
+          "end": 34.86
+        },
+        {
+          "word": "a",
+          "start": 34.86,
+          "end": 34.94
+        },
+        {
+          "word": "Gemini,",
+          "start": 34.94,
+          "end": 35.26
+        },
+        {
+          "word": "que",
+          "start": 35.6,
+          "end": 35.78
+        },
+        {
+          "word": "hoy",
+          "start": 35.78,
+          "end": 35.94
+        },
+        {
+          "word": "es",
+          "start": 35.94,
+          "end": 36.22
+        },
+        {
+          "word": "el",
+          "start": 36.22,
+          "end": 36.32
+        },
+        {
+          "word": "asistente",
+          "start": 36.32,
+          "end": 36.66
+        },
+        {
+          "word": "que",
+          "start": 36.66,
+          "end": 36.86
+        },
+        {
+          "word": "sí",
+          "start": 36.86,
+          "end": 37.08
+        },
+        {
+          "word": "hace",
+          "start": 37.08,
+          "end": 37.24
+        },
+        {
+          "word": "todo",
+          "start": 37.24,
+          "end": 37.46
+        },
+        {
+          "word": "eso",
+          "start": 37.46,
+          "end": 37.68
+        },
+        {
+          "word": "en",
+          "start": 37.68,
+          "end": 37.84
+        },
+        {
+          "word": "Android.",
+          "start": 37.84,
+          "end": 38.1
+        },
+        {
+          "word": "ChatGPT",
+          "start": 38.78,
+          "end": 39.28
+        },
+        {
+          "word": "ya",
+          "start": 39.28,
+          "end": 39.44
+        },
+        {
+          "word": "se",
+          "start": 39.44,
+          "end": 39.54
+        },
+        {
+          "word": "puede",
+          "start": 39.54,
+          "end": 39.7
+        },
+        {
+          "word": "poner",
+          "start": 39.7,
+          "end": 39.94
+        },
+        {
+          "word": "como",
+          "start": 39.94,
+          "end": 40.16
+        },
+        {
+          "word": "asistente,",
+          "start": 40.16,
+          "end": 40.64
+        },
+        {
+          "word": "pero",
+          "start": 40.96,
+          "end": 41.22
+        },
+        {
+          "word": "solo",
+          "start": 41.22,
+          "end": 41.42
+        },
+        {
+          "word": "habla",
+          "start": 41.42,
+          "end": 41.72
+        },
+        {
+          "word": "y",
+          "start": 41.72,
+          "end": 41.98
+        },
+        {
+          "word": "escribe.",
+          "start": 41.98,
+          "end": 42.32
+        },
+        {
+          "word": "No",
+          "start": 42.74,
+          "end": 42.94
+        },
+        {
+          "word": "toca",
+          "start": 42.94,
+          "end": 43.16
+        },
+        {
+          "word": "tu",
+          "start": 43.16,
+          "end": 43.3
+        },
+        {
+          "word": "teléfono.",
+          "start": 43.3,
+          "end": 43.64
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Y hay más: el código habla de los Dots, los agentes que OpenAI presentó el veintinueve de septiembre. Trabajan aunque cierres la app, y podrían invocarse hasta con el teléfono bloqueado.",
+      "start": 44.18,
+      "end": 54.44,
+      "words": [
+        {
+          "word": "Y",
+          "start": 44.18,
+          "end": 44.42
+        },
+        {
+          "word": "hay",
+          "start": 44.42,
+          "end": 44.56
+        },
+        {
+          "word": "más.",
+          "start": 44.56,
+          "end": 44.74
+        },
+        {
+          "word": "El",
+          "start": 45.3,
+          "end": 45.5
+        },
+        {
+          "word": "código",
+          "start": 45.5,
+          "end": 45.76
+        },
+        {
+          "word": "habla",
+          "start": 45.76,
+          "end": 46.16
+        },
+        {
+          "word": "de",
+          "start": 46.16,
+          "end": 46.3
+        },
+        {
+          "word": "los",
+          "start": 46.3,
+          "end": 46.44
+        },
+        {
+          "word": "dots,",
+          "start": 46.44,
+          "end": 46.7
+        },
+        {
+          "word": "los",
+          "start": 47.24,
+          "end": 47.32
+        },
+        {
+          "word": "agentes",
+          "start": 47.32,
+          "end": 47.6
+        },
+        {
+          "word": "que",
+          "start": 47.6,
+          "end": 47.82
+        },
+        {
+          "word": "OpenAI",
+          "start": 47.82,
+          "end": 48.32
+        },
+        {
+          "word": "presentó",
+          "start": 48.32,
+          "end": 48.88
+        },
+        {
+          "word": "el",
+          "start": 48.88,
+          "end": 48.98
+        },
+        {
+          "word": "veintinueve",
+          "start": 48.98,
+          "end": 49.3
+        },
+        {
+          "word": "de",
+          "start": 49.3,
+          "end": 49.52
+        },
+        {
+          "word": "septiembre.",
+          "start": 49.52,
+          "end": 49.96
+        },
+        {
+          "word": "Trabajan",
+          "start": 50.42,
+          "end": 50.92
+        },
+        {
+          "word": "aunque",
+          "start": 50.92,
+          "end": 51.16
+        },
+        {
+          "word": "cierres",
+          "start": 51.16,
+          "end": 51.56
+        },
+        {
+          "word": "la",
+          "start": 51.56,
+          "end": 51.7
+        },
+        {
+          "word": "app",
+          "start": 51.7,
+          "end": 51.88
+        },
+        {
+          "word": "y",
+          "start": 51.88,
+          "end": 52.26
+        },
+        {
+          "word": "podrían",
+          "start": 52.26,
+          "end": 52.58
+        },
+        {
+          "word": "invocarse",
+          "start": 52.58,
+          "end": 53.06
+        },
+        {
+          "word": "hasta",
+          "start": 53.06,
+          "end": 53.34
+        },
+        {
+          "word": "con",
+          "start": 53.34,
+          "end": 53.54
+        },
+        {
+          "word": "el",
+          "start": 53.54,
+          "end": 53.64
+        },
+        {
+          "word": "teléfono",
+          "start": 53.64,
+          "end": 53.98
+        },
+        {
+          "word": "bloqueado.",
+          "start": 53.98,
+          "end": 54.44
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Pero ojo con el entusiasmo: OpenAI no ha anunciado nada, no hay fecha y esto puede cambiar o no salir nunca. Es código en desarrollo, no una función que puedas usar hoy.",
+      "start": 54.86,
+      "end": 64.72,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 54.86,
+          "end": 55.14
+        },
+        {
+          "word": "ojo",
+          "start": 55.14,
+          "end": 55.38
+        },
+        {
+          "word": "con",
+          "start": 55.38,
+          "end": 55.54
+        },
+        {
+          "word": "el",
+          "start": 55.54,
+          "end": 55.64
+        },
+        {
+          "word": "entusiasmo.",
+          "start": 55.64,
+          "end": 56.14
+        },
+        {
+          "word": "OpenAI",
+          "start": 56.14,
+          "end": 57.1
+        },
+        {
+          "word": "no",
+          "start": 57.1,
+          "end": 57.48
+        },
+        {
+          "word": "ha",
+          "start": 57.48,
+          "end": 57.58
+        },
+        {
+          "word": "anunciado",
+          "start": 57.58,
+          "end": 57.94
+        },
+        {
+          "word": "nada.",
+          "start": 57.94,
+          "end": 58.18
+        },
+        {
+          "word": "No",
+          "start": 58.58,
+          "end": 58.78
+        },
+        {
+          "word": "hay",
+          "start": 58.78,
+          "end": 58.92
+        },
+        {
+          "word": "fecha",
+          "start": 58.92,
+          "end": 59.22
+        },
+        {
+          "word": "y",
+          "start": 59.22,
+          "end": 59.46
+        },
+        {
+          "word": "esto",
+          "start": 59.46,
+          "end": 59.66
+        },
+        {
+          "word": "puede",
+          "start": 59.66,
+          "end": 59.88
+        },
+        {
+          "word": "cambiar",
+          "start": 59.88,
+          "end": 60.22
+        },
+        {
+          "word": "o",
+          "start": 60.22,
+          "end": 60.52
+        },
+        {
+          "word": "no",
+          "start": 60.52,
+          "end": 60.64
+        },
+        {
+          "word": "salir",
+          "start": 60.64,
+          "end": 60.9
+        },
+        {
+          "word": "nunca.",
+          "start": 60.9,
+          "end": 61.26
+        },
+        {
+          "word": "Es",
+          "start": 61.68,
+          "end": 61.98
+        },
+        {
+          "word": "código",
+          "start": 61.98,
+          "end": 62.24
+        },
+        {
+          "word": "en",
+          "start": 62.24,
+          "end": 62.38
+        },
+        {
+          "word": "desarrollo,",
+          "start": 62.38,
+          "end": 62.68
+        },
+        {
+          "word": "no",
+          "start": 63.16,
+          "end": 63.36
+        },
+        {
+          "word": "una",
+          "start": 63.36,
+          "end": 63.52
+        },
+        {
+          "word": "función",
+          "start": 63.52,
+          "end": 63.74
+        },
+        {
+          "word": "que",
+          "start": 63.74,
+          "end": 64.02
+        },
+        {
+          "word": "puedas",
+          "start": 64.02,
+          "end": 64.36
+        },
+        {
+          "word": "usar",
+          "start": 64.36,
+          "end": 64.54
+        },
+        {
+          "word": "hoy.",
+          "start": 64.54,
+          "end": 64.72
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Y hay un detalle que importa: cada función pediría tu permiso antes de tocar tus datos. Llamadas, mensajes, contactos y pantalla son datos sensibles, y nada de esto se activa solo.",
+      "start": 65.38,
+      "end": 75.62,
+      "words": [
+        {
+          "word": "Y",
+          "start": 65.38,
+          "end": 65.58
+        },
+        {
+          "word": "hay",
+          "start": 65.58,
+          "end": 65.7
+        },
+        {
+          "word": "un",
+          "start": 65.7,
+          "end": 65.82
+        },
+        {
+          "word": "detalle",
+          "start": 65.82,
+          "end": 66.1
+        },
+        {
+          "word": "que",
+          "start": 66.1,
+          "end": 66.28
+        },
+        {
+          "word": "importa.",
+          "start": 66.28,
+          "end": 66.6
+        },
+        {
+          "word": "Cada",
+          "start": 67.18,
+          "end": 67.32
+        },
+        {
+          "word": "función",
+          "start": 67.32,
+          "end": 67.6
+        },
+        {
+          "word": "pediría",
+          "start": 67.6,
+          "end": 68.08
+        },
+        {
+          "word": "tu",
+          "start": 68.08,
+          "end": 68.2
+        },
+        {
+          "word": "permiso",
+          "start": 68.2,
+          "end": 68.6
+        },
+        {
+          "word": "antes",
+          "start": 68.6,
+          "end": 68.8
+        },
+        {
+          "word": "de",
+          "start": 68.8,
+          "end": 68.96
+        },
+        {
+          "word": "tocar",
+          "start": 68.96,
+          "end": 69.14
+        },
+        {
+          "word": "tus",
+          "start": 69.14,
+          "end": 69.4
+        },
+        {
+          "word": "datos.",
+          "start": 69.4,
+          "end": 69.64
+        },
+        {
+          "word": "Llamadas,",
+          "start": 70.22,
+          "end": 70.6
+        },
+        {
+          "word": "mensajes,",
+          "start": 70.8,
+          "end": 71.18
+        },
+        {
+          "word": "contactos",
+          "start": 71.42,
+          "end": 71.86
+        },
+        {
+          "word": "y",
+          "start": 71.86,
+          "end": 71.98
+        },
+        {
+          "word": "pantalla",
+          "start": 71.98,
+          "end": 72.26
+        },
+        {
+          "word": "son",
+          "start": 72.26,
+          "end": 72.96
+        },
+        {
+          "word": "datos",
+          "start": 72.96,
+          "end": 73.24
+        },
+        {
+          "word": "sensibles",
+          "start": 73.24,
+          "end": 73.78
+        },
+        {
+          "word": "y",
+          "start": 73.78,
+          "end": 74.34
+        },
+        {
+          "word": "nada",
+          "start": 74.34,
+          "end": 74.58
+        },
+        {
+          "word": "de",
+          "start": 74.58,
+          "end": 74.76
+        },
+        {
+          "word": "esto",
+          "start": 74.76,
+          "end": 74.92
+        },
+        {
+          "word": "se",
+          "start": 74.92,
+          "end": 75.08
+        },
+        {
+          "word": "activa",
+          "start": 75.08,
+          "end": 75.4
+        },
+        {
+          "word": "solo.",
+          "start": 75.4,
+          "end": 75.62
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Si esto sale, tu asistente dejaría de ser solo un chat y pasaría a ser tu teléfono. La pregunta es: ¿le darías a ChatGPT el control de tus llamadas y tus mensajes?",
+      "start": 76.22,
+      "end": 85.4,
+      "words": [
+        {
+          "word": "Si",
+          "start": 76.22,
+          "end": 76.42
+        },
+        {
+          "word": "esto",
+          "start": 76.42,
+          "end": 76.62
+        },
+        {
+          "word": "sale,",
+          "start": 76.62,
+          "end": 76.9
+        },
+        {
+          "word": "tu",
+          "start": 77.16,
+          "end": 77.22
+        },
+        {
+          "word": "asistente",
+          "start": 77.22,
+          "end": 77.6
+        },
+        {
+          "word": "dejaría",
+          "start": 77.6,
+          "end": 77.98
+        },
+        {
+          "word": "de",
+          "start": 77.98,
+          "end": 78.08
+        },
+        {
+          "word": "ser",
+          "start": 78.08,
+          "end": 78.26
+        },
+        {
+          "word": "solo",
+          "start": 78.26,
+          "end": 78.5
+        },
+        {
+          "word": "un",
+          "start": 78.5,
+          "end": 78.64
+        },
+        {
+          "word": "chat",
+          "start": 78.64,
+          "end": 78.84
+        },
+        {
+          "word": "y",
+          "start": 78.84,
+          "end": 79.32
+        },
+        {
+          "word": "pasaría",
+          "start": 79.32,
+          "end": 79.72
+        },
+        {
+          "word": "a",
+          "start": 79.72,
+          "end": 79.84
+        },
+        {
+          "word": "ser",
+          "start": 79.84,
+          "end": 79.98
+        },
+        {
+          "word": "tu",
+          "start": 79.98,
+          "end": 80.18
+        },
+        {
+          "word": "teléfono.",
+          "start": 80.18,
+          "end": 80.62
+        },
+        {
+          "word": "La",
+          "start": 81.18,
+          "end": 81.44
+        },
+        {
+          "word": "pregunta",
+          "start": 81.44,
+          "end": 81.72
+        },
+        {
+          "word": "es,",
+          "start": 81.72,
+          "end": 82.04
+        },
+        {
+          "word": "le",
+          "start": 82.5,
+          "end": 82.6
+        },
+        {
+          "word": "darías",
+          "start": 82.6,
+          "end": 82.92
+        },
+        {
+          "word": "a",
+          "start": 82.92,
+          "end": 83.06
+        },
+        {
+          "word": "ChatGPT",
+          "start": 83.06,
+          "end": 83.64
+        },
+        {
+          "word": "el",
+          "start": 83.64,
+          "end": 83.74
+        },
+        {
+          "word": "control",
+          "start": 83.74,
+          "end": 84.02
+        },
+        {
+          "word": "de",
+          "start": 84.02,
+          "end": 84.2
+        },
+        {
+          "word": "tus",
+          "start": 84.2,
+          "end": 84.32
+        },
+        {
+          "word": "llamadas",
+          "start": 84.32,
+          "end": 84.72
+        },
+        {
+          "word": "y",
+          "start": 84.72,
+          "end": 84.86
+        },
+        {
+          "word": "tus",
+          "start": 84.86,
+          "end": 84.98
+        },
+        {
+          "word": "mensajes?",
+          "start": 84.98,
+          "end": 85.4
+        }
+      ]
+    }
+  ]
+}

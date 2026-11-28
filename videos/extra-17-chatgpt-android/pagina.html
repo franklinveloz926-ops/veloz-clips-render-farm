@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;
+ font-family:'Arial Black',Arial,'DejaVu Sans',sans-serif;color:#111}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#wall{position:absolute;inset:0;z-index:0}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+#prog{position:absolute;top:0;left:0;height:12px;width:100%;background:rgba(0,0,0,.35);z-index:20}
+#pfill{height:100%;width:0%;background:#FF8A66}
+/* Cartel de papel crema arriba, sujeto con cinta, frase clave en salmón */
+#banner{position:absolute;top:185px;left:60px;width:960px;text-align:center;z-index:6}
+#bannerPaper{position:relative;display:inline-block;background:#F7F1DE;
+ padding:20px 36px;max-width:960px;overflow:hidden;
+ box-shadow:5px 7px 0 rgba(0,0,0,.28)}
+#bannerTitle{font-size:56px;font-weight:900;letter-spacing:1px;color:#111111;
+ line-height:1.15}
+#bannerTitle .key{background:#FF8A66;padding:2px 14px}
+.shine{position:absolute;top:0;bottom:0;left:-160px;width:140px;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,0.65),transparent);
+ transform:skewX(-15deg)}
+.tape{position:absolute;top:-14px;width:110px;height:34px;
+ background:rgba(217,201,163,.88);box-shadow:1px 2px 3px rgba(0,0,0,.2);z-index:2}
+#tapeL{left:-30px;transform:rotate(-8deg)}
+#tapeR{right:-30px;transform:rotate(8deg)}
+/* Objeto-metáfora de papel plano por escena de energía */
+.obj{position:absolute;top:420px;left:0;width:1080px;text-align:center;z-index:3}
+.visual{display:inline-block}
+.stag{position:absolute;top:8px;left:70px;background:#FFFDF5;color:#111111;
+ font-size:22px;font-weight:900;letter-spacing:1px;padding:10px 18px;
+ transform:rotate(-4deg);box-shadow:3px 4px 0 rgba(0,0,0,.22);z-index:4}
+.objtags{margin-top:20px;display:flex;justify-content:center;gap:14px}
+.dtagwrap{width:222px}
+.dtag{background:#FFFDF5;padding:14px 8px;text-align:center;
+ box-shadow:3px 4px 0 rgba(0,0,0,.2)}
+.dtagwrap:nth-child(odd) .dtag{transform:rotate(-1.5deg)}
+.dtagwrap:nth-child(even) .dtag{transform:rotate(1.5deg)}
+.dtag .dbig{font-size:25px;font-weight:900;line-height:1.05;color:#111111}
+.dtag .dlab{font-size:13px;font-weight:900;color:#666666;margin-top:7px;
+ letter-spacing:1px;line-height:1.25}
+/* Contador gigante de papel + barras que crecen con la voz */
+.bignum{display:flex;gap:30px;align-items:flex-end;justify-content:center}
+.bignumPlaque{background:#F7F1DE;padding:18px 34px;text-align:center;
+ box-shadow:5px 7px 0 rgba(0,0,0,.28)}
+.bignumVal{font-size:150px;font-weight:900;line-height:1;color:#111111}
+.bignumVal .cur{color:#FF8A66}
+.bignumLab{font-size:30px;font-weight:900;color:#555555;margin-top:8px;letter-spacing:2px}
+.bars{display:flex;gap:16px;align-items:flex-end;height:170px}
+.bar{width:56px;height:0;background:linear-gradient(180deg,#FFD23F,#C9A227);
+ border-radius:12px 12px 0 0;box-shadow:0 0 18px rgba(255,210,63,.3)}
+/* Marco de papel de cada barra (corrección 1): ya visible desde que
+   entra la placa, la barra dorada lo va llenando con el contador. */
+.barSlot{width:56px;height:170px;border:3px dashed rgba(17,17,17,.4);
+ border-radius:12px;display:flex;align-items:flex-end;overflow:hidden;
+ background:rgba(247,241,222,.22)}
+/* Partes de la etiqueta del contador (MIL, MILLONES...): cada una
+   aparece con su palabra; el JS pone su opacidad. */
+.labPart{opacity:0}
+/* Tira de calendario de papel: casillas que se encienden con la voz
+   (una por cada día dicho). Vive abajo a la izquierda, libre mientras
+   el narrador está a la derecha. */
+.strip{display:flex;gap:6px}
+.strip .cell{width:44px;height:44px;border-radius:10px;background:#F7F1DE;
+ border:3px solid #111111;font-size:22px;font-weight:900;color:#8a7f63;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.strip .cell.lit{background:#FF8A66;border-color:#111111;color:#111111;
+ box-shadow:0 0 16px rgba(255,138,102,.8)}
+/* Chip extra de papel (EN 1 DÍA, EN UN SOLO DÍA...) */
+.extra-chip{display:inline-block;background:#111111;color:#fff;font-size:40px;
+ font-weight:900;padding:14px 30px;border-radius:20px;white-space:nowrap;
+ box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.extra-chip .gold{color:#FFC93C}
+/* Gráfico de línea de papel: el marco (ejes) entra con la escena y la
+   línea se dibuja con la voz (JS). Vive en y 950-1120, x 60-620: por
+   encima de la cabeza del narrador (y>=1128) y a la izquierda de su
+   posición derecha (x>=640): nunca tapado por él (corrección 2). */
+.linechart svg{display:block}
+/* Confeti de papel sobre la pared */
+.confetti{position:absolute;inset:0;z-index:2}
+.conf{position:absolute;box-shadow:1px 2px 0 rgba(0,0,0,.18)}
+/* Karaoke SOLO por chunks de 3-4 palabras (papel crema / salmón activa) */
+#labels{position:absolute;top:840px;left:60px;width:960px;text-align:center;z-index:6;
+ font-size:34px;line-height:1.7;font-weight:900;font-style:italic}
+#labels .w{display:inline-block;margin:3px 16px;padding:2px 12px;color:#6b6455;
+ background:rgba(247,241,222,.9);border-radius:3px}
+#labels .w.said{color:#111111;background:#F7F1DE;box-shadow:2px 3px 0 rgba(0,0,0,.18)}
+#labels .w.on{color:#111111;background:#FF8A66;
+ box-shadow:3px 4px 0 rgba(0,0,0,.25)}
+/* Sello de papel del cierre */
+#stamp{position:absolute;left:50%;top:970px;transform:translateX(-50%);
+ background:#F7F1DE;color:#E11D2E;border:6px solid #E11D2E;
+ font-size:96px;font-weight:900;padding:8px 40px;border-radius:14px;
+ box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap;z-index:8;
+ transform-origin:50% 50%}
+/* SÍGUEME al cierre */
+#follow{position:absolute;left:60px;bottom:330px;width:330px;background:#1D7CFF;color:#fff;
+ text-align:center;font-size:44px;font-weight:900;padding:18px 0;border-radius:24px;
+ box-shadow:0 14px 34px rgba(29,124,255,.45);z-index:5}
+/* Suelo de madera estrecho: banda de tablón claro y debajo marrón oscuro */
+#floor{position:absolute;left:0;bottom:0;width:1080px;height:300px;z-index:2}
+#wave{position:absolute;top:0;left:0}
+#plank{position:absolute;top:64px;left:0;width:1080px;height:90px;background:#D9B98A;
+ background-image:repeating-linear-gradient(90deg, transparent 0 132px,
+   rgba(0,0,0,.14) 132px 136px),
+   repeating-linear-gradient(0deg, transparent 0 56px, rgba(0,0,0,.06) 56px 58px)}
+#darkwood{position:absolute;top:154px;left:0;width:1080px;height:146px;background:#6B4226;
+ background-image:repeating-linear-gradient(0deg, transparent 0 74px,
+   rgba(0,0,0,.12) 74px 77px)}
+#narrGlow{position:absolute;right:40px;bottom:300px;width:400px;height:492px;z-index:5;
+ background:radial-gradient(ellipse at 50% 62%, rgba(255,255,255,.16), transparent 70%)}
+#narrWrap{position:absolute;right:40px;bottom:300px;width:400px;height:492px;z-index:6}
+#narrWrap svg{width:100%;height:100%}
+#wipe{position:absolute;top:0;left:-300px;width:280px;height:1920px;z-index:40;
+ background:linear-gradient(90deg,transparent,#FF8A66 50%,transparent);display:none}
+</style></head><body>
+<div id="stage">
+<div id="wall"></div>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="prog"><div id="pfill"></div></div>
+<div id="banner"><div id="bannerPaper"><div class="shine" id="shine"></div><div class="tape" id="tapeL"></div><div class="tape" id="tapeR"></div><div id="bannerTitle"></div></div></div>
+<div class='obj' id='obj-1' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><div class='bignum'><div class='bignumPlaque'><div class='bignumVal'><span class='cur'></span><span class='cntNum'>0</span></div><div class='bignumLab'>PERMISOS</div></div><div class='bars'><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div></div></div></div><div class='pop stag' data-delay='0.25' data-idx='1'>6 PERMISOS</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.88' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>6 PERMISOS</div><div class='dlab'>EN TU ANDROID</div></div></div><div class='pop dtagwrap' data-delay='2.68' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>LLAMAR</div><div class='dlab'>POR TI</div></div></div></div></div><div class='confetti' id='conf-1' style='display:none'><div class='conf' data-ph='0.0' data-rot='-32' style='left:866px;top:859px;width:17px;height:14px;background:#C9A227;'></div><div class='conf' data-ph='0.7' data-rot='6' style='left:617px;top:867px;width:18px;height:11px;background:#FF8A66;'></div><div class='conf' data-ph='1.4' data-rot='-17' style='left:277px;top:1117px;width:25px;height:11px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-15' style='left:837px;top:919px;width:18px;height:15px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-27' style='left:923px;top:968px;width:28px;height:11px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-8' style='left:362px;top:515px;width:14px;height:13px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='8' style='left:868px;top:981px;width:17px;height:11px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='-25' style='left:744px;top:653px;width:21px;height:13px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='2' style='left:539px;top:795px;width:29px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='-11' style='left:82px;top:475px;width:18px;height:15px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-23' style='left:882px;top:445px;width:25px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='7.7' data-rot='21' style='left:585px;top:758px;width:25px;height:13px;background:#C9A227;'></div></div><div class='obj' id='obj-2' style='display:none'><div class='pop visual' data-delay='1.60' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<path class="drawline" d="M450,25 L850,235 L50,235 Z" fill="#F7F1DE" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+<text class="endlabel" x="450" y="215" font-size="150" font-weight="900" fill="#FF8A66" text-anchor="middle">!</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>6 PERMISOS</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.48' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>MENSAJES</div><div class='dlab'>LEER Y ENVIAR</div></div></div><div class='pop dtagwrap' data-delay='1.60' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>LO QUE VES</div></div></div></div></div><div class='confetti' id='conf-2' style='display:none'><div class='conf' data-ph='0.0' data-rot='-20' style='left:885px;top:480px;width:20px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='-37' style='left:453px;top:997px;width:26px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='-38' style='left:795px;top:924px;width:20px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='2.1' data-rot='-8' style='left:173px;top:1071px;width:27px;height:10px;background:#FFFFFF;'></div><div class='conf' data-ph='2.8' data-rot='4' style='left:147px;top:976px;width:26px;height:9px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='15' style='left:106px;top:572px;width:17px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='-13' style='left:854px;top:765px;width:20px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='4.9' data-rot='5' style='left:130px;top:799px;width:27px;height:10px;background:#FFFFFF;'></div><div class='conf' data-ph='5.6' data-rot='20' style='left:292px;top:462px;width:16px;height:11px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='-25' style='left:756px;top:882px;width:15px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='-12' style='left:735px;top:691px;width:22px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='7.7' data-rot='-32' style='left:566px;top:626px;width:30px;height:13px;background:#FFFFFF;'></div></div><div class='obj' id='obj-3' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<path class="drawline" d="M450,25 L850,235 L50,235 Z" fill="#F7F1DE" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+<text class="endlabel" x="450" y="215" font-size="150" font-weight="900" fill="#FF8A66" text-anchor="middle">!</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>6 PERMISOS</div><div class='objtags'></div></div><div class='confetti' id='conf-3' style='display:none'><div class='conf' data-ph='0.0' data-rot='-24' style='left:603px;top:1029px;width:27px;height:11px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='-10' style='left:200px;top:1061px;width:16px;height:14px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='1.4' data-rot='34' style='left:877px;top:461px;width:27px;height:8px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='39' style='left:547px;top:1088px;width:22px;height:9px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-32' style='left:886px;top:493px;width:17px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='23' style='left:898px;top:1043px;width:18px;height:14px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='-30' style='left:899px;top:982px;width:19px;height:8px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='-37' style='left:137px;top:914px;width:15px;height:15px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-10' style='left:254px;top:1149px;width:17px;height:9px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='10' style='left:880px;top:470px;width:21px;height:15px;background:#C9A227;'></div><div class='conf' data-ph='7.0' data-rot='37' style='left:230px;top:708px;width:20px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='7.7' data-rot='-35' style='left:110px;top:508px;width:22px;height:13px;background:#F7F1DE;'></div></div><div class='obj' id='obj-4' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><div class='bignum'><div class='bignumPlaque'><div class='bignumVal'><span class='cur'></span><span class='cntNum'>0</span></div><div class='bignumLab'>DE NOVIEMBRE</div></div><div class='bars'><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div></div></div></div><div class='pop stag' data-delay='0.25' data-idx='1'>1.2026.328</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.20' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>27 NOV 2026</div><div class='dlab'>EL HALLAZGO</div></div></div><div class='pop dtagwrap' data-delay='1.66' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>ANDROID</div><div class='dlab'>AUTHORITY</div></div></div></div></div><div class='confetti' id='conf-4' style='display:none'><div class='conf' data-ph='0.0' data-rot='17' style='left:579px;top:992px;width:25px;height:11px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='24' style='left:483px;top:446px;width:24px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='1.4' data-rot='-11' style='left:159px;top:722px;width:24px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='2.1' data-rot='-23' style='left:629px;top:482px;width:24px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='2.8' data-rot='-6' style='left:102px;top:973px;width:21px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='-15' style='left:204px;top:680px;width:26px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='4.2' data-rot='-17' style='left:535px;top:623px;width:18px;height:10px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='-21' style='left:459px;top:627px;width:24px;height:15px;background:#C9A227;'></div><div class='conf' data-ph='5.6' data-rot='-33' style='left:937px;top:865px;width:26px;height:9px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='-32' style='left:254px;top:934px;width:22px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='30' style='left:505px;top:1064px;width:24px;height:14px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='3' style='left:795px;top:944px;width:28px;height:8px;background:#FFFFFF;'></div></div><div class='obj' id='obj-5' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 280" width="700" height="218">
+<path class="drawline" d="M450,15 L720,80 L720,160 Q720,240 450,265 Q180,240 180,160 L180,80 Z" fill="#F7F1DE" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
+<text class="endlabel" x="450" y="172" font-size="96" font-weight="900" fill="#111111" text-anchor="middle">1.2026.328</text>
+<text class="endlabel" x="450" y="228" font-size="30" font-weight="900" fill="#555555" text-anchor="middle">VERSIÓN DE LA APP</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>1.2026.328</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.56' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>PARA ANDROID</div></div></div></div></div><div class='confetti' id='conf-5' style='display:none'><div class='conf' data-ph='0.0' data-rot='3' style='left:501px;top:528px;width:30px;height:11px;background:#FF8A66;'></div><div class='conf' data-ph='0.7' data-rot='24' style='left:787px;top:1152px;width:18px;height:13px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='1.4' data-rot='-29' style='left:76px;top:566px;width:14px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='2.1' data-rot='14' style='left:402px;top:861px;width:23px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-9' style='left:819px;top:471px;width:23px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='-33' style='left:936px;top:1134px;width:26px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='4.2' data-rot='10' style='left:261px;top:1096px;width:29px;height:14px;background:#F7F1DE;'></div><div class='conf' data-ph='4.9' data-rot='-18' style='left:310px;top:898px;width:18px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='5.6' data-rot='30' style='left:91px;top:894px;width:18px;height:16px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='22' style='left:403px;top:571px;width:23px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='7.0' data-rot='16' style='left:296px;top:1175px;width:29px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='7.7' data-rot='5' style='left:324px;top:688px;width:21px;height:10px;background:#F7F1DE;'></div></div><div class='obj' id='obj-6' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 280" width="700" height="218">
+<path class="drawline" d="M450,15 L720,80 L720,160 Q720,240 450,265 Q180,240 180,160 L180,80 Z" fill="#F7F1DE" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
+<text class="endlabel" x="450" y="172" font-size="96" font-weight="900" fill="#111111" text-anchor="middle">1.2026.328</text>
+<text class="endlabel" x="450" y="228" font-size="30" font-weight="900" fill="#555555" text-anchor="middle">VERSIÓN DE LA APP</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>1.2026.328</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.00' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>PERMISOS</div><div class='dlab'>NUEVOS</div></div></div></div></div><div class='confetti' id='conf-6' style='display:none'><div class='conf' data-ph='0.0' data-rot='30' style='left:564px;top:828px;width:27px;height:12px;background:#C9A227;'></div><div class='conf' data-ph='0.7' data-rot='-36' style='left:570px;top:545px;width:24px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='1.4' data-rot='22' style='left:664px;top:465px;width:23px;height:8px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-14' style='left:307px;top:508px;width:23px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='2.8' data-rot='-6' style='left:678px;top:822px;width:25px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='36' style='left:762px;top:1100px;width:23px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='4.2' data-rot='-38' style='left:525px;top:760px;width:30px;height:12px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='28' style='left:477px;top:714px;width:25px;height:11px;background:#F7F1DE;'></div><div class='conf' data-ph='5.6' data-rot='18' style='left:786px;top:1066px;width:18px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='19' style='left:286px;top:548px;width:28px;height:9px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='-3' style='left:264px;top:770px;width:19px;height:11px;background:#FF8A66;'></div><div class='conf' data-ph='7.7' data-rot='14' style='left:719px;top:891px;width:25px;height:15px;background:#FFFFFF;'></div></div><div class='obj' id='obj-7' style='display:none'><div class='pop visual' data-delay='2.16' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<rect x="20" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">LLAMADAS</text>
+<rect x="315" y="15" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="450" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MENSAJES</text>
+<rect x="610" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="745" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">CONTACTOS</text>
+<rect x="20" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MÚSICA</text>
+<rect x="315" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="450" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">PANTALLA</text>
+<rect x="610" y="140" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="745" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">DOTS</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LLAMADAS + SMS</div><div class='objtags'><div class='pop dtagwrap' data-delay='2.16' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>CONTACTOS</div><div class='dlab'>E HISTORIAL</div></div></div></div></div><div class='confetti' id='conf-7' style='display:none'><div class='conf' data-ph='0.0' data-rot='-14' style='left:424px;top:477px;width:21px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='0.7' data-rot='-21' style='left:400px;top:1095px;width:14px;height:11px;background:#C9A227;'></div><div class='conf' data-ph='1.4' data-rot='-34' style='left:485px;top:450px;width:23px;height:8px;background:#C9A227;'></div><div class='conf' data-ph='2.1' data-rot='-4' style='left:826px;top:1172px;width:14px;height:8px;background:#C9A227;'></div><div class='conf' data-ph='2.8' data-rot='17' style='left:955px;top:513px;width:16px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='32' style='left:433px;top:752px;width:26px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='4.2' data-rot='-28' style='left:805px;top:1128px;width:28px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='4.9' data-rot='-19' style='left:676px;top:486px;width:30px;height:14px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='25' style='left:152px;top:1133px;width:14px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='6.3' data-rot='-36' style='left:840px;top:762px;width:25px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='0' style='left:115px;top:918px;width:28px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='7.7' data-rot='-40' style='left:324px;top:741px;width:27px;height:15px;background:#FF8A66;'></div></div><div class='obj' id='obj-8' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<rect x="20" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">LLAMADAS</text>
+<rect x="315" y="15" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="450" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MENSAJES</text>
+<rect x="610" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="745" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">CONTACTOS</text>
+<rect x="20" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MÚSICA</text>
+<rect x="315" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="450" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">PANTALLA</text>
+<rect x="610" y="140" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="745" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">DOTS</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LLAMADAS + SMS</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.12' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div></div></div></div><div class='confetti' id='conf-8' style='display:none'><div class='conf' data-ph='0.0' data-rot='-12' style='left:946px;top:452px;width:19px;height:12px;background:#FF8A66;'></div><div class='conf' data-ph='0.7' data-rot='17' style='left:128px;top:1069px;width:20px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='-16' style='left:819px;top:1056px;width:15px;height:8px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='14' style='left:794px;top:492px;width:17px;height:8px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-29' style='left:303px;top:1069px;width:14px;height:13px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='10' style='left:81px;top:470px;width:28px;height:9px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='12' style='left:503px;top:693px;width:15px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='37' style='left:276px;top:439px;width:30px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='5.6' data-rot='-32' style='left:259px;top:912px;width:20px;height:9px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='40' style='left:453px;top:427px;width:19px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='-28' style='left:791px;top:1050px;width:26px;height:11px;background:#C9A227;'></div><div class='conf' data-ph='7.7' data-rot='-18' style='left:888px;top:1121px;width:22px;height:8px;background:#FF8A66;border-radius:50%;'></div></div><div class='obj' id='obj-9' style='display:none'><div class='pop visual' data-delay='2.20' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<rect x="20" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">LLAMADAS</text>
+<rect x="315" y="15" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="450" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MENSAJES</text>
+<rect x="610" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="745" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">CONTACTOS</text>
+<rect x="20" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MÚSICA</text>
+<rect x="315" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="450" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">PANTALLA</text>
+<rect x="610" y="140" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="745" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">DOTS</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LLAMADAS + SMS</div><div class='objtags'><div class='pop dtagwrap' data-delay='2.20' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>MÚSICA</div><div class='dlab'>PAUSA Y SALTA</div></div></div></div></div><div class='confetti' id='conf-9' style='display:none'><div class='conf' data-ph='0.0' data-rot='-34' style='left:602px;top:875px;width:24px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='0.7' data-rot='29' style='left:798px;top:565px;width:17px;height:13px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='28' style='left:405px;top:684px;width:21px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='4' style='left:216px;top:1172px;width:17px;height:11px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-11' style='left:168px;top:571px;width:21px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='3.5' data-rot='-24' style='left:175px;top:869px;width:28px;height:12px;background:#C9A227;'></div><div class='conf' data-ph='4.2' data-rot='33' style='left:538px;top:997px;width:24px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='23' style='left:846px;top:786px;width:15px;height:16px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='17' style='left:130px;top:644px;width:29px;height:12px;background:#C9A227;'></div><div class='conf' data-ph='6.3' data-rot='-26' style='left:567px;top:922px;width:28px;height:11px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-22' style='left:864px;top:911px;width:22px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='26' style='left:231px;top:926px;width:27px;height:13px;background:#FF8A66;border-radius:50%;'></div></div><div class='obj' id='obj-10' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<rect x="20" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">LLAMADAS</text>
+<rect x="315" y="15" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="450" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MENSAJES</text>
+<rect x="610" y="15" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="745" y="78" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">CONTACTOS</text>
+<rect x="20" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="155" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">MÚSICA</text>
+<rect x="315" y="140" width="270" height="100" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<text x="450" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">PANTALLA</text>
+<rect x="610" y="140" width="270" height="100" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<text x="745" y="203" font-size="34" font-weight="900" fill="#111111" text-anchor="middle">DOTS</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LLAMADAS + SMS</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.44' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>LO QUE VES</div></div></div></div></div><div class='confetti' id='conf-10' style='display:none'><div class='conf' data-ph='0.0' data-rot='-19' style='left:254px;top:432px;width:29px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='-36' style='left:905px;top:663px;width:20px;height:12px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='1.4' data-rot='33' style='left:667px;top:499px;width:29px;height:10px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-23' style='left:85px;top:942px;width:18px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='2.8' data-rot='18' style='left:538px;top:641px;width:27px;height:8px;background:#FF8A66;'></div><div class='conf' data-ph='3.5' data-rot='3' style='left:381px;top:694px;width:20px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='-23' style='left:524px;top:966px;width:22px;height:13px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='-9' style='left:628px;top:769px;width:24px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='5.6' data-rot='-27' style='left:505px;top:724px;width:20px;height:11px;background:#C9A227;'></div><div class='conf' data-ph='6.3' data-rot='29' style='left:957px;top:797px;width:22px;height:10px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-17' style='left:371px;top:750px;width:28px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='7.7' data-rot='-7' style='left:402px;top:1045px;width:26px;height:11px;background:#FF8A66;border-radius:50%;'></div></div><div class='obj' id='obj-11' style='display:none'><div class='pop visual' data-delay='1.24' data-idx='0'><svg viewBox="0 0 900 240" width="700" height="187">
+<rect x="40" y="20" width="400" height="200" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<polygon points="240,45 288,122 192,122" fill="#111111"/>
+<text x="240" y="112" font-size="58" font-weight="900" fill="#F7F1DE" text-anchor="middle">!</text>
+<text x="240" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">GEMINI</text>
+<text x="240" y="202" font-size="26" font-weight="900" fill="#666666" text-anchor="middle">LO HACE HOY</text>
+<rect x="460" y="20" width="400" height="200" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<polygon points="668,42 606,128 652,128 618,182 706,100 660,100" fill="#111111"/>
+<text x="660" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">CHATGPT</text>
+<text x="660" y="202" font-size="26" font-weight="900" fill="#555555" text-anchor="middle">QUIERE ENTRAR</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>GEMINI VS CHATGPT</div><div class='objtags'><div class='pop dtagwrap' data-delay='1.24' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>GEMINI</div><div class='dlab'>LO HACE HOY</div></div></div><div class='pop dtagwrap' data-delay='2.62' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>ASISTENTE</div><div class='dlab'>POR DEFECTO</div></div></div></div></div><div class='confetti' id='conf-11' style='display:none'><div class='conf' data-ph='0.0' data-rot='12' style='left:757px;top:1038px;width:21px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='0.7' data-rot='25' style='left:238px;top:565px;width:27px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='37' style='left:434px;top:695px;width:18px;height:14px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='-22' style='left:447px;top:951px;width:16px;height:8px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-27' style='left:247px;top:1171px;width:14px;height:11px;background:#F7F1DE;'></div><div class='conf' data-ph='3.5' data-rot='37' style='left:87px;top:1065px;width:14px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='-32' style='left:665px;top:473px;width:23px;height:11px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='3' style='left:363px;top:1002px;width:23px;height:11px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-35' style='left:738px;top:511px;width:29px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='-37' style='left:147px;top:1059px;width:21px;height:15px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-14' style='left:462px;top:1056px;width:30px;height:9px;background:#C9A227;'></div><div class='conf' data-ph='7.7' data-rot='-36' style='left:121px;top:522px;width:29px;height:15px;background:#C9A227;border-radius:50%;'></div></div><div class='obj' id='obj-12' style='display:none'><div class='pop visual' data-delay='0.76' data-idx='0'><svg viewBox="0 0 900 240" width="700" height="187">
+<rect x="40" y="20" width="400" height="200" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<polygon points="240,45 288,122 192,122" fill="#111111"/>
+<text x="240" y="112" font-size="58" font-weight="900" fill="#F7F1DE" text-anchor="middle">!</text>
+<text x="240" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">GEMINI</text>
+<text x="240" y="202" font-size="26" font-weight="900" fill="#666666" text-anchor="middle">LO HACE HOY</text>
+<rect x="460" y="20" width="400" height="200" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<polygon points="668,42 606,128 652,128 618,182 706,100 660,100" fill="#111111"/>
+<text x="660" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">CHATGPT</text>
+<text x="660" y="202" font-size="26" font-weight="900" fill="#555555" text-anchor="middle">QUIERE ENTRAR</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>GEMINI VS CHATGPT</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.76' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>ANDROID</div><div class='dlab'>EL TERRENO</div></div></div><div class='pop dtagwrap' data-delay='1.70' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>SOLO HABLA</div></div></div></div></div><div class='confetti' id='conf-12' style='display:none'><div class='conf' data-ph='0.0' data-rot='16' style='left:445px;top:679px;width:14px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='0.7' data-rot='-25' style='left:768px;top:873px;width:30px;height:12px;background:#FF8A66;'></div><div class='conf' data-ph='1.4' data-rot='-30' style='left:373px;top:808px;width:17px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='2.1' data-rot='-20' style='left:652px;top:778px;width:29px;height:8px;background:#F7F1DE;'></div><div class='conf' data-ph='2.8' data-rot='-28' style='left:770px;top:693px;width:30px;height:16px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='23' style='left:526px;top:659px;width:22px;height:15px;background:#FF8A66;'></div><div class='conf' data-ph='4.2' data-rot='-1' style='left:163px;top:572px;width:27px;height:11px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='-18' style='left:594px;top:1101px;width:29px;height:14px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-35' style='left:206px;top:548px;width:18px;height:13px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='-7' style='left:612px;top:684px;width:20px;height:12px;background:#FFFFFF;'></div><div class='conf' data-ph='7.0' data-rot='-23' style='left:139px;top:656px;width:20px;height:12px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='2' style='left:523px;top:729px;width:28px;height:13px;background:#FF8A66;'></div></div><div class='obj' id='obj-13' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 240" width="700" height="187">
+<rect x="40" y="20" width="400" height="200" rx="10" fill="#F7F1DE" stroke="#111111" stroke-width="5"/>
+<polygon points="240,45 288,122 192,122" fill="#111111"/>
+<text x="240" y="112" font-size="58" font-weight="900" fill="#F7F1DE" text-anchor="middle">!</text>
+<text x="240" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">GEMINI</text>
+<text x="240" y="202" font-size="26" font-weight="900" fill="#666666" text-anchor="middle">LO HACE HOY</text>
+<rect x="460" y="20" width="400" height="200" rx="10" fill="#FF8A66" stroke="#111111" stroke-width="5"/>
+<polygon points="668,42 606,128 652,128 618,182 706,100 660,100" fill="#111111"/>
+<text x="660" y="168" font-size="36" font-weight="900" fill="#111111" text-anchor="middle">CHATGPT</text>
+<text x="660" y="202" font-size="26" font-weight="900" fill="#555555" text-anchor="middle">QUIERE ENTRAR</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>GEMINI VS CHATGPT</div><div class='objtags'></div></div><div class='confetti' id='conf-13' style='display:none'><div class='conf' data-ph='0.0' data-rot='37' style='left:416px;top:582px;width:18px;height:14px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='-21' style='left:332px;top:1086px;width:27px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='1.4' data-rot='38' style='left:76px;top:829px;width:28px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='38' style='left:469px;top:915px;width:25px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='2.8' data-rot='-12' style='left:905px;top:993px;width:18px;height:15px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-12' style='left:251px;top:421px;width:22px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='-17' style='left:248px;top:794px;width:20px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='29' style='left:585px;top:1042px;width:21px;height:16px;background:#C9A227;'></div><div class='conf' data-ph='5.6' data-rot='6' style='left:484px;top:1076px;width:17px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='-22' style='left:790px;top:607px;width:14px;height:11px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='29' style='left:785px;top:543px;width:15px;height:12px;background:#C9A227;'></div><div class='conf' data-ph='7.7' data-rot='-31' style='left:416px;top:1054px;width:14px;height:16px;background:#F7F1DE;border-radius:50%;'></div></div><div class='obj' id='obj-14' style='display:none'><div class='pop visual' data-delay='2.26' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle cx="450" cy="105" r="85" fill="#FF8A66" stroke="#111111" stroke-width="8"/>
+<text x="450" y="138" font-size="72" font-weight="900" fill="#111111" text-anchor="middle">DOT</text>
+<circle cx="280" cy="60" r="14" fill="#F7F1DE" stroke="#111111" stroke-width="4"/>
+<circle cx="620" cy="60" r="14" fill="#F7F1DE" stroke="#111111" stroke-width="4"/>
+<circle cx="280" cy="170" r="14" fill="#C9A227" stroke="#111111" stroke-width="4"/>
+<circle cx="620" cy="170" r="14" fill="#C9A227" stroke="#111111" stroke-width="4"/>
+<text x="450" y="245" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">AGENTE SIEMPRE ACTIVO</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>DOTS</div><div class='objtags'><div class='pop dtagwrap' data-delay='2.26' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>DOTS</div><div class='dlab'>SIEMPRE ACTIVOS</div></div></div></div></div><div class='confetti' id='conf-14' style='display:none'><div class='conf' data-ph='0.0' data-rot='-33' style='left:573px;top:681px;width:19px;height:8px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='37' style='left:985px;top:684px;width:14px;height:13px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='-20' style='left:408px;top:491px;width:20px;height:12px;background:#C9A227;'></div><div class='conf' data-ph='2.1' data-rot='10' style='left:432px;top:752px;width:20px;height:9px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-31' style='left:192px;top:806px;width:29px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='3.5' data-rot='37' style='left:722px;top:1119px;width:23px;height:13px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='23' style='left:94px;top:709px;width:30px;height:16px;background:#C9A227;'></div><div class='conf' data-ph='4.9' data-rot='-5' style='left:905px;top:958px;width:16px;height:13px;background:#C9A227;'></div><div class='conf' data-ph='5.6' data-rot='-2' style='left:875px;top:904px;width:27px;height:9px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='30' style='left:335px;top:548px;width:25px;height:8px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='-1' style='left:201px;top:863px;width:16px;height:10px;background:#C9A227;'></div><div class='conf' data-ph='7.7' data-rot='-2' style='left:368px;top:1126px;width:20px;height:11px;background:#C9A227;'></div></div><div class='obj' id='obj-15' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><div class='bignum'><div class='bignumPlaque'><div class='bignumVal'><span class='cur'></span><span class='cntNum'>0</span></div><div class='bignumLab'>DE SEPTIEMBRE</div></div><div class='bars'><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div></div></div></div><div class='pop stag' data-delay='0.25' data-idx='1'>DOTS</div><div class='objtags'><div class='pop dtagwrap' data-delay='1.38' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>29 SEP 2026</div><div class='dlab'>DEVDAY</div></div></div><div class='pop dtagwrap' data-delay='2.82' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>TRABAJAN</div><div class='dlab'>AUNQUE CIERRES LA APP</div></div></div></div></div><div class='confetti' id='conf-15' style='display:none'><div class='conf' data-ph='0.0' data-rot='14' style='left:597px;top:425px;width:21px;height:12px;background:#FFFFFF;'></div><div class='conf' data-ph='0.7' data-rot='-8' style='left:702px;top:1056px;width:19px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='1.4' data-rot='-13' style='left:497px;top:1021px;width:29px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='2.1' data-rot='7' style='left:811px;top:571px;width:21px;height:16px;background:#FF8A66;'></div><div class='conf' data-ph='2.8' data-rot='-33' style='left:608px;top:979px;width:21px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='3.5' data-rot='-29' style='left:543px;top:1071px;width:29px;height:13px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='-26' style='left:967px;top:978px;width:19px;height:11px;background:#F7F1DE;'></div><div class='conf' data-ph='4.9' data-rot='21' style='left:617px;top:952px;width:21px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='5.6' data-rot='-34' style='left:974px;top:821px;width:17px;height:15px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='-31' style='left:524px;top:1113px;width:20px;height:8px;background:#C9A227;'></div><div class='conf' data-ph='7.0' data-rot='16' style='left:222px;top:787px;width:15px;height:10px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-18' style='left:343px;top:429px;width:24px;height:16px;background:#FFFFFF;'></div></div><div class='obj' id='obj-16' style='display:none'><div class='pop visual' data-delay='3.06' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle cx="450" cy="105" r="85" fill="#FF8A66" stroke="#111111" stroke-width="8"/>
+<text x="450" y="138" font-size="72" font-weight="900" fill="#111111" text-anchor="middle">DOT</text>
+<circle cx="280" cy="60" r="14" fill="#F7F1DE" stroke="#111111" stroke-width="4"/>
+<circle cx="620" cy="60" r="14" fill="#F7F1DE" stroke="#111111" stroke-width="4"/>
+<circle cx="280" cy="170" r="14" fill="#C9A227" stroke="#111111" stroke-width="4"/>
+<circle cx="620" cy="170" r="14" fill="#C9A227" stroke="#111111" stroke-width="4"/>
+<text x="450" y="245" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">AGENTE SIEMPRE ACTIVO</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>DOTS</div><div class='objtags'><div class='pop dtagwrap' data-delay='3.06' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>BLOQUEADO</div><div class='dlab'>SE INVOCAN</div></div></div></div></div><div class='confetti' id='conf-16' style='display:none'><div class='conf' data-ph='0.0' data-rot='-5' style='left:176px;top:728px;width:29px;height:16px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='12' style='left:748px;top:733px;width:29px;height:8px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='-11' style='left:975px;top:841px;width:30px;height:13px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-8' style='left:305px;top:1045px;width:26px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='2.8' data-rot='13' style='left:677px;top:873px;width:22px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='3.5' data-rot='10' style='left:179px;top:420px;width:19px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='20' style='left:151px;top:647px;width:21px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='9' style='left:134px;top:900px;width:20px;height:14px;background:#F7F1DE;'></div><div class='conf' data-ph='5.6' data-rot='26' style='left:688px;top:771px;width:18px;height:16px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='-37' style='left:757px;top:1160px;width:27px;height:11px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='38' style='left:216px;top:1080px;width:30px;height:14px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-39' style='left:204px;top:602px;width:19px;height:12px;background:#C9A227;'></div></div><div class='obj' id='obj-17' style='display:none'><div class='pop visual' data-delay='2.72' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle class="drawline" cx="450" cy="115" r="92" fill="#F7F1DE" stroke="#111111" stroke-width="8"/>
+<line x1="450" y1="115" x2="450" y2="42" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<line x1="450" y1="115" x2="512" y2="148" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<circle cx="450" cy="115" r="11" fill="#FF8A66"/>
+<text x="450" y="248" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">SIN FECHA CONFIRMADA</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>SIN FECHA</div><div class='objtags'></div></div><div class='confetti' id='conf-17' style='display:none'><div class='conf' data-ph='0.0' data-rot='31' style='left:443px;top:1167px;width:26px;height:16px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='-36' style='left:745px;top:1089px;width:16px;height:13px;background:#F7F1DE;'></div><div class='conf' data-ph='1.4' data-rot='33' style='left:850px;top:908px;width:30px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='2.1' data-rot='6' style='left:175px;top:1020px;width:22px;height:13px;background:#C9A227;'></div><div class='conf' data-ph='2.8' data-rot='38' style='left:936px;top:760px;width:25px;height:12px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-14' style='left:356px;top:1180px;width:14px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='-1' style='left:664px;top:770px;width:25px;height:13px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='29' style='left:901px;top:1121px;width:26px;height:9px;background:#FF8A66;'></div><div class='conf' data-ph='5.6' data-rot='-1' style='left:518px;top:1018px;width:21px;height:10px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='26' style='left:163px;top:495px;width:23px;height:14px;background:#C9A227;'></div><div class='conf' data-ph='7.0' data-rot='10' style='left:297px;top:586px;width:19px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='40' style='left:788px;top:826px;width:21px;height:11px;background:#F7F1DE;'></div></div><div class='obj' id='obj-18' style='display:none'><div class='pop visual' data-delay='2.32' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle class="drawline" cx="450" cy="115" r="92" fill="#F7F1DE" stroke="#111111" stroke-width="8"/>
+<line x1="450" y1="115" x2="450" y2="42" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<line x1="450" y1="115" x2="512" y2="148" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<circle cx="450" cy="115" r="11" fill="#FF8A66"/>
+<text x="450" y="248" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">SIN FECHA CONFIRMADA</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>SIN FECHA</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.34' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>SIN FECHA</div><div class='dlab'>NO ANUNCIADO</div></div></div><div class='pop dtagwrap' data-delay='1.08' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>PUEDE</div><div class='dlab'>NO SALIR NUNCA</div></div></div></div></div><div class='confetti' id='conf-18' style='display:none'><div class='conf' data-ph='0.0' data-rot='5' style='left:562px;top:1070px;width:27px;height:11px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='27' style='left:369px;top:698px;width:14px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='1.4' data-rot='-31' style='left:708px;top:911px;width:24px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='-23' style='left:145px;top:1072px;width:28px;height:12px;background:#F7F1DE;'></div><div class='conf' data-ph='2.8' data-rot='-5' style='left:951px;top:540px;width:18px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-3' style='left:220px;top:569px;width:26px;height:14px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='34' style='left:799px;top:919px;width:23px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='11' style='left:623px;top:540px;width:26px;height:13px;background:#C9A227;'></div><div class='conf' data-ph='5.6' data-rot='-4' style='left:119px;top:525px;width:17px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='-35' style='left:576px;top:580px;width:30px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='7.0' data-rot='30' style='left:824px;top:778px;width:24px;height:12px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-21' style='left:499px;top:1069px;width:23px;height:13px;background:#FFFFFF;'></div></div><div class='obj' id='obj-19' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle class="drawline" cx="450" cy="115" r="92" fill="#F7F1DE" stroke="#111111" stroke-width="8"/>
+<line x1="450" y1="115" x2="450" y2="42" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<line x1="450" y1="115" x2="512" y2="148" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<circle cx="450" cy="115" r="11" fill="#FF8A66"/>
+<text x="450" y="248" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">SIN FECHA CONFIRMADA</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>SIN FECHA</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.00' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>CÓDIGO</div><div class='dlab'>EN DESARROLLO</div></div></div><div class='pop dtagwrap' data-delay='2.56' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>HOY</div><div class='dlab'>NO SE PUEDE USAR</div></div></div></div></div><div class='confetti' id='conf-19' style='display:none'><div class='conf' data-ph='0.0' data-rot='35' style='left:473px;top:1077px;width:26px;height:9px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='-26' style='left:824px;top:611px;width:30px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='1.4' data-rot='-34' style='left:793px;top:817px;width:19px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='-27' style='left:990px;top:859px;width:18px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-8' style='left:395px;top:1056px;width:24px;height:15px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-21' style='left:440px;top:572px;width:15px;height:13px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='26' style='left:668px;top:858px;width:20px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='-10' style='left:481px;top:585px;width:14px;height:10px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='21' style='left:277px;top:456px;width:20px;height:15px;background:#C9A227;'></div><div class='conf' data-ph='6.3' data-rot='34' style='left:88px;top:1070px;width:28px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='7.0' data-rot='6' style='left:287px;top:496px;width:24px;height:12px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-24' style='left:855px;top:948px;width:20px;height:13px;background:#FFFFFF;border-radius:50%;'></div></div><div class='obj' id='obj-20' style='display:none'><div class='pop visual' data-delay='2.82' data-idx='0'><svg viewBox="0 0 900 220" width="700" height="171"><path d="M60,15 L200,15 L200,100 Q200,160 130,185 Q60,160 60,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="100" y1="55" x2="160" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="160" y1="55" x2="100" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M280,15 L420,15 L420,100 Q420,160 350,185 Q280,160 280,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="320" y1="55" x2="380" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="380" y1="55" x2="320" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M500,15 L640,15 L640,100 Q640,160 570,185 Q500,160 500,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="540" y1="55" x2="600" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="600" y1="55" x2="540" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M720,15 L860,15 L860,100 Q860,160 790,185 Q720,160 720,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="760" y1="55" x2="820" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="820" y1="55" x2="760" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/></svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>TU PERMISO</div><div class='objtags'><div class='pop dtagwrap' data-delay='2.70' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>TÚ</div><div class='dlab'>DECIDES</div></div></div><div class='pop dtagwrap' data-delay='2.82' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>PERMISO</div><div class='dlab'>ANTES DE TODO</div></div></div></div></div><div class='confetti' id='conf-20' style='display:none'><div class='conf' data-ph='0.0' data-rot='17' style='left:105px;top:760px;width:20px;height:9px;background:#FF8A66;'></div><div class='conf' data-ph='0.7' data-rot='9' style='left:622px;top:1113px;width:21px;height:12px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='1.4' data-rot='-34' style='left:300px;top:687px;width:17px;height:13px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-25' style='left:525px;top:715px;width:29px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='2.8' data-rot='23' style='left:687px;top:614px;width:30px;height:14px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='17' style='left:788px;top:475px;width:17px;height:12px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='13' style='left:918px;top:939px;width:17px;height:12px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='33' style='left:729px;top:896px;width:20px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-21' style='left:301px;top:933px;width:17px;height:13px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='-36' style='left:694px;top:474px;width:16px;height:16px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='39' style='left:822px;top:844px;width:22px;height:13px;background:#C9A227;'></div><div class='conf' data-ph='7.7' data-rot='19' style='left:204px;top:909px;width:14px;height:15px;background:#F7F1DE;border-radius:50%;'></div></div><div class='obj' id='obj-21' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 220" width="700" height="171"><path d="M60,15 L200,15 L200,100 Q200,160 130,185 Q60,160 60,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="100" y1="55" x2="160" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="160" y1="55" x2="100" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M280,15 L420,15 L420,100 Q420,160 350,185 Q280,160 280,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="320" y1="55" x2="380" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="380" y1="55" x2="320" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M500,15 L640,15 L640,100 Q640,160 570,185 Q500,160 500,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="540" y1="55" x2="600" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="600" y1="55" x2="540" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M720,15 L860,15 L860,100 Q860,160 790,185 Q720,160 720,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="760" y1="55" x2="820" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="820" y1="55" x2="760" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/></svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>TU PERMISO</div><div class='objtags'><div class='pop dtagwrap' data-delay='1.42' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div></div><div class='pop dtagwrap' data-delay='3.18' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>DATOS SENSIBLES</div></div></div></div></div><div class='confetti' id='conf-21' style='display:none'><div class='conf' data-ph='0.0' data-rot='-3' style='left:185px;top:445px;width:28px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='0.7' data-rot='-1' style='left:685px;top:695px;width:25px;height:14px;background:#C9A227;'></div><div class='conf' data-ph='1.4' data-rot='-17' style='left:119px;top:879px;width:18px;height:8px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='11' style='left:740px;top:547px;width:16px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='2.8' data-rot='-12' style='left:711px;top:916px;width:14px;height:14px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='-8' style='left:183px;top:548px;width:19px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='4.2' data-rot='3' style='left:964px;top:471px;width:24px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='25' style='left:681px;top:823px;width:19px;height:9px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-2' style='left:493px;top:982px;width:14px;height:10px;background:#C9A227;'></div><div class='conf' data-ph='6.3' data-rot='38' style='left:432px;top:1076px;width:24px;height:11px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='38' style='left:873px;top:990px;width:19px;height:13px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='26' style='left:245px;top:1065px;width:25px;height:16px;background:#FF8A66;border-radius:50%;'></div></div><div class='obj' id='obj-22' style='display:none'><div class='pop visual' data-delay='0.98' data-idx='0'><svg viewBox="0 0 900 220" width="700" height="171"><path d="M60,15 L200,15 L200,100 Q200,160 130,185 Q60,160 60,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="100" y1="55" x2="160" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="160" y1="55" x2="100" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M280,15 L420,15 L420,100 Q420,160 350,185 Q280,160 280,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="320" y1="55" x2="380" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="380" y1="55" x2="320" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M500,15 L640,15 L640,100 Q640,160 570,185 Q500,160 500,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="540" y1="55" x2="600" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="600" y1="55" x2="540" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><path d="M720,15 L860,15 L860,100 Q860,160 790,185 Q720,160 720,100 Z" fill="#F7F1DE" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><line x1="760" y1="55" x2="820" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/><line x1="820" y1="55" x2="760" y2="125" stroke="#FF8A66" stroke-width="10" stroke-linecap="round"/></svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>TU PERMISO</div><div class='objtags'></div></div><div class='confetti' id='conf-22' style='display:none'><div class='conf' data-ph='0.0' data-rot='28' style='left:613px;top:940px;width:19px;height:11px;background:#C9A227;'></div><div class='conf' data-ph='0.7' data-rot='-27' style='left:510px;top:1117px;width:27px;height:13px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='-40' style='left:333px;top:604px;width:27px;height:8px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='-10' style='left:681px;top:902px;width:25px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='2.8' data-rot='-38' style='left:468px;top:886px;width:28px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='3.5' data-rot='-5' style='left:519px;top:968px;width:17px;height:8px;background:#C9A227;'></div><div class='conf' data-ph='4.2' data-rot='-38' style='left:405px;top:640px;width:19px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='4.9' data-rot='-29' style='left:618px;top:513px;width:26px;height:13px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-5' style='left:479px;top:627px;width:16px;height:16px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='6.3' data-rot='9' style='left:909px;top:543px;width:24px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='7.0' data-rot='-37' style='left:622px;top:777px;width:18px;height:16px;background:#FFFFFF;'></div><div class='conf' data-ph='7.7' data-rot='-12' style='left:622px;top:1036px;width:24px;height:16px;background:#C9A227;border-radius:50%;'></div></div><div class='obj' id='obj-23' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><div class='bignum'><div class='bignumPlaque'><div class='bignumVal'><span class='cur'></span><span class='cntNum'>0</span></div><div class='bignumLab'>PREGUNTA</div></div><div class='bars'><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div><div class='barSlot'><div class='bar'></div></div></div></div></div><div class='pop stag' data-delay='0.25' data-idx='1'>LA PREGUNTA</div><div class='objtags'></div></div><div class='confetti' id='conf-23' style='display:none'><div class='conf' data-ph='0.0' data-rot='29' style='left:205px;top:842px;width:25px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='0.7' data-rot='-33' style='left:139px;top:1157px;width:25px;height:11px;background:#F7F1DE;'></div><div class='conf' data-ph='1.4' data-rot='-25' style='left:564px;top:1167px;width:22px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='2.1' data-rot='34' style='left:767px;top:1094px;width:28px;height:8px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='4' style='left:392px;top:740px;width:18px;height:15px;background:#F7F1DE;'></div><div class='conf' data-ph='3.5' data-rot='-9' style='left:532px;top:1037px;width:17px;height:9px;background:#FFFFFF;'></div><div class='conf' data-ph='4.2' data-rot='-26' style='left:606px;top:945px;width:18px;height:11px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='4.9' data-rot='7' style='left:661px;top:1175px;width:25px;height:14px;background:#C9A227;'></div><div class='conf' data-ph='5.6' data-rot='24' style='left:286px;top:1110px;width:19px;height:12px;background:#FF8A66;'></div><div class='conf' data-ph='6.3' data-rot='36' style='left:414px;top:1025px;width:20px;height:9px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-36' style='left:131px;top:1119px;width:16px;height:15px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-23' style='left:341px;top:712px;width:20px;height:8px;background:#F7F1DE;'></div></div><div class='obj' id='obj-24' style='display:none'><div class='pop visual' data-delay='0.00' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle class="drawline" cx="450" cy="110" r="92" fill="#F7F1DE" stroke="#111111" stroke-width="8"/>
+<text x="450" y="175" font-size="150" font-weight="900" fill="#FF8A66" text-anchor="middle">?</text>
+<text x="450" y="245" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">¿LE DARÍAS EL CONTROL?</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LA PREGUNTA</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.85' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>SÍGUEME</div><div class='dlab'>VELOZ CLIPS</div></div></div><div class='pop dtagwrap' data-delay='2.78' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>¿LE DARÍAS</div><div class='dlab'>EL CONTROL?</div></div></div></div></div><div class='confetti' id='conf-24' style='display:none'><div class='conf' data-ph='0.0' data-rot='14' style='left:570px;top:1155px;width:28px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='10' style='left:735px;top:849px;width:25px;height:13px;background:#C9A227;'></div><div class='conf' data-ph='1.4' data-rot='40' style='left:137px;top:979px;width:22px;height:15px;background:#FFFFFF;'></div><div class='conf' data-ph='2.1' data-rot='3' style='left:242px;top:618px;width:30px;height:11px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='38' style='left:964px;top:893px;width:26px;height:13px;background:#F7F1DE;'></div><div class='conf' data-ph='3.5' data-rot='34' style='left:522px;top:538px;width:28px;height:16px;background:#C9A227;'></div><div class='conf' data-ph='4.2' data-rot='2' style='left:941px;top:773px;width:28px;height:14px;background:#FF8A66;'></div><div class='conf' data-ph='4.9' data-rot='8' style='left:896px;top:652px;width:15px;height:11px;background:#FFFFFF;'></div><div class='conf' data-ph='5.6' data-rot='-22' style='left:633px;top:903px;width:21px;height:10px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='27' style='left:448px;top:754px;width:22px;height:15px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='7.0' data-rot='-33' style='left:512px;top:759px;width:25px;height:13px;background:#FF8A66;'></div><div class='conf' data-ph='7.7' data-rot='4' style='left:387px;top:884px;width:28px;height:12px;background:#C9A227;'></div></div><div class='obj' id='obj-25' style='display:none'><div class='pop visual' data-delay='0.68' data-idx='0'><svg viewBox="0 0 900 260" width="700" height="202">
+<circle class="drawline" cx="450" cy="110" r="92" fill="#F7F1DE" stroke="#111111" stroke-width="8"/>
+<text x="450" y="175" font-size="150" font-weight="900" fill="#FF8A66" text-anchor="middle">?</text>
+<text x="450" y="245" font-size="30" font-weight="900" fill="#F7F1DE" text-anchor="middle">¿LE DARÍAS EL CONTROL?</text>
+</svg></div><div class='pop stag' data-delay='0.25' data-idx='1'>LA PREGUNTA</div><div class='objtags'><div class='pop dtagwrap' data-delay='0.00' data-slide='left' data-idx='2'><div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>TU ASISTENTE</div></div></div><div class='pop dtagwrap' data-delay='1.26' data-slide='right' data-idx='3'><div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div></div></div></div><div class='confetti' id='conf-25' style='display:none'><div class='conf' data-ph='0.0' data-rot='26' style='left:886px;top:439px;width:29px;height:14px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='0.7' data-rot='-23' style='left:595px;top:794px;width:25px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='1.4' data-rot='17' style='left:174px;top:839px;width:18px;height:14px;background:#F7F1DE;'></div><div class='conf' data-ph='2.1' data-rot='-30' style='left:933px;top:775px;width:16px;height:8px;background:#FFFFFF;border-radius:50%;'></div><div class='conf' data-ph='2.8' data-rot='-17' style='left:775px;top:762px;width:14px;height:13px;background:#C9A227;border-radius:50%;'></div><div class='conf' data-ph='3.5' data-rot='34' style='left:468px;top:712px;width:19px;height:9px;background:#FF8A66;border-radius:50%;'></div><div class='conf' data-ph='4.2' data-rot='-38' style='left:768px;top:995px;width:14px;height:14px;background:#FFFFFF;'></div><div class='conf' data-ph='4.9' data-rot='38' style='left:322px;top:578px;width:24px;height:13px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='5.6' data-rot='-28' style='left:778px;top:856px;width:15px;height:9px;background:#F7F1DE;'></div><div class='conf' data-ph='6.3' data-rot='39' style='left:468px;top:611px;width:20px;height:8px;background:#FF8A66;'></div><div class='conf' data-ph='7.0' data-rot='26' style='left:743px;top:758px;width:23px;height:14px;background:#F7F1DE;border-radius:50%;'></div><div class='conf' data-ph='7.7' data-rot='-32' style='left:706px;top:791px;width:17px;height:12px;background:#FFFFFF;'></div></div>
+<div id="labels"></div>
+<div id="stamp" style="opacity:0"></div>
+<div id="follow" style="opacity:0">SÍGUEME</div>
+<div id="floor"><div id="wave"><svg id="wave" viewBox="0 0 1080 70" width="1080" height="70" preserveAspectRatio="none">
+<path d="M0,55 Q60,20 130,45 T260,38 Q330,12 400,40 T540,42 Q610,18 680,44 T820,36 Q890,14 960,42 T1080,38 L1080,70 L0,70 Z" fill="#D9B98A"/>
+</svg></div><div id="plank"></div><div id="darkwood"></div></div>
+<div id="narrGlow"></div>
+<div id="narrWrap"><svg id="narr" viewBox="0 0 520 640" width="400" height="492">
+ <defs>
+  <clipPath id="faceClip"><ellipse cx="330" cy="290" rx="100" ry="118"/></clipPath>
+ </defs>
+ <g id="narrAll">
+  <rect x="310" y="382" width="40" height="68" fill="#8f8f8f"/>
+  <polygon points="310,382 326,382 322,450 310,450" fill="#767676"/>
+  <path d="M150 640 L150 545 Q200 482 330 482 Q460 482 510 545 L510 640 Z" fill="#111111"/>
+  <path d="M282 492 Q330 524 378 492" fill="none" stroke="#333333" stroke-width="6"/>
+  <path d="M210 560 Q240 600 226 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M450 560 Q420 600 434 640" fill="none" stroke="#2e2e2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M330 520 Q330 580 330 640" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <g id="armPoint" class="gest">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="26" ry="24" fill="#b8b8b8"/>
+    <rect x="48" y="398" width="48" height="15" rx="7" fill="#b8b8b8" transform="rotate(-38 72 405)"/>
+    <rect x="66" y="440" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="70" y="454" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="armOpen" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="28" ry="26" fill="#b8b8b8"/>
+    <rect x="52" y="392" width="13" height="44" rx="6" fill="#b8b8b8" transform="rotate(-22 58 414)"/>
+    <rect x="68" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(-8 74 410)"/>
+    <rect x="84" y="386" width="13" height="48" rx="6" fill="#b8b8b8" transform="rotate(6 90 410)"/>
+    <rect x="98" y="392" width="13" height="42" rx="6" fill="#b8b8b8" transform="rotate(20 104 413)"/>
+  </g>
+  <g id="armThumb" class="gest" opacity="0">
+    <polygon points="252,498 256,556 168,522 178,468" fill="#111111"/>
+    <polygon points="178,468 168,522 96,472 108,430" fill="#b8b8b8"/>
+    <ellipse cx="88" cy="428" rx="27" ry="25" fill="#b8b8b8"/>
+    <rect x="76" y="382" width="16" height="46" rx="8" fill="#b8b8b8" transform="rotate(-14 84 405)"/>
+    <rect x="62" y="420" width="34" height="14" rx="7" fill="#a8a8a8"/>
+    <rect x="64" y="436" width="30" height="13" rx="6" fill="#a8a8a8"/>
+    <rect x="66" y="451" width="26" height="12" rx="6" fill="#a8a8a8"/>
+  </g>
+  <g id="narrHead">
+    <ellipse cx="232" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <ellipse cx="428" cy="285" rx="16" ry="26" fill="#b5b5b5"/>
+    <g id="hairG" fill="#111111">
+      <circle cx="330" cy="118" r="42"/><circle cx="272" cy="132" r="38"/><circle cx="388" cy="132" r="38"/>
+      <circle cx="228" cy="168" r="36"/><circle cx="432" cy="168" r="36"/><circle cx="330" cy="88" r="36"/>
+      <circle cx="282" cy="92" r="32"/><circle cx="378" cy="92" r="32"/><circle cx="240" cy="118" r="30"/>
+      <circle cx="420" cy="118" r="30"/><circle cx="212" cy="212" r="30"/><circle cx="448" cy="212" r="30"/>
+      <circle cx="252" cy="205" r="26"/><circle cx="408" cy="205" r="26"/><circle cx="330" cy="148" r="40"/>
+      <circle cx="300" cy="180" r="28"/><circle cx="360" cy="180" r="28"/>
+      <circle cx="222" cy="258" r="22"/><circle cx="438" cy="258" r="22"/>
+    </g>
+    <g fill="#333333">
+      <circle cx="318" cy="86" r="14"/><circle cx="262" cy="104" r="12"/><circle cx="392" cy="104" r="12"/>
+      <circle cx="224" cy="150" r="11"/><circle cx="436" cy="150" r="11"/><circle cx="330" cy="62" r="12"/>
+    </g>
+    <g fill="#4a4a4a">
+      <circle cx="306" cy="74" r="6"/><circle cx="356" cy="78" r="6"/><circle cx="246" cy="128" r="5"/>
+      <circle cx="414" cy="128" r="5"/><circle cx="210" cy="196" r="5"/><circle cx="450" cy="196" r="5"/>
+    </g>
+    <ellipse cx="330" cy="290" rx="100" ry="118" fill="#d9d9d9"/>
+    <g clip-path="url(#faceClip)">
+      <polygon points="232,170 302,170 288,410 228,410" fill="#b0b0b0"/>
+      <polygon points="372,170 430,190 424,410 380,410" fill="#f4f4f4"/>
+      <polygon points="318,300 340,300 334,354 324,354" fill="#b0b0b0"/>
+      <ellipse cx="296" cy="252" rx="30" ry="16" fill="#ececec" opacity="0.6"/>
+    </g>
+    <path d="M262 266 Q290 254 316 262" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M344 262 Q370 254 398 266" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g id="eyeL"><ellipse cx="290" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupL"><circle cx="290" cy="296" r="7.5" fill="#111111"/><circle cx="293" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <g id="eyeR"><ellipse cx="370" cy="296" rx="17" ry="10" fill="#ffffff"/><g id="pupR"><circle cx="370" cy="296" r="7.5" fill="#111111"/><circle cx="373" cy="293" r="2.5" fill="#ffffff"/></g></g>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="#111111" opacity="0.55"/>
+    <rect x="258" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <rect x="338" y="278" width="64" height="44" rx="10" fill="none" stroke="#111111" stroke-width="9"/>
+    <path d="M322 296 Q330 291 338 296" stroke="#111111" stroke-width="8" fill="none"/>
+    <path d="M258 296 L234 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <path d="M402 296 L426 290" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="272" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 272 286)"/>
+    <ellipse cx="352" cy="286" rx="7" ry="3.5" fill="#ffffff" opacity="0.45" transform="rotate(-18 352 286)"/>
+    <path d="M330 306 Q342 336 330 350" stroke="#a8a8a8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g id="mouthG">
+      <path d="M298 384 Q312 374 330 378 Q348 374 362 384 Q348 390 330 390 Q312 390 298 384 Z" fill="#111111"/>
+      <path d="M298 398 Q330 410 362 398 Q350 406 330 406 Q310 406 298 398 Z" fill="#555555"/>
+      <ellipse id="mouth" cx="330" cy="388" rx="30" ry="2.5" fill="#1a1a1a"/>
+      <ellipse id="tongue" cx="330" cy="393" rx="14" ry="3" fill="#7a2a2a" opacity="0"/>
+      <rect id="teeth" x="302" y="381" width="56" height="5" rx="2" fill="#ffffff" opacity="0"/>
+    </g>
+    <path d="M306 414 Q330 408 354 414 Q352 442 330 448 Q308 442 306 414 Z" fill="#111111"/>
+  </g>
+ </g>
+</svg></div>
+<div id="wipe"></div>
+</div>
+<script>
+const P = {"total": 87.2, "cuts": [0.0, 3.86, 7.8, 10.4, 13.74, 17.52, 20.38, 23.8, 27.3, 30.6, 33.7, 37.08, 40.96, 44.18, 47.6, 50.92, 54.86, 58.58, 61.98, 65.38, 68.8, 72.26, 76.22, 79.72, 83.06], "narr_switch": 43.3, "escenas": [{"start": 0.0, "end": 3.46, "parent": 0, "wall": "#7B2D3B", "pattern": "dots", "dark": true, "visual": "bignum", "datum": {"prefix": "", "value": 6, "label": "PERMISOS", "span": [0.88, 1.18], "label_parts": null}, "tag": "6 PERMISOS", "banner": "CHATGPT QUIERE TU <span class=\"key\">TELÉFONO</span>", "cards": ["<div class='dtag'><div class='dbig'>6 PERMISOS</div><div class='dlab'>EN TU ANDROID</div></div>", "<div class='dtag'><div class='dbig'>LLAMAR</div><div class='dlab'>POR TI</div></div>"], "visual_t": 0.0, "tag_t": 0.25, "card_times": [0.88, 2.68], "draw_span": [0.0, 2.0], "strip": null, "chart": null, "extras": []}, {"start": 3.86, "end": 7.3, "parent": 0, "wall": "#6B4A8A", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "6 PERMISOS", "banner": "CHATGPT QUIERE TU <span class=\"key\">TELÉFONO</span>", "cards": ["<div class='dtag'><div class='dbig'>MENSAJES</div><div class='dlab'>LEER Y ENVIAR</div></div>", "<div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>LO QUE VES</div></div>"], "visual_t": 5.46, "tag_t": 4.109999999999999, "card_times": [4.34, 5.46], "draw_span": [3.86, 5.859999999999999], "strip": null, "chart": null, "extras": []}, {"start": 7.8, "end": 9.88, "parent": 0, "wall": "#1F3350", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "6 PERMISOS", "banner": "CHATGPT QUIERE TU <span class=\"key\">TELÉFONO</span>", "cards": [], "visual_t": 7.8, "tag_t": 8.05, "card_times": [], "draw_span": [7.8, 9.8], "strip": null, "chart": null, "extras": []}, {"start": 10.4, "end": 13.74, "parent": 1, "wall": "#2E5A88", "pattern": "confetti", "dark": true, "visual": "bignum", "datum": {"prefix": "", "value": 27, "label": "DE NOVIEMBRE", "span": [10.6, 11.02], "label_parts": null}, "tag": "1.2026.328", "banner": "LO ENCONTRARON EN EL <span class=\"key\">CÓDIGO</span>", "cards": ["<div class='dtag'><div class='dbig'>27 NOV 2026</div><div class='dlab'>EL HALLAZGO</div></div>", "<div class='dtag'><div class='dbig'>ANDROID</div><div class='dlab'>AUTHORITY</div></div>"], "visual_t": 10.4, "tag_t": 10.65, "card_times": [10.6, 12.06], "draw_span": [10.4, 12.4], "strip": null, "chart": null, "extras": []}, {"start": 13.74, "end": 17.12, "parent": 1, "wall": "#E9A87A", "pattern": "confetti", "dark": false, "visual": "chart", "datum": null, "tag": "1.2026.328", "banner": "LO ENCONTRARON EN EL <span class=\"key\">CÓDIGO</span>", "cards": ["<div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>PARA ANDROID</div></div>"], "visual_t": 13.74, "tag_t": 13.99, "card_times": [14.3], "draw_span": [13.74, 15.74], "strip": null, "chart": null, "extras": []}, {"start": 17.52, "end": 19.74, "parent": 1, "wall": "#1F6B6B", "pattern": "confetti", "dark": true, "visual": "chart", "datum": null, "tag": "1.2026.328", "banner": "LO ENCONTRARON EN EL <span class=\"key\">CÓDIGO</span>", "cards": ["<div class='dtag'><div class='dbig'>PERMISOS</div><div class='dlab'>NUEVOS</div></div>"], "visual_t": 17.52, "tag_t": 17.77, "card_times": [17.52], "draw_span": [17.52, 19.52], "strip": null, "chart": null, "extras": []}, {"start": 20.38, "end": 23.8, "parent": 2, "wall": "#2F6B4F", "pattern": "stripes", "dark": true, "visual": "chart", "datum": null, "tag": "LLAMADAS + SMS", "banner": "<span class=\"key\">SEIS</span> COSAS QUE PODRÍA HACER", "cards": ["<div class='dtag'><div class='dbig'>CONTACTOS</div><div class='dlab'>E HISTORIAL</div></div>"], "visual_t": 22.54, "tag_t": 20.63, "card_times": [22.54], "draw_span": [20.38, 22.38], "strip": null, "chart": null, "extras": []}, {"start": 23.8, "end": 27.3, "parent": 2, "wall": "#B03A2E", "pattern": "stripes", "dark": true, "visual": "chart", "datum": null, "tag": "LLAMADAS + SMS", "banner": "<span class=\"key\">SEIS</span> COSAS QUE PODRÍA HACER", "cards": ["<div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div>"], "visual_t": 23.8, "tag_t": 24.05, "card_times": [23.92], "draw_span": [23.8, 25.8], "strip": null, "chart": null, "extras": []}, {"start": 27.3, "end": 30.6, "parent": 2, "wall": "#7B2D3B", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "LLAMADAS + SMS", "banner": "<span class=\"key\">SEIS</span> COSAS QUE PODRÍA HACER", "cards": ["<div class='dtag'><div class='dbig'>MÚSICA</div><div class='dlab'>PAUSA Y SALTA</div></div>"], "visual_t": 29.5, "tag_t": 27.55, "card_times": [29.5], "draw_span": [27.3, 29.3], "strip": null, "chart": null, "extras": []}, {"start": 30.6, "end": 32.98, "parent": 2, "wall": "#6B4A8A", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "LLAMADAS + SMS", "banner": "<span class=\"key\">SEIS</span> COSAS QUE PODRÍA HACER", "cards": ["<div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>LO QUE VES</div></div>"], "visual_t": 30.6, "tag_t": 30.85, "card_times": [31.04], "draw_span": [30.6, 32.6], "strip": null, "chart": null, "extras": []}, {"start": 33.7, "end": 37.08, "parent": 3, "wall": "#1F3350", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "GEMINI VS CHATGPT", "banner": "DIRECTO CONTRA <span class=\"key\">GEMINI</span>", "cards": ["<div class='dtag'><div class='dbig'>GEMINI</div><div class='dlab'>LO HACE HOY</div></div>", "<div class='dtag'><div class='dbig'>ASISTENTE</div><div class='dlab'>POR DEFECTO</div></div>"], "visual_t": 34.94, "tag_t": 33.95, "card_times": [34.94, 36.32], "draw_span": [33.7, 35.7], "strip": null, "chart": null, "extras": []}, {"start": 37.08, "end": 40.64, "parent": 3, "wall": "#2E5A88", "pattern": "confetti", "dark": true, "visual": "chart", "datum": null, "tag": "GEMINI VS CHATGPT", "banner": "DIRECTO CONTRA <span class=\"key\">GEMINI</span>", "cards": ["<div class='dtag'><div class='dbig'>ANDROID</div><div class='dlab'>EL TERRENO</div></div>", "<div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>SOLO HABLA</div></div>"], "visual_t": 37.84, "tag_t": 37.33, "card_times": [37.84, 38.78], "draw_span": [37.08, 39.08], "strip": null, "chart": null, "extras": []}, {"start": 40.96, "end": 43.64, "parent": 3, "wall": "#E9A87A", "pattern": "confetti", "dark": false, "visual": "chart", "datum": null, "tag": "GEMINI VS CHATGPT", "banner": "DIRECTO CONTRA <span class=\"key\">GEMINI</span>", "cards": [], "visual_t": 40.96, "tag_t": 41.21, "card_times": [], "draw_span": [40.96, 42.96], "strip": null, "chart": null, "extras": []}, {"start": 44.18, "end": 47.6, "parent": 4, "wall": "#1F6B6B", "pattern": "confetti", "dark": true, "visual": "chart", "datum": null, "tag": "DOTS", "banner": "LOS <span class=\"key\">DOTS</span> ENTRAN EN JUEGO", "cards": ["<div class='dtag'><div class='dbig'>DOTS</div><div class='dlab'>SIEMPRE ACTIVOS</div></div>"], "visual_t": 46.44, "tag_t": 44.43, "card_times": [46.44], "draw_span": [44.18, 46.18], "strip": null, "chart": null, "extras": []}, {"start": 47.6, "end": 50.92, "parent": 4, "wall": "#2F6B4F", "pattern": "stripes", "dark": true, "visual": "bignum", "datum": {"prefix": "", "value": 29, "label": "DE SEPTIEMBRE", "span": [48.98, 49.3], "label_parts": null}, "tag": "DOTS", "banner": "LOS <span class=\"key\">DOTS</span> ENTRAN EN JUEGO", "cards": ["<div class='dtag'><div class='dbig'>29 SEP 2026</div><div class='dlab'>DEVDAY</div></div>", "<div class='dtag'><div class='dbig'>TRABAJAN</div><div class='dlab'>AUNQUE CIERRES LA APP</div></div>"], "visual_t": 47.6, "tag_t": 47.85, "card_times": [48.98, 50.42], "draw_span": [47.6, 49.6], "strip": null, "chart": null, "extras": []}, {"start": 50.92, "end": 54.44, "parent": 4, "wall": "#B03A2E", "pattern": "stripes", "dark": true, "visual": "chart", "datum": null, "tag": "DOTS", "banner": "LOS <span class=\"key\">DOTS</span> ENTRAN EN JUEGO", "cards": ["<div class='dtag'><div class='dbig'>BLOQUEADO</div><div class='dlab'>SE INVOCAN</div></div>"], "visual_t": 53.98, "tag_t": 51.17, "card_times": [53.98], "draw_span": [50.92, 52.92], "strip": null, "chart": null, "extras": []}, {"start": 54.86, "end": 58.18, "parent": 5, "wall": "#7B2D3B", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "SIN FECHA", "banner": "PERO <span class=\"key\">OJO</span>: NADA CONFIRMADO", "cards": [], "visual_t": 57.58, "tag_t": 55.11, "card_times": [], "draw_span": [54.86, 56.86], "strip": null, "chart": null, "extras": []}, {"start": 58.58, "end": 61.98, "parent": 5, "wall": "#6B4A8A", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "SIN FECHA", "banner": "PERO <span class=\"key\">OJO</span>: NADA CONFIRMADO", "cards": ["<div class='dtag'><div class='dbig'>SIN FECHA</div><div class='dlab'>NO ANUNCIADO</div></div>", "<div class='dtag'><div class='dbig'>PUEDE</div><div class='dlab'>NO SALIR NUNCA</div></div>"], "visual_t": 60.9, "tag_t": 58.83, "card_times": [58.92, 59.66], "draw_span": [58.58, 60.58], "strip": null, "chart": null, "extras": []}, {"start": 61.98, "end": 64.72, "parent": 5, "wall": "#1F3350", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "SIN FECHA", "banner": "PERO <span class=\"key\">OJO</span>: NADA CONFIRMADO", "cards": ["<div class='dtag'><div class='dbig'>CÓDIGO</div><div class='dlab'>EN DESARROLLO</div></div>", "<div class='dtag'><div class='dbig'>HOY</div><div class='dlab'>NO SE PUEDE USAR</div></div>"], "visual_t": 61.98, "tag_t": 62.23, "card_times": [61.98, 64.54], "draw_span": [61.98, 63.98], "strip": null, "chart": null, "extras": []}, {"start": 65.38, "end": 68.8, "parent": 6, "wall": "#2E5A88", "pattern": "confetti", "dark": true, "visual": "chart", "datum": null, "tag": "TU PERMISO", "banner": "TODO CON TU <span class=\"key\">PERMISO</span>", "cards": ["<div class='dtag'><div class='dbig'>TÚ</div><div class='dlab'>DECIDES</div></div>", "<div class='dtag'><div class='dbig'>PERMISO</div><div class='dlab'>ANTES DE TODO</div></div>"], "visual_t": 68.2, "tag_t": 65.63, "card_times": [68.08, 68.2], "draw_span": [65.38, 67.38], "strip": null, "chart": null, "extras": []}, {"start": 68.8, "end": 72.26, "parent": 6, "wall": "#E9A87A", "pattern": "confetti", "dark": false, "visual": "chart", "datum": null, "tag": "TU PERMISO", "banner": "TODO CON TU <span class=\"key\">PERMISO</span>", "cards": ["<div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div>", "<div class='dtag'><div class='dbig'>PANTALLA</div><div class='dlab'>DATOS SENSIBLES</div></div>"], "visual_t": 68.8, "tag_t": 69.05, "card_times": [70.22, 71.98], "draw_span": [68.8, 70.8], "strip": null, "chart": null, "extras": []}, {"start": 72.26, "end": 75.62, "parent": 6, "wall": "#1F6B6B", "pattern": "confetti", "dark": true, "visual": "chart", "datum": null, "tag": "TU PERMISO", "banner": "TODO CON TU <span class=\"key\">PERMISO</span>", "cards": [], "visual_t": 73.24, "tag_t": 72.51, "card_times": [], "draw_span": [72.26, 74.26], "strip": null, "chart": null, "extras": []}, {"start": 76.22, "end": 79.72, "parent": 7, "wall": "#2F6B4F", "pattern": "stripes", "dark": true, "visual": "bignum", "datum": {"prefix": "", "value": 1, "label": "PREGUNTA", "span": [78.5, 78.64], "label_parts": null}, "tag": "LA PREGUNTA", "banner": "¿LE DARÍAS EL <span class=\"key\">CONTROL</span>?", "cards": [], "visual_t": 76.22, "tag_t": 76.47, "card_times": [], "draw_span": [76.22, 78.22], "strip": null, "chart": null, "extras": []}, {"start": 79.72, "end": 83.06, "parent": 7, "wall": "#B03A2E", "pattern": "stripes", "dark": true, "visual": "chart", "datum": null, "tag": "LA PREGUNTA", "banner": "¿LE DARÍAS EL <span class=\"key\">CONTROL</span>?", "cards": ["<div class='dtag'><div class='dbig'>SÍGUEME</div><div class='dlab'>VELOZ CLIPS</div></div>", "<div class='dtag'><div class='dbig'>¿LE DARÍAS</div><div class='dlab'>EL CONTROL?</div></div>"], "visual_t": 79.72, "tag_t": 79.97, "card_times": [80.57, 82.5], "draw_span": [79.72, 81.72], "strip": null, "chart": null, "extras": []}, {"start": 83.06, "end": 85.4, "parent": 7, "wall": "#7B2D3B", "pattern": "dots", "dark": true, "visual": "chart", "datum": null, "tag": "LA PREGUNTA", "banner": "¿LE DARÍAS EL <span class=\"key\">CONTROL</span>?", "cards": ["<div class='dtag'><div class='dbig'>CHATGPT</div><div class='dlab'>TU ASISTENTE</div></div>", "<div class='dtag'><div class='dbig'>LLAMADAS</div><div class='dlab'>Y MENSAJES</div></div>"], "visual_t": 83.74, "tag_t": 83.31, "card_times": [83.06, 84.32], "draw_span": [83.06, 85.06], "strip": null, "chart": null, "extras": []}], "words": [{"word": "ChatGPT", "start": 0.0, "end": 0.6}, {"word": "quiere", "start": 0.6, "end": 0.88}, {"word": "seis", "start": 0.88, "end": 1.18}, {"word": "permisos", "start": 1.18, "end": 1.62}, {"word": "en", "start": 1.62, "end": 1.74}, {"word": "tu", "start": 1.74, "end": 1.84}, {"word": "teléfono.", "start": 1.84, "end": 2.22}, {"word": "Llamar", "start": 2.68, "end": 3.1}, {"word": "por", "start": 3.1, "end": 3.28}, {"word": "ti,", "start": 3.28, "end": 3.46}, {"word": "leer", "start": 3.86, "end": 4.12}, {"word": "tus", "start": 4.12, "end": 4.34}, {"word": "mensajes", "start": 4.34, "end": 4.76}, {"word": "y", "start": 4.76, "end": 5.16}, {"word": "ver", "start": 5.16, "end": 5.32}, {"word": "tu", "start": 5.32, "end": 5.46}, {"word": "pantalla.", "start": 5.46, "end": 5.86}, {"word": "Y", "start": 6.42, "end": 6.66}, {"word": "no", "start": 6.66, "end": 6.8}, {"word": "es", "start": 6.8, "end": 6.92}, {"word": "un", "start": 6.92, "end": 7.02}, {"word": "rumor,", "start": 7.02, "end": 7.3}, {"word": "lo", "start": 7.8, "end": 7.9}, {"word": "encontraron", "start": 7.9, "end": 8.54}, {"word": "en", "start": 8.54, "end": 8.64}, {"word": "el", "start": 8.64, "end": 8.78}, {"word": "código", "start": 8.78, "end": 9.0}, {"word": "de", "start": 9.0, "end": 9.2}, {"word": "su", "start": 9.2, "end": 9.34}, {"word": "propia", "start": 9.34, "end": 9.64}, {"word": "app.", "start": 9.64, "end": 9.88}, {"word": "El", "start": 10.4, "end": 10.6}, {"word": "veintisiete", "start": 10.6, "end": 11.02}, {"word": "de", "start": 11.02, "end": 11.22}, {"word": "noviembre,", "start": 11.22, "end": 11.64}, {"word": "Android", "start": 12.06, "end": 12.32}, {"word": "Authority", "start": 12.32, "end": 12.72}, {"word": "revisó", "start": 12.72, "end": 13.48}, {"word": "el", "start": 13.48, "end": 13.56}, {"word": "código", "start": 13.56, "end": 13.74}, {"word": "de", "start": 13.74, "end": 13.94}, {"word": "la", "start": 13.94, "end": 14.04}, {"word": "app", "start": 14.04, "end": 14.2}, {"word": "de", "start": 14.2, "end": 14.3}, {"word": "ChatGPT", "start": 14.3, "end": 14.88}, {"word": "para", "start": 14.88, "end": 15.06}, {"word": "Android.", "start": 15.06, "end": 15.4}, {"word": "Ahí", "start": 15.98, "end": 16.2}, {"word": "estaban", "start": 16.2, "end": 16.56}, {"word": "las", "start": 16.56, "end": 16.72}, {"word": "pistas,", "start": 16.72, "end": 17.12}, {"word": "permisos", "start": 17.52, "end": 18.02}, {"word": "nuevos", "start": 18.02, "end": 18.24}, {"word": "que", "start": 18.24, "end": 18.54}, {"word": "la", "start": 18.54, "end": 18.7}, {"word": "app", "start": 18.7, "end": 18.9}, {"word": "todavía", "start": 18.9, "end": 19.2}, {"word": "no", "start": 19.2, "end": 19.52}, {"word": "usa.", "start": 19.52, "end": 19.74}, {"word": "¿Qué", "start": 20.38, "end": 20.48}, {"word": "podría", "start": 20.48, "end": 20.76}, {"word": "hacer?", "start": 20.76, "end": 21.04}, {"word": "Buscar", "start": 21.76, "end": 22.0}, {"word": "a", "start": 22.0, "end": 22.12}, {"word": "alguien", "start": 22.12, "end": 22.28}, {"word": "en", "start": 22.28, "end": 22.46}, {"word": "tus", "start": 22.46, "end": 22.54}, {"word": "contactos,", "start": 22.54, "end": 23.16}, {"word": "revisar", "start": 23.48, "end": 23.8}, {"word": "tus", "start": 23.8, "end": 23.92}, {"word": "llamadas", "start": 23.92, "end": 24.18}, {"word": "recientes,", "start": 24.18, "end": 24.66}, {"word": "llamar", "start": 25.14, "end": 25.52}, {"word": "cuando", "start": 25.52, "end": 25.66}, {"word": "se", "start": 25.66, "end": 25.84}, {"word": "lo", "start": 25.84, "end": 25.92}, {"word": "pidas,", "start": 25.92, "end": 26.18}, {"word": "leer", "start": 26.7, "end": 26.98}, {"word": "y", "start": 26.98, "end": 27.3}, {"word": "enviar", "start": 27.3, "end": 27.58}, {"word": "mensajes", "start": 27.58, "end": 27.94}, {"word": "de", "start": 27.94, "end": 28.12}, {"word": "texto.", "start": 28.12, "end": 28.38}, {"word": "Controlar", "start": 28.38, "end": 29.38}, {"word": "tu", "start": 29.38, "end": 29.5}, {"word": "música", "start": 29.5, "end": 29.88}, {"word": "y", "start": 29.88, "end": 30.3}, {"word": "ver", "start": 30.3, "end": 30.48}, {"word": "lo", "start": 30.48, "end": 30.6}, {"word": "que", "start": 30.6, "end": 30.72}, {"word": "hay", "start": 30.72, "end": 30.86}, {"word": "en", "start": 30.86, "end": 30.94}, {"word": "tu", "start": 30.94, "end": 31.04}, {"word": "pantalla.", "start": 31.04, "end": 31.34}, {"word": "Seis", "start": 31.9, "end": 32.22}, {"word": "funciones", "start": 32.22, "end": 32.62}, {"word": "en", "start": 32.62, "end": 32.76}, {"word": "total.", "start": 32.76, "end": 32.98}, {"word": "Esto", "start": 33.7, "end": 33.98}, {"word": "es", "start": 33.98, "end": 34.1}, {"word": "un", "start": 34.1, "end": 34.22}, {"word": "golpe", "start": 34.22, "end": 34.42}, {"word": "directo", "start": 34.42, "end": 34.86}, {"word": "a", "start": 34.86, "end": 34.94}, {"word": "Gemini,", "start": 34.94, "end": 35.26}, {"word": "que", "start": 35.6, "end": 35.78}, {"word": "hoy", "start": 35.78, "end": 35.94}, {"word": "es", "start": 35.94, "end": 36.22}, {"word": "el", "start": 36.22, "end": 36.32}, {"word": "asistente", "start": 36.32, "end": 36.66}, {"word": "que", "start": 36.66, "end": 36.86}, {"word": "sí", "start": 36.86, "end": 37.08}, {"word": "hace", "start": 37.08, "end": 37.24}, {"word": "todo", "start": 37.24, "end": 37.46}, {"word": "eso", "start": 37.46, "end": 37.68}, {"word": "en", "start": 37.68, "end": 37.84}, {"word": "Android.", "start": 37.84, "end": 38.1}, {"word": "ChatGPT", "start": 38.78, "end": 39.28}, {"word": "ya", "start": 39.28, "end": 39.44}, {"word": "se", "start": 39.44, "end": 39.54}, {"word": "puede", "start": 39.54, "end": 39.7}, {"word": "poner", "start": 39.7, "end": 39.94}, {"word": "como", "start": 39.94, "end": 40.16}, {"word": "asistente,", "start": 40.16, "end": 40.64}, {"word": "pero", "start": 40.96, "end": 41.22}, {"word": "solo", "start": 41.22, "end": 41.42}, {"word": "habla", "start": 41.42, "end": 41.72}, {"word": "y", "start": 41.72, "end": 41.98}, {"word": "escribe.", "start": 41.98, "end": 42.32}, {"word": "No", "start": 42.74, "end": 42.94}, {"word": "toca", "start": 42.94, "end": 43.16}, {"word": "tu", "start": 43.16, "end": 43.3}, {"word": "teléfono.", "start": 43.3, "end": 43.64}, {"word": "Y", "start": 44.18, "end": 44.42}, {"word": "hay", "start": 44.42, "end": 44.56}, {"word": "más.", "start": 44.56, "end": 44.74}, {"word": "El", "start": 45.3, "end": 45.5}, {"word": "código", "start": 45.5, "end": 45.76}, {"word": "habla", "start": 45.76, "end": 46.16}, {"word": "de", "start": 46.16, "end": 46.3}, {"word": "los", "start": 46.3, "end": 46.44}, {"word": "dots,", "start": 46.44, "end": 46.7}, {"word": "los", "start": 47.24, "end": 47.32}, {"word": "agentes", "start": 47.32, "end": 47.6}, {"word": "que", "start": 47.6, "end": 47.82}, {"word": "OpenAI", "start": 47.82, "end": 48.32}, {"word": "presentó", "start": 48.32, "end": 48.88}, {"word": "el", "start": 48.88, "end": 48.98}, {"word": "veintinueve", "start": 48.98, "end": 49.3}, {"word": "de", "start": 49.3, "end": 49.52}, {"word": "septiembre.", "start": 49.52, "end": 49.96}, {"word": "Trabajan", "start": 50.42, "end": 50.92}, {"word": "aunque", "start": 50.92, "end": 51.16}, {"word": "cierres", "start": 51.16, "end": 51.56}, {"word": "la", "start": 51.56, "end": 51.7}, {"word": "app", "start": 51.7, "end": 51.88}, {"word": "y", "start": 51.88, "end": 52.26}, {"word": "podrían", "start": 52.26, "end": 52.58}, {"word": "invocarse", "start": 52.58, "end": 53.06}, {"word": "hasta", "start": 53.06, "end": 53.34}, {"word": "con", "start": 53.34, "end": 53.54}, {"word": "el", "start": 53.54, "end": 53.64}, {"word": "teléfono", "start": 53.64, "end": 53.98}, {"word": "bloqueado.", "start": 53.98, "end": 54.44}, {"word": "Pero", "start": 54.86, "end": 55.14}, {"word": "ojo", "start": 55.14, "end": 55.38}, {"word": "con", "start": 55.38, "end": 55.54}, {"word": "el", "start": 55.54, "end": 55.64}, {"word": "entusiasmo.", "start": 55.64, "end": 56.14}, {"word": "OpenAI", "start": 56.14, "end": 57.1}, {"word": "no", "start": 57.1, "end": 57.48}, {"word": "ha", "start": 57.48, "end": 57.58}, {"word": "anunciado", "start": 57.58, "end": 57.94}, {"word": "nada.", "start": 57.94, "end": 58.18}, {"word": "No", "start": 58.58, "end": 58.78}, {"word": "hay", "start": 58.78, "end": 58.92}, {"word": "fecha", "start": 58.92, "end": 59.22}, {"word": "y", "start": 59.22, "end": 59.46}, {"word": "esto", "start": 59.46, "end": 59.66}, {"word": "puede", "start": 59.66, "end": 59.88}, {"word": "cambiar", "start": 59.88, "end": 60.22}, {"word": "o", "start": 60.22, "end": 60.52}, {"word": "no", "start": 60.52, "end": 60.64}, {"word": "salir", "start": 60.64, "end": 60.9}, {"word": "nunca.", "start": 60.9, "end": 61.26}, {"word": "Es", "start": 61.68, "end": 61.98}, {"word": "código", "start": 61.98, "end": 62.24}, {"word": "en", "start": 62.24, "end": 62.38}, {"word": "desarrollo,", "start": 62.38, "end": 62.68}, {"word": "no", "start": 63.16, "end": 63.36}, {"word": "una", "start": 63.36, "end": 63.52}, {"word": "función", "start": 63.52, "end": 63.74}, {"word": "que", "start": 63.74, "end": 64.02}, {"word": "puedas", "start": 64.02, "end": 64.36}, {"word": "usar", "start": 64.36, "end": 64.54}, {"word": "hoy.", "start": 64.54, "end": 64.72}, {"word": "Y", "start": 65.38, "end": 65.58}, {"word": "hay", "start": 65.58, "end": 65.7}, {"word": "un", "start": 65.7, "end": 65.82}, {"word": "detalle", "start": 65.82, "end": 66.1}, {"word": "que", "start": 66.1, "end": 66.28}, {"word": "importa.", "start": 66.28, "end": 66.6}, {"word": "Cada", "start": 67.18, "end": 67.32}, {"word": "función", "start": 67.32, "end": 67.6}, {"word": "pediría", "start": 67.6, "end": 68.08}, {"word": "tu", "start": 68.08, "end": 68.2}, {"word": "permiso", "start": 68.2, "end": 68.6}, {"word": "antes", "start": 68.6, "end": 68.8}, {"word": "de", "start": 68.8, "end": 68.96}, {"word": "tocar", "start": 68.96, "end": 69.14}, {"word": "tus", "start": 69.14, "end": 69.4}, {"word": "datos.", "start": 69.4, "end": 69.64}, {"word": "Llamadas,", "start": 70.22, "end": 70.6}, {"word": "mensajes,", "start": 70.8, "end": 71.18}, {"word": "contactos", "start": 71.42, "end": 71.86}, {"word": "y", "start": 71.86, "end": 71.98}, {"word": "pantalla", "start": 71.98, "end": 72.26}, {"word": "son", "start": 72.26, "end": 72.96}, {"word": "datos", "start": 72.96, "end": 73.24}, {"word": "sensibles", "start": 73.24, "end": 73.78}, {"word": "y", "start": 73.78, "end": 74.34}, {"word": "nada", "start": 74.34, "end": 74.58}, {"word": "de", "start": 74.58, "end": 74.76}, {"word": "esto", "start": 74.76, "end": 74.92}, {"word": "se", "start": 74.92, "end": 75.08}, {"word": "activa", "start": 75.08, "end": 75.4}, {"word": "solo.", "start": 75.4, "end": 75.62}, {"word": "Si", "start": 76.22, "end": 76.42}, {"word": "esto", "start": 76.42, "end": 76.62}, {"word": "sale,", "start": 76.62, "end": 76.9}, {"word": "tu", "start": 77.16, "end": 77.22}, {"word": "asistente", "start": 77.22, "end": 77.6}, {"word": "dejaría", "start": 77.6, "end": 77.98}, {"word": "de", "start": 77.98, "end": 78.08}, {"word": "ser", "start": 78.08, "end": 78.26}, {"word": "solo", "start": 78.26, "end": 78.5}, {"word": "un", "start": 78.5, "end": 78.64}, {"word": "chat", "start": 78.64, "end": 78.84}, {"word": "y", "start": 78.84, "end": 79.32}, {"word": "pasaría", "start": 79.32, "end": 79.72}, {"word": "a", "start": 79.72, "end": 79.84}, {"word": "ser", "start": 79.84, "end": 79.98}, {"word": "tu", "start": 79.98, "end": 80.18}, {"word": "teléfono.", "start": 80.18, "end": 80.62}, {"word": "La", "start": 81.18, "end": 81.44}, {"word": "pregunta", "start": 81.44, "end": 81.72}, {"word": "es,", "start": 81.72, "end": 82.04}, {"word": "le", "start": 82.5, "end": 82.6}, {"word": "darías", "start": 82.6, "end": 82.92}, {"word": "a", "start": 82.92, "end": 83.06}, {"word": "ChatGPT", "start": 83.06, "end": 83.64}, {"word": "el", "start": 83.64, "end": 83.74}, {"word": "control", "start": 83.74, "end": 84.02}, {"word": "de", "start": 84.02, "end": 84.2}, {"word": "tus", "start": 84.2, "end": 84.32}, {"word": "llamadas", "start": 84.32, "end": 84.72}, {"word": "y", "start": 84.72, "end": 84.86}, {"word": "tus", "start": 84.86, "end": 84.98}, {"word": "mensajes?", "start": 84.98, "end": 85.4}], "chunks": [[0, 1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12, 13], [14, 15, 16, 17], [18, 19, 20, 21], [22, 23, 24], [25, 26, 27], [28, 29, 30], [31, 32, 33], [34, 35, 36], [37, 38, 39], [40, 41, 42, 43], [44, 45, 46, 47], [48, 49, 50], [51, 52, 53, 54], [55, 56, 57, 58], [59, 60, 61, 62], [63, 64, 65], [66, 67, 68], [69, 70, 71, 72], [73, 74, 75], [76, 77, 78], [79, 80, 81, 82], [83, 84, 85], [86, 87, 88], [89, 90, 91], [92, 93, 94], [95, 96, 97], [98, 99, 100, 101], [102, 103, 104, 105], [106, 107, 108], [109, 110, 111], [112, 113, 114, 115], [116, 117, 118, 119], [120, 121, 122, 123], [124, 125, 126], [127, 128, 129], [130, 131, 132], [133, 134, 135, 136], [137, 138, 139, 140], [141, 142, 143], [144, 145, 146, 147], [148, 149, 150, 151], [152, 153, 154, 155], [156, 157, 158, 159], [160, 161, 162, 163], [164, 165, 166, 167], [168, 169, 170], [171, 172, 173], [174, 175, 176, 177], [178, 179, 180, 181], [182, 183, 184, 185], [186, 187, 188, 189], [190, 191, 192], [193, 194, 195], [196, 197, 198, 199], [200, 201, 202, 203], [204, 205, 206, 207], [208, 209, 210], [211, 212, 213], [214, 215, 216], [217, 218, 219, 220], [221, 222, 223], [224, 225, 226], [227, 228, 229, 230], [231, 232, 233], [234, 235, 236], [237, 238, 239], [240, 241, 242, 243], [244, 245, 246], [247, 248, 249], [250, 251, 252], [253, 254, 255], [256, 257, 258]], "stamp": {"t": 83.74, "text": "¡CONTROL!"}, "gest": [{"t": 0.0, "g": 0}, {"t": 0.6, "g": 0}, {"t": 0.88, "g": 0}, {"t": 1.18, "g": 0}, {"t": 1.62, "g": 0}, {"t": 1.74, "g": 0}, {"t": 1.84, "g": 1}, {"t": 2.68, "g": 0}, {"t": 3.1, "g": 0}, {"t": 3.28, "g": 0}, {"t": 3.86, "g": 0}, {"t": 4.12, "g": 0}, {"t": 4.34, "g": 0}, {"t": 4.76, "g": 0}, {"t": 5.16, "g": 0}, {"t": 5.32, "g": 0}, {"t": 5.46, "g": 1}, {"t": 6.42, "g": 0}, {"t": 6.66, "g": 0}, {"t": 6.8, "g": 0}, {"t": 6.92, "g": 0}, {"t": 7.02, "g": 0}, {"t": 7.8, "g": 0}, {"t": 7.9, "g": 0}, {"t": 8.54, "g": 0}, {"t": 8.64, "g": 0}, {"t": 8.78, "g": 0}, {"t": 9.0, "g": 0}, {"t": 9.2, "g": 0}, {"t": 9.34, "g": 0}, {"t": 9.64, "g": 0}, {"t": 10.4, "g": 0}, {"t": 10.6, "g": 0}, {"t": 11.02, "g": 0}, {"t": 11.22, "g": 0}, {"t": 12.06, "g": 0}, {"t": 12.32, "g": 0}, {"t": 12.72, "g": 0}, {"t": 13.48, "g": 0}, {"t": 13.56, "g": 1}, {"t": 13.74, "g": 0}, {"t": 13.94, "g": 0}, {"t": 14.04, "g": 0}, {"t": 14.2, "g": 0}, {"t": 14.3, "g": 0}, {"t": 14.88, "g": 0}, {"t": 15.06, "g": 0}, {"t": 15.98, "g": 0}, {"t": 16.2, "g": 0}, {"t": 16.56, "g": 0}, {"t": 16.72, "g": 0}, {"t": 17.52, "g": 1}, {"t": 18.02, "g": 0}, {"t": 18.24, "g": 0}, {"t": 18.54, "g": 0}, {"t": 18.7, "g": 0}, {"t": 18.9, "g": 0}, {"t": 19.2, "g": 0}, {"t": 19.52, "g": 0}, {"t": 20.38, "g": 0}, {"t": 20.48, "g": 0}, {"t": 20.76, "g": 0}, {"t": 21.76, "g": 0}, {"t": 22.0, "g": 0}, {"t": 22.12, "g": 0}, {"t": 22.28, "g": 0}, {"t": 22.46, "g": 0}, {"t": 22.54, "g": 1}, {"t": 23.48, "g": 0}, {"t": 23.8, "g": 0}, {"t": 23.92, "g": 0}, {"t": 24.18, "g": 0}, {"t": 25.14, "g": 0}, {"t": 25.52, "g": 0}, {"t": 25.66, "g": 0}, {"t": 25.84, "g": 0}, {"t": 25.92, "g": 0}, {"t": 26.7, "g": 0}, {"t": 26.98, "g": 0}, {"t": 27.3, "g": 0}, {"t": 27.58, "g": 0}, {"t": 27.94, "g": 0}, {"t": 28.12, "g": 0}, {"t": 28.38, "g": 0}, {"t": 29.38, "g": 0}, {"t": 29.5, "g": 1}, {"t": 29.88, "g": 0}, {"t": 30.3, "g": 0}, {"t": 30.48, "g": 0}, {"t": 30.6, "g": 0}, {"t": 30.72, "g": 0}, {"t": 30.86, "g": 0}, {"t": 30.94, "g": 0}, {"t": 31.04, "g": 0}, {"t": 31.9, "g": 0}, {"t": 32.22, "g": 0}, {"t": 32.62, "g": 0}, {"t": 32.76, "g": 0}, {"t": 33.7, "g": 0}, {"t": 33.98, "g": 0}, {"t": 34.1, "g": 0}, {"t": 34.22, "g": 0}, {"t": 34.42, "g": 0}, {"t": 34.86, "g": 0}, {"t": 34.94, "g": 1}, {"t": 35.6, "g": 0}, {"t": 35.78, "g": 0}, {"t": 35.94, "g": 0}, {"t": 36.22, "g": 0}, {"t": 36.32, "g": 0}, {"t": 36.66, "g": 0}, {"t": 36.86, "g": 0}, {"t": 37.08, "g": 0}, {"t": 37.24, "g": 0}, {"t": 37.46, "g": 0}, {"t": 37.68, "g": 0}, {"t": 37.84, "g": 1}, {"t": 38.78, "g": 0}, {"t": 39.28, "g": 0}, {"t": 39.44, "g": 0}, {"t": 39.54, "g": 0}, {"t": 39.7, "g": 0}, {"t": 39.94, "g": 0}, {"t": 40.16, "g": 0}, {"t": 40.96, "g": 0}, {"t": 41.22, "g": 0}, {"t": 41.42, "g": 0}, {"t": 41.72, "g": 0}, {"t": 41.98, "g": 0}, {"t": 42.74, "g": 0}, {"t": 42.94, "g": 0}, {"t": 43.16, "g": 0}, {"t": 43.3, "g": 0}, {"t": 44.18, "g": 0}, {"t": 44.42, "g": 0}, {"t": 44.56, "g": 0}, {"t": 45.3, "g": 0}, {"t": 45.5, "g": 0}, {"t": 45.76, "g": 0}, {"t": 46.16, "g": 0}, {"t": 46.3, "g": 0}, {"t": 46.44, "g": 1}, {"t": 47.24, "g": 0}, {"t": 47.32, "g": 0}, {"t": 47.6, "g": 0}, {"t": 47.82, "g": 0}, {"t": 48.32, "g": 0}, {"t": 48.88, "g": 0}, {"t": 48.98, "g": 0}, {"t": 49.3, "g": 0}, {"t": 49.52, "g": 0}, {"t": 50.42, "g": 0}, {"t": 50.92, "g": 0}, {"t": 51.16, "g": 0}, {"t": 51.56, "g": 0}, {"t": 51.7, "g": 0}, {"t": 51.88, "g": 0}, {"t": 52.26, "g": 0}, {"t": 52.58, "g": 0}, {"t": 53.06, "g": 0}, {"t": 53.34, "g": 0}, {"t": 53.54, "g": 0}, {"t": 53.64, "g": 0}, {"t": 53.98, "g": 1}, {"t": 54.86, "g": 0}, {"t": 55.14, "g": 0}, {"t": 55.38, "g": 0}, {"t": 55.54, "g": 0}, {"t": 55.64, "g": 0}, {"t": 56.14, "g": 0}, {"t": 57.1, "g": 0}, {"t": 57.48, "g": 0}, {"t": 57.58, "g": 1}, {"t": 57.94, "g": 0}, {"t": 58.58, "g": 0}, {"t": 58.78, "g": 0}, {"t": 58.92, "g": 0}, {"t": 59.22, "g": 0}, {"t": 59.46, "g": 0}, {"t": 59.66, "g": 0}, {"t": 59.88, "g": 0}, {"t": 60.22, "g": 0}, {"t": 60.52, "g": 0}, {"t": 60.64, "g": 0}, {"t": 60.9, "g": 1}, {"t": 61.68, "g": 0}, {"t": 61.98, "g": 0}, {"t": 62.24, "g": 0}, {"t": 62.38, "g": 0}, {"t": 63.16, "g": 0}, {"t": 63.36, "g": 0}, {"t": 63.52, "g": 0}, {"t": 63.74, "g": 0}, {"t": 64.02, "g": 0}, {"t": 64.36, "g": 0}, {"t": 64.54, "g": 0}, {"t": 65.38, "g": 0}, {"t": 65.58, "g": 0}, {"t": 65.7, "g": 0}, {"t": 65.82, "g": 0}, {"t": 66.1, "g": 0}, {"t": 66.28, "g": 0}, {"t": 67.18, "g": 0}, {"t": 67.32, "g": 0}, {"t": 67.6, "g": 0}, {"t": 68.08, "g": 0}, {"t": 68.2, "g": 1}, {"t": 68.6, "g": 0}, {"t": 68.8, "g": 0}, {"t": 68.96, "g": 0}, {"t": 69.14, "g": 0}, {"t": 69.4, "g": 0}, {"t": 70.22, "g": 0}, {"t": 70.8, "g": 0}, {"t": 71.42, "g": 0}, {"t": 71.86, "g": 0}, {"t": 71.98, "g": 0}, {"t": 72.26, "g": 0}, {"t": 72.96, "g": 0}, {"t": 73.24, "g": 1}, {"t": 73.78, "g": 0}, {"t": 74.34, "g": 0}, {"t": 74.58, "g": 0}, {"t": 74.76, "g": 0}, {"t": 74.92, "g": 0}, {"t": 75.08, "g": 0}, {"t": 75.4, "g": 0}, {"t": 76.22, "g": 0}, {"t": 76.42, "g": 0}, {"t": 76.62, "g": 0}, {"t": 77.16, "g": 0}, {"t": 77.22, "g": 0}, {"t": 77.6, "g": 0}, {"t": 77.98, "g": 0}, {"t": 78.08, "g": 0}, {"t": 78.26, "g": 0}, {"t": 78.5, "g": 0}, {"t": 78.64, "g": 0}, {"t": 78.84, "g": 0}, {"t": 79.32, "g": 0}, {"t": 79.72, "g": 0}, {"t": 79.84, "g": 0}, {"t": 79.98, "g": 0}, {"t": 80.18, "g": 0}, {"t": 81.18, "g": 0}, {"t": 81.44, "g": 0}, {"t": 81.72, "g": 0}, {"t": 82.5, "g": 0}, {"t": 82.6, "g": 0}, {"t": 82.92, "g": 0}, {"t": 83.06, "g": 0}, {"t": 83.64, "g": 0}, {"t": 83.74, "g": 1}, {"t": 84.02, "g": 0}, {"t": 84.2, "g": 0}, {"t": 84.32, "g": 0}, {"t": 84.72, "g": 0}, {"t": 84.86, "g": 0}, {"t": 84.98, "g": 1}, {"t": 85.60000000000001, "g": 2}], "strong": [[0.0, 0.6], [1.18, 1.62], [1.84, 2.22], [2.68, 3.1], [4.34, 4.76], [4.76, 5.16], [5.46, 5.86], [7.9, 8.54], [10.6, 11.02], [11.22, 11.64], [12.32, 12.72], [12.72, 13.48], [14.3, 14.88], [16.2, 16.56], [16.72, 17.12], [17.52, 18.02], [22.54, 23.16], [24.18, 24.66], [25.14, 25.52], [27.58, 27.94], [28.38, 29.38], [29.5, 29.88], [29.88, 30.3], [32.22, 32.62], [34.42, 34.86], [38.78, 39.28], [40.16, 40.64], [45.76, 46.16], [47.82, 48.32], [48.32, 48.88], [49.52, 49.96], [50.42, 50.92], [51.16, 51.56], [51.88, 52.26], [52.58, 53.06], [53.98, 54.44], [55.64, 56.14], [56.14, 57.1], [57.1, 57.48], [57.58, 57.94], [60.9, 61.26], [67.6, 68.08], [68.2, 68.6], [70.22, 70.6], [70.8, 71.18], [71.42, 71.86], [72.26, 72.96], [73.24, 73.78], [73.78, 74.34], [77.22, 77.6], [77.6, 77.98], [78.84, 79.32], [79.32, 79.72], [80.18, 80.62], [83.06, 83.64], [84.32, 84.72], [84.98, 85.4]]};
+const TOTAL = P.total;
+const CUTS = P.cuts;
+const ESC = P.escenas;
+const ALLW = P.words;
+const SCENE_START = CUTS;
+function clamp(u){return u<0?0:u>1?1:u;}
+function easeOutBack(x){const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function easeOutCubic(x){return 1-Math.pow(1-x,3);}
+function fmtNum(v){
+  return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+const stage = document.getElementById('stage');
+const wall = document.getElementById('wall');
+const bg = document.getElementById('bg').getContext('2d');
+const pfill = document.getElementById('pfill');
+const bannerPaper = document.getElementById('bannerPaper');
+const bannerTitle = document.getElementById('bannerTitle');
+const shine = document.getElementById('shine');
+const labels = document.getElementById('labels');
+const stamp = document.getElementById('stamp');
+const follow = document.getElementById('follow');
+const narrWrap = document.getElementById('narrWrap');
+const narrGlow = document.getElementById('narrGlow');
+const narrSvg = narrWrap.querySelector('svg');
+const wipe = document.getElementById('wipe');
+const mouth = document.getElementById('mouth');
+const teeth = document.getElementById('teeth');
+const tongue = document.getElementById('tongue');
+const eyeL = document.getElementById('eyeL'), eyeR = document.getElementById('eyeR');
+const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
+const narrAll = document.getElementById('narrAll');
+const narrHead = document.getElementById('narrHead');
+const hairG = document.getElementById('hairG');
+const armPoint = document.getElementById('armPoint');
+const armOpen = document.getElementById('armOpen');
+const armThumb = document.getElementById('armThumb');
+const MOUTH = {
+  wide:   {s:[30,6],  m:[34,10], l:[36,15]},
+  round:  {s:[18,8],  m:[20,12], l:[22,18]},
+  narrow: {s:[36,4],  m:[38,6],  l:[40,8]}
+};
+function vowelShape(w){
+  const s = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c = {a:0,e:0,i:0,o:0,u:0};
+  for(const ch of s){ if(ch in c) c[ch]++; }
+  const order = ['a','o','e','u','i'];
+  let best='a', n=-1;
+  for(const v of order){ if(c[v]>n){ n=c[v]; best=v; } }
+  if(n<=0) return 'wide';
+  return (best==='a'||best==='e') ? 'wide' : (best==='o'||best==='u') ? 'round' : 'narrow';
+}
+const STRONG = P.strong;
+const GEST_TRANS = P.gest;
+const STAMP_T = P.stamp.t;
+const FOLLOW_T = TOTAL - 1.6;
+stamp.textContent = P.stamp.text;
+// Puntos del fondo vivo (posiciones fijas, deriva con t)
+const DOTS = [];
+for(let i=0;i<48;i++){
+  const s = (i*2654435761)%1000/1000;
+  DOTS.push({x: 40+s*1000, y: 200+((i*40503)%1600), r: 3+(i%3)*1.6,
+             ph: s*6.28, ph2: ((i*7919)%1000)/1000*6.28, sp: 0.10+((i%5)*0.03)});
+}
+let curScene = -1;
+function setTime(t){
+  // --- CÁMARA FIJA: sin zoom ni scale en el escenario. Solo la sacudida
+  // del golpe del sello (0,3 s), que es efecto del sello, no de cámara. ---
+  let shx = 0, shy = 0;
+  if(t>=STAMP_T && t<STAMP_T+0.32){
+    const q = t-STAMP_T;
+    shx = 7*Math.sin(q*55)*Math.exp(-q*10);
+    shy = 5*Math.sin(q*47+1)*Math.exp(-q*10);
+  }
+  stage.style.transform = 'translate('+shx.toFixed(1)+'px,'+shy.toFixed(1)+'px)';
+  // --- ESCENA DE ENERGÍA ACTUAL ---
+  let si = ESC.length-1;
+  for(let i=0;i<CUTS.length;i++){ if(t < CUTS[i]){ si = i-1; break; } si = i; }
+  if(si < 0) si = 0;
+  const es = ESC[si];
+  // --- PARED: color plano + patrón sutil de la escena (con deriva viva) ---
+  wall.style.backgroundColor = es.wall;
+  if(es.pattern === 'dots'){
+    wall.style.backgroundImage =
+      'radial-gradient(rgba(255,255,255,.13) 2px, transparent 2px)';
+    wall.style.backgroundSize = '46px 46px';
+  } else if(es.pattern === 'stripes'){
+    wall.style.backgroundImage =
+      'repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 26px, transparent 26px 78px)';
+    wall.style.backgroundSize = 'auto';
+  } else {
+    wall.style.backgroundImage = 'none';
+  }
+  const go = (t*4)%46;
+  wall.style.backgroundPosition = go.toFixed(1)+'px '+(go*0.6).toFixed(1)+'px';
+  // --- FONDO VIVO: puntos de papel a la deriva ---
+  bg.clearRect(0,0,1080,1920);
+  const dotCol = es.dark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.16)';
+  for(const d of DOTS){
+    const x = d.x + 20*Math.sin(t*d.sp + d.ph);
+    const y = d.y + 14*Math.cos(t*d.sp*0.8 + d.ph2);
+    bg.beginPath();
+    bg.arc(x, y, d.r, 0, 6.2832);
+    bg.fillStyle = dotCol;
+    bg.fill();
+  }
+  // Estallido de estrellas doradas desde el sello
+  if(t>=STAMP_T && t<STAMP_T+1.2){
+    const bt = t-STAMP_T;
+    const alpha = Math.max(0, 1-bt/1.2);
+    for(let k=0;k<12;k++){
+      const ang = k/12*6.2832+0.3;
+      const r = bt*420;
+      const x = 540+Math.cos(ang)*r, y = 1035+Math.sin(ang)*r*0.7;
+      bg.beginPath();
+      bg.arc(x, y, 5+3*Math.sin(bt*8+k), 0, 6.2832);
+      bg.fillStyle = 'rgba(255,200,60,'+alpha.toFixed(2)+')';
+      bg.fill();
+    }
+  }
+  pfill.style.width = (100*clamp(t/TOTAL))+'%';
+  // --- TRANSICIONES: barrido salmón en cada corte, escena vieja sale ---
+  if(si !== curScene){
+    for(let i=0;i<ESC.length;i++){
+      document.getElementById('obj-'+(i+1)).style.display = (i===si)?'block':'none';
+      document.getElementById('conf-'+(i+1)).style.display =
+        (i===si && ESC[i].pattern==='confetti')?'block':'none';
+    }
+    curScene = si;
+  }
+  let wipeCut = -1;
+  for(let i=1;i<CUTS.length;i++){ if(t>=CUTS[i] && t<CUTS[i]+0.3) wipeCut = CUTS[i]; }
+  const objEls = [];
+  for(let i=0;i<ESC.length;i++) objEls.push(document.getElementById('obj-'+(i+1)));
+  if(wipeCut >= 0){
+    const u = (t-wipeCut)/0.3;
+    wipe.style.display = 'block';
+    wipe.style.left = (-300 + u*1680).toFixed(0)+'px';
+    const oldSc = objEls[si-1];
+    oldSc.style.display = 'block';
+    oldSc.style.transform = 'translateX('+(-1080*easeOutCubic(u)).toFixed(0)+'px)';
+    const u2 = clamp((t-wipeCut)/0.45);
+    objEls[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u2)).toFixed(3)+')';
+    objEls[si].style.transformOrigin = '540px 800px';
+  } else {
+    wipe.style.display = 'none';
+    objEls.forEach((s,i)=>{
+      s.style.display = i===si ? 'block' : 'none';
+      if(i!==si) s.style.transform = 'none';
+    });
+    if(si>0){
+      const u = clamp((t-CUTS[si])/0.45);
+      objEls[si].style.transform = 'scale('+(0.7+0.3*easeOutBack(u)).toFixed(3)+')';
+      objEls[si].style.transformOrigin = '540px 800px';
+    }
+  }
+  // --- CARTEL DE PAPEL: título con frase clave en salmón, pop al entrar ---
+  bannerTitle.innerHTML = es.banner;
+  const since = t - es.start;
+  // EXCEPCIÓN DEL GANCHO (sistema v2): en la escena 1 el cartel ya está
+  // completo desde t=0 (primer fotograma fuerte sin sonido), sin pop.
+  const ub = (si===0) ? 1 : clamp(since/0.35);
+  bannerPaper.style.opacity = ub<=0 ? '0':'1';
+  bannerPaper.style.transform = 'rotate(-1deg) scale('+(0.6+0.4*easeOutBack(ub)).toFixed(3)+')';
+  // --- BRILLO que barre el cartel ---
+  const cyc = (t%2.2)/2.2;
+  shine.style.left = (-160 + cyc*1250).toFixed(0)+'px';
+  shine.style.opacity = cyc<0.75 ? '1' : '0';
+  // --- OBJETO / CONTADOR / ETIQUETAS: pop escalonado + flotación ---
+  const scEl = objEls[si];
+  scEl.querySelectorAll('.pop').forEach(el=>{
+    const d = parseFloat(el.dataset.delay||0);
+    const idx = parseInt(el.dataset.idx||0);
+    const lt = since - d;
+    // EXCEPCIÓN DEL GANCHO (sistema v2): en la escena 1 el dato gigante
+    // (visual idx 0: placa+contador+barras, y etiqueta idx 1) ya está
+    // completo desde t=0, sin esperar su entrada escalonada. Las demás
+    // tarjetas (idx>=2) siguen entrando con la voz.
+    const hookFirst = (si===0 && idx<=1);
+    if(lt <= 0 && !hookFirst){ el.style.opacity='0'; el.style.transform='scale(0.55)'; return; }
+    const p = hookFirst ? 1 : Math.min(1, lt/0.35);
+    const bb = easeOutBack(p);
+    const side = (idx % 2 === 0) ? -1 : 1;
+    const tx = side*60*(1-bb);
+    const fl = Math.sin(since*1.6 + idx*1.3)*5;
+    const s = 0.55 + 0.45*bb;
+    el.style.opacity = hookFirst ? '1' : String(Math.min(1, lt/0.15));
+    el.style.transform = 'translate('+tx.toFixed(1)+'px,'+fl.toFixed(1)+'px) scale('+s.toFixed(3)+')';
+  });
+  // Gráficos: línea que se dibuja en su tramo con la voz (draw_span).
+  // Antes: 0-2 s de la escena. Ahora: el tramo que dice el dato.
+  const ds = es.draw_span || [es.start, es.start + 2];
+  scEl.querySelectorAll('.drawline').forEach(el=>{
+    if(!el._len) el._len = el.getTotalLength();
+    const p = clamp((t - ds[0])/(ds[1] - ds[0]));
+    el.style.strokeDasharray = el._len;
+    el.style.strokeDashoffset = (el._len*(1-p)).toFixed(1);
+  });
+  const el2s = scEl.querySelectorAll('.endlabel');
+  el2s.forEach(el2=>{
+    const q = clamp((t - ds[1])/0.3);
+    el2.style.opacity = String(q);
+    el2.style.transform = 'translate(0px,'+((1-q)*20).toFixed(1)+'px)';
+  });
+  // Tira de calendario: las casillas se encienden una a una con la voz
+  // (t0-t1); el marco de la tira ya entró con su pop.
+  scEl.querySelectorAll('.strip').forEach(st=>{
+    const t0 = parseFloat(st.dataset.t0), t1 = parseFloat(st.dataset.t1);
+    const cells = st.querySelectorAll('.cell');
+    const lit = t < t0 ? 0 : Math.min(cells.length, Math.ceil((t - t0)/(t1 - t0)*cells.length));
+    cells.forEach((c,i)=>{ c.classList.toggle('lit', i < lit); });
+  });
+  // Gráfico de línea: el marco (ejes) ya entró con su pop; la línea se
+  // dibuja con la voz (t0-t1) y la etiqueta final solo aparece cuando el
+  // conteo termina (end_t). Vive en y 950-1120, x 60-620: nunca tapado
+  // por el narrador, en ningún lado (corrección 2).
+  scEl.querySelectorAll('.linechart').forEach(ch=>{
+    const t0 = parseFloat(ch.dataset.t0), t1 = parseFloat(ch.dataset.t1);
+    const p = clamp((t - t0)/(t1 - t0));
+    const path = ch.querySelector('.lc-path');
+    if(!path._len) path._len = path.getTotalLength();
+    path.style.strokeDasharray = path._len;
+    path.style.strokeDashoffset = (path._len*(1-p)).toFixed(1);
+    const pt = path.getPointAtLength(path._len*p);
+    const dot = ch.querySelector('.lc-dot');
+    dot.setAttribute('cx', pt.x.toFixed(1));
+    dot.setAttribute('cy', pt.y.toFixed(1));
+    dot.style.opacity = t >= t0 ? '1' : '0';
+    ch.querySelector('.lc-end').style.opacity = t >= parseFloat(ch.dataset.endT) ? '1' : '0';
+  });
+  // --- CONTADOR GIGANTE: cuenta 0 -> N DURANTE el tramo de palabras que
+  // dicen el número (es.datum.span, absoluto); antes del tramo marca 0
+  // y las barras (en sus marcos de papel ya visibles) están en 0.
+  // Nunca filtra el número antes de que la voz lo diga.
+  if(es.datum){
+    const sp = es.datum.span || [es.start + 0.2, es.start + 1.9];
+    // EXCEPCIÓN DEL GANCHO (sistema v2): en la escena 1 el contador ya
+    // marca el valor final desde t=0 (nunca "0 PERMISOS" en el primer
+    // fotograma); en las demás escenas cuenta 0 -> N con la voz.
+    const p = (si===0) ? 1 : clamp((t - sp[0])/(sp[1] - sp[0]));
+    const val = es.datum.value * easeOutCubic(p);
+    const cnt = scEl.querySelector('.cntNum');
+    if(cnt) cnt.textContent = fmtNum(val);
+    const plaque = scEl.querySelector('.bignumPlaque');
+    if(plaque && val > es.datum.value*0.5){
+      plaque.style.boxShadow = '5px 7px 0 rgba(0,0,0,.28), 0 0 34px rgba(255,210,63,'+(0.35+0.25*Math.sin(t*9)).toFixed(2)+')';
+    } else if(plaque){
+      plaque.style.boxShadow = '5px 7px 0 rgba(0,0,0,.28)';
+    }
+    // Partes de la etiqueta (MIL, MILLONES...): cada una con su palabra.
+    scEl.querySelectorAll('.labPart').forEach(lp=>{
+      lp.style.opacity = t >= parseFloat(lp.dataset.t) ? '1' : '0';
+    });
+    const bars = scEl.querySelectorAll('.bar');
+    const pe = easeOutCubic(p);
+    bars.forEach((b,i)=>{
+      const h = clamp(pe*5-i, 0, 1)*160;
+      b.style.height = h.toFixed(0)+'px';
+    });
+  }
+  // Confeti: deriva suave determinista
+  document.querySelectorAll('#conf-'+(si+1)+' .conf').forEach(el=>{
+    const ph = parseFloat(el.dataset.ph||0);
+    const rot = parseFloat(el.dataset.rot||0);
+    const dx = Math.sin(t*0.7 + ph)*8;
+    const dy = Math.cos(t*0.5 + ph)*6;
+    el.style.transform = 'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('+(rot + Math.sin(t*0.4 + ph)*8).toFixed(1)+'deg)';
+  });
+  // --- SELLO DE PAPEL con golpe en STAMP_T + brillo pulsante ---
+  if(t < STAMP_T){
+    stamp.style.opacity = '0';
+  } else {
+    const lt = t-STAMP_T;
+    const p = Math.min(1, lt/0.15);
+    const s = 2.4 + (1-2.4)*p;
+    let rot = -8*(1-p) - 6;
+    if(lt > 0.15){
+      const q = lt-0.15;
+      rot += 4*Math.sin(q*30)*Math.exp(-q*8);
+    }
+    stamp.style.opacity = '1';
+    stamp.style.transform = 'translateX(-50%) scale('+s.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
+    const glow = 0.35+0.2*Math.sin(lt*6);
+    stamp.style.boxShadow = '0 16px 40px rgba(0,0,0,'+glow.toFixed(2)+')';
+  }
+  // --- SÍGUEME al cierre ---
+  if(t < FOLLOW_T){
+    follow.style.opacity = '0';
+  } else {
+    const p = Math.min(1, (t-FOLLOW_T)/0.3);
+    follow.style.opacity = String(Math.min(1, (t-FOLLOW_T)/0.15));
+    follow.style.transform = 'scale('+(0.6+0.4*easeOutBack(p)).toFixed(3)+')';
+  }
+  // --- KARAOKE: solo el chunk de 3-4 palabras, activa en salmón y más grande ---
+  let ci = 0;
+  P.chunks.forEach((ch, i)=>{
+    if(t >= ALLW[ch[0]].start) ci = i;
+  });
+  const chunk = P.chunks[ci];
+  const cstart = ALLW[chunk[0]].start;
+  const cp = Math.min(1, (t-cstart)/0.25);
+  let html = '';
+  let activeWord = null;
+  for(const wi of chunk){
+    const w = ALLW[wi];
+    let cls = 'w';
+    if(t >= w.start && t < w.end){ cls += ' on'; activeWord = w; }
+    else if(t >= w.end){ cls += ' said'; }
+    const sc = cls.indexOf(' on')>=0 ? 1.2 : 1;
+    html += '<span class="'+cls+'" style="transform:scale('+sc+')">'+w.word+'</span>';
+  }
+  labels.innerHTML = html;
+  labels.style.transform = 'scale('+(0.85+0.15*easeOutBack(cp)).toFixed(3)+')';
+  labels.style.opacity = String(Math.min(1, (t-cstart)/0.1 + 0.0) || 1);
+  // --- NARRADOR v3: respiración + cabeceo en palabras fuertes ---
+  narrAll.setAttribute('transform','translate(0,'+(Math.sin(t*1.5)*4).toFixed(1)+')');
+  let rot = Math.sin(t*1.1)*1.2;
+  for(const s of STRONG){
+    if(t>=s[0] && t<s[0]+0.22){
+      const u = (t-s[0])/0.22;
+      rot += -2.5*Math.sin(Math.PI*u);
+    }
+  }
+  narrHead.setAttribute('transform','rotate('+rot.toFixed(2)+' 330 460)');
+  hairG.setAttribute('transform','translate('+(-Math.sin(t*1.1)*3).toFixed(1)+','+(Math.sin(t*1.5)*2).toFixed(1)+')');
+  const blink = (((t - 2.5) % 3.3) + 3.3) % 3.3 < 0.12 ? 0.15 : 1;
+  eyeL.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  eyeR.setAttribute('transform','translate(0,'+(296*(1-blink)).toFixed(1)+') scale(1,'+blink+')');
+  // --- GESTOS v3 con crossfade de 0.3 s ---
+  let gi = 0;
+  for(let i=0;i<GEST_TRANS.length;i++){ if(GEST_TRANS[i].t <= t) gi = i; else break; }
+  const curG = GEST_TRANS[gi];
+  const prevG = gi > 0 ? GEST_TRANS[gi-1] : null;
+  const op = [0,0,0];
+  if(prevG){
+    const f = clamp((t - curG.t)/0.3);
+    if(curG.g === prevG.g){ op[curG.g] = 1; }
+    else { op[curG.g] = f; op[prevG.g] = 1 - f; }
+  } else {
+    op[curG.g] = 1;
+  }
+  armPoint.style.opacity = op[0].toFixed(2);
+  armOpen.style.opacity = op[1].toFixed(2);
+  armThumb.style.opacity = op[2].toFixed(2);
+  const gaze = curG.g===0 ? [-4,-3] : curG.g===1 ? [0,0] : [0,-3];
+  pupL.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  pupR.setAttribute('transform','translate('+gaze[0]+','+gaze[1]+')');
+  // --- NARRADOR: cambia de lado a mitad del video ---
+  // Primera mitad abajo a la DERECHA (left:640px); segunda mitad abajo a
+  // la IZQUIERDA (left:40px). El cambio cae en P.narr_switch (frontera
+  // entre palabras más cercana a TOTAL/2), con deslizamiento suave de
+  // 0,4 s (easeInOutCubic). A la izquierda va ESPEJADO (scaleX(-1)) para
+  // que el brazo que señala apunte hacia el contenido; el espejo se
+  // activa a mitad del deslizamiento, cuando el narrador ya cruzó el
+  // centro, así el brazo apunta al contenido durante todo el trayecto.
+  // SÍGUEME cambia de lado con él para no quedar tapado (el narrador a
+  // la izquierda ocupa x 40-440). En AMBOS lados el narrador queda
+  // ENTERO por encima de la banda del suelo: el deslizamiento es solo
+  // horizontal, los pies siguen en y=1620 (borde superior del suelo).
+  // El halo claro (#narrGlow) se desliza con él.
+  const NSW = P.narr_switch;
+  const SLIDE = 0.4;
+  const su = clamp((t - NSW) / SLIDE);
+  const se = su < 0.5 ? 4*su*su*su : 1 - Math.pow(-2*su + 2, 3) / 2;
+  narrWrap.style.left = (640 - 600*se).toFixed(1) + 'px';
+  narrWrap.style.right = 'auto';
+  narrGlow.style.left = (640 - 600*se).toFixed(1) + 'px';
+  narrGlow.style.right = 'auto';
+  const flipped = t >= NSW + SLIDE / 2;
+  narrSvg.style.transform = flipped ? 'scaleX(-1)' : 'none';
+  if(flipped){
+    follow.style.left = 'auto'; follow.style.right = '60px';
+  } else {
+    follow.style.left = '60px'; follow.style.right = 'auto';
+  }
+  // --- BOCA v3 por vocal + tamaño por duración; cerrada en pausas ---
+  let rx = 30, ry = 2.5, showTeeth = 0, showTongue = 0;
+  if(activeWord){
+    const dur = activeWord.end - activeWord.start;
+    const size = dur < 0.15 ? 's' : dur <= 0.35 ? 'm' : 'l';
+    const shape = vowelShape(activeWord.word);
+    const base = MOUTH[shape][size];
+    const osc = 0.85 + 0.15*Math.abs(Math.sin(t*28));
+    rx = base[0];
+    ry = base[1]*osc;
+    showTeeth = ry >= 9 ? 1 : 0;
+    showTongue = ry >= 12 ? 1 : 0;
+  }
+  mouth.setAttribute('rx', rx.toFixed(1));
+  mouth.setAttribute('ry', ry.toFixed(1));
+  teeth.setAttribute('opacity', showTeeth ? '1':'0');
+  teeth.setAttribute('x', (330-rx*0.7).toFixed(1));
+  teeth.setAttribute('width', (rx*1.4).toFixed(1));
+  teeth.setAttribute('y', (388-ry).toFixed(1));
+  teeth.setAttribute('height', (ry*0.55).toFixed(1));
+  tongue.setAttribute('opacity', showTongue ? '1':'0');
+  tongue.setAttribute('rx', (rx*0.55).toFixed(1));
+  tongue.setAttribute('ry', (ry*0.4).toFixed(1));
+  tongue.setAttribute('cy', (388+ry*0.45).toFixed(1));
+}
+window.setTime = setTime;
+setTime(0);
+</script></body></html>
