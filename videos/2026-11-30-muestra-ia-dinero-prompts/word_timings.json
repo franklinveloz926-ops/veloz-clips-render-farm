@@ -1,0 +1,1741 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Un",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": "video",
+      "start": 0.1,
+      "end": 0.3
+    },
+    {
+      "word": "con",
+      "start": 0.3,
+      "end": 0.52
+    },
+    {
+      "word": "tres",
+      "start": 0.52,
+      "end": 0.7
+    },
+    {
+      "word": "prompts",
+      "start": 0.7,
+      "end": 0.98
+    },
+    {
+      "word": "de",
+      "start": 0.98,
+      "end": 1.16
+    },
+    {
+      "word": "Chat",
+      "start": 1.16,
+      "end": 1.514
+    },
+    {
+      "word": "GPT",
+      "start": 1.514,
+      "end": 1.78
+    },
+    {
+      "word": "llegó",
+      "start": 1.78,
+      "end": 2.18
+    },
+    {
+      "word": "a",
+      "start": 2.18,
+      "end": 2.28
+    },
+    {
+      "word": "29",
+      "start": 2.28,
+      "end": 2.52
+    },
+    {
+      "word": "mil",
+      "start": 2.52,
+      "end": 2.9
+    },
+    {
+      "word": "likes",
+      "start": 2.9,
+      "end": 3.14
+    },
+    {
+      "word": "en",
+      "start": 3.14,
+      "end": 3.36
+    },
+    {
+      "word": "Facebook.",
+      "start": 3.36,
+      "end": 3.6
+    },
+    {
+      "word": "Estos",
+      "start": 4.32,
+      "end": 4.64
+    },
+    {
+      "word": "son",
+      "start": 4.64,
+      "end": 4.86
+    },
+    {
+      "word": "los",
+      "start": 4.86,
+      "end": 4.96
+    },
+    {
+      "word": "tres",
+      "start": 4.96,
+      "end": 5.16
+    },
+    {
+      "word": "prompts.",
+      "start": 5.16,
+      "end": 5.52
+    },
+    {
+      "word": "No",
+      "start": 6.1,
+      "end": 6.32
+    },
+    {
+      "word": "son",
+      "start": 6.32,
+      "end": 6.5
+    },
+    {
+      "word": "ideas",
+      "start": 6.5,
+      "end": 6.7
+    },
+    {
+      "word": "genéricas.",
+      "start": 6.7,
+      "end": 7.26
+    },
+    {
+      "word": "Son",
+      "start": 7.58,
+      "end": 7.84
+    },
+    {
+      "word": "instrucciones",
+      "start": 7.84,
+      "end": 8.32
+    },
+    {
+      "word": "exactas",
+      "start": 8.32,
+      "end": 8.96
+    },
+    {
+      "word": "que",
+      "start": 8.96,
+      "end": 9.14
+    },
+    {
+      "word": "convierten",
+      "start": 9.14,
+      "end": 9.56
+    },
+    {
+      "word": "a",
+      "start": 9.56,
+      "end": 9.72
+    },
+    {
+      "word": "Chat",
+      "start": 9.72,
+      "end": 10.086
+    },
+    {
+      "word": "GPT",
+      "start": 10.086,
+      "end": 10.36
+    },
+    {
+      "word": "en",
+      "start": 10.36,
+      "end": 10.84
+    },
+    {
+      "word": "tu",
+      "start": 10.84,
+      "end": 10.98
+    },
+    {
+      "word": "socio",
+      "start": 10.98,
+      "end": 11.22
+    },
+    {
+      "word": "de",
+      "start": 11.22,
+      "end": 11.4
+    },
+    {
+      "word": "negocio.",
+      "start": 11.4,
+      "end": 11.76
+    },
+    {
+      "word": "Prompt",
+      "start": 12.44,
+      "end": 12.78
+    },
+    {
+      "word": "uno:",
+      "start": 12.78,
+      "end": 13.04
+    },
+    {
+      "word": "consultor",
+      "start": 13.74,
+      "end": 14.1
+    },
+    {
+      "word": "con",
+      "start": 14.1,
+      "end": 14.28
+    },
+    {
+      "word": "veinte",
+      "start": 14.28,
+      "end": 14.5
+    },
+    {
+      "word": "años",
+      "start": 14.5,
+      "end": 14.72
+    },
+    {
+      "word": "de",
+      "start": 14.72,
+      "end": 14.84
+    },
+    {
+      "word": "experiencia,",
+      "start": 14.84,
+      "end": 15.34
+    },
+    {
+      "word": "con",
+      "start": 15.82,
+      "end": 16.02
+    },
+    {
+      "word": "tu",
+      "start": 16.02,
+      "end": 16.14
+    },
+    {
+      "word": "habilidad",
+      "start": 16.14,
+      "end": 16.58
+    },
+    {
+      "word": "y",
+      "start": 16.58,
+      "end": 16.8
+    },
+    {
+      "word": "tus",
+      "start": 16.8,
+      "end": 16.92
+    },
+    {
+      "word": "recursos,",
+      "start": 16.92,
+      "end": 17.32
+    },
+    {
+      "word": "y",
+      "start": 17.32,
+      "end": 17.92
+    },
+    {
+      "word": "las",
+      "start": 17.92,
+      "end": 18.06
+    },
+    {
+      "word": "tres",
+      "start": 18.06,
+      "end": 18.22
+    },
+    {
+      "word": "formas",
+      "start": 18.22,
+      "end": 18.5
+    },
+    {
+      "word": "más",
+      "start": 18.5,
+      "end": 18.82
+    },
+    {
+      "word": "rápidas",
+      "start": 18.82,
+      "end": 19.18
+    },
+    {
+      "word": "de",
+      "start": 19.18,
+      "end": 19.36
+    },
+    {
+      "word": "montar",
+      "start": 19.36,
+      "end": 19.66
+    },
+    {
+      "word": "un",
+      "start": 19.66,
+      "end": 19.76
+    },
+    {
+      "word": "negocio",
+      "start": 19.76,
+      "end": 20.1
+    },
+    {
+      "word": "rentable.",
+      "start": 20.1,
+      "end": 20.58
+    },
+    {
+      "word": "Prompt",
+      "start": 21.1,
+      "end": 21.58
+    },
+    {
+      "word": "dos:",
+      "start": 21.58,
+      "end": 21.84
+    },
+    {
+      "word": "que",
+      "start": 22.36,
+      "end": 22.44
+    },
+    {
+      "word": "actúe",
+      "start": 22.44,
+      "end": 22.76
+    },
+    {
+      "word": "como",
+      "start": 22.76,
+      "end": 22.92
+    },
+    {
+      "word": "el",
+      "start": 22.92,
+      "end": 23.04
+    },
+    {
+      "word": "experto",
+      "start": 23.04,
+      "end": 23.4
+    },
+    {
+      "word": "número",
+      "start": 23.4,
+      "end": 23.6
+    },
+    {
+      "word": "uno",
+      "start": 23.6,
+      "end": 23.9
+    },
+    {
+      "word": "de",
+      "start": 23.9,
+      "end": 24.04
+    },
+    {
+      "word": "tu",
+      "start": 24.04,
+      "end": 24.16
+    },
+    {
+      "word": "sector,",
+      "start": 24.16,
+      "end": 24.44
+    },
+    {
+      "word": "que",
+      "start": 24.88,
+      "end": 25.08
+    },
+    {
+      "word": "analice",
+      "start": 25.08,
+      "end": 25.38
+    },
+    {
+      "word": "tu",
+      "start": 25.38,
+      "end": 25.56
+    },
+    {
+      "word": "idea",
+      "start": 25.56,
+      "end": 25.78
+    },
+    {
+      "word": "y",
+      "start": 25.78,
+      "end": 26.02
+    },
+    {
+      "word": "te",
+      "start": 26.02,
+      "end": 26.16
+    },
+    {
+      "word": "diga",
+      "start": 26.16,
+      "end": 26.34
+    },
+    {
+      "word": "los",
+      "start": 26.34,
+      "end": 26.48
+    },
+    {
+      "word": "cinco",
+      "start": 26.48,
+      "end": 26.72
+    },
+    {
+      "word": "cambios",
+      "start": 26.72,
+      "end": 27.08
+    },
+    {
+      "word": "exactos",
+      "start": 27.08,
+      "end": 27.58
+    },
+    {
+      "word": "para",
+      "start": 27.58,
+      "end": 27.8
+    },
+    {
+      "word": "que",
+      "start": 27.8,
+      "end": 27.96
+    },
+    {
+      "word": "venda.",
+      "start": 27.96,
+      "end": 28.2
+    },
+    {
+      "word": "Prompt",
+      "start": 28.2,
+      "end": 29.16
+    },
+    {
+      "word": "tres:",
+      "start": 29.16,
+      "end": 29.48
+    },
+    {
+      "word": "diez",
+      "start": 29.94,
+      "end": 30.2
+    },
+    {
+      "word": "acciones",
+      "start": 30.2,
+      "end": 30.62
+    },
+    {
+      "word": "para",
+      "start": 30.62,
+      "end": 30.84
+    },
+    {
+      "word": "conseguir",
+      "start": 30.84,
+      "end": 31.18
+    },
+    {
+      "word": "tu",
+      "start": 31.18,
+      "end": 31.36
+    },
+    {
+      "word": "primer",
+      "start": 31.36,
+      "end": 31.6
+    },
+    {
+      "word": "cliente",
+      "start": 31.6,
+      "end": 32.06
+    },
+    {
+      "word": "esta",
+      "start": 32.06,
+      "end": 32.24
+    },
+    {
+      "word": "semana,",
+      "start": 32.24,
+      "end": 32.58
+    },
+    {
+      "word": "sin",
+      "start": 32.98,
+      "end": 33.24
+    },
+    {
+      "word": "publicidad,",
+      "start": 33.24,
+      "end": 33.76
+    },
+    {
+      "word": "con",
+      "start": 34.08,
+      "end": 34.16
+    },
+    {
+      "word": "el",
+      "start": 34.16,
+      "end": 34.28
+    },
+    {
+      "word": "mensaje",
+      "start": 34.28,
+      "end": 34.6
+    },
+    {
+      "word": "exacto",
+      "start": 34.6,
+      "end": 35.04
+    },
+    {
+      "word": "que",
+      "start": 35.04,
+      "end": 35.16
+    },
+    {
+      "word": "debes",
+      "start": 35.16,
+      "end": 35.38
+    },
+    {
+      "word": "enviar.",
+      "start": 35.38,
+      "end": 35.66
+    },
+    {
+      "word": "Copia",
+      "start": 36.26,
+      "end": 36.58
+    },
+    {
+      "word": "el",
+      "start": 36.58,
+      "end": 36.68
+    },
+    {
+      "word": "primero,",
+      "start": 36.68,
+      "end": 36.92
+    },
+    {
+      "word": "pega",
+      "start": 37.4,
+      "end": 37.5
+    },
+    {
+      "word": "tu",
+      "start": 37.5,
+      "end": 37.68
+    },
+    {
+      "word": "experiencia",
+      "start": 37.68,
+      "end": 38.14
+    },
+    {
+      "word": "donde",
+      "start": 38.14,
+      "end": 38.3
+    },
+    {
+      "word": "van",
+      "start": 38.3,
+      "end": 38.48
+    },
+    {
+      "word": "los",
+      "start": 38.48,
+      "end": 38.62
+    },
+    {
+      "word": "corchetes",
+      "start": 38.62,
+      "end": 39.12
+    },
+    {
+      "word": "y",
+      "start": 39.12,
+      "end": 39.38
+    },
+    {
+      "word": "responde",
+      "start": 39.38,
+      "end": 39.84
+    },
+    {
+      "word": "lo",
+      "start": 39.84,
+      "end": 39.92
+    },
+    {
+      "word": "que",
+      "start": 39.92,
+      "end": 40.02
+    },
+    {
+      "word": "te",
+      "start": 40.02,
+      "end": 40.14
+    },
+    {
+      "word": "pregunte.",
+      "start": 40.14,
+      "end": 40.52
+    },
+    {
+      "word": "Sígueme",
+      "start": 41.1,
+      "end": 41.6
+    },
+    {
+      "word": "para",
+      "start": 41.6,
+      "end": 41.84
+    },
+    {
+      "word": "más",
+      "start": 41.84,
+      "end": 42.04
+    },
+    {
+      "word": "formas",
+      "start": 42.04,
+      "end": 42.28
+    },
+    {
+      "word": "de",
+      "start": 42.28,
+      "end": 42.5
+    },
+    {
+      "word": "ganar",
+      "start": 42.5,
+      "end": 42.82
+    },
+    {
+      "word": "con",
+      "start": 42.82,
+      "end": 42.98
+    },
+    {
+      "word": "IA.",
+      "start": 42.98,
+      "end": 43.46
+    },
+    {
+      "word": "Ojo:",
+      "start": 44.08,
+      "end": 44.46
+    },
+    {
+      "word": "el",
+      "start": 44.94,
+      "end": 45.02
+    },
+    {
+      "word": "prompt",
+      "start": 45.02,
+      "end": 45.3
+    },
+    {
+      "word": "solo",
+      "start": 45.3,
+      "end": 45.7
+    },
+    {
+      "word": "no",
+      "start": 45.7,
+      "end": 45.94
+    },
+    {
+      "word": "hace",
+      "start": 45.94,
+      "end": 46.1
+    },
+    {
+      "word": "el",
+      "start": 46.1,
+      "end": 46.22
+    },
+    {
+      "word": "negocio.",
+      "start": 46.22,
+      "end": 46.54
+    },
+    {
+      "word": "Gana",
+      "start": 47.1,
+      "end": 47.32
+    },
+    {
+      "word": "el",
+      "start": 47.32,
+      "end": 47.6
+    },
+    {
+      "word": "que",
+      "start": 47.6,
+      "end": 47.74
+    },
+    {
+      "word": "da",
+      "start": 47.74,
+      "end": 47.86
+    },
+    {
+      "word": "el",
+      "start": 47.86,
+      "end": 47.94
+    },
+    {
+      "word": "primer",
+      "start": 47.94,
+      "end": 48.18
+    },
+    {
+      "word": "paso",
+      "start": 48.18,
+      "end": 48.48
+    },
+    {
+      "word": "hoy,",
+      "start": 48.48,
+      "end": 48.86
+    },
+    {
+      "word": "no",
+      "start": 49.28,
+      "end": 49.52
+    },
+    {
+      "word": "el",
+      "start": 49.52,
+      "end": 49.58
+    },
+    {
+      "word": "que",
+      "start": 49.58,
+      "end": 49.7
+    },
+    {
+      "word": "lo",
+      "start": 49.7,
+      "end": 49.84
+    },
+    {
+      "word": "deja",
+      "start": 49.84,
+      "end": 50.0
+    },
+    {
+      "word": "guardado.",
+      "start": 50.0,
+      "end": 50.4
+    },
+    {
+      "word": "¿Cuál",
+      "start": 51.08,
+      "end": 51.28
+    },
+    {
+      "word": "de",
+      "start": 51.28,
+      "end": 51.4
+    },
+    {
+      "word": "los",
+      "start": 51.4,
+      "end": 51.5
+    },
+    {
+      "word": "tres",
+      "start": 51.5,
+      "end": 51.7
+    },
+    {
+      "word": "vas",
+      "start": 51.7,
+      "end": 51.88
+    },
+    {
+      "word": "a",
+      "start": 51.88,
+      "end": 52.02
+    },
+    {
+      "word": "probar",
+      "start": 52.02,
+      "end": 52.28
+    },
+    {
+      "word": "primero?",
+      "start": 52.28,
+      "end": 52.58
+    },
+    {
+      "word": "Comenta",
+      "start": 53.06,
+      "end": 53.42
+    },
+    {
+      "word": "uno,",
+      "start": 53.42,
+      "end": 53.82
+    },
+    {
+      "word": "dos",
+      "start": 54.04,
+      "end": 54.38
+    },
+    {
+      "word": "o",
+      "start": 54.38,
+      "end": 54.78
+    },
+    {
+      "word": "tres.",
+      "start": 54.78,
+      "end": 55.02
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Un video con tres prompts de Chat GPT llegó a 29 mil likes en Facebook. Estos son los tres prompts.",
+      "start": 0.0,
+      "end": 5.52,
+      "words": [
+        {
+          "word": "Un",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": "video",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "word": "con",
+          "start": 0.3,
+          "end": 0.52
+        },
+        {
+          "word": "tres",
+          "start": 0.52,
+          "end": 0.7
+        },
+        {
+          "word": "prompts",
+          "start": 0.7,
+          "end": 0.98
+        },
+        {
+          "word": "de",
+          "start": 0.98,
+          "end": 1.16
+        },
+        {
+          "word": "Chat",
+          "start": 1.16,
+          "end": 1.514
+        },
+        {
+          "word": "GPT",
+          "start": 1.514,
+          "end": 1.78
+        },
+        {
+          "word": "llegó",
+          "start": 1.78,
+          "end": 2.18
+        },
+        {
+          "word": "a",
+          "start": 2.18,
+          "end": 2.28
+        },
+        {
+          "word": "29",
+          "start": 2.28,
+          "end": 2.52
+        },
+        {
+          "word": "mil",
+          "start": 2.52,
+          "end": 2.9
+        },
+        {
+          "word": "likes",
+          "start": 2.9,
+          "end": 3.14
+        },
+        {
+          "word": "en",
+          "start": 3.14,
+          "end": 3.36
+        },
+        {
+          "word": "Facebook.",
+          "start": 3.36,
+          "end": 3.6
+        },
+        {
+          "word": "Estos",
+          "start": 4.32,
+          "end": 4.64
+        },
+        {
+          "word": "son",
+          "start": 4.64,
+          "end": 4.86
+        },
+        {
+          "word": "los",
+          "start": 4.86,
+          "end": 4.96
+        },
+        {
+          "word": "tres",
+          "start": 4.96,
+          "end": 5.16
+        },
+        {
+          "word": "prompts.",
+          "start": 5.16,
+          "end": 5.52
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "No son ideas genéricas. Son instrucciones exactas que convierten a Chat GPT en tu socio de negocio.",
+      "start": 6.1,
+      "end": 11.76,
+      "words": [
+        {
+          "word": "No",
+          "start": 6.1,
+          "end": 6.32
+        },
+        {
+          "word": "son",
+          "start": 6.32,
+          "end": 6.5
+        },
+        {
+          "word": "ideas",
+          "start": 6.5,
+          "end": 6.7
+        },
+        {
+          "word": "genéricas.",
+          "start": 6.7,
+          "end": 7.26
+        },
+        {
+          "word": "Son",
+          "start": 7.58,
+          "end": 7.84
+        },
+        {
+          "word": "instrucciones",
+          "start": 7.84,
+          "end": 8.32
+        },
+        {
+          "word": "exactas",
+          "start": 8.32,
+          "end": 8.96
+        },
+        {
+          "word": "que",
+          "start": 8.96,
+          "end": 9.14
+        },
+        {
+          "word": "convierten",
+          "start": 9.14,
+          "end": 9.56
+        },
+        {
+          "word": "a",
+          "start": 9.56,
+          "end": 9.72
+        },
+        {
+          "word": "Chat",
+          "start": 9.72,
+          "end": 10.086
+        },
+        {
+          "word": "GPT",
+          "start": 10.086,
+          "end": 10.36
+        },
+        {
+          "word": "en",
+          "start": 10.36,
+          "end": 10.84
+        },
+        {
+          "word": "tu",
+          "start": 10.84,
+          "end": 10.98
+        },
+        {
+          "word": "socio",
+          "start": 10.98,
+          "end": 11.22
+        },
+        {
+          "word": "de",
+          "start": 11.22,
+          "end": 11.4
+        },
+        {
+          "word": "negocio.",
+          "start": 11.4,
+          "end": 11.76
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "Prompt uno: consultor con veinte años de experiencia, con tu habilidad y tus recursos, y las tres formas más rápidas de montar un negocio rentable.",
+      "start": 12.44,
+      "end": 20.58,
+      "words": [
+        {
+          "word": "Prompt",
+          "start": 12.44,
+          "end": 12.78
+        },
+        {
+          "word": "uno:",
+          "start": 12.78,
+          "end": 13.04
+        },
+        {
+          "word": "consultor",
+          "start": 13.74,
+          "end": 14.1
+        },
+        {
+          "word": "con",
+          "start": 14.1,
+          "end": 14.28
+        },
+        {
+          "word": "veinte",
+          "start": 14.28,
+          "end": 14.5
+        },
+        {
+          "word": "años",
+          "start": 14.5,
+          "end": 14.72
+        },
+        {
+          "word": "de",
+          "start": 14.72,
+          "end": 14.84
+        },
+        {
+          "word": "experiencia,",
+          "start": 14.84,
+          "end": 15.34
+        },
+        {
+          "word": "con",
+          "start": 15.82,
+          "end": 16.02
+        },
+        {
+          "word": "tu",
+          "start": 16.02,
+          "end": 16.14
+        },
+        {
+          "word": "habilidad",
+          "start": 16.14,
+          "end": 16.58
+        },
+        {
+          "word": "y",
+          "start": 16.58,
+          "end": 16.8
+        },
+        {
+          "word": "tus",
+          "start": 16.8,
+          "end": 16.92
+        },
+        {
+          "word": "recursos,",
+          "start": 16.92,
+          "end": 17.32
+        },
+        {
+          "word": "y",
+          "start": 17.32,
+          "end": 17.92
+        },
+        {
+          "word": "las",
+          "start": 17.92,
+          "end": 18.06
+        },
+        {
+          "word": "tres",
+          "start": 18.06,
+          "end": 18.22
+        },
+        {
+          "word": "formas",
+          "start": 18.22,
+          "end": 18.5
+        },
+        {
+          "word": "más",
+          "start": 18.5,
+          "end": 18.82
+        },
+        {
+          "word": "rápidas",
+          "start": 18.82,
+          "end": 19.18
+        },
+        {
+          "word": "de",
+          "start": 19.18,
+          "end": 19.36
+        },
+        {
+          "word": "montar",
+          "start": 19.36,
+          "end": 19.66
+        },
+        {
+          "word": "un",
+          "start": 19.66,
+          "end": 19.76
+        },
+        {
+          "word": "negocio",
+          "start": 19.76,
+          "end": 20.1
+        },
+        {
+          "word": "rentable.",
+          "start": 20.1,
+          "end": 20.58
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "Prompt dos: que actúe como el experto número uno de tu sector, que analice tu idea y te diga los cinco cambios exactos para que venda.",
+      "start": 21.1,
+      "end": 28.2,
+      "words": [
+        {
+          "word": "Prompt",
+          "start": 21.1,
+          "end": 21.58
+        },
+        {
+          "word": "dos:",
+          "start": 21.58,
+          "end": 21.84
+        },
+        {
+          "word": "que",
+          "start": 22.36,
+          "end": 22.44
+        },
+        {
+          "word": "actúe",
+          "start": 22.44,
+          "end": 22.76
+        },
+        {
+          "word": "como",
+          "start": 22.76,
+          "end": 22.92
+        },
+        {
+          "word": "el",
+          "start": 22.92,
+          "end": 23.04
+        },
+        {
+          "word": "experto",
+          "start": 23.04,
+          "end": 23.4
+        },
+        {
+          "word": "número",
+          "start": 23.4,
+          "end": 23.6
+        },
+        {
+          "word": "uno",
+          "start": 23.6,
+          "end": 23.9
+        },
+        {
+          "word": "de",
+          "start": 23.9,
+          "end": 24.04
+        },
+        {
+          "word": "tu",
+          "start": 24.04,
+          "end": 24.16
+        },
+        {
+          "word": "sector,",
+          "start": 24.16,
+          "end": 24.44
+        },
+        {
+          "word": "que",
+          "start": 24.88,
+          "end": 25.08
+        },
+        {
+          "word": "analice",
+          "start": 25.08,
+          "end": 25.38
+        },
+        {
+          "word": "tu",
+          "start": 25.38,
+          "end": 25.56
+        },
+        {
+          "word": "idea",
+          "start": 25.56,
+          "end": 25.78
+        },
+        {
+          "word": "y",
+          "start": 25.78,
+          "end": 26.02
+        },
+        {
+          "word": "te",
+          "start": 26.02,
+          "end": 26.16
+        },
+        {
+          "word": "diga",
+          "start": 26.16,
+          "end": 26.34
+        },
+        {
+          "word": "los",
+          "start": 26.34,
+          "end": 26.48
+        },
+        {
+          "word": "cinco",
+          "start": 26.48,
+          "end": 26.72
+        },
+        {
+          "word": "cambios",
+          "start": 26.72,
+          "end": 27.08
+        },
+        {
+          "word": "exactos",
+          "start": 27.08,
+          "end": 27.58
+        },
+        {
+          "word": "para",
+          "start": 27.58,
+          "end": 27.8
+        },
+        {
+          "word": "que",
+          "start": 27.8,
+          "end": 27.96
+        },
+        {
+          "word": "venda.",
+          "start": 27.96,
+          "end": 28.2
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Prompt tres: diez acciones para conseguir tu primer cliente esta semana, sin publicidad, con el mensaje exacto que debes enviar.",
+      "start": 28.2,
+      "end": 35.66,
+      "words": [
+        {
+          "word": "Prompt",
+          "start": 28.2,
+          "end": 29.16
+        },
+        {
+          "word": "tres:",
+          "start": 29.16,
+          "end": 29.48
+        },
+        {
+          "word": "diez",
+          "start": 29.94,
+          "end": 30.2
+        },
+        {
+          "word": "acciones",
+          "start": 30.2,
+          "end": 30.62
+        },
+        {
+          "word": "para",
+          "start": 30.62,
+          "end": 30.84
+        },
+        {
+          "word": "conseguir",
+          "start": 30.84,
+          "end": 31.18
+        },
+        {
+          "word": "tu",
+          "start": 31.18,
+          "end": 31.36
+        },
+        {
+          "word": "primer",
+          "start": 31.36,
+          "end": 31.6
+        },
+        {
+          "word": "cliente",
+          "start": 31.6,
+          "end": 32.06
+        },
+        {
+          "word": "esta",
+          "start": 32.06,
+          "end": 32.24
+        },
+        {
+          "word": "semana,",
+          "start": 32.24,
+          "end": 32.58
+        },
+        {
+          "word": "sin",
+          "start": 32.98,
+          "end": 33.24
+        },
+        {
+          "word": "publicidad,",
+          "start": 33.24,
+          "end": 33.76
+        },
+        {
+          "word": "con",
+          "start": 34.08,
+          "end": 34.16
+        },
+        {
+          "word": "el",
+          "start": 34.16,
+          "end": 34.28
+        },
+        {
+          "word": "mensaje",
+          "start": 34.28,
+          "end": 34.6
+        },
+        {
+          "word": "exacto",
+          "start": 34.6,
+          "end": 35.04
+        },
+        {
+          "word": "que",
+          "start": 35.04,
+          "end": 35.16
+        },
+        {
+          "word": "debes",
+          "start": 35.16,
+          "end": 35.38
+        },
+        {
+          "word": "enviar.",
+          "start": 35.38,
+          "end": 35.66
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Copia el primero, pega tu experiencia donde van los corchetes y responde lo que te pregunte. Sígueme para más formas de ganar con IA.",
+      "start": 36.26,
+      "end": 43.46,
+      "words": [
+        {
+          "word": "Copia",
+          "start": 36.26,
+          "end": 36.58
+        },
+        {
+          "word": "el",
+          "start": 36.58,
+          "end": 36.68
+        },
+        {
+          "word": "primero,",
+          "start": 36.68,
+          "end": 36.92
+        },
+        {
+          "word": "pega",
+          "start": 37.4,
+          "end": 37.5
+        },
+        {
+          "word": "tu",
+          "start": 37.5,
+          "end": 37.68
+        },
+        {
+          "word": "experiencia",
+          "start": 37.68,
+          "end": 38.14
+        },
+        {
+          "word": "donde",
+          "start": 38.14,
+          "end": 38.3
+        },
+        {
+          "word": "van",
+          "start": 38.3,
+          "end": 38.48
+        },
+        {
+          "word": "los",
+          "start": 38.48,
+          "end": 38.62
+        },
+        {
+          "word": "corchetes",
+          "start": 38.62,
+          "end": 39.12
+        },
+        {
+          "word": "y",
+          "start": 39.12,
+          "end": 39.38
+        },
+        {
+          "word": "responde",
+          "start": 39.38,
+          "end": 39.84
+        },
+        {
+          "word": "lo",
+          "start": 39.84,
+          "end": 39.92
+        },
+        {
+          "word": "que",
+          "start": 39.92,
+          "end": 40.02
+        },
+        {
+          "word": "te",
+          "start": 40.02,
+          "end": 40.14
+        },
+        {
+          "word": "pregunte.",
+          "start": 40.14,
+          "end": 40.52
+        },
+        {
+          "word": "Sígueme",
+          "start": 41.1,
+          "end": 41.6
+        },
+        {
+          "word": "para",
+          "start": 41.6,
+          "end": 41.84
+        },
+        {
+          "word": "más",
+          "start": 41.84,
+          "end": 42.04
+        },
+        {
+          "word": "formas",
+          "start": 42.04,
+          "end": 42.28
+        },
+        {
+          "word": "de",
+          "start": 42.28,
+          "end": 42.5
+        },
+        {
+          "word": "ganar",
+          "start": 42.5,
+          "end": 42.82
+        },
+        {
+          "word": "con",
+          "start": 42.82,
+          "end": 42.98
+        },
+        {
+          "word": "IA.",
+          "start": 42.98,
+          "end": 43.46
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Ojo: el prompt solo no hace el negocio. Gana el que da el primer paso hoy, no el que lo deja guardado.",
+      "start": 44.08,
+      "end": 50.4,
+      "words": [
+        {
+          "word": "Ojo:",
+          "start": 44.08,
+          "end": 44.46
+        },
+        {
+          "word": "el",
+          "start": 44.94,
+          "end": 45.02
+        },
+        {
+          "word": "prompt",
+          "start": 45.02,
+          "end": 45.3
+        },
+        {
+          "word": "solo",
+          "start": 45.3,
+          "end": 45.7
+        },
+        {
+          "word": "no",
+          "start": 45.7,
+          "end": 45.94
+        },
+        {
+          "word": "hace",
+          "start": 45.94,
+          "end": 46.1
+        },
+        {
+          "word": "el",
+          "start": 46.1,
+          "end": 46.22
+        },
+        {
+          "word": "negocio.",
+          "start": 46.22,
+          "end": 46.54
+        },
+        {
+          "word": "Gana",
+          "start": 47.1,
+          "end": 47.32
+        },
+        {
+          "word": "el",
+          "start": 47.32,
+          "end": 47.6
+        },
+        {
+          "word": "que",
+          "start": 47.6,
+          "end": 47.74
+        },
+        {
+          "word": "da",
+          "start": 47.74,
+          "end": 47.86
+        },
+        {
+          "word": "el",
+          "start": 47.86,
+          "end": 47.94
+        },
+        {
+          "word": "primer",
+          "start": 47.94,
+          "end": 48.18
+        },
+        {
+          "word": "paso",
+          "start": 48.18,
+          "end": 48.48
+        },
+        {
+          "word": "hoy,",
+          "start": 48.48,
+          "end": 48.86
+        },
+        {
+          "word": "no",
+          "start": 49.28,
+          "end": 49.52
+        },
+        {
+          "word": "el",
+          "start": 49.52,
+          "end": 49.58
+        },
+        {
+          "word": "que",
+          "start": 49.58,
+          "end": 49.7
+        },
+        {
+          "word": "lo",
+          "start": 49.7,
+          "end": 49.84
+        },
+        {
+          "word": "deja",
+          "start": 49.84,
+          "end": 50.0
+        },
+        {
+          "word": "guardado.",
+          "start": 50.0,
+          "end": 50.4
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "¿Cuál de los tres vas a probar primero? Comenta uno, dos o tres.",
+      "start": 51.08,
+      "end": 55.02,
+      "words": [
+        {
+          "word": "¿Cuál",
+          "start": 51.08,
+          "end": 51.28
+        },
+        {
+          "word": "de",
+          "start": 51.28,
+          "end": 51.4
+        },
+        {
+          "word": "los",
+          "start": 51.4,
+          "end": 51.5
+        },
+        {
+          "word": "tres",
+          "start": 51.5,
+          "end": 51.7
+        },
+        {
+          "word": "vas",
+          "start": 51.7,
+          "end": 51.88
+        },
+        {
+          "word": "a",
+          "start": 51.88,
+          "end": 52.02
+        },
+        {
+          "word": "probar",
+          "start": 52.02,
+          "end": 52.28
+        },
+        {
+          "word": "primero?",
+          "start": 52.28,
+          "end": 52.58
+        },
+        {
+          "word": "Comenta",
+          "start": 53.06,
+          "end": 53.42
+        },
+        {
+          "word": "uno,",
+          "start": 53.42,
+          "end": 53.82
+        },
+        {
+          "word": "dos",
+          "start": 54.04,
+          "end": 54.38
+        },
+        {
+          "word": "o",
+          "start": 54.38,
+          "end": 54.78
+        },
+        {
+          "word": "tres.",
+          "start": 54.78,
+          "end": 55.02
+        }
+      ]
+    }
+  ]
+}
