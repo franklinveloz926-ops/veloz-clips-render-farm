@@ -1,0 +1,1701 @@
+{
+  "voice": "avocado_v2:MAI_03 (tts, es, speed 105)",
+  "words": [
+    {
+      "word": "Microsoft",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "patentó",
+      "start": 0.48,
+      "end": 1.24
+    },
+    {
+      "word": "pagarte",
+      "start": 1.24,
+      "end": 1.62
+    },
+    {
+      "word": "por",
+      "start": 1.62,
+      "end": 1.82
+    },
+    {
+      "word": "tu",
+      "start": 1.82,
+      "end": 1.96
+    },
+    {
+      "word": "GPU.",
+      "start": 1.96,
+      "end": 2.26
+    },
+    {
+      "word": "Tu",
+      "start": 2.9,
+      "end": 3.06
+    },
+    {
+      "word": "computadora",
+      "start": 3.06,
+      "end": 3.6
+    },
+    {
+      "word": "puede",
+      "start": 3.6,
+      "end": 3.82
+    },
+    {
+      "word": "ganar",
+      "start": 3.82,
+      "end": 4.18
+    },
+    {
+      "word": "dinero",
+      "start": 4.18,
+      "end": 4.54
+    },
+    {
+      "word": "mientras",
+      "start": 4.54,
+      "end": 4.94
+    },
+    {
+      "word": "duermes.",
+      "start": 4.94,
+      "end": 5.6
+    },
+    {
+      "word": "Entrenar",
+      "start": 6.04,
+      "end": 6.48
+    },
+    {
+      "word": "inteligencia",
+      "start": 6.48,
+      "end": 6.96
+    },
+    {
+      "word": "artificial",
+      "start": 6.96,
+      "end": 7.42
+    },
+    {
+      "word": "necesita",
+      "start": 7.42,
+      "end": 8.02
+    },
+    {
+      "word": "una",
+      "start": 8.02,
+      "end": 8.34
+    },
+    {
+      "word": "potencia",
+      "start": 8.34,
+      "end": 8.78
+    },
+    {
+      "word": "enorme,",
+      "start": 8.78,
+      "end": 9.34
+    },
+    {
+      "word": "y",
+      "start": 9.34,
+      "end": 9.96
+    },
+    {
+      "word": "el",
+      "start": 9.96,
+      "end": 10.08
+    },
+    {
+      "word": "mundo",
+      "start": 10.08,
+      "end": 10.34
+    },
+    {
+      "word": "sufre",
+      "start": 10.34,
+      "end": 10.84
+    },
+    {
+      "word": "escasez",
+      "start": 10.84,
+      "end": 11.26
+    },
+    {
+      "word": "de",
+      "start": 11.26,
+      "end": 11.38
+    },
+    {
+      "word": "tarjetas",
+      "start": 11.38,
+      "end": 11.76
+    },
+    {
+      "word": "gráficas.",
+      "start": 11.76,
+      "end": 12.28
+    },
+    {
+      "word": "La",
+      "start": 12.68,
+      "end": 12.9
+    },
+    {
+      "word": "patente,",
+      "start": 12.9,
+      "end": 13.28
+    },
+    {
+      "word": "del",
+      "start": 13.28,
+      "end": 13.54
+    },
+    {
+      "word": "cinco",
+      "start": 13.54,
+      "end": 13.8
+    },
+    {
+      "word": "de",
+      "start": 13.8,
+      "end": 13.94
+    },
+    {
+      "word": "noviembre,",
+      "start": 13.94,
+      "end": 14.36
+    },
+    {
+      "word": "parte",
+      "start": 14.36,
+      "end": 14.96
+    },
+    {
+      "word": "el",
+      "start": 14.96,
+      "end": 15.14
+    },
+    {
+      "word": "entrenamiento",
+      "start": 15.14,
+      "end": 15.72
+    },
+    {
+      "word": "en",
+      "start": 15.72,
+      "end": 16.0
+    },
+    {
+      "word": "micro-tareas",
+      "start": 16.0,
+      "end": 16.78
+    },
+    {
+      "word": "y",
+      "start": 16.78,
+      "end": 17.16
+    },
+    {
+      "word": "las",
+      "start": 17.16,
+      "end": 17.32
+    },
+    {
+      "word": "manda",
+      "start": 17.32,
+      "end": 17.64
+    },
+    {
+      "word": "a",
+      "start": 17.64,
+      "end": 17.74
+    },
+    {
+      "word": "tu",
+      "start": 17.74,
+      "end": 17.86
+    },
+    {
+      "word": "PC",
+      "start": 17.86,
+      "end": 18.1
+    },
+    {
+      "word": "cuando",
+      "start": 18.1,
+      "end": 18.54
+    },
+    {
+      "word": "no",
+      "start": 18.54,
+      "end": 18.82
+    },
+    {
+      "word": "la",
+      "start": 18.82,
+      "end": 18.96
+    },
+    {
+      "word": "usas.",
+      "start": 18.96,
+      "end": 19.3
+    },
+    {
+      "word": "El",
+      "start": 19.74,
+      "end": 19.9
+    },
+    {
+      "word": "sistema",
+      "start": 19.9,
+      "end": 20.22
+    },
+    {
+      "word": "analiza",
+      "start": 20.22,
+      "end": 20.66
+    },
+    {
+      "word": "el",
+      "start": 20.66,
+      "end": 20.76
+    },
+    {
+      "word": "modelo,",
+      "start": 20.76,
+      "end": 21.08
+    },
+    {
+      "word": "el",
+      "start": 21.54,
+      "end": 21.58
+    },
+    {
+      "word": "costo",
+      "start": 21.58,
+      "end": 21.88
+    },
+    {
+      "word": "de",
+      "start": 21.88,
+      "end": 21.94
+    },
+    {
+      "word": "comunicación",
+      "start": 21.94,
+      "end": 22.56
+    },
+    {
+      "word": "y",
+      "start": 22.56,
+      "end": 22.84
+    },
+    {
+      "word": "la",
+      "start": 22.84,
+      "end": 22.98
+    },
+    {
+      "word": "memoria,",
+      "start": 22.98,
+      "end": 23.4
+    },
+    {
+      "word": "y",
+      "start": 23.4,
+      "end": 23.9
+    },
+    {
+      "word": "ajusta",
+      "start": 23.9,
+      "end": 24.28
+    },
+    {
+      "word": "la",
+      "start": 24.28,
+      "end": 24.4
+    },
+    {
+      "word": "carga",
+      "start": 24.4,
+      "end": 24.66
+    },
+    {
+      "word": "a",
+      "start": 24.66,
+      "end": 24.94
+    },
+    {
+      "word": "lo",
+      "start": 24.94,
+      "end": 25.04
+    },
+    {
+      "word": "que",
+      "start": 25.04,
+      "end": 25.16
+    },
+    {
+      "word": "aguanta",
+      "start": 25.16,
+      "end": 25.46
+    },
+    {
+      "word": "tu",
+      "start": 25.46,
+      "end": 25.62
+    },
+    {
+      "word": "equipo.",
+      "start": 25.62,
+      "end": 25.92
+    },
+    {
+      "word": "Mide",
+      "start": 26.42,
+      "end": 26.64
+    },
+    {
+      "word": "cuánto",
+      "start": 26.64,
+      "end": 26.98
+    },
+    {
+      "word": "calcula",
+      "start": 26.98,
+      "end": 27.32
+    },
+    {
+      "word": "tu",
+      "start": 27.32,
+      "end": 27.46
+    },
+    {
+      "word": "hardware",
+      "start": 27.46,
+      "end": 27.74
+    },
+    {
+      "word": "y",
+      "start": 27.74,
+      "end": 28.02
+    },
+    {
+      "word": "te",
+      "start": 28.02,
+      "end": 28.14
+    },
+    {
+      "word": "da",
+      "start": 28.14,
+      "end": 28.26
+    },
+    {
+      "word": "créditos:",
+      "start": 28.26,
+      "end": 28.7
+    },
+    {
+      "word": "software",
+      "start": 29.12,
+      "end": 29.48
+    },
+    {
+      "word": "gratis,",
+      "start": 29.48,
+      "end": 29.98
+    },
+    {
+      "word": "modelos",
+      "start": 30.12,
+      "end": 30.42
+    },
+    {
+      "word": "avanzados",
+      "start": 30.42,
+      "end": 30.82
+    },
+    {
+      "word": "o",
+      "start": 30.82,
+      "end": 31.12
+    },
+    {
+      "word": "dinero",
+      "start": 31.12,
+      "end": 31.36
+    },
+    {
+      "word": "directo.",
+      "start": 31.36,
+      "end": 31.94
+    },
+    {
+      "word": "Sígueme",
+      "start": 32.28,
+      "end": 32.7
+    },
+    {
+      "word": "para",
+      "start": 32.7,
+      "end": 32.96
+    },
+    {
+      "word": "más",
+      "start": 32.96,
+      "end": 33.18
+    },
+    {
+      "word": "formas",
+      "start": 33.18,
+      "end": 33.42
+    },
+    {
+      "word": "de",
+      "start": 33.42,
+      "end": 33.6
+    },
+    {
+      "word": "ganar",
+      "start": 33.6,
+      "end": 33.84
+    },
+    {
+      "word": "con",
+      "start": 33.84,
+      "end": 34.02
+    },
+    {
+      "word": "IA.",
+      "start": 34.02,
+      "end": 34.42
+    },
+    {
+      "word": "Controla",
+      "start": 35.08,
+      "end": 35.48
+    },
+    {
+      "word": "el",
+      "start": 35.48,
+      "end": 35.6
+    },
+    {
+      "word": "procesador,",
+      "start": 35.6,
+      "end": 36.08
+    },
+    {
+      "word": "la",
+      "start": 36.38,
+      "end": 36.46
+    },
+    {
+      "word": "memoria,",
+      "start": 36.46,
+      "end": 36.84
+    },
+    {
+      "word": "la",
+      "start": 37.06,
+      "end": 37.12
+    },
+    {
+      "word": "temperatura",
+      "start": 37.12,
+      "end": 37.44
+    },
+    {
+      "word": "y",
+      "start": 37.44,
+      "end": 37.94
+    },
+    {
+      "word": "el",
+      "start": 37.94,
+      "end": 38.06
+    },
+    {
+      "word": "consumo",
+      "start": 38.06,
+      "end": 38.46
+    },
+    {
+      "word": "en",
+      "start": 38.46,
+      "end": 38.72
+    },
+    {
+      "word": "tiempo",
+      "start": 38.72,
+      "end": 38.98
+    },
+    {
+      "word": "real,",
+      "start": 38.98,
+      "end": 39.24
+    },
+    {
+      "word": "sin",
+      "start": 39.7,
+      "end": 39.94
+    },
+    {
+      "word": "ralentizarte",
+      "start": 39.94,
+      "end": 40.7
+    },
+    {
+      "word": "ni",
+      "start": 40.7,
+      "end": 41.06
+    },
+    {
+      "word": "calentar",
+      "start": 41.06,
+      "end": 41.44
+    },
+    {
+      "word": "tu",
+      "start": 41.44,
+      "end": 41.6
+    },
+    {
+      "word": "equipo.",
+      "start": 41.6,
+      "end": 41.88
+    },
+    {
+      "word": "Ojo:",
+      "start": 42.56,
+      "end": 42.78
+    },
+    {
+      "word": "es",
+      "start": 43.1,
+      "end": 43.2
+    },
+    {
+      "word": "solo",
+      "start": 43.2,
+      "end": 43.42
+    },
+    {
+      "word": "una",
+      "start": 43.42,
+      "end": 43.64
+    },
+    {
+      "word": "patente,",
+      "start": 43.64,
+      "end": 44.04
+    },
+    {
+      "word": "no",
+      "start": 44.4,
+      "end": 44.52
+    },
+    {
+      "word": "un",
+      "start": 44.52,
+      "end": 44.62
+    },
+    {
+      "word": "producto.",
+      "start": 44.62,
+      "end": 44.96
+    },
+    {
+      "word": "Y",
+      "start": 44.96,
+      "end": 45.66
+    },
+    {
+      "word": "cargar",
+      "start": 45.66,
+      "end": 45.98
+    },
+    {
+      "word": "la",
+      "start": 45.98,
+      "end": 46.14
+    },
+    {
+      "word": "GPU",
+      "start": 46.14,
+      "end": 46.42
+    },
+    {
+      "word": "sin",
+      "start": 46.42,
+      "end": 46.72
+    },
+    {
+      "word": "parar",
+      "start": 46.72,
+      "end": 46.98
+    },
+    {
+      "word": "puede",
+      "start": 46.98,
+      "end": 47.4
+    },
+    {
+      "word": "desgastarla",
+      "start": 47.4,
+      "end": 48.02
+    },
+    {
+      "word": "con",
+      "start": 48.02,
+      "end": 48.2
+    },
+    {
+      "word": "el",
+      "start": 48.2,
+      "end": 48.3
+    },
+    {
+      "word": "tiempo.",
+      "start": 48.3,
+      "end": 48.58
+    },
+    {
+      "word": "Todo",
+      "start": 49.26,
+      "end": 49.6
+    },
+    {
+      "word": "con",
+      "start": 49.6,
+      "end": 49.78
+    },
+    {
+      "word": "tu",
+      "start": 49.78,
+      "end": 49.84
+    },
+    {
+      "word": "permiso",
+      "start": 49.84,
+      "end": 50.12
+    },
+    {
+      "word": "explícito.",
+      "start": 50.12,
+      "end": 50.6
+    },
+    {
+      "word": "Microsoft",
+      "start": 51.2,
+      "end": 51.5
+    },
+    {
+      "word": "sería",
+      "start": 51.5,
+      "end": 51.78
+    },
+    {
+      "word": "el",
+      "start": 51.78,
+      "end": 51.9
+    },
+    {
+      "word": "intermediario,",
+      "start": 51.9,
+      "end": 52.44
+    },
+    {
+      "word": "y",
+      "start": 52.44,
+      "end": 52.86
+    },
+    {
+      "word": "las",
+      "start": 52.86,
+      "end": 53.0
+    },
+    {
+      "word": "empresas",
+      "start": 53.0,
+      "end": 53.32
+    },
+    {
+      "word": "alquilarían",
+      "start": 53.32,
+      "end": 53.96
+    },
+    {
+      "word": "tu",
+      "start": 53.96,
+      "end": 54.06
+    },
+    {
+      "word": "potencia.",
+      "start": 54.06,
+      "end": 54.52
+    },
+    {
+      "word": "¿Prestarías",
+      "start": 55.0,
+      "end": 55.58
+    },
+    {
+      "word": "tu",
+      "start": 55.58,
+      "end": 55.66
+    },
+    {
+      "word": "GPU",
+      "start": 55.66,
+      "end": 55.9
+    },
+    {
+      "word": "por",
+      "start": 55.9,
+      "end": 56.2
+    },
+    {
+      "word": "dinero,",
+      "start": 56.2,
+      "end": 56.42
+    },
+    {
+      "word": "o",
+      "start": 56.42,
+      "end": 56.78
+    },
+    {
+      "word": "no",
+      "start": 56.78,
+      "end": 56.9
+    },
+    {
+      "word": "la",
+      "start": 56.9,
+      "end": 57.0
+    },
+    {
+      "word": "tocas?",
+      "start": 57.0,
+      "end": 57.32
+    },
+    {
+      "word": "Comenta",
+      "start": 57.84,
+      "end": 58.26
+    },
+    {
+      "word": "presto",
+      "start": 58.26,
+      "end": 58.78
+    },
+    {
+      "word": "o",
+      "start": 58.78,
+      "end": 58.96
+    },
+    {
+      "word": "no",
+      "start": 58.96,
+      "end": 59.08
+    },
+    {
+      "word": "la",
+      "start": 59.08,
+      "end": 59.18
+    },
+    {
+      "word": "toco.",
+      "start": 59.18,
+      "end": 59.48
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Microsoft patentó pagarte por tu GPU. Tu computadora puede ganar dinero mientras duermes.",
+      "start": 0.0,
+      "end": 5.6,
+      "words": [
+        {
+          "word": "Microsoft",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": "patentó",
+          "start": 0.48,
+          "end": 1.24
+        },
+        {
+          "word": "pagarte",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "por",
+          "start": 1.62,
+          "end": 1.82
+        },
+        {
+          "word": "tu",
+          "start": 1.82,
+          "end": 1.96
+        },
+        {
+          "word": "GPU.",
+          "start": 1.96,
+          "end": 2.26
+        },
+        {
+          "word": "Tu",
+          "start": 2.9,
+          "end": 3.06
+        },
+        {
+          "word": "computadora",
+          "start": 3.06,
+          "end": 3.6
+        },
+        {
+          "word": "puede",
+          "start": 3.6,
+          "end": 3.82
+        },
+        {
+          "word": "ganar",
+          "start": 3.82,
+          "end": 4.18
+        },
+        {
+          "word": "dinero",
+          "start": 4.18,
+          "end": 4.54
+        },
+        {
+          "word": "mientras",
+          "start": 4.54,
+          "end": 4.94
+        },
+        {
+          "word": "duermes.",
+          "start": 4.94,
+          "end": 5.6
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "Entrenar inteligencia artificial necesita una potencia enorme, y el mundo sufre escasez de tarjetas gráficas.",
+      "start": 6.04,
+      "end": 12.28,
+      "words": [
+        {
+          "word": "Entrenar",
+          "start": 6.04,
+          "end": 6.48
+        },
+        {
+          "word": "inteligencia",
+          "start": 6.48,
+          "end": 6.96
+        },
+        {
+          "word": "artificial",
+          "start": 6.96,
+          "end": 7.42
+        },
+        {
+          "word": "necesita",
+          "start": 7.42,
+          "end": 8.02
+        },
+        {
+          "word": "una",
+          "start": 8.02,
+          "end": 8.34
+        },
+        {
+          "word": "potencia",
+          "start": 8.34,
+          "end": 8.78
+        },
+        {
+          "word": "enorme,",
+          "start": 8.78,
+          "end": 9.34
+        },
+        {
+          "word": "y",
+          "start": 9.34,
+          "end": 9.96
+        },
+        {
+          "word": "el",
+          "start": 9.96,
+          "end": 10.08
+        },
+        {
+          "word": "mundo",
+          "start": 10.08,
+          "end": 10.34
+        },
+        {
+          "word": "sufre",
+          "start": 10.34,
+          "end": 10.84
+        },
+        {
+          "word": "escasez",
+          "start": 10.84,
+          "end": 11.26
+        },
+        {
+          "word": "de",
+          "start": 11.26,
+          "end": 11.38
+        },
+        {
+          "word": "tarjetas",
+          "start": 11.38,
+          "end": 11.76
+        },
+        {
+          "word": "gráficas.",
+          "start": 11.76,
+          "end": 12.28
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "La patente, del cinco de noviembre, parte el entrenamiento en micro-tareas y las manda a tu PC cuando no la usas.",
+      "start": 12.68,
+      "end": 19.3,
+      "words": [
+        {
+          "word": "La",
+          "start": 12.68,
+          "end": 12.9
+        },
+        {
+          "word": "patente,",
+          "start": 12.9,
+          "end": 13.28
+        },
+        {
+          "word": "del",
+          "start": 13.28,
+          "end": 13.54
+        },
+        {
+          "word": "cinco",
+          "start": 13.54,
+          "end": 13.8
+        },
+        {
+          "word": "de",
+          "start": 13.8,
+          "end": 13.94
+        },
+        {
+          "word": "noviembre,",
+          "start": 13.94,
+          "end": 14.36
+        },
+        {
+          "word": "parte",
+          "start": 14.36,
+          "end": 14.96
+        },
+        {
+          "word": "el",
+          "start": 14.96,
+          "end": 15.14
+        },
+        {
+          "word": "entrenamiento",
+          "start": 15.14,
+          "end": 15.72
+        },
+        {
+          "word": "en",
+          "start": 15.72,
+          "end": 16.0
+        },
+        {
+          "word": "micro-tareas",
+          "start": 16.0,
+          "end": 16.78
+        },
+        {
+          "word": "y",
+          "start": 16.78,
+          "end": 17.16
+        },
+        {
+          "word": "las",
+          "start": 17.16,
+          "end": 17.32
+        },
+        {
+          "word": "manda",
+          "start": 17.32,
+          "end": 17.64
+        },
+        {
+          "word": "a",
+          "start": 17.64,
+          "end": 17.74
+        },
+        {
+          "word": "tu",
+          "start": 17.74,
+          "end": 17.86
+        },
+        {
+          "word": "PC",
+          "start": 17.86,
+          "end": 18.1
+        },
+        {
+          "word": "cuando",
+          "start": 18.1,
+          "end": 18.54
+        },
+        {
+          "word": "no",
+          "start": 18.54,
+          "end": 18.82
+        },
+        {
+          "word": "la",
+          "start": 18.82,
+          "end": 18.96
+        },
+        {
+          "word": "usas.",
+          "start": 18.96,
+          "end": 19.3
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "El sistema analiza el modelo, el costo de comunicación y la memoria, y ajusta la carga a lo que aguanta tu equipo.",
+      "start": 19.74,
+      "end": 25.92,
+      "words": [
+        {
+          "word": "El",
+          "start": 19.74,
+          "end": 19.9
+        },
+        {
+          "word": "sistema",
+          "start": 19.9,
+          "end": 20.22
+        },
+        {
+          "word": "analiza",
+          "start": 20.22,
+          "end": 20.66
+        },
+        {
+          "word": "el",
+          "start": 20.66,
+          "end": 20.76
+        },
+        {
+          "word": "modelo,",
+          "start": 20.76,
+          "end": 21.08
+        },
+        {
+          "word": "el",
+          "start": 21.54,
+          "end": 21.58
+        },
+        {
+          "word": "costo",
+          "start": 21.58,
+          "end": 21.88
+        },
+        {
+          "word": "de",
+          "start": 21.88,
+          "end": 21.94
+        },
+        {
+          "word": "comunicación",
+          "start": 21.94,
+          "end": 22.56
+        },
+        {
+          "word": "y",
+          "start": 22.56,
+          "end": 22.84
+        },
+        {
+          "word": "la",
+          "start": 22.84,
+          "end": 22.98
+        },
+        {
+          "word": "memoria,",
+          "start": 22.98,
+          "end": 23.4
+        },
+        {
+          "word": "y",
+          "start": 23.4,
+          "end": 23.9
+        },
+        {
+          "word": "ajusta",
+          "start": 23.9,
+          "end": 24.28
+        },
+        {
+          "word": "la",
+          "start": 24.28,
+          "end": 24.4
+        },
+        {
+          "word": "carga",
+          "start": 24.4,
+          "end": 24.66
+        },
+        {
+          "word": "a",
+          "start": 24.66,
+          "end": 24.94
+        },
+        {
+          "word": "lo",
+          "start": 24.94,
+          "end": 25.04
+        },
+        {
+          "word": "que",
+          "start": 25.04,
+          "end": 25.16
+        },
+        {
+          "word": "aguanta",
+          "start": 25.16,
+          "end": 25.46
+        },
+        {
+          "word": "tu",
+          "start": 25.46,
+          "end": 25.62
+        },
+        {
+          "word": "equipo.",
+          "start": 25.62,
+          "end": 25.92
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "Mide cuánto calcula tu hardware y te da créditos: software gratis, modelos avanzados o dinero directo. Sígueme para más formas de ganar con IA.",
+      "start": 26.42,
+      "end": 34.42,
+      "words": [
+        {
+          "word": "Mide",
+          "start": 26.42,
+          "end": 26.64
+        },
+        {
+          "word": "cuánto",
+          "start": 26.64,
+          "end": 26.98
+        },
+        {
+          "word": "calcula",
+          "start": 26.98,
+          "end": 27.32
+        },
+        {
+          "word": "tu",
+          "start": 27.32,
+          "end": 27.46
+        },
+        {
+          "word": "hardware",
+          "start": 27.46,
+          "end": 27.74
+        },
+        {
+          "word": "y",
+          "start": 27.74,
+          "end": 28.02
+        },
+        {
+          "word": "te",
+          "start": 28.02,
+          "end": 28.14
+        },
+        {
+          "word": "da",
+          "start": 28.14,
+          "end": 28.26
+        },
+        {
+          "word": "créditos:",
+          "start": 28.26,
+          "end": 28.7
+        },
+        {
+          "word": "software",
+          "start": 29.12,
+          "end": 29.48
+        },
+        {
+          "word": "gratis,",
+          "start": 29.48,
+          "end": 29.98
+        },
+        {
+          "word": "modelos",
+          "start": 30.12,
+          "end": 30.42
+        },
+        {
+          "word": "avanzados",
+          "start": 30.42,
+          "end": 30.82
+        },
+        {
+          "word": "o",
+          "start": 30.82,
+          "end": 31.12
+        },
+        {
+          "word": "dinero",
+          "start": 31.12,
+          "end": 31.36
+        },
+        {
+          "word": "directo.",
+          "start": 31.36,
+          "end": 31.94
+        },
+        {
+          "word": "Sígueme",
+          "start": 32.28,
+          "end": 32.7
+        },
+        {
+          "word": "para",
+          "start": 32.7,
+          "end": 32.96
+        },
+        {
+          "word": "más",
+          "start": 32.96,
+          "end": 33.18
+        },
+        {
+          "word": "formas",
+          "start": 33.18,
+          "end": 33.42
+        },
+        {
+          "word": "de",
+          "start": 33.42,
+          "end": 33.6
+        },
+        {
+          "word": "ganar",
+          "start": 33.6,
+          "end": 33.84
+        },
+        {
+          "word": "con",
+          "start": 33.84,
+          "end": 34.02
+        },
+        {
+          "word": "IA.",
+          "start": 34.02,
+          "end": 34.42
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "Controla el procesador, la memoria, la temperatura y el consumo en tiempo real, sin ralentizarte ni calentar tu equipo.",
+      "start": 35.08,
+      "end": 41.88,
+      "words": [
+        {
+          "word": "Controla",
+          "start": 35.08,
+          "end": 35.48
+        },
+        {
+          "word": "el",
+          "start": 35.48,
+          "end": 35.6
+        },
+        {
+          "word": "procesador,",
+          "start": 35.6,
+          "end": 36.08
+        },
+        {
+          "word": "la",
+          "start": 36.38,
+          "end": 36.46
+        },
+        {
+          "word": "memoria,",
+          "start": 36.46,
+          "end": 36.84
+        },
+        {
+          "word": "la",
+          "start": 37.06,
+          "end": 37.12
+        },
+        {
+          "word": "temperatura",
+          "start": 37.12,
+          "end": 37.44
+        },
+        {
+          "word": "y",
+          "start": 37.44,
+          "end": 37.94
+        },
+        {
+          "word": "el",
+          "start": 37.94,
+          "end": 38.06
+        },
+        {
+          "word": "consumo",
+          "start": 38.06,
+          "end": 38.46
+        },
+        {
+          "word": "en",
+          "start": 38.46,
+          "end": 38.72
+        },
+        {
+          "word": "tiempo",
+          "start": 38.72,
+          "end": 38.98
+        },
+        {
+          "word": "real,",
+          "start": 38.98,
+          "end": 39.24
+        },
+        {
+          "word": "sin",
+          "start": 39.7,
+          "end": 39.94
+        },
+        {
+          "word": "ralentizarte",
+          "start": 39.94,
+          "end": 40.7
+        },
+        {
+          "word": "ni",
+          "start": 40.7,
+          "end": 41.06
+        },
+        {
+          "word": "calentar",
+          "start": 41.06,
+          "end": 41.44
+        },
+        {
+          "word": "tu",
+          "start": 41.44,
+          "end": 41.6
+        },
+        {
+          "word": "equipo.",
+          "start": 41.6,
+          "end": 41.88
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Ojo: es solo una patente, no un producto. Y cargar la GPU sin parar puede desgastarla con el tiempo. Todo con tu permiso explícito.",
+      "start": 42.56,
+      "end": 50.6,
+      "words": [
+        {
+          "word": "Ojo:",
+          "start": 42.56,
+          "end": 42.78
+        },
+        {
+          "word": "es",
+          "start": 43.1,
+          "end": 43.2
+        },
+        {
+          "word": "solo",
+          "start": 43.2,
+          "end": 43.42
+        },
+        {
+          "word": "una",
+          "start": 43.42,
+          "end": 43.64
+        },
+        {
+          "word": "patente,",
+          "start": 43.64,
+          "end": 44.04
+        },
+        {
+          "word": "no",
+          "start": 44.4,
+          "end": 44.52
+        },
+        {
+          "word": "un",
+          "start": 44.52,
+          "end": 44.62
+        },
+        {
+          "word": "producto.",
+          "start": 44.62,
+          "end": 44.96
+        },
+        {
+          "word": "Y",
+          "start": 44.96,
+          "end": 45.66
+        },
+        {
+          "word": "cargar",
+          "start": 45.66,
+          "end": 45.98
+        },
+        {
+          "word": "la",
+          "start": 45.98,
+          "end": 46.14
+        },
+        {
+          "word": "GPU",
+          "start": 46.14,
+          "end": 46.42
+        },
+        {
+          "word": "sin",
+          "start": 46.42,
+          "end": 46.72
+        },
+        {
+          "word": "parar",
+          "start": 46.72,
+          "end": 46.98
+        },
+        {
+          "word": "puede",
+          "start": 46.98,
+          "end": 47.4
+        },
+        {
+          "word": "desgastarla",
+          "start": 47.4,
+          "end": 48.02
+        },
+        {
+          "word": "con",
+          "start": 48.02,
+          "end": 48.2
+        },
+        {
+          "word": "el",
+          "start": 48.2,
+          "end": 48.3
+        },
+        {
+          "word": "tiempo.",
+          "start": 48.3,
+          "end": 48.58
+        },
+        {
+          "word": "Todo",
+          "start": 49.26,
+          "end": 49.6
+        },
+        {
+          "word": "con",
+          "start": 49.6,
+          "end": 49.78
+        },
+        {
+          "word": "tu",
+          "start": 49.78,
+          "end": 49.84
+        },
+        {
+          "word": "permiso",
+          "start": 49.84,
+          "end": 50.12
+        },
+        {
+          "word": "explícito.",
+          "start": 50.12,
+          "end": 50.6
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "Microsoft sería el intermediario, y las empresas alquilarían tu potencia. ¿Prestarías tu GPU por dinero, o no la tocas? Comenta presto o no la toco.",
+      "start": 51.2,
+      "end": 59.48,
+      "words": [
+        {
+          "word": "Microsoft",
+          "start": 51.2,
+          "end": 51.5
+        },
+        {
+          "word": "sería",
+          "start": 51.5,
+          "end": 51.78
+        },
+        {
+          "word": "el",
+          "start": 51.78,
+          "end": 51.9
+        },
+        {
+          "word": "intermediario,",
+          "start": 51.9,
+          "end": 52.44
+        },
+        {
+          "word": "y",
+          "start": 52.44,
+          "end": 52.86
+        },
+        {
+          "word": "las",
+          "start": 52.86,
+          "end": 53.0
+        },
+        {
+          "word": "empresas",
+          "start": 53.0,
+          "end": 53.32
+        },
+        {
+          "word": "alquilarían",
+          "start": 53.32,
+          "end": 53.96
+        },
+        {
+          "word": "tu",
+          "start": 53.96,
+          "end": 54.06
+        },
+        {
+          "word": "potencia.",
+          "start": 54.06,
+          "end": 54.52
+        },
+        {
+          "word": "¿Prestarías",
+          "start": 55.0,
+          "end": 55.58
+        },
+        {
+          "word": "tu",
+          "start": 55.58,
+          "end": 55.66
+        },
+        {
+          "word": "GPU",
+          "start": 55.66,
+          "end": 55.9
+        },
+        {
+          "word": "por",
+          "start": 55.9,
+          "end": 56.2
+        },
+        {
+          "word": "dinero,",
+          "start": 56.2,
+          "end": 56.42
+        },
+        {
+          "word": "o",
+          "start": 56.42,
+          "end": 56.78
+        },
+        {
+          "word": "no",
+          "start": 56.78,
+          "end": 56.9
+        },
+        {
+          "word": "la",
+          "start": 56.9,
+          "end": 57.0
+        },
+        {
+          "word": "tocas?",
+          "start": 57.0,
+          "end": 57.32
+        },
+        {
+          "word": "Comenta",
+          "start": 57.84,
+          "end": 58.26
+        },
+        {
+          "word": "presto",
+          "start": 58.26,
+          "end": 58.78
+        },
+        {
+          "word": "o",
+          "start": 58.78,
+          "end": 58.96
+        },
+        {
+          "word": "no",
+          "start": 58.96,
+          "end": 59.08
+        },
+        {
+          "word": "la",
+          "start": 59.08,
+          "end": 59.18
+        },
+        {
+          "word": "toco.",
+          "start": 59.18,
+          "end": 59.48
+        }
+      ]
+    }
+  ]
+}
